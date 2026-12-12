@@ -4,8 +4,8 @@
   "description": "MXとChoc v1・v2に対応する分割キーボード。右手側にトラックパッドを追加でき、USB-C端子は交換できる別基板に載せている。",
   "descriptionEn": "A split keyboard supporting MX and Choc v1 or v2 switches. It has room for a trackpad on the right half and uses a replaceable USB-C daughterboard.",
   "url": "https://github.com/74th/sparrow62-buildguide/blob/master/sparrow62_v2.md",
-  "tags": ["分割", "60%", "カラムスタッガード", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "ポインティングデバイス", "RGB LED", "USB-C"],
-  "tagsEn": ["split", "60%", "column-staggered", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "pointing device", "RGB LED", "USB-C"],
+  "tags": ["分割", "60%", "カラムスタッガード", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "ポインティングデバイス", "RGB LED", "USB-C", "RP2040"],
+  "tagsEn": ["split", "60%", "column-staggered", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "pointing device", "RGB LED", "USB-C", "RP2040"],
   "shopLinks": [],
   "addedAt": "2026-12-12"
 }
