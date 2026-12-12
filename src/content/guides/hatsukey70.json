@@ -6,6 +6,8 @@
   "url": "https://scrapbox.io/Hatsukey/Hatsukey70%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6%E6%96%B9",
   "tags": ["分割", "ロウスタッガード", "Choc互換", "ロープロファイル", "スルーホール"],
   "tagsEn": ["split", "row-staggered", "Choc-compatible", "low-profile", "through-hole"],
-  "shopLinks": [{ "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/9427" }],
+  "shopLinks": [
+    { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/9427" }
+  ],
   "addedAt": "2026-07-30"
 }

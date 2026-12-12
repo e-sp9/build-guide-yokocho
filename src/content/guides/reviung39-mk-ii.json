@@ -7,10 +7,7 @@
   "tags": ["一体型", "40%", "カラムスタッガード", "MX互換", "ホットスワップ", "RGB LED"],
   "tagsEn": ["unibody", "40%", "column-staggered", "MX-compatible", "hotswap", "RGB LED"],
   "shopLinks": [
-    {
-      "name": "Little Keyboards",
-      "url": "https://www.littlekeyboards.com/products/reviung39-mkii-keyboard-kit"
-    }
+    { "name": "Little Keyboards", "url": "https://www.littlekeyboards.com/products/reviung39-mkii-keyboard-kit" }
   ],
   "addedAt": "2026-07-21"
 }

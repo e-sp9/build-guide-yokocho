@@ -6,6 +6,8 @@
   "url": "https://docs.dailycraft.jp/buildguides/wings42v3/buildguide.html",
   "tags": ["分割", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル"],
   "tagsEn": ["split", "40%", "column-staggered", "Choc-compatible", "low-profile"],
-  "shopLinks": [{ "name": "Daily Craft Keyboard", "url": "https://shop.dailycraft.jp/en/products/wings42_v3" }],
+  "shopLinks": [
+    { "name": "Daily Craft Keyboard", "url": "https://shop.dailycraft.jp/en/products/wings42_v3" }
+  ],
   "addedAt": "2026-07-31"
 }

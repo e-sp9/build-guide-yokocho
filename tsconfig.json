@@ -1,6 +1,5 @@
 {
-  "extends": "astro/tsconfigs/base",
-  "include": [
-    "./worker-configuration.d.ts"
-  ]
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*", "scripts/**/*", "tests/**/*", "astro.config.mjs", "vitest.config.ts", "playwright.config.ts"],
+  "exclude": ["dist", "node_modules"]
 }

@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import GuideDetail from "./GuideDetail.astro";
+import type { Locale } from "../i18n/ui";
+import { useTranslations, fillTemplate, guidePath } from "../i18n/utils";
+import { getGuides } from "../lib/content";
+import type { GuideRecord } from "../lib/guides";
+import { guideJsonLd } from "../lib/seo";
+import { SITE_URL } from "../lib/site";
+
+type Props = { lang: Locale; guide: GuideRecord };
+const { lang, guide } = Astro.props;
+const t = useTranslations(lang);
+const guides = await getGuides();
+const description = lang === "en" && guide.descriptionEn ? guide.descriptionEn : guide.description;
+const title = `${fillTemplate(t("detail.metaTitle"), { name: guide.name })} — ${t("meta.siteName")}`;
+const metaDescription = fillTemplate(t("detail.metaDescription"), {
+  name: guide.name,
+  designer: guide.designer,
+  description,
+}).slice(0, 200);
+const alternate = guidePath(lang === "ja" ? "en" : "ja", guide.id);
+---
+
+<Layout
+  title={title}
+  description={metaDescription}
+  lang={lang}
+  ogType="article"
+  ogImage={`${SITE_URL}/og/${guide.id}.png`}
+  ogImageAlt={`${guide.name} — ${guide.designer}`}
+  alternatePath={alternate}
+  jsonLd={guideJsonLd(guide, lang)}
+>
+  <GuideDetail lang={lang} guide={guide} guides={guides} />
+</Layout>

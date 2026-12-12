@@ -7,10 +7,7 @@
   "tags": ["一体型", "40%", "オーソリニア", "Choc互換", "ロープロファイル"],
   "tagsEn": ["unibody", "40%", "ortholinear", "Choc-compatible", "low-profile"],
   "shopLinks": [
-    {
-      "name": "Keeb-On!",
-      "url": "https://keeb-on.com/products/goforty-v2?variant=41784561893470"
-    }
+    { "name": "Keeb-On!", "url": "https://keeb-on.com/products/goforty-v2?variant=41784561893470" }
   ],
   "addedAt": "2026-07-12"
 }

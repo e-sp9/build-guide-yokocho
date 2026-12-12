@@ -7,10 +7,7 @@
   "tags": ["一体型", "60%", "ロウスタッガード", "MX互換"],
   "tagsEn": ["unibody", "60%", "row-staggered", "MX-compatible"],
   "shopLinks": [
-    {
-      "name": "遊舎工房",
-      "url": "https://shop.yushakobo.jp/products/primer61"
-    }
+    { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/primer61" }
   ],
   "addedAt": "2026-07-19"
 }

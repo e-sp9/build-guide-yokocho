@@ -6,6 +6,8 @@
   "url": "https://github.com/telzo2000/ckb640tb/blob/main/buildguide_for_ckb640tb.md",
   "tags": ["分割", "40%", "オーソリニア", "MX互換", "Choc互換", "トラックボール", "ロータリーエンコーダ"],
   "tagsEn": ["split", "40%", "ortholinear", "MX-compatible", "Choc-compatible", "trackball", "rotary encoder"],
-  "shopLinks": [{ "name": "BOOTH", "url": "https://booth.pm/ja/items/8275491" }],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/8275491" }
+  ],
   "addedAt": "2026-07-22"
 }

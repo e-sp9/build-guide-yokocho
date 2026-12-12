@@ -1,0 +1,358 @@
+---
+import type { Locale } from "../i18n/ui";
+import { useTranslations, getLocalePath, guidePath } from "../i18n/utils";
+import { formatDate, todayInJst } from "../lib/dates";
+import { buildTagDictionary, relatedGuides, toClientGuide } from "../lib/guides";
+import type { GuideRecord } from "../lib/guides";
+import { FACET_GROUPS } from "../lib/facets";
+import { isFresh, renderGuideCard, renderThumb } from "../lib/render-card";
+import { cardLabels } from "../lib/browser-config";
+import { FRESH_DAYS, REPO_URL } from "../lib/site";
+
+type Props = { lang: Locale; guide: GuideRecord; guides: GuideRecord[] };
+const { lang, guide, guides } = Astro.props;
+const t = useTranslations(lang);
+
+const dict = buildTagDictionary(guides);
+const dictByJa = new Map(dict.map((d) => [d.ja, d]));
+const tagsByKey = new Map(dict.map((d) => [d.key, d]));
+const view = toClientGuide(guide, lang, dictByJa);
+const home = getLocalePath(lang, "/");
+const indexPath = getLocalePath(lang, "/guides/");
+
+// タグから一覧ページの絞り込み URL を作る
+const tagLinks = guide.tags.map((ja, i) => {
+  const info = dictByJa.get(ja);
+  const label = lang === "en" ? (guide.tagsEn?.[i] ?? info?.en ?? ja) : ja;
+  const group = FACET_GROUPS.find((g) => g.options.some((o) => o.tags.includes(ja)));
+  if (group) {
+    const option = group.options.find((o) => o.tags.includes(ja));
+    return { label, href: `${home}?${group.id}=${option?.value}#guides` };
+  }
+  return { label, href: `${home}?tag=${encodeURIComponent(info?.key ?? ja)}#guides` };
+});
+const related = relatedGuides(guide, guides, 6);
+const labels = cardLabels(lang);
+const today = todayInJst();
+const isNew = isFresh(guide.addedAt, today, FRESH_DAYS);
+const relatedHtml = related
+  .map((g, i) =>
+    renderGuideCard(toClientGuide(g, lang, dictByJa), i + 1, {
+      lang,
+      labels,
+      tagsByKey,
+      today,
+      freshDays: FRESH_DAYS,
+      detailHref: (id) => guidePath(lang, id),
+    })
+  )
+  .join("");
+
+const designerQuery = `${home}?q=${encodeURIComponent(guide.designer)}#guides`;
+const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内容の修正: ${guide.name}`)}&body=${encodeURIComponent(`対象: src/content/guides/${guide.id}.json\n\n修正したい内容:\n`)}`;
+---
+
+<article class="detail" aria-labelledby="detail-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <ol>
+        <li><a href={home}>{t("detail.home")}</a></li>
+        <li><a href={indexPath}>{t("detail.guides")}</a></li>
+        <li aria-current="page">{guide.name}</li>
+      </ol>
+    </nav>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <p class="detail-kicker">BUILD GUIDE {isNew && <span class="badge badge--new">{labels.badgeNew}</span>}</p>
+        <h1 class="detail-title" id="detail-title">{guide.name}</h1>
+        <p class="detail-designer">
+          {t("card.by")} <a href={designerQuery}>{guide.designer}</a>
+        </p>
+        <p class="detail-desc jp-wrap">{view.description}</p>
+
+        <div class="detail-cta">
+          <a class="btn btn--accent detail-guide-link" href={guide.url} target="_blank" rel="noopener noreferrer">
+            {t("card.openGuide")} <span aria-hidden="true">↗</span><span class="sr-only">{t("a11y.newTab")}</span>
+          </a>
+          <button
+            type="button"
+            class="btn"
+            data-share-path={guidePath(lang, guide.id)}
+            data-share-title={guide.name}
+            data-copied-label={t("card.copied")}
+            data-copy-failed-label={t("card.copyFailed")}
+          >
+            {t("card.share")}
+          </button>
+        </div>
+        <p class="detail-note">{t("detail.external")}<br /><span class="detail-url">{guide.url}</span></p>
+      </div>
+
+      <aside class="detail-side">
+        <div class="detail-thumb" set:html={renderThumb(view, guide.tags, true)} />
+        <dl class="spec">
+          <div>
+            <dt>{t("detail.designer")}</dt>
+            <dd>{guide.designer}</dd>
+          </div>
+          <div>
+            <dt>{t("detail.added")}</dt>
+            <dd><time datetime={guide.addedAt}>{formatDate(guide.addedAt)}</time></dd>
+          </div>
+          {
+            guide.updatedAt && guide.updatedAt !== guide.addedAt && (
+              <div>
+                <dt>{t("detail.updated")}</dt>
+                <dd><time datetime={guide.updatedAt}>{formatDate(guide.updatedAt)}</time></dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>{t("detail.tags")}</dt>
+            <dd>
+              <ul class="detail-tags">
+                {tagLinks.map((tag) => <li><a href={tag.href}>{tag.label}</a></li>)}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>{t("detail.shops")}</dt>
+            <dd>
+              {
+                guide.shopLinks.length > 0 ? (
+                  <ul class="detail-shops">
+                    {guide.shopLinks.map((s) => (
+                      <li>
+                        <a class="text-link" href={s.url} target="_blank" rel="noopener noreferrer">
+                          {s.name} <span aria-hidden="true">↗</span>
+                          <span class="sr-only">{t("a11y.newTab")}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span class="muted">{t("detail.noShops")}</span>
+                )
+              }
+            </dd>
+          </div>
+        </dl>
+        <p class="detail-report">
+          <a class="text-link" href={reportUrl} target="_blank" rel="noopener noreferrer">{t("detail.report")}<span class="sr-only">{t("a11y.newTab")}</span></a>
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  {
+    related.length > 0 && (
+      <section class="related" aria-labelledby="related-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="related-title">
+              <span class="section-marker" aria-hidden="true">●</span>/ {t("detail.related")}
+            </h2>
+            <a class="text-link" href={indexPath}>{t("detail.back")} →</a>
+          </div>
+          <div class="card-grid" set:html={relatedHtml} />
+        </div>
+      </section>
+    )
+  }
+</article>
+
+<style>
+  .detail {
+    padding: 40px 0 0;
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    list-style: none;
+    font-size: 14px;
+    color: var(--text-mute);
+  }
+
+  .breadcrumb li + li::before {
+    content: "/";
+    margin: 0 10px;
+    color: var(--border-strong);
+  }
+
+  .breadcrumb a {
+    color: var(--text-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--accent-text);
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 48px 64px;
+    padding: 48px 0 72px;
+  }
+
+  .detail-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--accent-text);
+    overflow-wrap: anywhere;
+  }
+
+  .detail-title {
+    margin-bottom: 12px;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .detail-designer {
+    margin-bottom: 28px;
+    font-size: 17px;
+    color: var(--text-mute);
+  }
+
+  .detail-designer a {
+    color: var(--accent-text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .detail-desc {
+    max-width: 640px;
+    margin-bottom: 32px;
+    font-size: 18px;
+    line-height: 1.95;
+    color: var(--text-soft);
+  }
+
+  .detail-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .detail-guide-link {
+    font-size: 16px;
+    padding: 0 24px;
+    min-height: 52px;
+  }
+
+  .detail-note {
+    font-size: 14px;
+    color: var(--text-mute);
+  }
+
+  .detail-url {
+    font-size: 13px;
+    word-break: break-all;
+  }
+
+  .detail-thumb :global(.guide-thumb) {
+    aspect-ratio: 16 / 9;
+  }
+
+  .spec {
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .spec > div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .spec dt {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-mute);
+  }
+
+  .spec dd {
+    font-size: 15px;
+  }
+
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+  }
+
+  .detail-tags a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-soft);
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+
+  .detail-tags a:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .detail-shops {
+    display: grid;
+    gap: 6px;
+    list-style: none;
+  }
+
+  .muted {
+    color: var(--text-mute);
+  }
+
+  .detail-report {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .related {
+    padding: 64px 0 96px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 900px) {
+    .detail-grid {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 32px 0 56px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .detail {
+      padding-top: 24px;
+    }
+    .detail-desc {
+      font-size: 16px;
+    }
+    .detail-cta .btn {
+      flex: 1 1 auto;
+    }
+    .spec > div {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+  }
+</style>

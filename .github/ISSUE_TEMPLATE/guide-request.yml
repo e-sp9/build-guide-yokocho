@@ -1,0 +1,38 @@
+name: 掲載リクエスト
+description: ビルドガイド横丁に載せてほしいキーボードを教えてください
+title: "掲載リクエスト: "
+labels: ["guide-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ありがとうございます！ 掲載にはビルドガイド（組み立て手順書）が公開されている必要があります。
+        ご自身で PR を送る場合は [CONTRIBUTING.md](https://github.com/e-sp9/build-guide-yokocho/blob/main/CONTRIBUTING.md) をご覧ください。
+  - type: input
+    id: name
+    attributes:
+      label: キーボード名
+      placeholder: Corne V4
+    validations:
+      required: true
+  - type: input
+    id: designer
+    attributes:
+      label: 設計者・ブランド
+      placeholder: foostan
+  - type: input
+    id: url
+    attributes:
+      label: ビルドガイドの URL
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: input
+    id: shop
+    attributes:
+      label: 購入できるショップの URL（あれば）
+  - type: textarea
+    id: note
+    attributes:
+      label: 補足
+      description: 特徴（分割・キー数・無線対応など）や、ご自身が設計者かどうかなど

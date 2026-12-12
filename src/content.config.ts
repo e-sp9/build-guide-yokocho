@@ -1,26 +1,14 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { guideSchema } from "./lib/guide-schema";
 
+/**
+ * ビルドガイドのデータ（1 ファイル 1 ガイド）。
+ * スキーマは src/lib/guide-schema.ts に集約し、CLI の `pnpm validate` と共有している。
+ */
 const guides = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/guides" }),
-  schema: z.object({
-    name: z.string().min(1),
-    designer: z.string().min(1),
-    description: z.string().min(1).max(280),
-    descriptionEn: z.string().min(1).max(280).optional(),
-    url: z.string().url(),
-    tags: z.array(z.string().min(1)).min(1),
-    tagsEn: z.array(z.string().min(1)).min(1).optional(),
-    shopLinks: z
-      .array(
-        z.object({
-          name: z.string().min(1),
-          url: z.string().url(),
-        })
-      )
-      .default([]),
-    addedAt: z.coerce.date(),
-  }),
+  schema: guideSchema,
 });
 
 export const collections = { guides };

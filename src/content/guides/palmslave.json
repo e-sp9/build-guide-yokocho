@@ -6,6 +6,8 @@
   "url": "https://github.com/takashicompany/palmslave",
   "tags": ["分割", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線"],
   "tagsEn": ["split", "40%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless"],
-  "shopLinks": [{ "name": "BOOTH", "url": "https://booth.pm/ja/items/6675825" }],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/6675825" }
+  ],
   "addedAt": "2026-08-02"
 }

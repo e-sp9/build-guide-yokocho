@@ -1,18 +1,27 @@
 {
   "name": "build-guide-yokocho",
+  "type": "module",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "自作キーボードのビルドガイドを横丁のように歩いて探せるキュレーション型ポータル",
   "scripts": {
     "dev": "astro dev",
     "build:og": "tsx scripts/generate-og.ts",
     "build": "pnpm build:og && astro build",
     "preview": "astro preview",
+    "serve:dist": "node scripts/serve-dist.mjs",
     "astro": "astro",
+    "check": "astro check",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "validate": "tsx scripts/validate-guides.ts",
+    "check-links": "tsx scripts/check-links.ts",
+    "guide:new": "tsx scripts/new-guide.ts",
+    "guide:candidates": "tsx scripts/find-candidates.ts",
+    "verify": "pnpm validate && pnpm lint && pnpm check && pnpm test && pnpm build",
     "generate-types": "wrangler types"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
@@ -26,6 +35,20 @@
     "vite": "^7"
   },
   "devDependencies": {
-    "tsx": "^4.21.0"
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

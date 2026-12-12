@@ -1,36 +1,16 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import HomePage from "../../components/HomePage.astro";
-import { useTranslations } from "../../i18n/utils";
+import ShareRedirect from "../../components/ShareRedirect.astro";
+import { getGuides } from "../../lib/content";
 
 export const prerender = true;
 
 export const getStaticPaths = (async () => {
-  const guides = await getCollection("guides");
-  return guides.map((entry) => ({
-    params: { id: entry.id },
-    props: { guide: { id: entry.id, ...entry.data } },
-  }));
+  const guides = await getGuides();
+  return guides.map((guide) => ({ params: { id: guide.id }, props: { guide } }));
 }) satisfies GetStaticPaths;
 
-const SITE_URL = "https://yokocho.build";
-const lang = "ja" as const;
 const { guide } = Astro.props;
-const t = useTranslations(lang);
-
-const title = `${guide.name} — ${t("meta.siteName")}`;
-const description = guide.description;
-const ogImage = `${SITE_URL}/og/${guide.id}.png`;
 ---
 
-<Layout
-  title={title}
-  description={description}
-  lang={lang}
-  ogImage={ogImage}
-  robots="noindex, follow"
->
-  <HomePage lang={lang} highlightId={guide.id} />
-</Layout>
+<ShareRedirect lang="ja" guide={guide} />

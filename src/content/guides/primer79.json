@@ -6,6 +6,8 @@
   "url": "https://github.com/yushakobo/build-documents/blob/master/Primer79/readme.md",
   "tags": ["一体型", "75%", "ロウスタッガード", "MX互換", "ロータリーエンコーダ", "無線"],
   "tagsEn": ["unibody", "75%", "row-staggered", "MX-compatible", "rotary encoder", "wireless"],
-  "shopLinks": [{ "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/5384" }],
+  "shopLinks": [
+    { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/5384" }
+  ],
   "addedAt": "2026-07-31"
 }

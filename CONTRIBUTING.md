@@ -1,64 +1,117 @@
 # Contributing — 自作キーボード ビルドガイド横丁
 
-ビルドガイド横丁は **PRドリブン** で運営されています。
-あなたのキーボードを掲載したい、誤りを直したい、サイト本体を改善したい — どれも歓迎します。
+ビルドガイド横丁は **PR ドリブン** で運営されています。
+キーボードの掲載、誤りの修正、サイト本体の改善、どれも歓迎します。
 
-## TL;DR — 自分のキーボードを掲載したい
+## TL;DR — キーボードを掲載したい
 
-1. このリポジトリを fork する
-2. `src/content/guides/<your-keyboard-id>.json` を新規作成する
-3. PRを送る (PRテンプレートに従って情報を埋める)
+```bash
+pnpm install
+pnpm guide:new --name "Corne V4" --designer foostan \
+  --url https://github.com/foostan/crkbd/blob/main/corne-v4/buildguide.md \
+  --tags 分割,40%,カラムスタッガード,MX互換,ホットスワップ \
+  --description "日本語の説明" --description-en "English description"
+pnpm validate            # スキーマ・重複・日付・URL 形式を確認
+pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
+```
 
-それだけです。
+できた `src/content/guides/<id>.json` をコミットして PR を送ってください。
+自分で PR を作るのが難しい場合は [掲載リクエスト](https://github.com/e-sp9/build-guide-yokocho/issues/new?template=guide-request.yml) からでも大丈夫です。
 
 ---
 
-## ガイドJSONのスキーマ
+## ガイド JSON のスキーマ
 
-`src/content/guides/<id>.json` は次のフィールドを持つJSONファイルです。
-ファイル名 (`<id>.json`) はそのままURL等で使われる識別子になります。半角英数字とハイフンのみ、小文字推奨。
+`src/content/guides/<id>.json` に 1 ファイル 1 ガイドで置きます。
+ファイル名（`<id>`）は URL（`/guides/<id>/`）にも使われるため、**小文字の英数字とハイフンだけ**にしてください。
 
 ```json
 {
-  "name": "Corne",
+  "name": "Corne Classic",
   "designer": "foostan",
-  "description": "3x6カラムスタッガード+3キーの分割キーボード。CRKBDの愛称で親しまれ、自作キーボード入門の代表格として国内外に愛用者が多い。",
-  "url": "https://github.com/foostan/crkbd",
-  "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "Choc互換"],
+  "description": "初代Corneキーボード。3x6カラムスタッガード+3キーの分割構成。",
+  "descriptionEn": "The original Corne keyboard: a 3x6 column-staggered split layout with three thumb keys.",
+  "url": "https://github.com/foostan/crkbd/blob/main/docs/corne-classic/buildguide_jp.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "MX互換"],
+  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible"],
   "shopLinks": [
     { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/corne-cherry" }
   ],
-  "addedAt": "2026-04-12"
+  "addedAt": "2026-04-12",
+  "updatedAt": "2026-12-12"
 }
 ```
 
-| フィールド    | 必須 | 内容                                                                  |
-| ------------- | ---- | --------------------------------------------------------------------- |
-| `name`        | ✓    | キーボードの名称                                                      |
-| `designer`    | ✓    | 設計者名 (GitHubハンドル / Twitterハンドルなど)                       |
-| `description` | ✓    | 280文字以内のキャッチーな説明文                                       |
-| `url`         | ✓    | ビルドガイドのURL (作者サイト・GitHub READMEなど)                     |
-| `tags`        | ✓    | タグの配列。既存タグを優先して使う                                    |
-| `shopLinks`   | -    | `{ name, url }` の配列。複数のショップリンクを登録可能                |
-| `addedAt`     | ✓    | このエントリを追加した日付 (ISO 8601 / `YYYY-MM-DD`)。並び順に使われる |
+| フィールド      | 必須 | 内容                                                                                       |
+| --------------- | ---- | ------------------------------------------------------------------------------------------ |
+| `name`          | ✓    | キーボードの名称（80 文字以内）                                                            |
+| `designer`      | ✓    | 設計者・ブランド名（80 文字以内）                                                          |
+| `description`   | ✓    | 日本語の説明（280 文字以内）。特徴が伝わる短い文章                                         |
+| `descriptionEn` | ✓\*  | 英語の説明（280 文字以内）。英語ページで使う                                               |
+| `url`           | ✓    | ビルドガイドの URL（https 推奨）。日本語ガイドがあれば優先                                 |
+| `tags`          | ✓    | 日本語タグの配列（重複不可・カンマ不可）。既存タグを優先                                   |
+| `tagsEn`        | ✓\*  | `tags` と**同じ数・同じ順序**の英語タグ                                                    |
+| `shopLinks`     | -    | `{ "name", "url" }` の配列。**現在購入できる**キット・完成品のみ                            |
+| `addedAt`       | ✓    | 掲載日（`YYYY-MM-DD`）。新着順・「NEW」表示・更新履歴に使う                                |
+| `updatedAt`     | -    | URL・説明・タグ・ショップを見直した日（`YYYY-MM-DD`）。`addedAt` 以降。更新日順・「UPDATED」表示に使う |
+| `image`         | -    | サムネイル画像。ホスト付きの `https://` URL か、`public/` 配下に実在する画像ファイルのパス（例: `/images/guides/corne.webp`。`..` などで `public/` の外は指せない）。未設定ならタグから描いたピクセルアートを表示 |
+| `imageAlt`      | -    | 画像の代替テキスト（`image` を設定したら必須）                                             |
 
-スキーマは [`src/content.config.ts`](./src/content.config.ts) で Zod により厳密に検証されます。
-不正なJSONは `pnpm build` で即座にエラーになります。
+\* スキーマ上は任意ですが、`pnpm validate` では必須として扱います（日英ページの両方で使うため）。
 
-## タグの方針
+スキーマは [`src/lib/guide-schema.ts`](./src/lib/guide-schema.ts) に定義され、サイトのビルドと `pnpm validate` の両方で使われます。
+未知のキー（`shoplinks` などの打ち間違い）もエラーになります。
 
-- まずは [`src/content/guides/`](./src/content/guides/) 内の既存JSONを眺めて、流用できるタグを探してください
-- 新しいタグを追加する場合は、抽象度を既存タグと揃えてください
-  - 良い例: `分割`, `40%`, `カラムスタッガード`, `Choc互換`, `OLED`, `トラックボール`
-  - 微妙な例: `自作キーボード` (全部該当する), `かっこいい` (主観)
+### タグの方針
+
+絞り込みは次のタグを見ています。該当するものは必ず入れてください（[`src/lib/facets.ts`](./src/lib/facets.ts)）。
+
+| 絞り込み | 日本語タグ（英語タグ）                                                                                                   |
+| -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 形状     | `分割` (split) / `一体型` (unibody) / `マクロパッド` (macropad)                                                           |
+| サイズ   | `30%` / `40%` / `45%` / `50%` / `60%` / `65%` / `70%` / `75%` / `80%` / `TKL` / `1800`                                  |
+| 配列     | `カラムスタッガード` (column-staggered) / `ロウスタッガード` (row-staggered) / `オーソリニア` (ortholinear) / `Alice配列` (Alice layout) |
+| スイッチ | `MX互換` (MX-compatible) / `Choc互換` (Choc-compatible) / `Alps互換` (Alps-compatible) / `磁気式` (magnetic)             |
+| 特徴     | `無線` (wireless) / `ホットスワップ` (hotswap) / `ロープロファイル` (low-profile) / `トラックボール` (trackball) / `ポインティングデバイス` (pointing device) / `ロータリーエンコーダ` (rotary encoder) / `OLED` / `RGB LED` / `ガスケットマウント` (gasket mount) / `スルーホール` (through-hole) / `3Dプリント` (3D-printed) / `テンキー` (numpad) |
+
+- 英語タグは既存データの表記に揃えます（`pnpm guide:new` が自動で補完し、`pnpm validate` が揺れを警告します）
+- 説明文に「トラックボール」「無線」「ホットスワップ」「エンコーダ」「OLED」があるのにタグが無い場合も警告します
+- 新しいタグは必要最小限に。`自作キーボード`（全部該当）や `かっこいい`（主観）のようなタグは避けます
+
+## コマンド
+
+| コマンド | 内容 |
+| --- | --- |
+| `pnpm guide:new ...` | 新しいエントリを作る（英語タグの補完・重複チェック付き）。`--dry-run` で書き込まずに表示 |
+| `pnpm validate` | スキーマ・ID 形式・日付（形式・実在・未来日・順序）・URL 形式・重複（ID / 名前 / URL）・タグの揺れを検証。エラーがあれば失敗 |
+| `pnpm validate --fix [file.json ...]` | JSON の書式（キー順・インデント）を整える。ファイル名を指定するとそのファイルだけ。JSON として読めない・スキーマに合わないファイルは書き換えない |
+| `pnpm validate --strict` | 警告も失敗扱いにする |
+| `pnpm check-links` | 全ガイド・ショップの URL に実際にアクセスしてリンク切れを確認（`--only <id,...>` / `--changed` / `--no-shops` / `--markdown <file>` / `--json <file>`） |
+| `pnpm guide:candidates` | GitHub から未掲載のビルドガイド候補を探してレポート（データは変更しない）。`GITHUB_TOKEN` を設定すると多く調べられます。API の制限（429 など。待ち時間の指定がない二次制限は 60 秒から倍々）は待って再試行し、検索の `incomplete_results` やファイル一覧の `truncated` も取り直し・補完します。それでも取得できない・不完全な呼び出しがあれば、レポートを書き出さずに失敗します |
+| `pnpm test` | ユニットテスト（検索・絞り込み・並び替え・ページ送り・URL 同期・バリデーション・実データ） |
+| `pnpm build` | OG 画像の生成（差分のみ）＋本番ビルド |
+| `pnpm test:e2e` | ビルド結果を配信して E2E テスト（要 `pnpm build`。ポートは `E2E_PORT`、既定 4399） |
+| `pnpm verify` | validate → lint → 型チェック → ユニットテスト → ビルドをまとめて実行 |
+
+## 自動化（GitHub Actions）
+
+| ワークフロー | タイミング | 内容 |
+| --- | --- | --- |
+| `ci.yml` | PR・main への push | validate / lint / 型チェック / ユニットテスト / ビルド / E2E。PR では追加・変更したガイドの URL にも実際にアクセス |
+| `deploy.yml` | main への push | validate・テスト・ビルドの後に Cloudflare Workers へデプロイ |
+| `link-check.yml` | 毎週月曜 9:00 | 全 URL のリンク切れを確認し、要対応（リンク切れ・エラー・移動）があれば `link-check` ラベルの Issue を作成・更新。アクセスを拒否されて確認できない URL（要目視確認）が残っている間は Issue を閉じない |
+| `guide-candidates.yml` | 毎週木曜 9:00 | 未掲載のビルドガイド候補を探し、`guide-candidates` ラベルの追跡用 Issue（1 件）を最新の内容に更新。手動実行と重ならないよう 1 本ずつ実行し、取得が不完全なときは Issue を更新しない |
+
+定期ワークフローは **レポートを作るだけ** で、データを書き換えたり自動でマージしたりはしません。
+候補やリンク切れは人が確認し、通常の PR として反映します。
 
 ## 掲載許可について
 
-ビルドガイド横丁はリンク集の性格を持つため、URLの紹介自体は問題ないと考えています。
+ビルドガイド横丁はリンク集の性格を持つため、URL の紹介自体は問題ないと考えています。
 ただし、設計者への敬意を最優先するため、以下のいずれかを満たしてください。
 
 - あなたが設計者本人である
-- 設計者から掲載許可を得ている (PR本文に連絡日などを記載)
+- 設計者から掲載許可を得ている（PR 本文に連絡日などを記載）
 - 設計者と連絡がつかない場合、公開情報のみに基づくリンク紹介として掲載
 
 掲載後に設計者から取り下げの希望があれば、速やかに対応します。
@@ -67,13 +120,14 @@
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:4321/ で確認
-pnpm build    # スキーマバリデーション + 静的ビルド
+pnpm dev        # 開発サーバー（http://localhost:4321/。使用中なら --port で変更）
+pnpm verify     # まとめて確認
 ```
-
-`pnpm build` が通れば、CIも通ります。
 
 ## サイト本体の改修
 
-UI、フィルタ、検索、デザイン、SEOなど、サイト本体への改善PRも歓迎します。
-大きめの変更は事前にIssueで相談してもらえると進めやすいです。
+UI、検索、デザイン、SEO などの改善 PR も歓迎します。大きめの変更は事前に Issue で相談してもらえると進めやすいです。
+
+- 一覧のカードとページ送りは、サーバーとブラウザの両方で同じ関数（`src/lib/render-card.ts` / `src/lib/render-pager.ts`）から描画しています
+- 検索・絞り込みのロジックは `src/lib/search.ts`、URL との同期は `src/lib/url-state.ts` にあり、ユニットテストで確認しています
+- フォントは「看板（Pixelify Sans / DotGothic16）」と「本文・UI（Inter + 各 OS の和文ゴシック）」に役割を分けています

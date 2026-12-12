@@ -1,0 +1,149 @@
+---
+import type { Locale } from "../i18n/ui";
+import { useTranslations, guidePath, getLocalePath } from "../i18n/utils";
+import { getGuides } from "../lib/content";
+
+type Props = { lang: Locale };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const guides = await getGuides();
+const collator = new Intl.Collator(["en", "ja"], { numeric: true, sensitivity: "base" });
+const sorted = [...guides].sort((a, b) => collator.compare(a.name, b.name));
+const groups = new Map<string, typeof sorted>();
+for (const g of sorted) {
+  const first = g.name.normalize("NFKC").charAt(0).toUpperCase();
+  const key = /[A-Z]/.test(first) ? first : /[0-9]/.test(first) ? "0–9" : "#";
+  const list = groups.get(key) ?? [];
+  list.push(g);
+  groups.set(key, list);
+}
+const keys = [...groups.keys()];
+---
+
+<section class="index-page" aria-labelledby="index-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <ol>
+        <li><a href={getLocalePath(lang, "/")}>{t("detail.home")}</a></li>
+        <li aria-current="page">{t("index.title")}</li>
+      </ol>
+    </nav>
+    <h1 class="index-title" id="index-title">{t("index.title")}</h1>
+    <p class="index-lead">{t("index.lead")} <strong>{guides.length}</strong></p>
+    <nav class="index-jump" aria-label="A–Z">
+      <ul>
+        {keys.map((k) => <li><a href={`#idx-${encodeURIComponent(k)}`}>{k}</a></li>)}
+      </ul>
+    </nav>
+    {
+      keys.map((k) => (
+        <section class="index-group" id={`idx-${encodeURIComponent(k)}`} aria-labelledby={`idx-h-${encodeURIComponent(k)}`}>
+          <h2 class="index-letter" id={`idx-h-${encodeURIComponent(k)}`}>{k}</h2>
+          <ul class="index-list">
+            {groups.get(k)!.map((g) => (
+              <li>
+                <a href={guidePath(lang, g.id)}>{g.name}</a>
+                <span class="index-designer">{g.designer}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .index-page {
+    padding: 40px 0 96px;
+  }
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    font-size: 14px;
+    color: var(--text-mute);
+  }
+  .breadcrumb li + li::before {
+    content: "/";
+    margin: 0 10px;
+  }
+  .breadcrumb a {
+    color: var(--text-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .index-title {
+    margin: 40px 0 12px;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .index-lead {
+    margin-bottom: 28px;
+    font-size: 16px;
+    color: var(--text-soft);
+  }
+  .index-jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin-bottom: 40px;
+  }
+  .index-jump a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .index-jump a:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .index-group {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .index-letter {
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+  .index-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 4px 24px;
+    list-style: none;
+  }
+  .index-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .index-list a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+  }
+  .index-list a:hover {
+    color: var(--accent-text);
+    text-decoration-color: currentColor;
+  }
+  .index-designer {
+    font-size: 13px;
+    color: var(--text-mute);
+  }
+</style>

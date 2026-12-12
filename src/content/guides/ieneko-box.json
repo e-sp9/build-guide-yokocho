@@ -6,6 +6,8 @@
   "url": "https://kbdbuild.vercel.app/blog/ieneko_box_build",
   "tags": ["一体型", "40%", "ロウスタッガード", "オーソリニア", "MX互換", "RGB LED"],
   "tagsEn": ["unibody", "40%", "row-staggered", "ortholinear", "MX-compatible", "RGB LED"],
-  "shopLinks": [{ "name": "BOOTH", "url": "https://booth.pm/ja/items/7805571" }],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/7805571" }
+  ],
   "addedAt": "2026-07-23"
 }

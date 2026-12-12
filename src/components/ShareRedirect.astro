@@ -1,0 +1,47 @@
+---
+/**
+ * 旧シェア URL（/share/<id>/）。SNS のカード表示用に OGP を残しつつ、ガイド詳細ページへ転送する。
+ */
+import type { Locale } from "../i18n/ui";
+import { useTranslations, guidePath } from "../i18n/utils";
+import type { GuideRecord } from "../lib/guides";
+import { SITE_URL } from "../lib/site";
+
+type Props = { lang: Locale; guide: GuideRecord };
+const { lang, guide } = Astro.props;
+const t = useTranslations(lang);
+const target = guidePath(lang, guide.id);
+const targetUrl = new URL(target, SITE_URL).href;
+const title = `${guide.name} — ${t("meta.siteName")}`;
+const description = lang === "en" && guide.descriptionEn ? guide.descriptionEn : guide.description;
+const ogImage = `${SITE_URL}/og/${guide.id}.png`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={targetUrl} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={targetUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content={t("meta.siteName")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline define:vars={{ target }}>location.replace(target);</script>
+  </head>
+  <body>
+    <p><a href={target}>{guide.name}</a></p>
+  </body>
+</html>

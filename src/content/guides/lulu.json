@@ -6,11 +6,7 @@
   "url": "https://boardsource.xyz/blogs/build-guides/lulu-build-guide",
   "tags": ["分割", "60%", "カラムスタッガード", "MX互換", "OLED", "ロータリーエンコーダ", "アルミケース"],
   "tagsEn": ["split", "60%", "column-staggered", "MX-compatible", "OLED", "rotary encoder", "aluminum case"],
-  "shopLinks": [
-    {
-      "name": "Boardsource Lulu PCB",
-      "url": "https://new.boardsource.xyz/products/lulu-pcb"
-    }
-  ],
-  "addedAt": "2026-05-16"
+  "shopLinks": [],
+  "addedAt": "2026-05-16",
+  "updatedAt": "2026-12-12"
 }

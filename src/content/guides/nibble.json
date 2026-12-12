@@ -6,8 +6,7 @@
   "url": "https://github.com/nullbitsco/docs/blob/main/nibble/build_guide_en.md",
   "tags": ["一体型", "65%", "ロウスタッガード", "スルーホール", "MX互換", "ロータリーエンコーダ", "OLED"],
   "tagsEn": ["unibody", "65%", "row-staggered", "through-hole", "MX-compatible", "rotary encoder", "OLED"],
-  "shopLinks": [
-    { "name": "Eureka Leap", "url": "https://shop.eurekaleap.com/nibble-customizable-65-mechanical-keyboard-kit/" }
-  ],
-  "addedAt": "2026-05-05"
+  "shopLinks": [],
+  "addedAt": "2026-05-05",
+  "updatedAt": "2026-12-12"
 }

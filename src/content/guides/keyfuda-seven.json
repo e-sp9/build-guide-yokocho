@@ -7,10 +7,7 @@
   "tags": ["マクロパッド", "Choc互換", "ロープロファイル", "3Dプリント"],
   "tagsEn": ["macropad", "Choc-compatible", "low-profile", "3D-printed"],
   "shopLinks": [
-    {
-      "name": "Keeb-On!",
-      "url": "https://keeb-on.com/products/keyfuda-seven"
-    }
+    { "name": "Keeb-On!", "url": "https://keeb-on.com/products/keyfuda-seven" }
   ],
   "addedAt": "2026-07-14"
 }

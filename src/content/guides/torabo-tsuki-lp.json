@@ -6,6 +6,8 @@
   "url": "https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/build-guide.md",
   "tags": ["分割", "ロープロファイル", "Choc互換", "無線", "トラックボール", "ポインティングデバイス"],
   "tagsEn": ["split", "low-profile", "Choc-compatible", "wireless", "trackball", "pointing device"],
-  "shopLinks": [{ "name": "BOOTH", "url": "https://booth.pm/ja/items/7200248" }],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/7200248" }
+  ],
   "addedAt": "2026-07-20"
 }

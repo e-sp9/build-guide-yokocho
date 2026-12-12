@@ -7,10 +7,7 @@
   "tags": ["分割", "50%", "オーソリニア", "Choc互換", "ロープロファイル", "3Dプリント"],
   "tagsEn": ["split", "50%", "ortholinear", "Choc-compatible", "low-profile", "3D-printed"],
   "shopLinks": [
-    {
-      "name": "BOOTH",
-      "url": "https://booth.pm/ja/items/7766771"
-    }
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/7766771" }
   ],
   "addedAt": "2026-07-14"
 }

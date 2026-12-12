@@ -1,0 +1,79 @@
+name: リンク切れチェック（定期）
+
+# 掲載中のすべてのガイド・ショップ URL に週 1 回アクセスし、問題があれば Issue にまとめる。
+# データは変更しない（修正は人が確認して PR で行う）。
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 毎週月曜 9:00（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: すべての URL を確認する
+        run: pnpm check-links --fail-on=none --markdown link-report.md --json link-report.json
+
+      - name: 結果をサマリーに書き出す
+        run: cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 結果を保存
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: link-report.*
+          retention-days: 30
+
+      - name: Issue を作成・更新する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create link-check --color FBCA04 --description "定期リンクチェックで見つかった問題" --force
+          number=$(gh issue list --label link-check --state open --json number --jq 'sort_by(.number) | .[0].number // empty')
+          # リンク切れ・エラー・移動（要対応）と、ボット対策などで確認できなかったもの（要目視確認）を分けて判定する
+          pnpm -s exec tsx scripts/link-issue-action.ts link-report.json "$number" > decision.txt
+          cat decision.txt
+          action=$(sed -n 's/^action=//p' decision.txt)
+          problems=$(sed -n 's/^problems=//p' decision.txt)
+          blocked=$(sed -n 's/^blocked=//p' decision.txt)
+          today=$(TZ=Asia/Tokyo date +%F)
+          case "$action" in
+            create)
+              gh issue create --title "リンクチェックレポート（要対応 ${problems} 件）" --label link-check --body-file link-report.md
+              ;;
+            update)
+              gh issue edit "$number" --title "リンクチェックレポート（要対応 ${problems} 件）" --body-file link-report.md
+              gh issue comment "$number" --body "${today} の定期チェックでレポートを更新しました（要対応 ${problems} 件・要目視確認 ${blocked} 件）。"
+              ;;
+            keep)
+              # 要目視確認（401/403/429 など）が残っている間は「問題なし」として閉じない
+              gh issue edit "$number" --title "リンクチェックレポート（要目視確認 ${blocked} 件）" --body-file link-report.md
+              gh issue comment "$number" --body "${today} の定期チェックでは要対応は 0 件でしたが、アクセスを拒否されて確認できなかった URL が ${blocked} 件あります。ブラウザで確認してから閉じてください。"
+              ;;
+            close)
+              gh issue close "$number" --comment "${today} の定期チェックで、すべての URL が正常に確認できたため閉じます。"
+              ;;
+            *)
+              echo "Issue の更新は不要です"
+              ;;
+          esac

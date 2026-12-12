@@ -7,10 +7,7 @@
   "tags": ["マクロパッド", "ロウスタッガード", "MX互換"],
   "tagsEn": ["macropad", "row-staggered", "MX-compatible"],
   "shopLinks": [
-    {
-      "name": "遊舎工房",
-      "url": "https://shop.yushakobo.jp/products/primer29"
-    }
+    { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/primer29" }
   ],
   "addedAt": "2026-07-19"
 }

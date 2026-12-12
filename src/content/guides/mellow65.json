@@ -7,10 +7,7 @@
   "tags": ["分割", "60%", "ロウスタッガード", "MX互換", "ホットスワップ", "無線"],
   "tagsEn": ["split", "60%", "row-staggered", "MX-compatible", "hotswap", "wireless"],
   "shopLinks": [
-    {
-      "name": "寺見屋ラボ BOOTH",
-      "url": "https://booth.pm/ja/items/5541391"
-    }
+    { "name": "寺見屋ラボ BOOTH", "url": "https://booth.pm/ja/items/5541391" }
   ],
   "addedAt": "2026-09-10"
 }

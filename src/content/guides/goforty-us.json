@@ -7,10 +7,7 @@
   "tags": ["一体型", "40%", "ロウスタッガード", "Choc互換", "ロープロファイル"],
   "tagsEn": ["unibody", "40%", "row-staggered", "Choc-compatible", "low-profile"],
   "shopLinks": [
-    {
-      "name": "Keeb-On!",
-      "url": "https://keeb-on.com/products/goforty-v2?variant=41784562417758"
-    }
+    { "name": "Keeb-On!", "url": "https://keeb-on.com/products/goforty-v2?variant=41784562417758" }
   ],
   "addedAt": "2026-07-15"
 }

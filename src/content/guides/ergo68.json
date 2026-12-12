@@ -6,6 +6,8 @@
   "url": "https://github.com/yushakobo/build-documents/tree/master/Ergo68",
   "tags": ["分割", "カラムスタッガード", "MX互換", "ホットスワップ", "RGB LED", "無線"],
   "tagsEn": ["split", "column-staggered", "MX-compatible", "hotswap", "RGB LED", "wireless"],
-  "shopLinks": [{ "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/ergo68" }],
+  "shopLinks": [
+    { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/ergo68" }
+  ],
   "addedAt": "2026-07-30"
 }

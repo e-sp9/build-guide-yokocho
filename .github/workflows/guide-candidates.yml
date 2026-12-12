@@ -1,0 +1,96 @@
+name: 新規ガイド候補レポート（定期）
+
+# GitHub から未掲載のビルドガイド候補を探し、週 1 回 Issue にまとめる。
+# 自動では掲載しない。人が内容を確認し、`pnpm guide:new` でエントリを作って PR を送る。
+on:
+  schedule:
+    - cron: "0 0 * * 4" # 毎週木曜 9:00（日本時間）
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "何日前以降に更新されたリポジトリを対象にするか"
+        default: "120"
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+# 手動実行と定期実行が重ならないようにする（後から来た実行は前の実行の完了を待つ）
+concurrency:
+  group: guide-candidates
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # 古い結果を使わないよう、出力ファイルは毎回消してから作る
+      - name: 候補を探す
+        id: find
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SINCE: ${{ inputs.since || '120' }}
+        run: |
+          rm -f candidates.md candidates.json
+          # API の制限や incomplete_results / truncated で取得が不完全なら、ファイルを書き出さずに終了コード 1 で失敗する
+          pnpm guide:candidates --since "$SINCE" --markdown candidates.md --json candidates.json
+
+      - name: 結果をサマリーに書き出す
+        if: steps.find.outcome == 'success'
+        run: cat candidates.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 結果を保存
+        if: steps.find.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-candidates
+          path: candidates.*
+          retention-days: 30
+
+      # 候補の探索が失敗・不完全なとき（API の制限など）は前のステップが失敗し、ここには来ない
+      - name: 追跡用 Issue を更新する（なければ作成）
+        if: steps.find.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s candidates.md ] || [ ! -s candidates.json ]; then
+            echo "::error::候補レポートが作られていないため、Issue は更新しません"
+            exit 1
+          fi
+          count=$(node -e "console.log(require('./candidates.json').length)")
+          today=$(TZ=Asia/Tokyo date +%F)
+          gh label create guide-candidates --color 0E8A16 --description "定期レポートで見つかった掲載候補" --force
+          # 追跡用 Issue は 1 つだけ。最も新しい open の Issue を使い、本文を最新のレポートに置き換える
+          number=$(gh issue list --label guide-candidates --state open --json number,createdAt --jq 'sort_by(.createdAt) | last | .number // empty')
+          title="新規ビルドガイド候補（${today} 更新・${count} 件）"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --title "$title" --body-file candidates.md
+            gh issue comment "$number" --body "${today} の定期レポートで候補一覧を更新しました（${count} 件）。"
+          elif [ "$count" -gt 0 ]; then
+            number=$(gh issue create --title "$title" --label guide-candidates --body-file candidates.md | sed -n 's#.*/issues/\([0-9]*\)$#\1#p')
+          else
+            echo "候補はありませんでした"
+            exit 0
+          fi
+          if [ -z "$number" ]; then
+            echo "::warning::作成した Issue の番号を取得できなかったため、古い Issue の整理は行いません"
+            exit 0
+          fi
+          # 以前の運用で残った古い追跡用 Issue（今回更新した Issue より前に作られたもの）だけを閉じる
+          created=$(gh issue view "$number" --json createdAt --jq .createdAt)
+          for n in $(gh issue list --label guide-candidates --state open --json number,createdAt --jq ".[] | select(.createdAt < \"$created\") | .number"); do
+            gh issue close "$n" --comment "追跡用 Issue #${number} に一本化したため閉じます。"
+          done
