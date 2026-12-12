@@ -15,20 +15,27 @@ function fakeFetch(steps: Step[]) {
   return { impl, calls };
 }
 
-function client(steps: Step[], opts: { maxRetries?: number; maxWaitMs?: number; now?: number } = {}) {
+function client(
+  steps: Step[],
+  opts: { maxRetries?: number; maxWaitMs?: number; now?: number; secondaryBaseMs?: number; advanceClock?: boolean } = {}
+) {
   const { impl, calls } = fakeFetch(steps);
   const waits: number[] = [];
+  // advanceClock: sleep した分だけ時計を進める（クールダウンの解除を確かめる）
+  let clock = opts.now ?? 1_700_000_000_000;
   const c = createGitHubClient({
     fetchImpl: impl,
     sleep: async (ms) => {
       waits.push(ms);
+      if (opts.advanceClock) clock += ms;
     },
-    now: () => opts.now ?? 1_700_000_000_000,
+    now: () => clock,
     maxRetries: opts.maxRetries,
     maxWaitMs: opts.maxWaitMs,
+    secondaryBaseMs: opts.secondaryBaseMs,
     log: () => undefined,
   });
-  return { c, calls, waits };
+  return { c, calls, waits, tick: (ms: number) => (clock += ms) };
 }
 
 describe("GitHub クライアントの再試行", () => {
@@ -51,13 +58,47 @@ describe("GitHub クライアントの再試行", () => {
     expect(waits).toEqual([11_000]);
   });
 
-  it("二次レート制限（本文にメッセージ）の 403 も再試行する", async () => {
+  it("待ち時間の指定がない二次レート制限（403）は 60 秒以上待ってから再試行する", async () => {
     const { c, waits } = client([
       { status: 403, body: { message: "You have exceeded a secondary rate limit" } },
       { status: 200, body: [] },
     ]);
     expect((await c.get("/x")).ok).toBe(true);
-    expect(waits).toEqual([2000]);
+    expect(waits).toEqual([60_000]);
+  });
+
+  it("ヘッダーなしの二次レート制限が続くと、60 秒 → 120 秒 → 240 秒と延ばす", async () => {
+    const secondary = { status: 429, body: { message: "secondary rate limit" } };
+    const { c, waits } = client([secondary, secondary, secondary, { status: 200, body: [] }], { advanceClock: true });
+    expect((await c.get("/x")).ok).toBe(true);
+    expect(waits).toEqual([60_000, 120_000, 240_000]);
+  });
+
+  it("基準の待ち時間は差し替えられる（テストや運用での調整用）", async () => {
+    const { c, waits } = client([{ status: 429 }, { status: 200, body: [] }], { secondaryBaseMs: 90_000 });
+    expect((await c.get("/x")).ok).toBe(true);
+    expect(waits).toEqual([90_000]);
+  });
+
+  it("レート制限を受けたら、後続の別リクエストもクールダウン解除まで待つ", async () => {
+    const { c, waits, calls } = client(
+      [{ status: 429, body: { message: "secondary rate limit" } }, { status: 200, body: [] }],
+      { maxRetries: 0, advanceClock: true }
+    );
+    // 1 本目: 再試行なしで失敗するが、クライアント全体に 60 秒のクールダウンが残る
+    expect(await c.get("/search/a")).toMatchObject({ ok: false, status: 429 });
+    expect(waits).toEqual([]);
+    // 2 本目: 送る前に解除時刻まで待つ
+    expect((await c.get("/search/b")).ok).toBe(true);
+    expect(waits).toEqual([60_000]);
+    expect(calls).toHaveLength(2);
+  });
+
+  it("クールダウンの残りが待ち時間の上限を超えるときは、送らずに失敗する", async () => {
+    const { c, calls } = client([{ status: 429, headers: { "retry-after": "3600" } }], { maxWaitMs: 60_000 });
+    expect(await c.get("/a")).toMatchObject({ ok: false });
+    expect(await c.get("/b")).toMatchObject({ ok: false, status: 0 });
+    expect(calls).toHaveLength(1);
   });
 
   it("5xx と通信エラーは指数バックオフで再試行する", async () => {
@@ -100,7 +141,13 @@ describe("retryDelayMs", () => {
     expect(retryDelayMs(new Headers({ "retry-after": "Sat, 12 Dec 2026 00:00:05 GMT" }), 0, now)).toBe(5000);
   });
 
-  it("ヘッダーがなければ 2 秒から倍々で、60 秒が上限", () => {
+  it("エラー（5xx・通信）は 2 秒から倍々で、60 秒が上限", () => {
     expect([0, 1, 2, 5, 10].map((a) => retryDelayMs(new Headers(), a, 0))).toEqual([2000, 4000, 8000, 60_000, 60_000]);
+  });
+
+  it("ヘッダーなしのレート制限は 60 秒から倍々", () => {
+    expect([0, 1, 2].map((a) => retryDelayMs(new Headers(), a, 0, "rate-limit"))).toEqual([60_000, 120_000, 240_000]);
+    // ヘッダーがあればそちらを優先
+    expect(retryDelayMs(new Headers({ "retry-after": "5" }), 3, 0, "rate-limit")).toBe(5000);
   });
 });

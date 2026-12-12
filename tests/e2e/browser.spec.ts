@@ -350,6 +350,84 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
     await expect(cards(page)).toHaveCount(shown(total));
   });
 
+  test("失敗後に条件をすべて消すと、初期の件数表示・一覧・ページ送りに戻る", async ({ page }) => {
+    await page.route("**/data/guides-ja.json", (route) => route.abort());
+    await page.goto("/?q=keyball&form=split");
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(summary(page)).toContainText("検索結果を表示できません");
+
+    await page.locator("[data-active-filters] [data-clear-all]").click();
+    await expect(page).toHaveURL(/\/$/);
+    const total = payload.guides.length;
+    await expect(summary(page)).toHaveText(`全 ${total} 件中 1–${shown(total)} 件を表示`);
+    await expect(page.locator("[data-grid]")).toBeVisible();
+    await expect(cards(page)).toHaveCount(shown(total));
+    await expect(page.locator("[data-pager]")).toBeVisible();
+    // 検索・絞り込みはまだ使えないので、再試行の案内は残す
+    await expect(page.getByRole("alert").getByRole("button", { name: "再試行する" })).toBeVisible();
+  });
+
+  test("再試行の読み込みが遅いあいだは、未絞り込みの一覧とページ送りを隠して『読み込み中』を出し続ける", async ({ page }) => {
+    let mode: "fail" | "hold" = "fail";
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    await page.route("**/data/guides-ja.json", async (route) => {
+      if (mode === "fail") return route.abort();
+      await gate;
+      await route.continue();
+    });
+    await page.goto("/?q=keyball");
+    const alert = page.getByRole("alert");
+    await expect(alert).toBeVisible();
+
+    mode = "hold";
+    await alert.getByRole("button", { name: "再試行する" }).click();
+    const grid = page.locator("[data-grid]");
+    await expect(alert).toBeHidden();
+    await expect(summary(page)).toHaveText("検索用のデータを読み込み中です…");
+    await expect(grid).toBeHidden();
+    await expect(grid).toHaveAttribute("aria-busy", "true");
+    await expect(page.locator("[data-pager]")).toBeHidden();
+
+    // 読み込み中に条件を変えても、未絞り込みの一覧やページ送りは出てこない
+    await page.locator('[data-facet="form"][data-value="split"]').click();
+    await search(page).fill("corne");
+    await expect(page).toHaveURL(/\?q=corne&form=split$/);
+    await page.waitForTimeout(400);
+    await expect(grid).toBeHidden();
+    await expect(page.locator("[data-pager]")).toBeHidden();
+    await expect(summary(page)).toHaveText("検索用のデータを読み込み中です…");
+
+    release();
+    const total = expected({ q: "corne", form: ["split"] }).length;
+    await expect(summary(page)).toContainText(`${total} 件が見つかりました`);
+    await expect(grid).toBeVisible();
+    await expect(cards(page)).toHaveCount(shown(total));
+  });
+
+  test("最初の読み込みが 4 秒以上かかっても、条件付きの URL では未絞り込みの一覧を見せない", async ({ page }) => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    await page.route("**/data/guides-ja.json", async (route) => {
+      await gate;
+      await route.continue();
+    });
+    await page.clock.install();
+    await page.goto("/?q=keyball");
+    await expect(page.locator("html")).toHaveClass(/browser-ready/);
+    // ページ側の 4 秒の保険タイマーを進めても、一覧・ページ送りは隠れたまま
+    await page.clock.fastForward(5000);
+    await expect(summary(page)).toBeVisible();
+    await expect(summary(page)).toHaveText("検索用のデータを読み込み中です…");
+    await expect(page.locator("[data-grid]")).toBeHidden();
+    await expect(page.locator("[data-pager]")).toBeHidden();
+
+    release();
+    const total = expected({ q: "keyball" }).length;
+    await expect(summary(page)).toContainText(`${total} 件が見つかりました`);
+    await expect(cards(page)).toHaveCount(shown(total));
+  });
+
   test("条件なしで失敗したときは、サーバー描画の一覧を残したままエラーを出す", async ({ page }) => {
     await page.route("**/data/guides-ja.json", (route) => route.abort());
     await page.goto("/");
