@@ -11,15 +11,17 @@
  * それぞれについてリポジトリ内のビルドガイドらしいファイルを探し、掲載済みのものは除外する。
  * 結果は人が確認してから `pnpm guide:new` で追加する（自動で掲載はしない）。
  *
- * GitHub API が 429 / 二次レート制限 / 5xx を返したら待って再試行する。再試行しても取得できない
- * 呼び出しが 1 つでもあれば、不完全なレポートは出力せず終了コード 1 で終わる（定期ワークフローが
- * 不完全な結果で Issue を更新しないように）。
+ * GitHub API が 429 / 二次レート制限 / 5xx を返したら待って再試行する。HTTP 200 でも
+ * 検索の incomplete_results: true やファイル一覧の truncated: true は「不完全」とみなして取り直す・補う。
+ * それでも取得できない呼び出しが 1 つでもあれば、レポートを書き出す前に終了コード 1 で終わる
+ * （定期ワークフローが不完全な結果で Issue を更新しないように）。
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { todayInJst } from "../src/lib/dates";
 import { createGitHubClient } from "./lib/github-client";
+import { listRepoFiles, searchComplete } from "./lib/candidate-fetch";
 
 const ROOT = join(import.meta.dirname, "..");
 const GUIDES_DIR = join(ROOT, "src/content/guides");
@@ -161,11 +163,12 @@ if (includeOwners) {
 }
 
 for (const { q, label } of QUERIES) {
-  const res = await gh<{ items: Repo[] }>(
-    `/search/repositories?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=50`,
-    `検索「${label}」`
+  const res = await searchComplete<Repo>(
+    client,
+    `/search/repositories?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=50`
   );
-  for (const r of res?.items ?? []) consider(r, label);
+  if (!res.ok) failures.push(`検索「${label}」: ${res.error}`);
+  for (const r of res.ok ? res.data : []) consider(r, label);
   await new Promise((r) => setTimeout(r, TOKEN ? 2500 : 7000)); // 検索 API のレート制限対策
 }
 
@@ -189,13 +192,11 @@ const pool = [
 ];
 
 for (const c of pool) {
-  const tree = await gh<{ tree: { path: string; type: string }[] }>(
-    `/repos/${c.repo.full_name}/git/trees/${encodeURIComponent(c.repo.default_branch)}?recursive=1`,
-    `${c.repo.full_name} のファイル一覧`
-  );
-  c.guidePaths = (tree?.tree ?? [])
-    .filter((t) => t.type === "blob" && GUIDE_FILE.test(`/${t.path}`))
-    .map((t) => t.path)
+  const files = await listRepoFiles(client, c.repo.full_name, c.repo.default_branch);
+  if (!files.ok) failures.push(`${c.repo.full_name} のファイル一覧: ${files.error}`);
+  else if (files.note) console.warn(`  ${c.repo.full_name}: ${files.note}`);
+  c.guidePaths = (files.ok ? files.data : [])
+    .filter((path) => GUIDE_FILE.test(`/${path}`))
     .slice(0, 5);
   const days = (Date.now() - Date.parse(c.repo.pushed_at)) / 86_400_000;
   c.score =
@@ -223,6 +224,14 @@ const watch = pool
   .slice(0, 15);
 
 // ---- 出力 ---------------------------------------------------------------
+// 1 つでも取得できなかった（不完全な）呼び出しがあれば、何も書き出さずに失敗する
+if (failures.length > 0) {
+  console.error(`\n✖ GitHub API から取得できなかった呼び出しが ${failures.length} 件あります（再試行済み）。結果が不完全なため、レポートは出力しません。`);
+  for (const f of failures.slice(0, 20)) console.error(`  - ${f}`);
+  if (failures.length > 20) console.error(`  ほか ${failures.length - 20} 件`);
+  process.exit(1);
+}
+
 const esc = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
 const md = `## 新規ビルドガイド候補（${todayInJst()}）
 
@@ -255,13 +264,6 @@ ${watch
 }
 <sub>GitHub API 呼び出し ${client.calls} 回 / 候補 ${candidates.size} 件から抽出</sub>
 `;
-
-if (failures.length > 0) {
-  console.error(`\n✖ GitHub API から取得できなかった呼び出しが ${failures.length} 件あります（再試行済み）。結果が不完全なため、レポートは出力しません。`);
-  for (const f of failures.slice(0, 20)) console.error(`  - ${f}`);
-  if (failures.length > 20) console.error(`  ほか ${failures.length - 20} 件`);
-  process.exit(1);
-}
 
 console.log(md);
 if (mdOut) writeFileSync(mdOut, md);

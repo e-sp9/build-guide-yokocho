@@ -37,16 +37,23 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # 古い結果を使わないよう、出力ファイルは毎回消してから作る
       - name: 候補を探す
+        id: find
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SINCE: ${{ inputs.since || '120' }}
-        run: pnpm guide:candidates --since "$SINCE" --markdown candidates.md --json candidates.json
+        run: |
+          rm -f candidates.md candidates.json
+          # API の制限や incomplete_results / truncated で取得が不完全なら、ファイルを書き出さずに終了コード 1 で失敗する
+          pnpm guide:candidates --since "$SINCE" --markdown candidates.md --json candidates.json
 
       - name: 結果をサマリーに書き出す
+        if: steps.find.outcome == 'success'
         run: cat candidates.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: 結果を保存
+        if: steps.find.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: guide-candidates
@@ -55,9 +62,14 @@ jobs:
 
       # 候補の探索が失敗・不完全なとき（API の制限など）は前のステップが失敗し、ここには来ない
       - name: 追跡用 Issue を更新する（なければ作成）
+        if: steps.find.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ ! -s candidates.md ] || [ ! -s candidates.json ]; then
+            echo "::error::候補レポートが作られていないため、Issue は更新しません"
+            exit 1
+          fi
           count=$(node -e "console.log(require('./candidates.json').length)")
           today=$(TZ=Asia/Tokyo date +%F)
           gh label create guide-candidates --color 0E8A16 --description "定期レポートで見つかった掲載候補" --force
