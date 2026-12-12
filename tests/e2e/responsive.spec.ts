@@ -36,7 +36,7 @@ test("タップ領域が 44px 以上（主要な操作）", async ({ page, isMob
 });
 
 for (const path of ["/", "/en/"]) {
-  test(`ヘッダー: 配列マークと「ビルドガイド横丁」が見え、右ナビと 1 行に収まる: ${path}`, async ({ page, isMobile }) => {
+  test(`ヘッダー: 配列マークと「ビルドガイド横丁」が見え、44px のテーマ切替を含む右ナビと 1 行に収まる: ${path}`, async ({ page, isMobile }) => {
     // モバイルは一般的なスマホ幅（430〜360px）と極小幅（320px）も確かめる
     const widths = isMobile ? [390, 430, 375, 360, 320] : [1440];
     await page.goto(path);
@@ -59,6 +59,9 @@ for (const path of ["/", "/en/"]) {
           innerWidth: window.innerWidth,
         };
       });
+      const toggle = await page.locator(".site-header .theme-toggle").boundingBox();
+      expect(toggle?.width ?? 0, `${width}px: テーマ切替の幅`).toBeGreaterThanOrEqual(44);
+      expect(toggle?.height ?? 0, `${width}px: テーマ切替の高さ`).toBeGreaterThanOrEqual(44);
       expect(layout.gap, `${width}px: ロゴと右ナビが重ならない`).toBeGreaterThan(0);
       expect(layout.navFits, `${width}px: 右ナビが折り返さない`).toBe(true);
       expect(layout.scrollWidth, `${width}px`).toBeLessThanOrEqual(layout.innerWidth);

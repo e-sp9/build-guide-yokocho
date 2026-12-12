@@ -84,8 +84,8 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
   }
 
   .logo {
-    /* ライト紙面の 15〜17px でも 4.5:1 を満たす朱色（--accent そのままだと約 3.1:1） */
-    --logo-accent: #bd4500;
+    /* ライトの朱色。半透明ヘッダーの下に黒が重なっても 4.5:1 以上（約 4.86:1）を保つ濃さにする */
+    --logo-accent: #9f3900;
     display: flex;
     align-items: center;
     gap: 9px;
@@ -149,6 +149,7 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     padding: 0 12px;
     font-size: 15px;
     font-weight: 700;
+    white-space: nowrap;
     color: var(--text-soft);
     transition: color 0.15s ease;
   }
@@ -198,6 +199,7 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     display: inline-flex;
     align-items: center;
     gap: 7px;
+    white-space: nowrap;
     min-height: 44px;
     padding: 0 4px;
     -webkit-tap-highlight-color: transparent;
@@ -301,9 +303,6 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     .nav-links a {
       padding: 0 7px;
     }
-    .theme-toggle {
-      width: 40px;
-    }
     /* スイッチのつまみを省き、JA / EN の文字だけで現在の言語を示す */
     .lang-toggle {
       gap: 0;
@@ -331,9 +330,6 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
       padding: 0 4px;
       font-size: 14px;
     }
-    .theme-toggle {
-      width: 36px;
-    }
     .lang-toggle {
       padding: 0 0 0 4px;
     }
@@ -359,6 +355,15 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     }
     .nav-github-item {
       display: none;
+    }
+    .header-inner {
+      gap: 4px;
+    }
+    .nav-links a {
+      padding: 0 2px;
+    }
+    .lang-toggle {
+      padding-left: 2px;
     }
   }
 </style>

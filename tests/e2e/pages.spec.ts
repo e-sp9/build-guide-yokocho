@@ -50,3 +50,36 @@ for (const path of ["/", "/en/"]) {
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 }
+
+test("ライトテーマでスクロールしても、半透明ヘッダーのロゴ文字が 4.5:1 以上を保つ", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+  const results = await new AxeBuilder({ page }).include(".site-header").withRules(["color-contrast"]).analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+
+  // 半透明の背景は axe では判定しきれない（incomplete になる）ため、
+  // ヘッダー背景の下に白・黒のどちらが重なっても 4.5:1 以上かを計算で確かめる
+  const ratios = await page.evaluate(() => {
+    const rgba = (value: string) => (value.match(/[\d.]+/g) ?? []).map(Number);
+    const luminance = ([r, g, b]: number[]) => {
+      const lin = (c: number) => (c / 255 <= 0.03928 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    };
+    const contrast = (a: number[], b: number[]) => {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    const [hr, hg, hb, ha = 1] = rgba(getComputedStyle(document.querySelector(".site-header")!).backgroundColor);
+    const over = (under: number) => [hr, hg, hb].map((c) => c * ha + under * (1 - ha));
+    return Object.fromEntries(
+      [".logo-word", ".logo-word-accent"].map((sel) => {
+        const text = rgba(getComputedStyle(document.querySelector(`.site-header ${sel}`)!).color);
+        return [sel, Math.min(contrast(text, over(0)), contrast(text, over(255)))];
+      }),
+    );
+  });
+  for (const [sel, ratio] of Object.entries(ratios)) expect(ratio, sel).toBeGreaterThanOrEqual(4.5);
+});
