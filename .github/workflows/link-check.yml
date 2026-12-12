@@ -1,0 +1,64 @@
+name: リンク切れチェック（定期）
+
+# 掲載中のすべてのガイド・ショップ URL に週 1 回アクセスし、問題があれば Issue にまとめる。
+# データは変更しない（修正は人が確認して PR で行う）。
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 毎週月曜 9:00（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: すべての URL を確認する
+        run: pnpm check-links --fail-on=none --markdown link-report.md --json link-report.json
+
+      - name: 結果をサマリーに書き出す
+        run: cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 結果を保存
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: link-report.*
+          retention-days: 30
+
+      - name: Issue を作成・更新する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          problems=$(node -e "const r=require('./link-report.json').results;console.log(r.filter(x=>['broken','error','moved'].includes(x.status)).length)")
+          gh label create link-check --color FBCA04 --description "定期リンクチェックで見つかった問題" --force
+          number=$(gh issue list --label link-check --state open --json number --jq '.[0].number // empty')
+          today=$(TZ=Asia/Tokyo date +%F)
+          if [ "$problems" -gt 0 ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file link-report.md
+              gh issue comment "$number" --body "${today} の定期チェックでレポートを更新しました（要対応 ${problems} 件）。"
+            else
+              gh issue create --title "リンクチェックレポート（要対応 ${problems} 件）" --label link-check --body-file link-report.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "${today} の定期チェックで問題が見つからなかったため閉じます。"
+          fi

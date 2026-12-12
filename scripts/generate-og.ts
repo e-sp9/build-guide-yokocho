@@ -1,6 +1,7 @@
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
-import { writeFileSync, readFileSync, mkdirSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, writeFileSync, readFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,8 +29,8 @@ const TEXT_MUTE = "#8B8473";
 const ACCENT = "#E85D04";
 
 type Fonts = {
-  pixelify: Uint8Array;
-  dotgothic: Uint8Array;
+  pixelify: Buffer;
+  dotgothic: Buffer;
 };
 
 const SATORI_FONTS = (fonts: Fonts) => [
@@ -337,31 +338,47 @@ function guideOgElement(guide: Guide) {
   };
 }
 
+/** テンプレートを変えたら上げる（全画像を作り直す） */
+const TEMPLATE_VERSION = "1";
+
+const hashGuide = (g: Guide) =>
+  createHash("sha256")
+    .update(JSON.stringify([TEMPLATE_VERSION, g.name, g.designer, g.description, g.tags.slice(0, 5)]))
+    .digest("hex")
+    .slice(0, 16);
+
+/**
+ * OG 画像を生成する。内容が変わったガイドだけを作り直す（public/og/manifest.json で管理）。
+ *   pnpm build:og           # 差分だけ
+ *   pnpm build:og --force   # すべて作り直す
+ */
 async function main() {
-  console.log("Loading fonts...");
+  const force = process.argv.includes("--force");
   const fonts: Fonts = {
-    pixelify: readFileSync(
-      join(__dirname, "fonts", "PixelifySans-SemiBold.ttf")
-    ),
-    dotgothic: readFileSync(
-      join(__dirname, "fonts", "DotGothic16-Regular.ttf")
-    ),
+    pixelify: readFileSync(join(__dirname, "fonts", "PixelifySans-SemiBold.ttf")),
+    dotgothic: readFileSync(join(__dirname, "fonts", "DotGothic16-Regular.ttf")),
   };
 
   const publicDir = join(__dirname, "..", "public");
   mkdirSync(publicDir, { recursive: true });
 
-  console.log("Generating default OG image...");
-  const defaultPng = await renderPng(defaultOgElement(), fonts);
-  writeFileSync(join(publicDir, "og.png"), defaultPng);
-  console.log("  → public/og.png");
+  const defaultPath = join(publicDir, "og.png");
+  if (force || !existsSync(defaultPath)) {
+    writeFileSync(defaultPath, await renderPng(defaultOgElement(), fonts));
+    console.log("  → public/og.png");
+  }
 
-  console.log("Loading guides...");
   const guidesDir = join(__dirname, "..", "src", "content", "guides");
   const files = readdirSync(guidesDir).filter((f: string) => f.endsWith(".json"));
-
   const perGuideDir = join(publicDir, "og");
   mkdirSync(perGuideDir, { recursive: true });
+
+  const manifestPath = join(perGuideDir, "manifest.json");
+  const manifest: Record<string, string> = existsSync(manifestPath)
+    ? JSON.parse(readFileSync(manifestPath, "utf-8"))
+    : {};
+  const nextManifest: Record<string, string> = {};
+  let generated = 0;
 
   for (const file of files) {
     const id = file.replace(/\.json$/, "");
@@ -373,12 +390,27 @@ async function main() {
       description: raw.description,
       tags: Array.isArray(raw.tags) ? raw.tags : [],
     };
-    const png = await renderPng(guideOgElement(guide), fonts);
-    writeFileSync(join(perGuideDir, `${id}.png`), png);
+    const hash = hashGuide(guide);
+    nextManifest[id] = hash;
+    const out = join(perGuideDir, `${id}.png`);
+    if (!force && manifest[id] === hash && existsSync(out)) continue;
+    writeFileSync(out, await renderPng(guideOgElement(guide), fonts));
+    generated++;
     console.log(`  → public/og/${id}.png`);
   }
 
-  console.log(`Done. Generated ${files.length + 1} image(s).`);
+  // 削除されたガイドの画像を片付ける
+  let removed = 0;
+  for (const png of readdirSync(perGuideDir).filter((f) => f.endsWith(".png"))) {
+    if (!(png.replace(/\.png$/, "") in nextManifest)) {
+      unlinkSync(join(perGuideDir, png));
+      removed++;
+    }
+  }
+
+  const sorted = Object.fromEntries(Object.entries(nextManifest).sort(([a], [b]) => a.localeCompare(b)));
+  writeFileSync(manifestPath, `${JSON.stringify(sorted, null, 2)}\n`);
+  console.log(`OG 画像: ${generated} 件を生成 / ${files.length - generated} 件は変更なし / ${removed} 件を削除`);
 }
 
 main().catch((err) => {

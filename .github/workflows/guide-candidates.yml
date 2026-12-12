@@ -1,0 +1,65 @@
+name: 新規ガイド候補レポート（定期）
+
+# GitHub から未掲載のビルドガイド候補を探し、週 1 回 Issue にまとめる。
+# 自動では掲載しない。人が内容を確認し、`pnpm guide:new` でエントリを作って PR を送る。
+on:
+  schedule:
+    - cron: "0 0 * * 4" # 毎週木曜 9:00（日本時間）
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "何日前以降に更新されたリポジトリを対象にするか"
+        default: "120"
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: 候補を探す
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SINCE: ${{ inputs.since || '120' }}
+        run: pnpm guide:candidates --since "$SINCE" --markdown candidates.md --json candidates.json
+
+      - name: 結果をサマリーに書き出す
+        run: cat candidates.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 結果を保存
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-candidates
+          path: candidates.*
+          retention-days: 30
+
+      - name: Issue を作成する（前回分は閉じる）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(node -e "console.log(require('./candidates.json').length)")
+          if [ "$count" -eq 0 ]; then
+            echo "候補はありませんでした"
+            exit 0
+          fi
+          today=$(TZ=Asia/Tokyo date +%F)
+          gh label create guide-candidates --color 0E8A16 --description "定期レポートで見つかった掲載候補" --force
+          url=$(gh issue create --title "新規ビルドガイド候補（${today}・${count} 件）" --label guide-candidates --body-file candidates.md)
+          for n in $(gh issue list --label guide-candidates --state open --json number,url --jq ".[] | select(.url != \"$url\") | .number"); do
+            gh issue close "$n" --comment "新しいレポート ${url} に引き継いだため閉じます。"
+          done

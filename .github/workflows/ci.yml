@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: 検証・テスト・ビルド
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: データ検証（スキーマ・重複・日付・URL 形式）
+        run: pnpm validate
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: 型チェック
+        run: pnpm check
+
+      - name: ユニットテスト
+        run: pnpm test
+
+      - name: 本番ビルド
+        run: pnpm build
+
+      - name: Playwright（Chromium）を準備
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: E2E テスト（検索・絞り込み・ページ送り・URL 同期・アクセシビリティ）
+        run: pnpm test:e2e
+
+      - name: テストレポートを保存
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  links:
+    name: 変更したガイドのリンク確認
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: 追加・変更したガイドの URL に実際にアクセスする
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: pnpm check-links --changed="origin/${BASE_REF}" --markdown link-report.md
+
+      - name: 結果をサマリーに書き出す
+        if: always()
+        run: test -f link-report.md && cat link-report.md >> "$GITHUB_STEP_SUMMARY" || true

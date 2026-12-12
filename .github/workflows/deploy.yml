@@ -21,6 +21,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: データ検証とユニットテスト
+        run: pnpm validate && pnpm test
+
       - run: pnpm build
 
       - uses: cloudflare/wrangler-action@v3
