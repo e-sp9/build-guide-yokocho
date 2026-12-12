@@ -12,6 +12,7 @@ import type { BrowserState, IndexedGuide, SortKey } from "../lib/search";
 import {
   activeFilterCount,
   isFiltered,
+  isInitialListing,
   parseState,
   sameState,
   toQueryString,
@@ -228,7 +229,7 @@ function init(root: HTMLElement) {
    * 失敗中は、条件の有無にかかわらず再試行の案内を出す（検索・絞り込みが使えないため）。
    */
   function renderUnavailable() {
-    const isDefault = !isFiltered(state) && state.page === 1 && state.sort === null;
+    const isDefault = isInitialListing(state);
     els.empty.hidden = true;
     els.loadError.hidden = loadStatus !== "error";
     if (isDefault) {

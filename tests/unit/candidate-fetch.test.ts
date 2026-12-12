@@ -47,6 +47,18 @@ describe("searchComplete（Search API の incomplete_results）", () => {
 
 describe("listRepoFiles（Git Trees API の truncated）", () => {
   const tree = "/repos/o/r/git/trees/main?recursive=1";
+  const commit = "/repos/o/r/commits/main";
+  const SHA = "abc1234def";
+  const contents = (dir: string) => `/repos/o/r/contents${dir ? `/${dir}` : ""}?ref=${SHA}`;
+  const notFound = { ok: false as const, status: 404, notFound: true, error: "HTTP 404" };
+  const conflict = { ok: false as const, status: 409, notFound: true, error: "HTTP 409" };
+  const dir = (path: string) => ({ name: path.split("/").pop()!, path, type: "dir" });
+  const fileEntry = (path: string) => ({ name: path.split("/").pop()!, path, type: "file" });
+  /** 切れたツリー + ブランチ先頭コミット（ツリー SHA 一致）の共通部分 */
+  const truncatedBase = {
+    [tree]: ok({ sha: "tree1", truncated: true, tree: [{ path: "README.md", type: "blob" }] }),
+    [commit]: ok({ sha: SHA, commit: { tree: { sha: "tree1" } } }),
+  };
 
   it("切れていなければ Trees API の一覧をそのまま使う", async () => {
     const { client, calls } = fakeClient({
@@ -56,50 +68,118 @@ describe("listRepoFiles（Git Trees API の truncated）", () => {
     expect(calls).toEqual([tree]);
   });
 
-  it("truncated: true なら、ルートと代表的なガイド置き場を Contents API で補う", async () => {
+  it("truncated なら同じコミットに固定し、実在するガイド置き場を下層までたどって docs/ja/build-guide.md を見つける", async () => {
     const { client, calls } = fakeClient({
-      [tree]: ok({ truncated: true, tree: [{ path: "README.md", type: "blob" }] }),
-      "/repos/o/r/contents?ref=main": ok([
-        { name: "README.md", path: "README.md", type: "file" },
-        { name: "BuildGuide", path: "BuildGuide", type: "dir" },
-        { name: "pcb", path: "pcb", type: "dir" },
-      ]),
-      "/repos/o/r/contents/docs?ref=main": ok([{ name: "build_guide_jp.md", path: "docs/build_guide_jp.md", type: "file" }]),
-      "/repos/o/r/contents/BuildGuide?ref=main": ok([{ name: "index.md", path: "BuildGuide/index.md", type: "file" }]),
+      ...truncatedBase,
+      [contents("")]: ok([fileEntry("README.md"), dir("docs"), dir("BuildGuide"), dir("pcb")]),
+      [contents("docs")]: ok([fileEntry("docs/index.md"), dir("docs/ja")]),
+      [contents("docs/ja")]: ok([fileEntry("docs/ja/build-guide.md"), dir("docs/ja/images")]),
+      [contents("docs/ja/images")]: ok([fileEntry("docs/ja/images/a.png")]),
+      [contents("BuildGuide")]: ok([fileEntry("BuildGuide/index.md")]),
     });
     const r = await listRepoFiles(client, "o/r", "main");
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.data.sort()).toEqual(["BuildGuide/index.md", "README.md", "docs/build_guide_jp.md"]);
-    expect(r.note).toContain("切れていた");
-    expect(calls).toContain("/repos/o/r/contents/docs?ref=main");
-    expect(calls).not.toContain("/repos/o/r/contents/pcb?ref=main");
+    expect(r.data).toContain("docs/ja/build-guide.md");
+    expect(r.data).toContain("BuildGuide/index.md");
+    expect(r.note).toContain(SHA.slice(0, 7));
+    // Contents API はすべて同じコミット SHA で呼ぶ
+    const contentCalls = calls.filter((c) => c.includes("/contents"));
+    expect(contentCalls.every((c) => c.endsWith(`?ref=${SHA}`))).toBe(true);
+    // ルートに実在しないガイド置き場（doc/ guide/ など）や、ガイド置き場でない pcb/ は見に行かない
+    expect(contentCalls).not.toContain(contents("doc"));
+    expect(contentCalls).not.toContain(contents("pcb"));
   });
 
-  it("truncated で補完の取得に失敗したら、不完全なまま正常扱いせず失敗にする", async () => {
-    const { client } = fakeClient({
-      [tree]: ok({ truncated: true, tree: [] }),
-      "/repos/o/r/contents?ref=main": ok([]),
-      "/repos/o/r/contents/docs?ref=main": { ok: false, status: 502, notFound: false, error: "HTTP 502" },
+  it("取得の間にブランチが進んでいたら、固定したコミットでツリーを取り直す", async () => {
+    const { client, calls } = fakeClient({
+      [tree]: ok({ sha: "old-tree", truncated: true, tree: [] }),
+      [commit]: ok({ sha: SHA, commit: { tree: { sha: "new-tree" } } }),
+      [`/repos/o/r/git/trees/${SHA}?recursive=1`]: ok({ sha: "new-tree", truncated: false, tree: [{ path: "docs/guide.md", type: "blob" }] }),
     });
-    const r = await listRepoFiles(client, "o/r", "main");
+    expect(await listRepoFiles(client, "o/r", "main")).toEqual({ ok: true, data: ["docs/guide.md"] });
+    expect(calls).toContain(`/repos/o/r/git/trees/${SHA}?recursive=1`);
+  });
+
+  for (const [label, response] of [
+    ["404", notFound],
+    ["409", conflict],
+  ] as const) {
+    it(`ルートの一覧が ${label} なら、空の成功ではなく失敗にする`, async () => {
+      const r = await listRepoFiles(fakeClient({ ...truncatedBase, [contents("")]: response }).client, "o/r", "main");
+      expect(r.ok).toBe(false);
+    });
+
+    it(`実在を確認したディレクトリが ${label} なら、空の成功ではなく失敗にする`, async () => {
+      const r = await listRepoFiles(
+        fakeClient({ ...truncatedBase, [contents("")]: ok([dir("docs")]), [contents("docs")]: response }).client,
+        "o/r",
+        "main"
+      );
+      expect(r.ok).toBe(false);
+      if (r.ok) return;
+      expect(r.error).toContain("docs");
+    });
+  }
+
+  it("コミットを取得できなければ失敗にする", async () => {
+    const r = await listRepoFiles(fakeClient({ [tree]: truncatedBase[tree], [commit]: notFound }).client, "o/r", "main");
+    expect(r.ok).toBe(false);
+  });
+
+  it("深さの上限でたどり切れないサブディレクトリが残ったら失敗にする", async () => {
+    const r = await listRepoFiles(
+      fakeClient({
+        ...truncatedBase,
+        [contents("")]: ok([dir("docs")]),
+        [contents("docs")]: ok([dir("docs/ja")]),
+        [contents("docs/ja")]: ok([fileEntry("docs/ja/build-guide.md")]),
+      }).client,
+      "o/r",
+      "main",
+      { maxDepth: 1 }
+    );
     expect(r.ok).toBe(false);
     if (r.ok) return;
-    expect(r.error).toContain("truncated");
+    expect(r.error).toContain("深さ");
   });
 
-  it("補完した一覧も上限（1,000 件）に達していたら失敗にする", async () => {
-    const many = Array.from({ length: 1000 }, (_, i) => ({ name: `f${i}.md`, path: `f${i}.md`, type: "file" }));
-    const { client } = fakeClient({
-      [tree]: ok({ truncated: true, tree: [] }),
-      "/repos/o/r/contents?ref=main": ok(many),
-    });
-    expect((await listRepoFiles(client, "o/r", "main")).ok).toBe(false);
+  it("ディレクトリ数の上限に達して未確認のディレクトリが残ったら失敗にする", async () => {
+    const r = await listRepoFiles(
+      fakeClient({
+        ...truncatedBase,
+        [contents("")]: ok([dir("docs"), dir("guide")]),
+        [contents("docs")]: ok([fileEntry("docs/a.md")]),
+        [contents("guide")]: ok([fileEntry("guide/b.md")]),
+      }).client,
+      "o/r",
+      "main",
+      { maxDirs: 2 }
+    );
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error).toContain("未確認");
   });
 
-  it("空のリポジトリ・削除済み（404 / 409）はファイルなしとして扱う", async () => {
-    const { client } = fakeClient({ [tree]: { ok: false, status: 409, notFound: true, error: "HTTP 409" } });
-    expect(await listRepoFiles(client, "o/r", "main")).toEqual({ ok: true, data: [] });
+  it("エントリ数の上限を超えたら失敗にする", async () => {
+    const many = Array.from({ length: 30 }, (_, i) => fileEntry(`docs/f${i}.md`));
+    const r = await listRepoFiles(
+      fakeClient({ ...truncatedBase, [contents("")]: ok([dir("docs")]), [contents("docs")]: ok(many) }).client,
+      "o/r",
+      "main",
+      { maxEntries: 10 }
+    );
+    expect(r.ok).toBe(false);
+  });
+
+  it("一覧が 1,000 件上限に達していたら失敗にする", async () => {
+    const many = Array.from({ length: 1000 }, (_, i) => fileEntry(`f${i}.md`));
+    expect((await listRepoFiles(fakeClient({ ...truncatedBase, [contents("")]: ok(many) }).client, "o/r", "main")).ok).toBe(false);
+  });
+
+  it("空のリポジトリ・削除済み（Trees API の 404 / 409）はファイルなしとして扱う", async () => {
+    expect(await listRepoFiles(fakeClient({ [tree]: conflict }).client, "o/r", "main")).toEqual({ ok: true, data: [] });
+    expect(await listRepoFiles(fakeClient({ [tree]: notFound }).client, "o/r", "main")).toEqual({ ok: true, data: [] });
   });
 
   it("Trees API 自体の失敗は失敗として返す", async () => {

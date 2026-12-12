@@ -83,13 +83,17 @@ export function createGitHubClient(options: GitHubClientOptions = {}) {
     cooldownUntil = Math.max(cooldownUntil, now() + waitMs);
   }
 
-  /** クールダウン中なら解除まで待つ。上限を超える待ちが必要なら false */
+  /**
+   * クールダウン中なら解除まで待つ。上限を超える待ちが必要なら false。
+   * 待っている間に別のリクエストが期限を延ばすことがあるので、起きるたびに残り時間を確かめ直す。
+   */
   async function waitForCooldown(): Promise<boolean> {
-    const wait = cooldownUntil - now();
-    if (wait <= 0) return true;
-    if (wait > maxWaitMs) return false;
-    await sleep(wait);
-    return true;
+    for (;;) {
+      const wait = cooldownUntil - now();
+      if (wait <= 0) return true;
+      if (wait > maxWaitMs) return false;
+      await sleep(wait);
+    }
   }
 
   async function get<T>(path: string): Promise<GhResult<T>> {

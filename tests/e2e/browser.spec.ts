@@ -367,6 +367,34 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
     await expect(page.getByRole("alert").getByRole("button", { name: "再試行する" })).toBeVisible();
   });
 
+  for (const how of ["検索語を消す", "条件をすべてクリア"] as const) {
+    test(`?q=keyball&sort=new で失敗した後に『${how}』と、新着順の初期の件数表示・一覧・ページ送りに戻る`, async ({ page }) => {
+      await page.route("**/data/guides-ja.json", (route) => route.abort());
+      await page.goto("/?q=keyball&sort=new");
+      await expect(page.getByRole("alert")).toBeVisible();
+      await expect(summary(page)).toContainText("検索結果を表示できません");
+      await expect(page.locator("[data-grid]")).toBeHidden();
+
+      if (how === "検索語を消す") {
+        await page.getByRole("button", { name: "検索語を消す" }).click();
+      } else {
+        await page.locator("[data-active-filters] [data-clear-all]").click();
+      }
+      // 並び順の指定（新着順）は残るが、表示はサーバー描画の初期一覧と同じになる
+      await expect(page).toHaveURL(/\/\?sort=new$/);
+      const total = payload.guides.length;
+      await expect(summary(page)).toHaveText(`全 ${total} 件中 1–${shown(total)} 件を表示`);
+      await expect(page.locator("[data-grid]")).toBeVisible();
+      await expect(cards(page)).toHaveCount(shown(total));
+      await expect(cards(page).first().locator(".guide-card__title")).toHaveText(payload.guides[0].name);
+      const pages = Math.ceil(total / PAGE_SIZE);
+      const pager = page.locator("[data-pager]");
+      await expect(pager).toBeVisible();
+      await expect(page.getByRole("navigation", { name: "ページ送り" })).toContainText(`1 / ${pages} ページ`);
+      await expect(page.getByRole("alert").getByRole("button", { name: "再試行する" })).toBeVisible();
+    });
+  }
+
   test("再試行の読み込みが遅いあいだは、未絞り込みの一覧とページ送りを隠して『読み込み中』を出し続ける", async ({ page }) => {
     let mode: "fail" | "hold" = "fail";
     let release!: () => void;

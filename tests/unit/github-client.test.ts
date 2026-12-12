@@ -21,13 +21,13 @@ function client(
 ) {
   const { impl, calls } = fakeFetch(steps);
   const waits: number[] = [];
-  // advanceClock: sleep した分だけ時計を進める（クールダウンの解除を確かめる）
+  // sleep した分だけ時計を進める（クールダウンは解除時刻を過ぎるまで待ち続けるため）
   let clock = opts.now ?? 1_700_000_000_000;
   const c = createGitHubClient({
     fetchImpl: impl,
     sleep: async (ms) => {
       waits.push(ms);
-      if (opts.advanceClock) clock += ms;
+      if (opts.advanceClock !== false) clock += ms;
     },
     now: () => clock,
     maxRetries: opts.maxRetries,
@@ -149,5 +149,53 @@ describe("retryDelayMs", () => {
     expect([0, 1, 2].map((a) => retryDelayMs(new Headers(), a, 0, "rate-limit"))).toEqual([60_000, 120_000, 240_000]);
     // ヘッダーがあればそちらを優先
     expect(retryDelayMs(new Headers({ "retry-after": "5" }), 3, 0, "rate-limit")).toBe(5000);
+  });
+});
+
+describe("クールダウン待ちの再判定", () => {
+  it("待っている間に別のリクエストが期限を延ばしたら、起きた後も延長分を待ってから送る", async () => {
+    const T = 1_700_000_000_000;
+    let clock = T;
+    const sleeps: { ms: number; at: number; wake: () => void }[] = [];
+    const steps: Step[] = [
+      { status: 429, headers: { "retry-after": "10" } }, // A の 1 回目 → 10 秒のクールダウン
+      { status: 429, headers: { "retry-after": "30" } }, // B の 1 回目 → 30 秒に延長
+      { status: 200, body: { who: "first-retry" } },
+      { status: 200, body: { who: "second-retry" } },
+    ];
+    const { impl, calls } = fakeFetch(steps);
+    const c = createGitHubClient({
+      fetchImpl: impl,
+      now: () => clock,
+      log: () => undefined,
+      sleep: (ms) =>
+        new Promise<void>((resolve) => {
+          const at = clock + ms;
+          sleeps.push({ ms, at, wake: () => ((clock = Math.max(clock, at)), resolve()) });
+        }),
+    });
+    const flush = async () => {
+      for (let i = 0; i < 20; i++) await new Promise((r) => setTimeout(r, 0));
+    };
+
+    const a = c.get("/a");
+    const b = c.get("/b");
+    await flush();
+    expect(calls).toHaveLength(2);
+    expect(sleeps.map((s) => s.ms)).toEqual([10_000, 30_000]);
+
+    // A が 10 秒後に起きても、期限は B によって 30 秒後まで延びているので送らずに待ち直す
+    sleeps[0].wake();
+    await flush();
+    expect(calls).toHaveLength(2);
+    expect(sleeps[2]).toMatchObject({ ms: 20_000, at: T + 30_000 });
+
+    // 30 秒が過ぎたら両方とも送る
+    sleeps[1].wake();
+    sleeps[2].wake();
+    const [ra, rb] = await Promise.all([a, b]);
+    expect(ra.ok && rb.ok).toBe(true);
+    expect(calls).toHaveLength(4);
+    expect(clock).toBe(T + 30_000);
   });
 });

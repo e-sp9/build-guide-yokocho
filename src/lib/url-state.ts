@@ -3,7 +3,7 @@
  * 例: /?q=corne&form=split&size=40&tag=wireless,hotswap&shop=1&sort=name&page=2
  * 既定値はクエリに含めないので、条件なしのトップページは常に「/」になる。
  */
-import { FACET_KEYS, SORT_KEYS, emptyState } from "./search";
+import { FACET_KEYS, SORT_KEYS, effectiveSort, emptyState } from "./search";
 import type { BrowserState, SortKey } from "./search";
 import type { FacetGroupId } from "./facets";
 
@@ -66,6 +66,14 @@ export function isFiltered(state: BrowserState): boolean {
     state.tags.length > 0 ||
     state.shop
   );
+}
+
+/**
+ * サーバーが描画する初期一覧（条件なし・新着順・1 ページ目）と同じ内容になる状態か。
+ * ?sort=new のように並び順を明示していても、実際の並びが新着順なら同じ一覧になる。
+ */
+export function isInitialListing(state: BrowserState): boolean {
+  return !isFiltered(state) && state.page === 1 && effectiveSort(state) === "new";
 }
 
 export function activeFilterCount(state: BrowserState): number {

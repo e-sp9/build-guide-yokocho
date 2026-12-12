@@ -38,10 +38,11 @@ export async function searchComplete<T>(
 }
 
 type TreeEntry = { path: string; type: string };
-type TreeResponse = { tree: TreeEntry[]; truncated?: boolean };
+type TreeResponse = { sha?: string; tree: TreeEntry[]; truncated?: boolean };
+type CommitResponse = { sha: string; commit: { tree: { sha: string } } };
 type ContentEntry = { name: string; path: string; type: "file" | "dir" | "symlink" | "submodule" };
 
-/** ツリーが切れていたときに見に行くガイドの置き場所（ルート直下に加えて） */
+/** ツリーが切れていたときに中まで見に行く、ルート直下のガイド置き場の名前 */
 export const GUIDE_DIRS = [
   "docs",
   "doc",
@@ -51,58 +52,112 @@ export const GUIDE_DIRS = [
   "build_guide",
   "build-guide",
   "buildguide",
-  "BuildGuide",
   "build_guides",
   "build-guides",
 ];
+const GUIDE_DIR_NAME = /guide|doc|build|組/i;
 
 /** Contents API で 1 回に返るのは 1,000 件まで。それ以上は一覧が切れている */
 const CONTENTS_LIMIT = 1000;
 
+export type ListRepoFilesOptions = {
+  /** ルートから数えて何階層まで潜るか（docs/ja/rev1/build-guide.md は 3） */
+  maxDepth?: number;
+  /** Contents API で一覧を取るディレクトリ数の上限（ルートを含む） */
+  maxDirs?: number;
+  /** 補完で集めるエントリ数の上限 */
+  maxEntries?: number;
+};
+
 /**
  * リポジトリ内のファイルパス一覧（ビルドガイド探し用）。
- * recursive の Git Trees が切れていたら、ルートと GUIDE_DIRS（＋ルート直下で名前が guide / doc / build を含むディレクトリ）
- * を Contents API で取り直して補う。どれかが失敗・上限超えなら失敗を返す。
+ *
+ * recursive の Git Trees が切れていた（truncated: true）ときは:
+ * 1. ブランチの先頭コミットを取り、Trees と同じリビジョン（コミット SHA）に固定する
+ * 2. ルートを Contents API で一覧し、実在が確認できたガイド置き場（docs/ など）だけを下層まで再帰的にたどる
+ * 3. ルート・確認済みディレクトリの取得失敗（404 / 409 を含む）、1,000 件上限、
+ *    深さ・ディレクトリ数・エントリ数の上限でたどり切れないサブディレクトリが残ったときは失敗にする
  */
 export async function listRepoFiles(
   client: Pick<GitHubClient, "get">,
   repo: string,
-  branch: string
+  branch: string,
+  options: ListRepoFilesOptions = {}
 ): Promise<FetchResult<string[]>> {
-  const ref = encodeURIComponent(branch);
-  const tree = await client.get<TreeResponse>(`/repos/${repo}/git/trees/${ref}?recursive=1`);
+  const maxDepth = options.maxDepth ?? 5;
+  const maxDirs = options.maxDirs ?? 60;
+  const maxEntries = options.maxEntries ?? 5000;
+  const fail = (reason: string): FetchResult<string[]> => ({
+    ok: false,
+    error: `ファイル一覧が切れていて（truncated）、補完も完了できませんでした: ${reason}`,
+  });
+
+  let tree = await client.get<TreeResponse>(`/repos/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
   if (!tree.ok) {
-    // 空のリポジトリ・削除済みなどはファイルなしとして扱う
+    // 空のリポジトリ（409）・削除済み（404）はファイルなしとして扱う（リポジトリ単位の状態で、一時的な不整合ではない）
     if (tree.notFound) return { ok: true, data: [] };
     return { ok: false, error: tree.error };
   }
-  const blobs = (tree.data.tree ?? []).filter((t) => t.type === "blob").map((t) => t.path);
-  if (tree.data.truncated !== true) return { ok: true, data: blobs };
+  if (tree.data.truncated !== true) {
+    return { ok: true, data: (tree.data.tree ?? []).filter((t) => t.type === "blob").map((t) => t.path) };
+  }
 
-  // ---- 切れていた: Contents API で補う ----
-  const files = new Set(blobs);
-  const listDir = async (dir: string): Promise<FetchResult<ContentEntry[]>> => {
-    const path = dir ? `/${dir.split("/").map(encodeURIComponent).join("/")}` : "";
-    const r = await client.get<ContentEntry[] | ContentEntry>(`/repos/${repo}/contents${path}?ref=${ref}`);
-    if (!r.ok) return r.notFound ? { ok: true, data: [] } : { ok: false, error: `${dir || "/"}: ${r.error}` };
-    if (!Array.isArray(r.data)) return { ok: true, data: [] };
-    if (r.data.length >= CONTENTS_LIMIT) {
-      return { ok: false, error: `${dir || "/"} のファイルが ${CONTENTS_LIMIT} 件以上あり、一覧を補えません` };
+  // ---- 1. リビジョンを固定する --------------------------------------------
+  const commit = await client.get<CommitResponse>(`/repos/${repo}/commits/${encodeURIComponent(branch)}`);
+  if (!commit.ok) return fail(`コミットを取得できません（${commit.error}）`);
+  const sha = commit.data.sha;
+  if (tree.data.sha && tree.data.sha !== commit.data.commit.tree.sha) {
+    // 取得の間にブランチが進んだ: 固定したコミットでツリーを取り直す
+    tree = await client.get<TreeResponse>(`/repos/${repo}/git/trees/${sha}?recursive=1`);
+    if (!tree.ok) return fail(`固定したコミットのツリーを取得できません（${tree.error}）`);
+    if (tree.data.truncated !== true) {
+      return { ok: true, data: (tree.data.tree ?? []).filter((t) => t.type === "blob").map((t) => t.path) };
     }
+  }
+
+  // ---- 2. Contents API で補う（同じコミットに固定） -------------------------
+  const files = new Set((tree.data.tree ?? []).filter((t) => t.type === "blob").map((t) => t.path));
+  let dirsListed = 0;
+  let entries = 0;
+  const listDir = async (dir: string): Promise<FetchResult<ContentEntry[]>> => {
+    dirsListed++;
+    const path = dir ? `/${dir.split("/").map(encodeURIComponent).join("/")}` : "";
+    const r = await client.get<ContentEntry[] | ContentEntry>(`/repos/${repo}/contents${path}?ref=${sha}`);
+    // 実在を確認した（またはルートの）パスなので、404 / 409 も含めて取得失敗として扱う
+    if (!r.ok) return { ok: false, error: `${dir || "/"}: ${r.error}` };
+    if (!Array.isArray(r.data)) return { ok: false, error: `${dir || "/"}: ディレクトリの一覧ではありません` };
+    if (r.data.length >= CONTENTS_LIMIT) return { ok: false, error: `${dir || "/"}: ${CONTENTS_LIMIT} 件以上あり一覧が切れています` };
+    entries += r.data.length;
     return { ok: true, data: r.data };
   };
 
   const root = await listDir("");
-  if (!root.ok) return { ok: false, error: `ファイル一覧が切れていて（truncated）、補完にも失敗しました: ${root.error}` };
-  const dirs = new Set(GUIDE_DIRS);
+  if (!root.ok) return fail(root.error);
+  const guideDirs = new Set(GUIDE_DIRS.map((d) => d.toLowerCase()));
+  const queue: { path: string; depth: number }[] = [];
   for (const entry of root.data) {
     if (entry.type === "file") files.add(entry.path);
-    if (entry.type === "dir" && /guide|doc|build|組/i.test(entry.name)) dirs.add(entry.path);
+    // ルートの一覧で実在が確認できたディレクトリだけをたどる
+    if (entry.type === "dir" && (guideDirs.has(entry.name.toLowerCase()) || GUIDE_DIR_NAME.test(entry.name))) {
+      queue.push({ path: entry.path, depth: 1 });
+    }
   }
-  for (const dir of dirs) {
-    const r = await listDir(dir);
-    if (!r.ok) return { ok: false, error: `ファイル一覧が切れていて（truncated）、補完にも失敗しました: ${r.error}` };
-    for (const entry of r.data) if (entry.type === "file") files.add(entry.path);
+
+  while (queue.length > 0) {
+    const next = queue.shift()!;
+    if (next.depth > maxDepth) return fail(`${next.path} が深さの上限（${maxDepth} 階層）を超えていて、たどり切れません`);
+    if (dirsListed >= maxDirs) return fail(`ディレクトリ数の上限（${maxDirs}）に達し、${queue.length + 1} 件のディレクトリが未確認です`);
+    const r = await listDir(next.path);
+    if (!r.ok) return fail(r.error);
+    if (entries > maxEntries) return fail(`エントリ数の上限（${maxEntries}）を超えました`);
+    for (const entry of r.data) {
+      if (entry.type === "file") files.add(entry.path);
+      if (entry.type === "dir") queue.push({ path: entry.path, depth: next.depth + 1 });
+    }
   }
-  return { ok: true, data: [...files], note: "ファイル一覧が切れていたため、ルートと代表的なガイド置き場を個別に確認しました" };
+  return {
+    ok: true,
+    data: [...files],
+    note: `ファイル一覧が切れていたため、コミット ${sha.slice(0, 7)} のルートとガイド置き場を個別に確認しました`,
+  };
 }
