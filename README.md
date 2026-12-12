@@ -8,67 +8,55 @@
 
 ビルドガイド横丁は、自作キーボードのビルドガイドへの **メタデータとリンク** を集めたフィールドガイドです。ガイド本体をホストするのではなく、設計者が公開しているガイドへの道案内を提供します。
 
-- キーボード名・設計者名でのリアルタイム検索
-- タグによる多軸フィルタリング（分割、40%、カラムスタッガード など）
-- PRベースのコミュニティ運営
+- キーボード名・設計者・説明・タグ・ショップ名を横断する検索（全角/半角・大文字/小文字を区別しない、スペース区切りで AND）
+- 形状・サイズ・配列・スイッチ・特徴・購入リンクの有無で絞り込み（選択肢ごとの件数つき）
+- 新着順・更新日順・名前順・設計者順・関連度順の並び替えと、24 件ずつのページ送り
+- 検索条件はすべて URL に保存（リロード・戻る/進む・URL 共有に対応）
+- ガイドごとの詳細ページ（構造化データ・OGP・似ているガイド）、A–Z 一覧、RSS フィード、サイトマップ
+- 最近の追加・更新履歴、「NEW」「UPDATED」表示
+- PR ベースのコミュニティ運営と、リンク切れ・新規候補の定期レポート
 
 ## Tech Stack
 
-- [Astro](https://astro.build/) v6 — 静的サイト生成
-- TypeScript + Zod — 型安全なコンテンツ管理
+- [Astro](https://astro.build/) v6 — 静的サイト生成（Fonts API でフォントをセルフホスト）
+- TypeScript + Zod — 型安全なコンテンツ管理（サイトと CLI でスキーマを共有）
 - [Cloudflare Workers](https://workers.cloudflare.com/) — ホスティング
-- [Satori](https://github.com/vercel/satori) + Resvg — OG画像の自動生成
+- [Satori](https://github.com/vercel/satori) + Resvg — OG 画像の自動生成（差分のみ）
+- Vitest / Playwright / axe-core — ユニット・E2E・アクセシビリティのテスト
 
 ## Getting Started
 
 ```bash
-# 依存パッケージのインストール
 pnpm install
-
-# 開発サーバーの起動 (http://localhost:4321/)
-pnpm dev
-
-# プロダクションビルド (OG画像生成 + 静的ビルド)
-pnpm build
-
-# ビルド結果のプレビュー
-pnpm preview
+pnpm dev          # 開発サーバー (http://localhost:4321/)
+pnpm verify       # validate → lint → 型チェック → ユニットテスト → ビルド
+pnpm test:e2e     # ビルド結果に対する E2E テスト
 ```
 
 ## キーボードを掲載する
 
-`src/content/guides/` に JSON ファイルを追加して PR を送るだけです。
-
-```json
-{
-  "name": "Corne Classic",
-  "designer": "foostan",
-  "description": "初代Corneキーボード。3x6カラムスタッガード+3キーの分割構成。",
-  "url": "https://github.com/foostan/crkbd/blob/main/docs/corne-classic/buildguide_jp.md",
-  "tags": ["分割", "40%", "カラムスタッガード", "MX互換"],
-  "shopLinks": [],
-  "addedAt": "2026-04-13"
-}
+```bash
+pnpm guide:new --name "Corne V4" --designer foostan --url https://... --tags 分割,40%,カラムスタッガード,MX互換
+pnpm validate
 ```
 
-詳しくは [CONTRIBUTING.md](./CONTRIBUTING.md) を参照してください。
+データ形式・タグの方針・運用コマンドは [CONTRIBUTING.md](./CONTRIBUTING.md) にまとめています。
 
 ## プロジェクト構成
 
 ```
 src/
-├── content/
-│   └── guides/           # キーボードガイドの JSON データ
-├── components/
-│   └── GuideCard.astro   # ガイドカードコンポーネント
-├── layouts/
-│   └── Layout.astro      # 共通レイアウト (meta, OGP, スタイル)
-├── pages/
-│   ├── index.astro       # メインページ (検索・フィルタ・一覧)
-│   └── sitemap.xml.ts    # サイトマップ生成
-└── content.config.ts     # Content Collections スキーマ定義
-scripts/
-└── generate-og.ts        # OG画像生成スクリプト
+├── content/guides/        # ガイドの JSON データ（1 ファイル 1 ガイド）
+├── content.config.ts      # Content Collection 定義（スキーマは lib/guide-schema.ts）
+├── lib/                   # 検索・絞り込み・URL 同期・カード描画・検証などのロジック
+├── scripts/               # ブラウザで動くスクリプト（検索 UI・テーマ・シェア）
+├── components/            # ヘッダー、ヒーロー、更新履歴、一覧、詳細ページなど
+├── layouts/Layout.astro   # 共通レイアウト（メタタグ・OGP・JSON-LD・フォント）
+├── styles/                # グローバルスタイル（配色トークン・カード・検索 UI）
+└── pages/                 # トップ、/guides/<id>/、/guides/（A–Z）、フィード、サイトマップ、検索用 JSON
+scripts/                   # validate / check-links / guide:new / guide:candidates / OG 画像生成
+tests/                     # unit（Vitest）と e2e（Playwright）
+.github/workflows/         # CI・デプロイ・定期リンクチェック・新規候補レポート
 ```
 
 ## License
