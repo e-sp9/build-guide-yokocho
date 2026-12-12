@@ -16,6 +16,11 @@ permissions:
   contents: read
   issues: write
 
+# 手動実行と定期実行が重ならないようにする（後から来た実行は前の実行の完了を待つ）
+concurrency:
+  group: guide-candidates
+  cancel-in-progress: false
+
 jobs:
   report:
     runs-on: ubuntu-latest
@@ -48,18 +53,32 @@ jobs:
           path: candidates.*
           retention-days: 30
 
-      - name: Issue を作成する（前回分は閉じる）
+      # 候補の探索が失敗・不完全なとき（API の制限など）は前のステップが失敗し、ここには来ない
+      - name: 追跡用 Issue を更新する（なければ作成）
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           count=$(node -e "console.log(require('./candidates.json').length)")
-          if [ "$count" -eq 0 ]; then
+          today=$(TZ=Asia/Tokyo date +%F)
+          gh label create guide-candidates --color 0E8A16 --description "定期レポートで見つかった掲載候補" --force
+          # 追跡用 Issue は 1 つだけ。最も新しい open の Issue を使い、本文を最新のレポートに置き換える
+          number=$(gh issue list --label guide-candidates --state open --json number,createdAt --jq 'sort_by(.createdAt) | last | .number // empty')
+          title="新規ビルドガイド候補（${today} 更新・${count} 件）"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --title "$title" --body-file candidates.md
+            gh issue comment "$number" --body "${today} の定期レポートで候補一覧を更新しました（${count} 件）。"
+          elif [ "$count" -gt 0 ]; then
+            number=$(gh issue create --title "$title" --label guide-candidates --body-file candidates.md | sed -n 's#.*/issues/\([0-9]*\)$#\1#p')
+          else
             echo "候補はありませんでした"
             exit 0
           fi
-          today=$(TZ=Asia/Tokyo date +%F)
-          gh label create guide-candidates --color 0E8A16 --description "定期レポートで見つかった掲載候補" --force
-          url=$(gh issue create --title "新規ビルドガイド候補（${today}・${count} 件）" --label guide-candidates --body-file candidates.md)
-          for n in $(gh issue list --label guide-candidates --state open --json number,url --jq ".[] | select(.url != \"$url\") | .number"); do
-            gh issue close "$n" --comment "新しいレポート ${url} に引き継いだため閉じます。"
+          if [ -z "$number" ]; then
+            echo "::warning::作成した Issue の番号を取得できなかったため、古い Issue の整理は行いません"
+            exit 0
+          fi
+          # 以前の運用で残った古い追跡用 Issue（今回更新した Issue より前に作られたもの）だけを閉じる
+          created=$(gh issue view "$number" --json createdAt --jq .createdAt)
+          for n in $(gh issue list --label guide-candidates --state open --json number,createdAt --jq ".[] | select(.createdAt < \"$created\") | .number"); do
+            gh issue close "$n" --comment "追跡用 Issue #${number} に一本化したため閉じます。"
           done

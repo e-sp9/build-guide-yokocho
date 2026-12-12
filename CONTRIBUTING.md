@@ -54,7 +54,7 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 | `shopLinks`     | -    | `{ "name", "url" }` の配列。**現在購入できる**キット・完成品のみ                            |
 | `addedAt`       | ✓    | 掲載日（`YYYY-MM-DD`）。新着順・「NEW」表示・更新履歴に使う                                |
 | `updatedAt`     | -    | URL・説明・タグ・ショップを見直した日（`YYYY-MM-DD`）。`addedAt` 以降。更新日順・「UPDATED」表示に使う |
-| `image`         | -    | サムネイル画像。`https://` の URL か、`public/` 配下のパス（例: `/images/guides/corne.webp`）。未設定ならタグから描いたピクセルアートを表示 |
+| `image`         | -    | サムネイル画像。ホスト付きの `https://` URL か、`public/` 配下に実在する画像ファイルのパス（例: `/images/guides/corne.webp`。`..` などで `public/` の外は指せない）。未設定ならタグから描いたピクセルアートを表示 |
 | `imageAlt`      | -    | 画像の代替テキスト（`image` を設定したら必須）                                             |
 
 \* スキーマ上は任意ですが、`pnpm validate` では必須として扱います（日英ページの両方で使うため）。
@@ -84,10 +84,10 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 | --- | --- |
 | `pnpm guide:new ...` | 新しいエントリを作る（英語タグの補完・重複チェック付き）。`--dry-run` で書き込まずに表示 |
 | `pnpm validate` | スキーマ・ID 形式・日付（形式・実在・未来日・順序）・URL 形式・重複（ID / 名前 / URL）・タグの揺れを検証。エラーがあれば失敗 |
-| `pnpm validate --fix` | JSON の書式（キー順・インデント）を整える |
+| `pnpm validate --fix [file.json ...]` | JSON の書式（キー順・インデント）を整える。ファイル名を指定するとそのファイルだけ。JSON として読めない・スキーマに合わないファイルは書き換えない |
 | `pnpm validate --strict` | 警告も失敗扱いにする |
 | `pnpm check-links` | 全ガイド・ショップの URL に実際にアクセスしてリンク切れを確認（`--only <id,...>` / `--changed` / `--no-shops` / `--markdown <file>` / `--json <file>`） |
-| `pnpm guide:candidates` | GitHub から未掲載のビルドガイド候補を探してレポート（データは変更しない）。`GITHUB_TOKEN` を設定すると多く調べられます |
+| `pnpm guide:candidates` | GitHub から未掲載のビルドガイド候補を探してレポート（データは変更しない）。`GITHUB_TOKEN` を設定すると多く調べられます。API の制限（429 など）は待って再試行し、それでも取得できない呼び出しがあれば不完全なレポートは出さずに失敗します |
 | `pnpm test` | ユニットテスト（検索・絞り込み・並び替え・ページ送り・URL 同期・バリデーション・実データ） |
 | `pnpm build` | OG 画像の生成（差分のみ）＋本番ビルド |
 | `pnpm test:e2e` | ビルド結果を配信して E2E テスト（要 `pnpm build`。ポートは `E2E_PORT`、既定 4399） |
@@ -99,8 +99,8 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 | --- | --- | --- |
 | `ci.yml` | PR・main への push | validate / lint / 型チェック / ユニットテスト / ビルド / E2E。PR では追加・変更したガイドの URL にも実際にアクセス |
 | `deploy.yml` | main への push | validate・テスト・ビルドの後に Cloudflare Workers へデプロイ |
-| `link-check.yml` | 毎週月曜 9:00 | 全 URL のリンク切れを確認し、問題があれば `link-check` ラベルの Issue を作成・更新 |
-| `guide-candidates.yml` | 毎週木曜 9:00 | 未掲載のビルドガイド候補を探し、`guide-candidates` ラベルの Issue にまとめる |
+| `link-check.yml` | 毎週月曜 9:00 | 全 URL のリンク切れを確認し、要対応（リンク切れ・エラー・移動）があれば `link-check` ラベルの Issue を作成・更新。アクセスを拒否されて確認できない URL（要目視確認）が残っている間は Issue を閉じない |
+| `guide-candidates.yml` | 毎週木曜 9:00 | 未掲載のビルドガイド候補を探し、`guide-candidates` ラベルの追跡用 Issue（1 件）を最新の内容に更新。手動実行と重ならないよう 1 本ずつ実行し、取得が不完全なときは Issue を更新しない |
 
 定期ワークフローは **レポートを作るだけ** で、データを書き換えたり自動でマージしたりはしません。
 候補やリンク切れは人が確認し、通常の PR として反映します。

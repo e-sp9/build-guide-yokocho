@@ -3,15 +3,16 @@
  *
  *   pnpm validate                 # エラーがあれば終了コード 1
  *   pnpm validate --strict        # 警告も失敗扱い
- *   pnpm validate --fix           # 書式（キー順・インデント）を自動で整える
+ *   pnpm validate --fix           # 書式（キー順・インデント）を自動で整える（JSON・スキーマが正しいファイルだけ）
+ *   pnpm validate --fix a.json    # 指定したファイルだけ整える
  *   pnpm validate --json          # 機械可読な JSON で出力
  *   pnpm validate corne.json ...  # 指定したファイルの問題だけを表示（重複チェックは全体で行う）
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { todayInJst } from "../src/lib/dates";
-import { formatGuideJson } from "../src/lib/guide-format";
-import { summarize, validateGuides } from "../src/lib/validate";
+import { planFormatFixes, summarize, validateGuides } from "../src/lib/validate";
+import { publicFileExists } from "./lib/public-file";
 import type { Issue } from "../src/lib/validate";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -27,25 +28,19 @@ const files = readdirSync(GUIDES_DIR)
   .map((file) => ({ file, raw: readFileSync(join(GUIDES_DIR, file), "utf8") }));
 
 if (flags.has("--fix")) {
-  let fixed = 0;
-  for (const f of files) {
-    try {
-      const out = formatGuideJson(JSON.parse(f.raw));
-      if (out !== f.raw) {
-        writeFileSync(join(GUIDES_DIR, f.file), out);
-        f.raw = out;
-        fixed++;
-      }
-    } catch {
-      /* JSON エラーは下の検証で報告する */
-    }
+  const plan = planFormatFixes(files, only);
+  for (const fix of plan.fixes) {
+    writeFileSync(join(GUIDES_DIR, fix.file), fix.output);
+    const target = files.find((f) => f.file === fix.file);
+    if (target) target.raw = fix.output;
   }
-  console.log(`書式を整えたファイル: ${fixed} 件`);
+  for (const skip of plan.skipped) console.warn(`⚠ ${skip.file}: ${skip.reason}`);
+  console.log(`書式を整えたファイル: ${plan.fixes.length} 件`);
 }
 
 const { issues, guides } = validateGuides(files, {
   today: todayInJst(),
-  publicFileExists: (p) => existsSync(join(ROOT, "public", p)),
+  publicFileExists: (p) => publicFileExists(join(ROOT, "public"), p),
   checkFormat: true,
 });
 

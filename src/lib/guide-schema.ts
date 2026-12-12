@@ -14,6 +14,8 @@ const isoDate = z
   .refine(isValidIsoDate, { message: "YYYY-MM-DD 形式の実在する日付を指定してください" });
 
 function isWebUrl(value: string): boolean {
+  // "https:///example.com" のようにホストの前の区切りが崩れたものは URL パーサーが補正してしまうので先に弾く
+  if (!/^https?:\/\/[^/\\\s]/i.test(value)) return false;
   try {
     const u = new URL(value);
     return (u.protocol === "https:" || u.protocol === "http:") && u.hostname.includes(".");
@@ -26,6 +28,33 @@ const webUrl = z
   .string()
   .trim()
   .refine(isWebUrl, { message: "http(s):// で始まる正しい URL を指定してください" });
+
+const IMAGE_EXTENSION = /\.(png|jpe?g|webp|avif|gif|svg)$/i;
+
+/**
+ * サイト内の絶対パスとして安全か（public/ の外を指せないか）。
+ * "/images/a.webp" は可、"//host"、"/../x"、"/a/./b"、"\\"、"%2e%2e"、"?#" を含むものは不可。
+ */
+export function isSafeSitePath(value: string): boolean {
+  if (!value.startsWith("/") || value.startsWith("//")) return false;
+  if (/[\\?#%]/.test(value)) return false;
+  return value
+    .slice(1)
+    .split("/")
+    .every((seg) => seg !== "" && seg !== "." && seg !== ".." && /^[A-Za-z0-9._-]+$/.test(seg));
+}
+
+/** サムネイル画像の指定: ホスト付きの https URL か、public/ 配下の画像ファイルへのサイト内パス */
+export function isImageRef(value: string): boolean {
+  if (value.startsWith("/")) return isSafeSitePath(value) && IMAGE_EXTENSION.test(value);
+  if (!/^https:\/\/[^/\\\s]/i.test(value)) return false;
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" && u.hostname.includes(".") && !u.username && !u.password;
+  } catch {
+    return false;
+  }
+}
 
 const tagText = z
   .string()
@@ -59,8 +88,8 @@ export const guideSchema = z
     image: z
       .string()
       .trim()
-      .refine((v) => /^https:\/\//.test(v) || /^\/[^/]/.test(v), {
-        message: "https:// の URL か / から始まるサイト内パスを指定してください",
+      .refine(isImageRef, {
+        message: "画像は https:// の URL か、public/ 配下の画像ファイルのパス（例: /images/guides/corne.webp）を指定してください",
       })
       .optional(),
     imageAlt: z.string().trim().min(1).max(120).optional(),

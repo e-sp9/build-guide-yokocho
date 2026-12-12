@@ -224,3 +224,61 @@ export function summarize(issues: readonly Issue[]) {
     warnings: issues.filter((i) => i.level === "warning").length,
   };
 }
+
+// ---------------------------------------------------------------------------
+// 書式の自動修正（pnpm validate --fix）
+// ---------------------------------------------------------------------------
+
+export type FormatPlan = {
+  fixes: { file: string; output: string }[];
+  skipped: { file: string; reason: string }[];
+};
+
+/**
+ * 書式を整えてよいファイルと、その結果を求める（書き込みはしない）。
+ * - targets を指定したら、その中のファイルだけを対象にする
+ * - JSON として読めない・スキーマに合わないファイルは触らない（値を壊さないため）
+ */
+export function planFormatFixes(files: readonly GuideFile[], targets: readonly string[] = []): FormatPlan {
+  const plan: FormatPlan = { fixes: [], skipped: [] };
+  for (const { file, raw } of files) {
+    if (targets.length > 0 && !targets.includes(file)) continue;
+    let json: unknown;
+    try {
+      json = JSON.parse(raw);
+    } catch {
+      plan.skipped.push({ file, reason: "JSON として読み込めないため書式を整えません" });
+      continue;
+    }
+    if (!guideSchema.safeParse(json).success) {
+      plan.skipped.push({ file, reason: "スキーマに合わないため書式を整えません（先に内容を直してください）" });
+      continue;
+    }
+    const output = formatGuideJson(json as Record<string, unknown>);
+    if (output !== raw) plan.fixes.push({ file, output });
+  }
+  return plan;
+}
+
+// ---------------------------------------------------------------------------
+// 重複の判定（pnpm guide:new）
+// ---------------------------------------------------------------------------
+
+export type DuplicateReason = "id" | "name" | "url";
+export type DuplicateMatch = { file: string; reasons: DuplicateReason[] };
+
+/** 既存ガイド 1 件ずつについて、ID・正規化した名前・正規化した URL が一致するかを調べる */
+export function findDuplicates(
+  candidate: { id: string; name: string; url: string },
+  existing: readonly { file: string; name: string; url: string }[]
+): DuplicateMatch[] {
+  const out: DuplicateMatch[] = [];
+  for (const g of existing) {
+    const reasons: DuplicateReason[] = [];
+    if (g.file.replace(/\.json$/, "").toLowerCase() === candidate.id.toLowerCase()) reasons.push("id");
+    if (normalizeName(g.name) === normalizeName(candidate.name)) reasons.push("name");
+    if (normalizeUrl(g.url) === normalizeUrl(candidate.url)) reasons.push("url");
+    if (reasons.length > 0) out.push({ file: g.file, reasons });
+  }
+  return out;
+}

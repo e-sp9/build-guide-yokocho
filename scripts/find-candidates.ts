@@ -10,11 +10,16 @@
  *   2. 自作キーボード関連トピック・「build guide / ビルドガイド」を含むリポジトリの検索
  * それぞれについてリポジトリ内のビルドガイドらしいファイルを探し、掲載済みのものは除外する。
  * 結果は人が確認してから `pnpm guide:new` で追加する（自動で掲載はしない）。
+ *
+ * GitHub API が 429 / 二次レート制限 / 5xx を返したら待って再試行する。再試行しても取得できない
+ * 呼び出しが 1 つでもあれば、不完全なレポートは出力せず終了コード 1 で終わる（定期ワークフローが
+ * 不完全な結果で Issue を更新しないように）。
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { todayInJst } from "../src/lib/dates";
+import { createGitHubClient } from "./lib/github-client";
 
 const ROOT = join(import.meta.dirname, "..");
 const GUIDES_DIR = join(ROOT, "src/content/guides");
@@ -56,23 +61,15 @@ type Repo = {
   owner: { login: string };
 };
 
-let apiCalls = 0;
-async function gh<T>(path: string): Promise<T | null> {
-  apiCalls++;
-  const res = await fetch(`https://api.github.com${path}`, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      "User-Agent": "build-guide-yokocho-candidate-finder",
-      "X-GitHub-Api-Version": "2022-11-28",
-      ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
-    },
-  });
-  if (res.status === 403 || res.status === 429) {
-    console.warn(`GitHub API の制限に達しました（${path}）。GITHUB_TOKEN を設定すると緩和されます。`);
-    return null;
-  }
-  if (!res.ok) return null;
-  return (await res.json()) as T;
+const client = createGitHubClient({ token: TOKEN });
+/** 再試行しても取得できなかった呼び出し（1 件でもあれば結果は不完全） */
+const failures: string[] = [];
+
+async function gh<T>(path: string, what: string): Promise<T | null> {
+  const r = await client.get<T>(path);
+  if (r.ok) return r.data;
+  if (!r.notFound) failures.push(`${what}: ${r.error}`);
+  return null;
 }
 
 // ---- 掲載済みデータ -------------------------------------------------------
@@ -158,13 +155,16 @@ console.log(`GitHub を検索しています（${since} 以降に更新, トー�
 if (includeOwners) {
   const owners = [...knownOwners.keys()].slice(0, TOKEN ? 200 : 20);
   for (const owner of owners) {
-    const repos = await gh<Repo[]>(`/users/${owner}/repos?sort=pushed&per_page=30&type=owner`);
+    const repos = await gh<Repo[]>(`/users/${owner}/repos?sort=pushed&per_page=30&type=owner`, `設計者 ${owner} のリポジトリ一覧`);
     for (const r of repos ?? []) consider(r, "掲載済み設計者の新しいリポジトリ");
   }
 }
 
 for (const { q, label } of QUERIES) {
-  const res = await gh<{ items: Repo[] }>(`/search/repositories?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=50`);
+  const res = await gh<{ items: Repo[] }>(
+    `/search/repositories?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=50`,
+    `検索「${label}」`
+  );
   for (const r of res?.items ?? []) consider(r, label);
   await new Promise((r) => setTimeout(r, TOKEN ? 2500 : 7000)); // 検索 API のレート制限対策
 }
@@ -190,7 +190,8 @@ const pool = [
 
 for (const c of pool) {
   const tree = await gh<{ tree: { path: string; type: string }[] }>(
-    `/repos/${c.repo.full_name}/git/trees/${encodeURIComponent(c.repo.default_branch)}?recursive=1`
+    `/repos/${c.repo.full_name}/git/trees/${encodeURIComponent(c.repo.default_branch)}?recursive=1`,
+    `${c.repo.full_name} のファイル一覧`
   );
   c.guidePaths = (tree?.tree ?? [])
     .filter((t) => t.type === "blob" && GUIDE_FILE.test(`/${t.path}`))
@@ -252,8 +253,15 @@ ${watch
 `
     : ""
 }
-<sub>GitHub API 呼び出し ${apiCalls} 回 / 候補 ${candidates.size} 件から抽出</sub>
+<sub>GitHub API 呼び出し ${client.calls} 回 / 候補 ${candidates.size} 件から抽出</sub>
 `;
+
+if (failures.length > 0) {
+  console.error(`\n✖ GitHub API から取得できなかった呼び出しが ${failures.length} 件あります（再試行済み）。結果が不完全なため、レポートは出力しません。`);
+  for (const f of failures.slice(0, 20)) console.error(`  - ${f}`);
+  if (failures.length > 20) console.error(`  ほか ${failures.length - 20} 件`);
+  process.exit(1);
+}
 
 console.log(md);
 if (mdOut) writeFileSync(mdOut, md);

@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { todayInJst } from "../src/lib/dates";
 import { formatGuideJson } from "../src/lib/guide-format";
 import { GUIDE_ID_PATTERN, guideSchema } from "../src/lib/guide-schema";
-import { normalizeName, normalizeUrl } from "../src/lib/validate";
+import { findDuplicates } from "../src/lib/validate";
 
 const ROOT = join(import.meta.dirname, "..");
 const GUIDES_DIR = join(ROOT, "src/content/guides");
@@ -63,11 +63,16 @@ const existing: Existing[] = readdirSync(GUIDES_DIR)
   .map((file) => ({ file, ...JSON.parse(readFileSync(join(GUIDES_DIR, file), "utf8")) }));
 
 if (existsSync(join(GUIDES_DIR, `${id}.json`))) fail(`${id}.json は既にあります`);
-const sameUrl = existing.filter((g) => normalizeUrl(g.url) === normalizeUrl(url));
-const sameName = existing.filter((g) => normalizeName(g.name) === normalizeName(name));
-if (sameUrl.length && sameName.length) fail(`同じ名前・URL のガイドが既にあります: ${sameName.map((g) => g.file).join(", ")}`);
-if (sameUrl.length) console.warn(`⚠ 同じ URL のガイドがあります（バリエーション違いなら問題ありません）: ${sameUrl.map((g) => g.file).join(", ")}`);
-if (sameName.length) console.warn(`⚠ 同じ名前のガイドがあります: ${sameName.map((g) => g.file).join(", ")}`);
+// 既存ガイド 1 件ずつについて判定する（別々のガイドの名前一致と URL 一致を混ぜない）
+const duplicates = findDuplicates({ id, name, url }, existing);
+const sameId = duplicates.filter((d) => d.reasons.includes("id"));
+if (sameId.length) fail(`ID「${id}」が既存のガイドと重複しています: ${sameId.map((d) => d.file).join(", ")}`);
+const sameBoth = duplicates.filter((d) => d.reasons.includes("name") && d.reasons.includes("url"));
+if (sameBoth.length) fail(`同じ名前・同じ URL のガイドが既にあります: ${sameBoth.map((d) => d.file).join(", ")}`);
+for (const d of duplicates) {
+  if (d.reasons.includes("url")) console.warn(`⚠ ${d.file} と同じ URL です（バリエーション違いなら問題ありません）`);
+  if (d.reasons.includes("name")) console.warn(`⚠ ${d.file} と同じ名前です（別のキーボードなら問題ありません）`);
+}
 
 // 日本語タグ → 英語タグ（既存データで最も多い表記）
 const votes = new Map<string, Map<string, number>>();

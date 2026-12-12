@@ -20,6 +20,9 @@ export const GUIDE_KEY_ORDER = [
 
 const str = (v: unknown) => JSON.stringify(v);
 
+const isPlainObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
 export function formatGuideJson(data: Record<string, unknown>): string {
   const keys = [
     ...GUIDE_KEY_ORDER.filter((k) => k in data),
@@ -27,10 +30,10 @@ export function formatGuideJson(data: Record<string, unknown>): string {
   ];
   const lines = keys.map((key) => {
     const value = data[key];
-    if (key === "shopLinks" && Array.isArray(value)) {
+    // オブジェクトの配列のときだけ 1 行 1 件で整形する（想定外の型は値を壊さずそのまま出す）
+    if (key === "shopLinks" && Array.isArray(value) && value.every(isPlainObject)) {
       if (value.length === 0) return `  "shopLinks": []`;
-      const items = value.map((s) => {
-        const obj = s as Record<string, unknown>;
+      const items = value.map((obj) => {
         const inner = Object.keys(obj)
           .sort((a, b) => (a === "name" ? -1 : b === "name" ? 1 : 0))
           .map((k) => `${str(k)}: ${str(obj[k])}`)
