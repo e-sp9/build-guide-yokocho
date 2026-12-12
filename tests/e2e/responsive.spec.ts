@@ -35,26 +35,38 @@ test("タップ領域が 44px 以上（主要な操作）", async ({ page, isMob
   }
 });
 
-for (const path of ["/", "/en/"]) {
-  test(`ヘッダー: 配列マークと「ビルドガイド横丁」が見え、44px のテーマ切替を含む右ナビと 1 行に収まる: ${path}`, async ({ page, isMobile }) => {
-    // モバイルは一般的なスマホ幅（430〜360px）と極小幅（320px）も確かめる
-    const widths = isMobile ? [390, 430, 375, 360, 320] : [1440];
+for (const [path, name] of [
+  ["/", "ビルドガイド横丁"],
+  ["/en/", "ビルドガイド横丁 (build guide yokocho)"],
+]) {
+  test(`ヘッダー: F-1 ロゴと 44px のテーマ切替を含む右ナビが 1 行に収まる: ${path}`, async ({ page, isMobile }) => {
+    const sizes = isMobile
+      ? [
+          { width: 430, logoWidth: 142.5, logoHeight: 24 },
+          { width: 390, logoWidth: 142.5, logoHeight: 24 },
+          { width: 375, logoWidth: 142.5, logoHeight: 24 },
+          { width: 360, logoWidth: 142.5, logoHeight: 24 },
+          { width: 320, logoWidth: 118.75, logoHeight: 20 },
+        ]
+      : [{ width: 1440, logoWidth: 190, logoHeight: 32 }];
     await page.goto(path);
     const logo = page.locator(".site-header .logo");
-    await expect(logo).toHaveAccessibleName(/^ビルドガイド横丁/);
+    const svg = logo.locator(".logo-svg");
+    await expect(logo).toHaveAccessibleName(name);
     await expect(logo).toHaveAttribute("href", path);
-    for (const width of widths) {
+    for (const { width, logoWidth, logoHeight } of sizes) {
       await page.setViewportSize({ width, height: 800 });
-      await expect(logo.locator(".logo-mark"), `${width}px`).toBeVisible();
-      await expect(logo.getByText("ビルドガイド", { exact: true }), `${width}px`).toBeVisible();
-      await expect(logo.getByText("横丁", { exact: true }), `${width}px`).toBeVisible();
+      await expect(svg, `${width}px`).toBeVisible();
+      const svgBox = await svg.boundingBox();
+      expect(svgBox?.width ?? 0, `${width}px: ロゴの幅`).toBeCloseTo(logoWidth, 1);
+      expect(svgBox?.height ?? 0, `${width}px: ロゴの高さ`).toBeCloseTo(logoHeight, 1);
       const layout = await page.evaluate(() => {
         const header = document.querySelector(".header-inner")!.getBoundingClientRect();
         const logoBox = document.querySelector(".site-header .logo")!.getBoundingClientRect();
         const nav = document.querySelector(".site-header .nav")!.getBoundingClientRect();
         return {
           gap: nav.left - logoBox.right,
-          navFits: nav.top >= header.top && nav.bottom <= header.bottom,
+          rowFits: [logoBox, nav].every((box) => box.top >= header.top && box.bottom <= header.bottom),
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
         };
@@ -63,7 +75,7 @@ for (const path of ["/", "/en/"]) {
       expect(toggle?.width ?? 0, `${width}px: テーマ切替の幅`).toBeGreaterThanOrEqual(44);
       expect(toggle?.height ?? 0, `${width}px: テーマ切替の高さ`).toBeGreaterThanOrEqual(44);
       expect(layout.gap, `${width}px: ロゴと右ナビが重ならない`).toBeGreaterThan(0);
-      expect(layout.navFits, `${width}px: 右ナビが折り返さない`).toBe(true);
+      expect(layout.rowFits, `${width}px: ロゴと右ナビが同じ行に収まる`).toBe(true);
       expect(layout.scrollWidth, `${width}px`).toBeLessThanOrEqual(layout.innerWidth);
     }
   });

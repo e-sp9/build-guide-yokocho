@@ -17,19 +17,13 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
 <header class="site-header">
   <div class="container header-inner">
     <a href={home} class="logo">
-      <svg class="logo-mark" width="26" height="18" viewBox="0 0 26 18" fill="none" aria-hidden="true" focusable="false">
-        <rect x="0" y="1" width="4.5" height="4.5" fill="var(--accent)" />
-        <rect x="6" y="0" width="4.5" height="4.5" fill="var(--glyph-key)" />
-        <rect x="0" y="7" width="4.5" height="4.5" fill="var(--glyph-key)" />
-        <rect x="6" y="6" width="4.5" height="4.5" fill="var(--glyph-key)" />
-        <rect x="7" y="12.5" width="4.5" height="4.5" fill="var(--glyph-key)" />
-        <rect x="15.5" y="0" width="4.5" height="4.5" fill="var(--glyph-key)" />
-        <rect x="21.5" y="1" width="4.5" height="4.5" fill="var(--glyph-key)" />
-        <rect x="15.5" y="6" width="4.5" height="4.5" fill="var(--glyph-key)" />
-        <rect x="21.5" y="7" width="4.5" height="4.5" fill="var(--glyph-key)" />
-        <circle cx="16.8" cy="14.8" r="2.3" stroke="var(--glyph-key)" stroke-width="1.3" />
+      <svg xmlns="http://www.w3.org/2000/svg" class="logo-svg" viewBox="0 0 95 16" width="190" height="32" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+        <path fill="var(--logo-key, #8f8778)" d="M0 11H10V16H0ZM1 12V13H3V12ZM1 14V15H2V14ZM3 14V15H7V14ZM4 12V13H6V12ZM7 12V13H9V12ZM8 14V15H9V14ZM17 13H19V12H22V11H26V12H29V13H31V16H17ZM18 14V15H20V14H22V13H20V14ZM23 12V13H25V12ZM26 13V14H28V15H30V14H28V13ZM42 14H48V16H46V15H44V16H42Z"/>
+        <path fill="var(--logo-ink, #1a1a1a)" d="M0 1H2V4H5V3H8V4H6V5H2V9H9V10H1V9H0ZM10 12H15V15H16V13H17V16H10ZM11 8H12V2H14V8H13V9H12V10H11ZM11 13V15H12V13ZM13 13V15H14V13ZM16 1H18V7H19V6H20V5H21V7H20V8H19V9H18V10H16ZM22 1H24V4H25V5H24V10H22ZM25 5H27V6H28V7H26V6H25ZM31 3H33V1H35V3H39V9H38V10H35V9H37V4H35V6H34V8H33V9H32V10H31V8H32V6H33V4H31ZM32 13H41V16H32ZM33 14V15H34V14ZM35 14V15H38V14ZM39 14V15H40V14ZM42 5H44V4H46V3H47V2H48V1H50V2H49V3H48V10H46V5H45V6H42ZM49 15H50V14H51V13H52V12H59V13H58V14H57V15H56V16H49ZM51 1H53V4H54V5H53V10H51ZM52 14V15H53V14H54V15H55V14H56V13H55V14H54V13H53V14ZM54 5H56V6H57V7H55V6H54Z"/>
+        <path fill="var(--logo-spark, #e85d04)" d="M5 0H6V1H5ZM6 1H7V2H6ZM7 0H8V1H7ZM8 1H9V2H8ZM15 11H17V13H15ZM26 0H27V1H26ZM27 1H28V2H27ZM28 0H29V1H28ZM29 1H30V2H29ZM37 0H38V1H37ZM38 1H39V2H38ZM39 0H40V1H39ZM40 1H41V2H40ZM42 12H43V11H47V12H48V14H42ZM55 0H56V1H55ZM56 1H57V2H56ZM57 0H58V1H57ZM58 1H59V2H58Z"/>
+        <path fill="var(--logo-accent, #c44a02)" d="M62 3H64V0H66V3H68V4H66V6H67V7H66V16H64V7H63V5H64V4H62ZM62 7H63V9H62ZM67 7H68V8H67ZM69 4H71V3H70V2H71V0H73V2H75V0H77V2H78V3H77V4H79V5H75V6H79V13H78V14H79V16H78V15H77V14H76V13H72V14H71V15H70V16H69V14H70V13H69V6H73V5H69ZM71 7V9H73V7ZM71 10V12H73V10ZM73 3V4H75V3ZM75 7V9H77V7ZM75 10V12H77V10ZM81 0H95V2H89V15H88V16H83V15H82V13H83V14H87V2H81Z"/>
       </svg>
-      <span class="logo-wordmark" lang="ja"><span class="logo-word">ビルドガイド</span><span class="logo-word-accent">横丁</span></span>
+      <span class="sr-only" lang="ja">ビルドガイド横丁</span>
       {lang !== "ja" && <span class="sr-only"> (build guide yokocho)</span>}
     </a>
     <nav class="nav" aria-label={t("nav.label")}>
@@ -84,48 +78,26 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
   }
 
   .logo {
-    /* ライトの朱色。半透明ヘッダーの下に黒が重なっても 4.5:1 以上（約 4.86:1）を保つ濃さにする */
-    --logo-accent: #9f3900;
+    --logo-ink: var(--text);
+    --logo-key: var(--glyph-key);
+    --logo-accent: #c44a02;
+    --logo-spark: #e85d04;
     display: flex;
     align-items: center;
-    gap: 9px;
     min-height: 44px;
     flex-shrink: 0;
     white-space: nowrap;
   }
 
   :global(:root[data-theme="dark"]) .logo {
-    --logo-accent: var(--accent);
+    --logo-accent: #ff7a2e;
+    --logo-spark: #ff9354;
   }
 
-  .logo-mark {
+  .logo-svg {
     display: block;
-    flex-shrink: 0;
-  }
-
-  /* インラインのまま並べてベースラインを揃える（flex にすると読み上げで語が分かれることがある） */
-  .logo-wordmark {
-    font-family: var(--font-sans);
-    line-height: 1;
-  }
-
-  .logo-word {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--text);
-  }
-
-  .logo-word-accent {
-    margin-left: 1px;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: var(--logo-accent);
-  }
-
-  .logo:hover .logo-word {
-    color: var(--logo-accent);
+    width: 190px;
+    height: 32px;
   }
 
   .nav {
@@ -261,18 +233,9 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     .header-inner {
       gap: 8px;
     }
-    .logo {
-      gap: 7px;
-    }
-    .logo-mark {
-      width: 22px;
-      height: 15px;
-    }
-    .logo-word {
-      font-size: 14px;
-    }
-    .logo-word-accent {
-      font-size: 15px;
+    .logo-svg {
+      width: 142.5px;
+      height: 24px;
     }
     .nav {
       gap: 6px;
@@ -340,18 +303,9 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
 
   /* 360px 未満（320px 級）だけの安全策：文字を少し詰め、GitHub はフッターのリンクに任せる */
   @media (max-width: 359px) {
-    .logo {
-      gap: 5px;
-    }
-    .logo-mark {
-      width: 20px;
-      height: 14px;
-    }
-    .logo-word {
-      font-size: 13px;
-    }
-    .logo-word-accent {
-      font-size: 14px;
+    .logo-svg {
+      width: 118.75px;
+      height: 20px;
     }
     .nav-github-item {
       display: none;
