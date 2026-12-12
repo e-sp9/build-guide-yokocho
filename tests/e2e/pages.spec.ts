@@ -40,3 +40,13 @@ for (const path of ["/", "/guides/corne-classic/", "/guides/", "/en/"]) {
     expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`)).toEqual([]);
   });
 }
+
+for (const path of ["/", "/en/"]) {
+  test(`アクセシビリティ（axe）: ダークテーマのヘッダー ${path} に違反がない`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    const results = await new AxeBuilder({ page }).include(".site-header").analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+}
