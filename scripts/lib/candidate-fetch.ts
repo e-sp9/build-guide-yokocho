@@ -73,7 +73,8 @@ export type ListRepoFilesOptions = {
  * リポジトリ内のファイルパス一覧（ビルドガイド探し用）。
  *
  * recursive の Git Trees が切れていた（truncated: true）ときは:
- * 1. ブランチの先頭コミットを取り、Trees と同じリビジョン（コミット SHA）に固定する
+ * 1. ブランチの先頭コミットを取り、Trees と同じリビジョン（コミット SHA）に固定する。
+ *    ツリー SHA が一致しない・欠けているときは固定したコミットで取り直し、それでも一致しなければ失敗にする
  * 2. ルートを Contents API で一覧し、実在が確認できたガイド置き場（docs/ など）だけを下層まで再帰的にたどる
  * 3. ルート・確認済みディレクトリの取得失敗（404 / 409 を含む）、1,000 件上限、
  *    深さ・ディレクトリ数・エントリ数の上限でたどり切れないサブディレクトリが残ったときは失敗にする
@@ -105,11 +106,19 @@ export async function listRepoFiles(
   // ---- 1. リビジョンを固定する --------------------------------------------
   const commit = await client.get<CommitResponse>(`/repos/${repo}/commits/${encodeURIComponent(branch)}`);
   if (!commit.ok) return fail(`コミットを取得できません（${commit.error}）`);
-  const sha = commit.data.sha;
-  if (tree.data.sha && tree.data.sha !== commit.data.commit.tree.sha) {
-    // 取得の間にブランチが進んだ: 固定したコミットでツリーを取り直す
+  const sha = commit.data?.sha;
+  const treeSha = commit.data?.commit?.tree?.sha;
+  if (!sha || !treeSha) return fail("コミットの SHA またはツリー SHA が応答にありません");
+  if (tree.data.sha !== treeSha) {
+    // 取得の間にブランチが進んだ（またはツリー SHA が欠けていて同じリビジョンか確かめられない）:
+    // 固定したコミットでツリーを取り直し、取り直した結果もツリー SHA の一致を確かめる
     tree = await client.get<TreeResponse>(`/repos/${repo}/git/trees/${sha}?recursive=1`);
     if (!tree.ok) return fail(`固定したコミットのツリーを取得できません（${tree.error}）`);
+    if (tree.data.sha !== treeSha) {
+      return fail(
+        `固定したコミット ${sha.slice(0, 7)} のツリー SHA（${treeSha.slice(0, 7)}）と取り直したツリーの SHA（${tree.data.sha ? tree.data.sha.slice(0, 7) : "なし"}）が一致しません`
+      );
+    }
     if (tree.data.truncated !== true) {
       return { ok: true, data: (tree.data.tree ?? []).filter((t) => t.type === "blob").map((t) => t.path) };
     }
@@ -128,6 +137,8 @@ export async function listRepoFiles(
     if (!Array.isArray(r.data)) return { ok: false, error: `${dir || "/"}: ディレクトリの一覧ではありません` };
     if (r.data.length >= CONTENTS_LIMIT) return { ok: false, error: `${dir || "/"}: ${CONTENTS_LIMIT} 件以上あり一覧が切れています` };
     entries += r.data.length;
+    // ルートの一覧も含めて、取得するたびにエントリ数の上限を確かめる
+    if (entries > maxEntries) return { ok: false, error: `エントリ数の上限（${maxEntries}）を超えました` };
     return { ok: true, data: r.data };
   };
 
@@ -149,7 +160,6 @@ export async function listRepoFiles(
     if (dirsListed >= maxDirs) return fail(`ディレクトリ数の上限（${maxDirs}）に達し、${queue.length + 1} 件のディレクトリが未確認です`);
     const r = await listDir(next.path);
     if (!r.ok) return fail(r.error);
-    if (entries > maxEntries) return fail(`エントリ数の上限（${maxEntries}）を超えました`);
     for (const entry of r.data) {
       if (entry.type === "file") files.add(entry.path);
       if (entry.type === "dir") queue.push({ path: entry.path, depth: next.depth + 1 });

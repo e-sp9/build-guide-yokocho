@@ -101,6 +101,47 @@ describe("listRepoFiles（Git Trees API の truncated）", () => {
     expect(calls).toContain(`/repos/o/r/git/trees/${SHA}?recursive=1`);
   });
 
+  for (const [label, refetchedSha] of [
+    ["固定したコミットのツリー SHA と一致しない", "other-tree"],
+    ["欠けている", undefined],
+  ] as const) {
+    it(`取り直したツリーの SHA が${label}なら、別ツリーを混ぜずに失敗にする`, async () => {
+      const refetch = `/repos/o/r/git/trees/${SHA}?recursive=1`;
+      for (const truncated of [false, true]) {
+        const { client, calls } = fakeClient({
+          [tree]: ok({ sha: "old-tree", truncated: true, tree: [] }),
+          [commit]: ok({ sha: SHA, commit: { tree: { sha: "new-tree" } } }),
+          [refetch]: ok({ sha: refetchedSha, truncated, tree: [{ path: "docs/guide.md", type: "blob" }] }),
+          [contents("")]: ok([fileEntry("README.md")]),
+        });
+        const r = await listRepoFiles(client, "o/r", "main");
+        expect(r.ok).toBe(false);
+        if (r.ok) return;
+        expect(r.error).toContain("一致しません");
+        expect(calls).toContain(refetch);
+        expect(calls.some((c) => c.includes("/contents"))).toBe(false);
+      }
+    });
+  }
+
+  it("最初のツリー応答に SHA がなければ、固定したコミットで取り直して一致を確かめる", async () => {
+    const refetch = `/repos/o/r/git/trees/${SHA}?recursive=1`;
+    const okCase = fakeClient({
+      [tree]: ok({ truncated: true, tree: [] }),
+      [commit]: ok({ sha: SHA, commit: { tree: { sha: "new-tree" } } }),
+      [refetch]: ok({ sha: "new-tree", truncated: false, tree: [{ path: "docs/guide.md", type: "blob" }] }),
+    });
+    expect(await listRepoFiles(okCase.client, "o/r", "main")).toEqual({ ok: true, data: ["docs/guide.md"] });
+    expect(okCase.calls).toContain(refetch);
+
+    const missing = fakeClient({
+      [tree]: ok({ truncated: true, tree: [] }),
+      [commit]: ok({ sha: SHA, commit: { tree: { sha: "new-tree" } } }),
+      [refetch]: ok({ truncated: false, tree: [{ path: "docs/guide.md", type: "blob" }] }),
+    });
+    expect((await listRepoFiles(missing.client, "o/r", "main")).ok).toBe(false);
+  });
+
   for (const [label, response] of [
     ["404", notFound],
     ["409", conflict],
@@ -170,6 +211,15 @@ describe("listRepoFiles（Git Trees API の truncated）", () => {
       { maxEntries: 10 }
     );
     expect(r.ok).toBe(false);
+  });
+
+  it("ルートの一覧だけでエントリ数の上限を超えても失敗にする（maxEntries: 1・ルートにファイル 2 件）", async () => {
+    const { client, calls } = fakeClient({ ...truncatedBase, [contents("")]: ok([fileEntry("a.md"), fileEntry("b.md")]) });
+    const r = await listRepoFiles(client, "o/r", "main", { maxEntries: 1 });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error).toContain("エントリ数の上限（1）");
+    expect(calls).toContain(contents(""));
   });
 
   it("一覧が 1,000 件上限に達していたら失敗にする", async () => {
