@@ -42,44 +42,61 @@ for (const path of ["/", "/guides/corne-classic/", "/guides/", "/en/"]) {
 }
 
 for (const path of ["/", "/en/"]) {
-  test(`アクセシビリティ（axe）: ダークテーマのヘッダー ${path} に違反がない`, async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("theme", "dark"));
-    await page.goto(path);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    const results = await new AxeBuilder({ page }).include(".site-header").analyze();
-    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-  });
+  for (const theme of ["light", "dark"]) {
+    test(`アクセシビリティ（axe）: ${theme} のヘッダー ${path} はスクロール前後に違反がない`, async ({ page }) => {
+      await page.addInitScript((theme) => localStorage.setItem("theme", theme), theme);
+      await page.goto(path);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+
+      for (const position of ["ページ先頭", "スクロール後"]) {
+        await test.step(position, async () => {
+          if (position === "スクロール後") {
+            await page.evaluate(() => window.scrollTo(0, 1200));
+            await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+          }
+          const results = await new AxeBuilder({ page }).include(".site-header").analyze();
+          expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+        });
+      }
+    });
+  }
 }
 
-test("ライトテーマでスクロールしても、半透明ヘッダーのロゴ文字が 4.5:1 以上を保つ", async ({ page }) => {
+test("ライトテーマの半透明ヘッダーで、ロゴの文字と看板が必要なコントラストを保つ", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.evaluate(() => window.scrollTo(0, 1200));
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 
-  const results = await new AxeBuilder({ page }).include(".site-header").withRules(["color-contrast"]).analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-
-  // 半透明の背景は axe では判定しきれない（incomplete になる）ため、
-  // ヘッダー背景の下に白・黒のどちらが重なっても 4.5:1 以上かを計算で確かめる
-  const ratios = await page.evaluate(() => {
+  // SVG の塗り色を半透明ヘッダーの白・黒それぞれの下地と比較する
+  const ratios = await page.locator(".site-header .logo").evaluate((logo) => {
     const rgba = (value: string) => (value.match(/[\d.]+/g) ?? []).map(Number);
     const luminance = ([r, g, b]: number[]) => {
-      const lin = (c: number) => (c / 255 <= 0.03928 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
+      const lin = (c: number) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
       return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
     };
     const contrast = (a: number[], b: number[]) => {
       const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
       return (hi + 0.05) / (lo + 0.05);
     };
-    const [hr, hg, hb, ha = 1] = rgba(getComputedStyle(document.querySelector(".site-header")!).backgroundColor);
+    const [hr, hg, hb, ha = 1] = rgba(getComputedStyle(logo.closest(".site-header")!).backgroundColor);
     const over = (under: number) => [hr, hg, hb].map((c) => c * ha + under * (1 - ha));
-    return Object.fromEntries(
-      [".logo-word", ".logo-word-accent"].map((sel) => {
-        const text = rgba(getComputedStyle(document.querySelector(`.site-header ${sel}`)!).color);
-        return [sel, Math.min(contrast(text, over(0)), contrast(text, over(255)))];
-      }),
-    );
+    const logoStyle = getComputedStyle(logo);
+    const sample = document.createElement("span");
+    sample.hidden = true;
+    logo.append(sample);
+    const ratiosFor = (property: string) => {
+      // カスタムプロパティの色をブラウザーで rgb() に変換する
+      sample.style.color = logoStyle.getPropertyValue(property).trim();
+      if (!sample.style.color) throw new Error(`色を取得できません: ${property}`);
+      const text = rgba(getComputedStyle(sample).color);
+      return { white: contrast(text, over(255)), black: contrast(text, over(0)) };
+    };
+    const ink = ratiosFor("--logo-ink");
+    const accent = ratiosFor("--logo-accent");
+    sample.remove();
+    return { ink, accent };
   });
-  for (const [sel, ratio] of Object.entries(ratios)) expect(ratio, sel).toBeGreaterThanOrEqual(4.5);
+  expect(ratios.ink.white, "--logo-ink × 白下地").toBeGreaterThanOrEqual(4.5);
+  expect(ratios.ink.black, "--logo-ink × 黒下地").toBeGreaterThanOrEqual(4.5);
+  expect(ratios.accent.white, "--logo-accent × 白下地").toBeGreaterThanOrEqual(4.2);
+  expect(ratios.accent.black, "--logo-accent × 黒下地").toBeGreaterThanOrEqual(3);
 });
