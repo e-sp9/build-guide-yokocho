@@ -19,7 +19,7 @@ import {
   updateState,
 } from "../lib/url-state";
 import type { StateVocabulary } from "../lib/url-state";
-import { loadGuideData } from "./data-loader";
+import { loadGuideData, resetGuideData } from "./data-loader";
 
 const fill = (tpl: string, vars: Record<string, string | number>) =>
   tpl.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
@@ -50,6 +50,8 @@ function init(root: HTMLElement) {
     grid: q<HTMLElement>(root, "[data-grid]"),
     empty: q<HTMLElement>(root, "[data-empty]"),
     pager: q<HTMLElement>(root, "[data-pager]"),
+    loadError: q<HTMLElement>(root, "[data-load-error]"),
+    retry: q<HTMLButtonElement>(root, "[data-retry]"),
   };
 
   const vocab: StateVocabulary = {
@@ -63,9 +65,33 @@ function init(root: HTMLElement) {
 
   let state: BrowserState = parseState(location.search, vocab);
   let index: IndexedGuide[] | null = null;
+  let loadStatus: "loading" | "ready" | "error" = "loading";
   let tagsByKey = new Map<string, TagInfo>();
   let liveTimer: number | undefined;
+
+  // ---- 入力中の検索語（デバウンス・IME） ----------------------------------
+  // typingTimer: 入力が落ち着いたら検索を反映するタイマー
+  // composing:   IME で変換中（未確定の文字列は検索にも URL にも反映しない）
+  // typingSession: 一続きの入力。最初の反映だけ履歴に積み（push）、以降は置き換える（replace）
   let typingTimer: number | undefined;
+  let composing = false;
+  let lastCompositionEnd = -Infinity;
+  let typingSession: "idle" | "typing" | "pushed" = "idle";
+
+  /** 保留中の検索反映を破棄する（状態を直接決める操作・履歴移動の前に必ず呼ぶ） */
+  function cancelPendingSearch() {
+    window.clearTimeout(typingTimer);
+    typingTimer = undefined;
+  }
+
+  /** 入力欄の確定済みの文字列（変換中なら現在の状態の検索語） */
+  function typedQuery(): string {
+    return composing ? state.q : els.input.value;
+  }
+
+  function endTypingSession() {
+    typingSession = "idle";
+  }
 
   const hrefFor = (s: BrowserState) => `${config.basePath}${toQueryString(s)}`;
 
@@ -132,9 +158,11 @@ function init(root: HTMLElement) {
   // ---------------------------------------------------------------------
   function render(opts: { announce?: boolean } = {}) {
     if (!index) {
-      els.grid.setAttribute("aria-busy", "true");
+      renderUnavailable();
+      updateLangToggle();
       return;
     }
+    els.loadError.hidden = true;
     const result = runQuery(index, state, config.pageSize);
     const info = result.pageInfo;
 
@@ -185,6 +213,25 @@ function init(root: HTMLElement) {
     }
   }
 
+  /** 検索用データがまだ無い（読み込み中・失敗）ときの表示 */
+  function renderUnavailable() {
+    const isDefault = !isFiltered(state) && state.page === 1 && state.sort === null;
+    if (loadStatus === "loading") {
+      // 条件なしならサーバー描画の一覧がそのまま正しいので、読み込み中の表示にしない
+      els.grid.setAttribute("aria-busy", String(!isDefault));
+      els.loadError.hidden = true;
+      return;
+    }
+    // 失敗: 条件なしの 1 ページ目はサーバー描画の内容がそのまま正しいので残す。
+    // 条件付きのときは、絞り込まれていない一覧を検索結果のように見せない。
+    els.grid.setAttribute("aria-busy", "false");
+    els.loadError.hidden = false;
+    els.empty.hidden = true;
+    els.grid.hidden = !isDefault;
+    els.pager.hidden = true;
+    if (!isDefault) els.summary.textContent = config.text.loadErrorSummary;
+  }
+
   function updateCounts() {
     if (!index) return;
     const counts = facetCounts(index, state);
@@ -218,7 +265,10 @@ function init(root: HTMLElement) {
   // 状態の更新
   // ---------------------------------------------------------------------
   function commit(next: BrowserState, how: "push" | "replace" = "push", opts: { scroll?: boolean } = {}) {
-    if (sameState(next, state)) return;
+    if (sameState(next, state)) {
+      if (opts.scroll) scrollToResults();
+      return;
+    }
     state = next;
     const url = hrefFor(state) + (location.hash === "#guides" ? "" : location.hash);
     if (how === "push") history.pushState({ browser: true }, "", url);
@@ -228,8 +278,32 @@ function init(root: HTMLElement) {
     if (opts.scroll) scrollToResults();
   }
 
+  /**
+   * 検索語以外の操作（絞り込み・並び替え・ページなど）。
+   * 入力途中の検索語があれば一緒に確定し、保留中のタイマーは破棄する。
+   */
   function patch(p: Partial<BrowserState>, how: "push" | "replace" = "push", opts: { scroll?: boolean } = {}) {
-    commit(updateState(state, p), how, opts);
+    const pending = typingTimer !== undefined;
+    cancelPendingSearch();
+    endTypingSession();
+    const withQuery = pending && !("q" in p) && typedQuery() !== state.q ? { ...p, q: typedQuery() } : p;
+    commit(updateState(state, withQuery), how, opts);
+  }
+
+  /** 入力が落ち着いた（またはIME確定した）検索語を反映する */
+  function scheduleSearch(delay = 150) {
+    cancelPendingSearch();
+    if (composing) return;
+    typingTimer = window.setTimeout(() => {
+      typingTimer = undefined;
+      if (composing) return;
+      const next = updateState(state, { q: els.input.value });
+      if (sameState(next, state)) return;
+      // 一続きの入力の最初の反映だけ履歴に積む（戻るで入力前の状態に戻れる）
+      const how = typingSession === "pushed" ? "replace" : "push";
+      typingSession = "pushed";
+      commit(next, how);
+    }, delay);
   }
 
   function scrollToResults() {
@@ -245,29 +319,52 @@ function init(root: HTMLElement) {
   // ---------------------------------------------------------------------
   // イベント
   // ---------------------------------------------------------------------
-  els.input.addEventListener("input", () => {
+  els.input.addEventListener("compositionstart", () => {
+    composing = true;
+    cancelPendingSearch();
+  });
+
+  els.input.addEventListener("compositionend", () => {
+    composing = false;
+    lastCompositionEnd = performance.now();
+    if (typingSession === "idle") typingSession = "typing";
+    scheduleSearch();
+  });
+
+  els.input.addEventListener("input", (e) => {
     els.clear.hidden = els.input.value.length === 0;
     els.form.classList.toggle("has-value", els.input.value.length > 0);
-    window.clearTimeout(typingTimer);
-    const value = els.input.value;
-    typingTimer = window.setTimeout(() => {
-      // 入力中は履歴を積まない（replace）。確定（Enter）時に push。
-      const next = updateState(state, { q: value });
-      const how = state.q.trim() === "" && value.trim() !== "" ? "push" : "replace";
-      commit(next, how);
-    }, 150);
+    // IME で変換中の文字列（例: 「むせ」）は検索にも URL にも反映しない
+    if ((e as InputEvent).isComposing || composing) {
+      cancelPendingSearch();
+      return;
+    }
+    if (typingSession === "idle") typingSession = "typing";
+    scheduleSearch();
   });
 
   els.form.addEventListener("submit", (e) => {
     e.preventDefault();
-    window.clearTimeout(typingTimer);
-    patch({ q: els.input.value }, "replace", { scroll: true });
+    if (composing) return;
+    // Safari などは変換確定の Enter でも submit が届く。確定直後の Enter は検索の確定として扱わない
+    if (performance.now() - lastCompositionEnd < 100) return;
+    cancelPendingSearch();
+    const next = updateState(state, { q: els.input.value });
+    // まだ履歴に積んでいない入力なら push、積んである入力の続きなら replace
+    const how = typingSession === "pushed" ? "replace" : "push";
+    endTypingSession();
+    // 同じ状態でも一覧の先頭へ移動する
+    commit(next, how, { scroll: true });
     if (matchMedia("(max-width: 760px)").matches) els.input.blur();
   });
 
   els.clear.addEventListener("click", () => {
+    cancelPendingSearch();
+    endTypingSession();
+    composing = false;
     els.input.value = "";
-    patch({ q: "" });
+    commit(updateState(state, { q: "" }));
+    syncControls();
     els.input.focus();
   });
 
@@ -310,8 +407,11 @@ function init(root: HTMLElement) {
       const kind = remove.dataset.remove;
       const value = remove.dataset.value ?? "";
       if (kind === "q") {
+        cancelPendingSearch();
+        endTypingSession();
         els.input.value = "";
-        patch({ q: "" });
+        commit(updateState(state, { q: "" }));
+        syncControls();
       } else if (kind === "shop") patch({ shop: false });
       else if (kind === "tag") patch({ tags: state.tags.filter((t) => t !== value) });
       else if (kind && (FACET_KEYS as readonly string[]).includes(kind)) {
@@ -322,8 +422,12 @@ function init(root: HTMLElement) {
       return;
     }
     if (target.closest("[data-clear-all]")) {
+      cancelPendingSearch();
+      endTypingSession();
+      composing = false;
       els.input.value = "";
       commit({ ...emptyState(), sort: state.sort === "relevance" ? null : state.sort });
+      syncControls();
       els.input.focus({ preventScroll: true });
       return;
     }
@@ -344,12 +448,19 @@ function init(root: HTMLElement) {
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     e.preventDefault();
     const url = new URL(link.href, location.href);
+    cancelPendingSearch();
+    endTypingSession();
     commit(parseState(url.search, vocab));
     root.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
 
   window.addEventListener("popstate", () => {
+    // 履歴から復元するときは、入力途中の検索を反映させない（進む履歴を消さないため）
+    cancelPendingSearch();
+    endTypingSession();
+    composing = false;
     state = parseState(location.search, vocab);
+    els.input.value = state.q;
     syncControls();
     render({ announce: true });
   });
@@ -366,26 +477,49 @@ function init(root: HTMLElement) {
   // ---------------------------------------------------------------------
   // 起動
   // ---------------------------------------------------------------------
+  // 不正な値を含む URL（例: ?page=2junk）は、解釈した状態の正しい URL に置き換える
+  const canonical = hrefFor(state);
+  if (location.search && `${location.pathname}${location.search}` !== canonical) {
+    history.replaceState(history.state, "", canonical + location.hash);
+  }
+
   syncControls();
   if (isFiltered(state) || state.page > 1 || state.sort) els.grid.setAttribute("aria-busy", "true");
 
-  loadGuideData(config.dataSrc)
-    .then((payload) => {
-      tagsByKey = new Map(payload.tags.map((t) => [t.key, t]));
-      index = buildIndex(payload.guides, payload.tags);
-      render();
-    })
-    .catch((err) => {
-      console.error(err);
-      els.grid.setAttribute("aria-busy", "false");
-    })
-    .finally(() => {
-      document.documentElement.classList.add("browser-ready");
-      // 条件付き URL で開いた場合は、一覧の位置までスクロールしておく
-      if (location.search && !location.hash && (isFiltered(state) || state.page > 1)) {
-        els.summary.scrollIntoView({ block: "start" });
-      }
+  function load(): Promise<void> {
+    loadStatus = "loading";
+    render();
+    return loadGuideData(config.dataSrc)
+      .then((payload) => {
+        tagsByKey = new Map(payload.tags.map((t) => [t.key, t]));
+        index = buildIndex(payload.guides, payload.tags);
+        loadStatus = "ready";
+        render();
+      })
+      .catch((err) => {
+        console.error(err);
+        loadStatus = "error";
+        render();
+      });
+  }
+
+  els.retry.addEventListener("click", () => {
+    els.retry.disabled = true;
+    resetGuideData(config.dataSrc);
+    load().finally(() => {
+      els.retry.disabled = false;
+      if (loadStatus === "ready") els.summary.focus({ preventScroll: true });
+      else els.retry.focus();
     });
+  });
+
+  load().finally(() => {
+    document.documentElement.classList.add("browser-ready");
+    // 条件付き URL で開いた場合は、一覧の位置までスクロールしておく
+    if (location.search && !location.hash && (isFiltered(state) || state.page > 1)) {
+      els.summary.scrollIntoView({ block: "start" });
+    }
+  });
 }
 
 function escape(value: string): string {

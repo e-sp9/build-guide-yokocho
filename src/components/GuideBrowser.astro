@@ -170,6 +170,15 @@ const sortOptions = [
 
     <div class="card-grid" id="guide-results" data-grid aria-busy="false" set:html={cardsHtml} />
 
+    <div class="load-error" role="alert" data-load-error hidden>
+      <p class="load-error__title">{t("browser.loadErrorTitle")}</p>
+      <p class="load-error__body jp-wrap">{t("browser.loadErrorBody")}</p>
+      <div class="load-error__actions">
+        <button type="button" class="btn btn--accent" data-retry>{t("browser.loadErrorRetry")}</button>
+        <a class="text-link" href={getLocalePath(lang, "/guides/")}>{t("browser.loadErrorIndex")}</a>
+      </div>
+    </div>
+
     <div class="empty" data-empty hidden>
       <p class="empty__sign" aria-hidden="true">─ 0 GUIDES ─</p>
       <p class="empty__title">{t("browser.emptyTitle")}</p>

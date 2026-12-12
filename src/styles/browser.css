@@ -396,6 +396,42 @@ html.has-query:not(.browser-ready) [data-summary] {
   visibility: hidden;
 }
 
+/* 読み込み失敗 --------------------------------------------------------- */
+
+.load-error {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 20px 22px;
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  background: var(--accent-soft);
+}
+
+.load-error[hidden] {
+  display: none;
+}
+
+.load-error__title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.load-error__body {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.load-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
 /* 0 件表示 ------------------------------------------------------------- */
 
 .empty {

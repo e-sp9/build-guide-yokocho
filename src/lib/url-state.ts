@@ -14,6 +14,13 @@ export type StateVocabulary = {
 
 const MAX_QUERY_LENGTH = 100;
 
+/** 1 以上の整数だけを受け付ける（"2junk" や "1e3"、"02" は無効） */
+export function parsePage(raw: string | null): number {
+  if (raw === null || !/^[1-9]\d*$/.test(raw)) return 1;
+  const n = Number(raw);
+  return Number.isSafeInteger(n) ? n : 1;
+}
+
 function readList(params: URLSearchParams, key: string, allowed: readonly string[]): string[] {
   const raw = params.getAll(key).flatMap((v) => v.split(","));
   const picked = new Set(raw.map((v) => v.trim()).filter((v) => allowed.includes(v)));
@@ -30,8 +37,7 @@ export function parseState(input: string | URLSearchParams, vocab: StateVocabula
   state.shop = params.get("shop") === "1";
   const sort = params.get("sort");
   state.sort = sort && (SORT_KEYS as readonly string[]).includes(sort) ? (sort as SortKey) : null;
-  const page = Number.parseInt(params.get("page") ?? "1", 10);
-  state.page = Number.isFinite(page) && page >= 1 ? page : 1;
+  state.page = parsePage(params.get("page"));
   return state;
 }
 

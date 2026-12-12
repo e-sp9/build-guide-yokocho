@@ -146,6 +146,11 @@ ol[class] {
   list-style: none;
 }
 
+/* display を指定したクラスより hidden 属性を優先する（JS で隠した一覧・パネルが見えたままにならないように） */
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
