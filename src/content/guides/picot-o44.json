@@ -1,0 +1,11 @@
+{
+  "name": "picot_o44",
+  "designer": "aki27",
+  "description": "picot5400モジュールを中央に配置したオーソリニア40%キーボード。最大44個のMX互換スイッチをソケットで取り付け、25mm/34mmトラックボール、オプションのロータリーエンコーダ、専用3Dプリントケースで組み立てる。",
+  "descriptionEn": "An ortholinear 40% keyboard with the picot5400 module in the center. Up to 44 MX-compatible switches go into hotswap sockets, with a 25 or 34 mm trackball, optional rotary encoders, and a dedicated 3D-printed case.",
+  "url": "https://github.com/aki27kbd/picot_o44/blob/main/doc/buildguide.md",
+  "tags": ["一体型", "40%", "オーソリニア", "MX互換", "ホットスワップ", "トラックボール", "ロータリーエンコーダ", "3Dプリント"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "MX-compatible", "hotswap", "trackball", "rotary encoder", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

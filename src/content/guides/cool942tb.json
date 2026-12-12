@@ -1,0 +1,11 @@
+{
+  "name": "cool942tb",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "25mmトラックボールを備えた42キーの無線分割キーボード。MXスイッチとLiPoバッテリーを使う構成で、電池やトラックボールの固定方法を解説する。",
+  "descriptionEn": "A wireless 42-key split keyboard with a 25 mm trackball. The guide shows how to secure the battery and trackball in a build using MX switches and LiPo power.",
+  "url": "https://github.com/telzo2000/cool942tb/blob/main/buildguide_for_cool942tb.md",
+  "tags": ["分割", "40%", "ロウスタッガード", "MX互換", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "3Dプリント"],
+  "tagsEn": ["split", "40%", "row-staggered", "MX-compatible", "hotswap", "wireless", "trackball", "pointing device", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

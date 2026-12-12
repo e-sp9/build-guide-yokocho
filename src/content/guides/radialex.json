@@ -1,0 +1,11 @@
+{
+  "name": "Radialex",
+  "designer": "takashicompany",
+  "description": "キーを放射状に配置した45キーの一体型40%キーボード。中央にバックライトで照らすシンボルキーを置ける。MXソケット、LED、コンスルーをオプションで選び、VIA/Remapでキーマップを変更できる。",
+  "descriptionEn": "A 45-key unibody 40% keyboard with a radial key layout and a backlit symbol key in the center. MX sockets, LEDs, and spring pin headers are optional, and keymaps can be changed with VIA or Remap.",
+  "url": "https://github.com/takashicompany/radialex",
+  "tags": ["一体型", "40%", "MX互換", "ホットスワップ", "RGB LED"],
+  "tagsEn": ["unibody", "40%", "MX-compatible", "hotswap", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

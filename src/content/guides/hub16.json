@@ -1,0 +1,11 @@
+{
+  "name": "Hub16",
+  "designer": "Josh Johnson",
+  "description": "4行4列のMX互換キーの上にロータリーエンコーダを2個配置。USB-C端子を備えたUSB 2.0ハブを内蔵し、キーボードなどの周辺機器を接続できる。",
+  "descriptionEn": "A 4×4 grid of MX keys with two rotary encoders above it. A built-in USB 2.0 hub with USB-C ports lets you connect a keyboard and other peripherals.",
+  "url": "https://github.com/joshajohnson/Hub16/blob/master/Documents/keyboard-assembly.md",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ロータリーエンコーダ", "RGB LED", "USB-C"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "rotary encoder", "RGB LED", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

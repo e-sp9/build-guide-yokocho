@@ -1,0 +1,11 @@
+{
+  "name": "Handwired Macropad (Tilted Deck)",
+  "designer": "unbleavabl",
+  "description": "傾斜30度のケースにMX互換キー12個、ロータリーエンコーダ2個、スライダー3本、OLED5枚を配置。BlackPillに手配線し、標準設定ではPC側の常駐プログラムでキー入力を処理する。",
+  "descriptionEn": "A handwired 30-degree deck with 12 MX keys, two rotary encoders, three sliders and five OLEDs connected to a BlackPill. The default keymap requires a host daemon to handle keypresses.",
+  "url": "https://github.com/unbleavabl/deck-macropad",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ロータリーエンコーダ", "OLED", "3Dプリント", "手配線", "USB-C"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "rotary encoder", "OLED", "3D-printed", "handwired", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

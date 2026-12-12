@@ -1,0 +1,11 @@
+{
+  "name": "ScottoStarter",
+  "designer": "Joe Scotto",
+  "description": "小型配列への移行を意識した52キーの一体型。格子配列に3uのスペースバーと7つの1.5uキーを組み合わせ、MX互換スイッチをRP2040 Pro Microに手配線する。",
+  "descriptionEn": "A 52-key ortholinear unibody designed to ease the move to smaller layouts. It pairs a 3u spacebar with seven 1.5u keys and uses MX switches handwired to an RP2040 Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottostarter",
+  "tags": ["一体型", "50%", "オーソリニア", "MX互換", "RP2040", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "50%", "ortholinear", "MX-compatible", "RP2040", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

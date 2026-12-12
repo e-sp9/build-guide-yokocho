@@ -1,0 +1,11 @@
+{
+  "name": "ErgoDash mini",
+  "designer": "omkbd",
+  "description": "最下段の組み方で52〜56キーに変えられる分割キーボード。左右で別々に配列を選べ、2Uキー用のスタビライザーも取り付けられる。",
+  "descriptionEn": "A split keyboard with 52 to 56 keys depending on the bottom row. Each half can use a different layout, with optional stabilizers for 2u keys.",
+  "url": "https://github.com/omkbd/ErgoDash/blob/master/mini/Doc/build.md",
+  "tags": ["分割", "50%", "カラムスタッガード", "MX互換", "RGB LED"],
+  "tagsEn": ["split", "50%", "column-staggered", "MX-compatible", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

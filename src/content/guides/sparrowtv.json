@@ -1,0 +1,11 @@
+{
+  "name": "SparrowTV",
+  "designer": "Atsushi Morimoto (@74th)",
+  "description": "Choc用ソケットを15個備えたマクロパッド。ESP32-C3とCH9329を組み合わせ、Groveケーブルで赤外線送受信ユニットを接続する。",
+  "descriptionEn": "A 15-key macropad with Choc sockets, an ESP32-C3 and a CH9329. A Grove cable connects the infrared transceiver.",
+  "url": "https://github.com/74th/sparrow62-buildguide/blob/master/SparrowTV.md",
+  "tags": ["マクロパッド", "Choc互換", "ロープロファイル", "ホットスワップ", "USB-C"],
+  "tagsEn": ["macropad", "Choc-compatible", "low-profile", "hotswap", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ANYDECK",
+  "designer": "ANYplays77",
+  "description": "6個のMX互換キー、2個のロータリーエンコーダ、OLEDを組み合わせたマクロパッド。3Dプリントした上ケースにスイッチをはめ、XIAO RP2040を載せた基板にはんだ付けする。",
+  "descriptionEn": "A six-key MX macropad with two rotary encoders and an OLED. Clip the switches into the 3D-printed top case before soldering them to the XIAO RP2040 board.",
+  "url": "https://github.com/ANYplays77/ANYDECK-Macropad",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ロータリーエンコーダ", "OLED", "RGB LED", "3Dプリント", "RP2040", "USB-C"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "rotary encoder", "OLED", "RGB LED", "3D-printed", "RP2040", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

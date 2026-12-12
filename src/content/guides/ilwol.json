@@ -1,0 +1,11 @@
+{
+  "name": "ilwol",
+  "designer": "yuburoll",
+  "description": "左右の内側にY・H・Bを追加し、左端にも補助キーを並べた分割型。標準は73キーで最大78キーに対応する。左右共通の基板にMX互換ホットスワップソケットとPro Micro互換ボードを載せ、TRRSで接続する。",
+  "descriptionEn": "A row-staggered split with extra Y, H and B positions between the halves and auxiliary keys on the left. It supports 73 to 78 keys on reversible PCBs with MX hotswap sockets and Pro Micro controllers linked by TRRS.",
+  "url": "https://github.com/yuburoll/ilwol/blob/main/docs/buildGuide.md",
+  "tags": ["分割", "60%", "ロウスタッガード", "MX互換", "ホットスワップ", "3Dプリント"],
+  "tagsEn": ["split", "60%", "row-staggered", "MX-compatible", "hotswap", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

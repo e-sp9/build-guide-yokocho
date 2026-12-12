@@ -1,0 +1,11 @@
+{
+  "name": "Shotgun CherryPie",
+  "designer": "Taro Hayashi",
+  "description": "Raspberry Pi Picoを使う20キーのテンキー兼マクロパッドキット。Cherry MXホットスワップソケットを備え、2Uキーや最大5個のロータリーエンコーダを組み合わせてレイアウトを選べる。",
+  "descriptionEn": "A 20-key numpad and macropad kit driven by a Raspberry Pi Pico. It has Cherry MX hotswap sockets, and you choose the layout by combining 2U keys and up to five rotary encoders.",
+  "url": "https://github.com/Taro-Hayashi/Shotgun-CherryPie",
+  "tags": ["マクロパッド", "テンキー", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "RP2040"],
+  "tagsEn": ["macropad", "numpad", "MX-compatible", "hotswap", "rotary encoder", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

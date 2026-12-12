@@ -1,0 +1,11 @@
+{
+  "name": "Handyman",
+  "designer": "Taro Hayashi",
+  "description": "22キーの片手用マクロパッド。Kailh Choc V1/V2やLofreeのロープロファイルスイッチ、ダイヤル型とホイール型のロータリーエンコーダ、Pro Microで組み立て、左右どちらの手向けにも作れる。",
+  "descriptionEn": "A 22-key one-handed macropad. It uses Kailh Choc V1/V2 or Lofree low-profile switches, dial and wheel rotary encoders, and a Pro Micro, and can be built for either hand.",
+  "url": "https://github.com/Taro-Hayashi/Handyman",
+  "tags": ["マクロパッド", "Choc互換", "ロープロファイル", "ロータリーエンコーダ"],
+  "tagsEn": ["macropad", "Choc-compatible", "low-profile", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

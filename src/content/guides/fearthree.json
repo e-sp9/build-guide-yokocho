@@ -1,0 +1,11 @@
+{
+  "name": "FearThree",
+  "designer": "fearherbs1",
+  "description": "MX互換スイッチ3個をPro Microに手配線するマクロパッド。3Dプリントしたケースへの仮組みから、QMKの書き込み、VIAでのキー変更までを紹介する。",
+  "descriptionEn": "A three-key MX pad handwired to a Pro Micro. The guide covers test fitting the 3D-printed case, flashing QMK and remapping keys in VIA.",
+  "url": "https://github.com/fearherbs1/FearThree-Macropad",
+  "tags": ["マクロパッド", "MX互換", "3Dプリント", "手配線"],
+  "tagsEn": ["macropad", "MX-compatible", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Naked48LED v2",
+  "designer": "サリチル酸",
+  "description": "左右に格子状のキーを配置した48キーの一体型。Kailhのロープロファイルスイッチをソケットに取り付け、YS-SK6812MINI-EのLEDとPro Microを基板にはんだ付けする。",
+  "descriptionEn": "A 48-key unibody with two ortholinear key clusters. Kailh low-profile switches fit into hotswap sockets. The build involves soldering YS-SK6812MINI-E LEDs and a Pro Micro to the PCB.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/naked48led-v2-build-guide",
+  "tags": ["一体型", "40%", "オーソリニア", "Choc互換", "ロープロファイル", "ホットスワップ", "RGB LED"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "Choc-compatible", "low-profile", "hotswap", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

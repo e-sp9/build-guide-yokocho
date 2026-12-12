@@ -1,0 +1,11 @@
+{
+  "name": "ISO13715 Macropad",
+  "designer": "exen904",
+  "description": "ISO配列の縦長のEnterキーを使うマクロパッド。最下段の組み方に応じてMX互換スイッチを13〜15個使う。XIAO RP2040とRP2040-Zeroで異なる取り付け向きも解説する。",
+  "descriptionEn": "An ISO Enter macropad with 13–15 MX switches depending on the bottom row. The guide shows how to orient a XIAO RP2040 or RP2040-Zero on the same PCB.",
+  "url": "https://github.com/exen904/ISO13715-PCB/blob/main/build_guide.md",
+  "tags": ["マクロパッド", "MX互換", "RGB LED", "RP2040", "3Dプリント"],
+  "tagsEn": ["macropad", "MX-compatible", "RGB LED", "RP2040", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

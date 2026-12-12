@@ -1,0 +1,11 @@
+{
+  "name": "cool836qal",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "QALを参考にした36キーのAlice配列。RP2040-ZeroにQMKを書き込み、Oリングにプレートを載せてケースを閉じる。",
+  "descriptionEn": "A 36-key Alice layout inspired by QAL. The build involves flashing QMK to an RP2040-Zero and seating the switch plate on O-rings before closing the case.",
+  "url": "https://github.com/telzo2000/cool836qal/blob/main/build_guide_cool836qal.md",
+  "tags": ["一体型", "30%", "Alice配列", "MX互換", "ホットスワップ", "RP2040", "3Dプリント", "ガスケットマウント"],
+  "tagsEn": ["unibody", "30%", "Alice layout", "MX-compatible", "hotswap", "RP2040", "3D-printed", "gasket mount"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

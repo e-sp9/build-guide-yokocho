@@ -1,0 +1,11 @@
+{
+  "name": "tomkey",
+  "designer": "pukuhei",
+  "description": "19mmトラックボールを内蔵した43キーの無線分割キーボード。Choc v1・v2に対応し、左手側のOLEDで電池残量を確認できる。",
+  "descriptionEn": "A wireless 43-key split keyboard with a built-in 19 mm trackball and support for Choc v1 and v2 switches. The OLED on the left half shows the battery level.",
+  "url": "https://github.com/pukuhei/tomkey/blob/main/build_guide/build_guide.md",
+  "tags": ["分割", "40%", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "OLED"],
+  "tagsEn": ["split", "40%", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "OLED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

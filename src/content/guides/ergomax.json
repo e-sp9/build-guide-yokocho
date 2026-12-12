@@ -1,0 +1,11 @@
+{
+  "name": "ErgoMax",
+  "designer": "LouWii",
+  "description": "ErgoDoxの最上段にF1〜F12のキーを追加した88キーの分割型。左右それぞれにPro Microと44個のMX互換ホットスワップソケットを実装し、3.5mmケーブルでつなぐ。",
+  "descriptionEn": "An 88-key split that adds an F1–F12 row to the ErgoDox layout. Each half carries a Pro Micro and 44 MX hotswap sockets. A 3.5 mm cable links the halves.",
+  "url": "https://github.com/LouWii/ErgoMax/blob/master/Guide/ASSEMBLY.md",
+  "tags": ["分割", "80%", "カラムスタッガード", "MX互換", "ホットスワップ"],
+  "tagsEn": ["split", "80%", "column-staggered", "MX-compatible", "hotswap"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

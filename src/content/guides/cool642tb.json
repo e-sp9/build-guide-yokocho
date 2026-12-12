@@ -1,0 +1,11 @@
+{
+  "name": "cool642tb R3",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "右手側に25mmトラックボール用の基板を取り付ける42キーの分割格子配列。推奨のChocソケットを使い、電池ケースのカバーまで組み立てる。",
+  "descriptionEn": "A 42-key split ortholinear keyboard with a separate PCB for a 25 mm trackball on the right. The guide covers the recommended Choc sockets and battery compartment cover.",
+  "url": "https://github.com/telzo2000/cool642tb/blob/main/buildguide_for_cool642tb_r3.md",
+  "tags": ["分割", "40%", "オーソリニア", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "3Dプリント", "MX互換"],
+  "tagsEn": ["split", "40%", "ortholinear", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "3D-printed", "MX-compatible"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

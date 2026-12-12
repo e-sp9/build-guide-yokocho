@@ -1,0 +1,11 @@
+{
+  "name": "cool846ble",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "BLE Micro Proを使う46キーの無線Alice配列。3Dプリントした上下のケースを磁石で留め、Oリングでスイッチプレートを支える。",
+  "descriptionEn": "A wireless 46-key Alice layout built around a BLE Micro Pro. Magnets hold the two 3D-printed case halves together, and O-rings support the switch plate.",
+  "url": "https://github.com/telzo2000/cool846ble/blob/main/buildguide_for_cool846ble.md",
+  "tags": ["一体型", "40%", "Alice配列", "MX互換", "ホットスワップ", "無線", "3Dプリント", "ガスケットマウント"],
+  "tagsEn": ["unibody", "40%", "Alice layout", "MX-compatible", "hotswap", "wireless", "3D-printed", "gasket mount"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

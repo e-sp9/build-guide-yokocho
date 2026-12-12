@@ -1,0 +1,11 @@
+{
+  "name": "SPC EVDR",
+  "designer": "weteor",
+  "description": "スペースキーの位置をずらした38キーの格子配列キーボード。OLEDとエンコーダを搭載し、XIAO BLEと電池を使えば無線化できる。",
+  "descriptionEn": "A 38-key ortholinear keyboard with an offset spacebar, OLED and rotary encoder. A XIAO BLE and a battery enable wireless operation.",
+  "url": "https://github.com/weteor/SPC_EVDR/blob/main/prod/build_guide.md",
+  "tags": ["一体型", "40%", "オーソリニア", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "OLED", "無線", "RP2040", "3Dプリント"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "MX-compatible", "hotswap", "rotary encoder", "OLED", "wireless", "RP2040", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

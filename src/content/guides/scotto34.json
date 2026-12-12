@@ -1,0 +1,11 @@
+{
+  "name": "Scotto34",
+  "designer": "Joe Scotto",
+  "description": "中央にRaspberry Pi Picoを露出させた34キーの一体型。左右に分けた格子配列にChocスイッチを横18mm、縦17mm間隔で手配線する。",
+  "descriptionEn": "A 34-key ortholinear unibody with an exposed Raspberry Pi Pico between the two key groups. Choc switches are handwired on an 18 × 17 mm grid.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scotto34",
+  "tags": ["一体型", "30%", "オーソリニア", "Choc互換", "ロープロファイル", "RP2040", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "30%", "ortholinear", "Choc-compatible", "low-profile", "RP2040", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Sheriff",
+  "designer": "AJGamma",
+  "description": "MX互換スイッチ18個と薄型のGateron KS-27を50個組み合わせる68キーの分割型。親指で左右のロータリーエンコーダを操作できる。有線版はPro Micro、無線版はnice!nanoを使う。",
+  "descriptionEn": "A 68-key split with 18 MX and 50 low-profile Gateron KS-27 switches in hotswap sockets. Both thumb clusters have rotary encoders. The wired build uses Pro Micros and the wireless build uses nice!nanos.",
+  "url": "https://github.com/AJGamma/sheriff-keyboard/blob/main/docs/build_guide.md",
+  "tags": ["分割", "65%", "カラムスタッガード", "MX互換", "ロープロファイル", "ホットスワップ", "無線", "ロータリーエンコーダ", "3Dプリント"],
+  "tagsEn": ["split", "65%", "column-staggered", "MX-compatible", "low-profile", "hotswap", "wireless", "rotary encoder", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

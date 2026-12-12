@@ -1,0 +1,11 @@
+{
+  "name": "Rookey",
+  "designer": "takashicompany",
+  "description": "1枚のPCBから回路基板、スイッチプレート、スペーサーを切り出して組み立てる9キーマクロパッド。リバーシブル基板にMX互換スイッチとPro Microを使い、ロータリーエンコーダも追加できる入門向けキット。",
+  "descriptionEn": "A beginner-friendly 9-key macropad. The reversible circuit board, switch plate and spacers all come from a single PCB panel. The build uses MX-compatible switches, a Pro Micro and an optional rotary encoder.",
+  "url": "https://github.com/takashicompany/rookey",
+  "tags": ["マクロパッド", "MX互換", "ロータリーエンコーダ"],
+  "tagsEn": ["macropad", "MX-compatible", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

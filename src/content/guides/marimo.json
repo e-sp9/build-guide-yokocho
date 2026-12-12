@@ -1,0 +1,11 @@
+{
+  "name": "MaRiMo",
+  "designer": "teporz",
+  "description": "6個のChoc V2キーと3つのMeKaBu用スロットを備えたマクロパッド。トラックボール、トラックパッド、エンコーダを組み合わせて使える。",
+  "descriptionEn": "A macropad with six Choc V2 keys and three MeKaBu slots that can host a trackball, a trackpad and a rotary encoder together.",
+  "url": "https://te9no.github.io/NarehatePlayground/guides/11marimo/",
+  "tags": ["マクロパッド", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ"],
+  "tagsEn": ["macropad", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

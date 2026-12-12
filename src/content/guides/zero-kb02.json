@@ -1,0 +1,11 @@
+{
+  "name": "zero-kb02",
+  "designer": "sago35 / TinyGo Keeb",
+  "description": "TinyGo Keeb Tourで使う12キーのマクロパッド。RP2040 Zeroを中心に、ジョイスティック、ロータリーエンコーダ、OLED、RGB LEDを組み込む。",
+  "descriptionEn": "A 12-key macropad used in TinyGo Keeb Tour workshops. An RP2040 Zero drives a joystick, rotary encoder, OLED and RGB LEDs.",
+  "url": "https://github.com/tinygo-keeb/workshop/blob/main/buildguide.md",
+  "tags": ["マクロパッド", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "ポインティングデバイス", "OLED", "RGB LED", "RP2040"],
+  "tagsEn": ["macropad", "MX-compatible", "hotswap", "rotary encoder", "pointing device", "OLED", "RGB LED", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

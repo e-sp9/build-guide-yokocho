@@ -1,0 +1,11 @@
+{
+  "name": "On the 15",
+  "designer": "Taro Hayashi",
+  "description": "60キーの格子配列キーボード。Cherry MXホットスワップソケット、2Uスタビライザー、ロータリーエンコーダを備え、一部のキーの長さを変えてレイアウトを選べる。",
+  "descriptionEn": "A 60-key ortholinear keyboard with Cherry MX hotswap sockets, a 2u stabilizer and a rotary encoder. Several positions support different key widths for alternative layouts.",
+  "url": "https://github.com/Taro-Hayashi/On-the-15",
+  "tags": ["一体型", "オーソリニア", "MX互換", "ホットスワップ", "ロータリーエンコーダ"],
+  "tagsEn": ["unibody", "ortholinear", "MX-compatible", "hotswap", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

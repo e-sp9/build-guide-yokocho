@@ -1,0 +1,11 @@
+{
+  "name": "Setta21",
+  "designer": "サリチル酸",
+  "description": "Naked48LEDと接続できる21キーのテンキーパッド。Kailhのロープロファイルスイッチをスイッチソケットで取り付け、Pro Micro、オプションのOLEDやLEDで組み立てる。",
+  "descriptionEn": "A 21-key numpad that can connect to a Naked48LED. Kailh low-profile switches go into hotswap sockets, with a Pro Micro and optional OLED and LEDs.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/setta21-build-guide",
+  "tags": ["マクロパッド", "テンキー", "Choc互換", "ロープロファイル", "ホットスワップ", "OLED", "RGB LED"],
+  "tagsEn": ["macropad", "numpad", "Choc-compatible", "low-profile", "hotswap", "OLED", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

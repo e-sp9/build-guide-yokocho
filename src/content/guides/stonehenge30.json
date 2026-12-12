@@ -1,0 +1,11 @@
+{
+  "name": "Stonehenge30",
+  "designer": "marksard",
+  "description": "親指専用キーを省いた左右対称の30キー配列。プレートを使わずに5ピンのスイッチを基板に直接取り付け、Pro Microで制御する。",
+  "descriptionEn": "A symmetric 30-key layout without dedicated thumb keys. Five-pin switches mount directly to the PCB without a plate, with a Pro Micro as the controller.",
+  "url": "https://github.com/marksard/Keyboards/blob/master/stonehenge30/documents/stonehenge30_buildguide.md",
+  "tags": ["一体型", "30%", "ロウスタッガード", "MX互換", "ロープロファイル"],
+  "tagsEn": ["unibody", "30%", "row-staggered", "MX-compatible", "low-profile"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

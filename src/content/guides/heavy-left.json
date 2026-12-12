@@ -1,0 +1,11 @@
+{
+  "name": "Heavy Left",
+  "designer": "takashicompany",
+  "description": "左手側にテンキーを備えた95キーの日本語配列分割キーボード。MX互換スイッチをMXソケットで付け替えられ、アンダーグロウLEDにも対応する。キーマップはRemapで変更できる。",
+  "descriptionEn": "A 95-key split keyboard with a Japanese layout and a numpad on the left half. MX-compatible switches go into hotswap MX sockets, underglow LEDs are supported, and keymaps can be changed with Remap.",
+  "url": "https://github.com/takashicompany/heavy_left",
+  "tags": ["分割", "MX互換", "ホットスワップ", "テンキー", "RGB LED"],
+  "tagsEn": ["split", "MX-compatible", "hotswap", "numpad", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

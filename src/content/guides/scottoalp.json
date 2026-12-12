@@ -1,0 +1,11 @@
+{
+  "name": "ScottoAlp",
+  "designer": "Joe Scotto",
+  "description": "3uのスペースバーを備えた格子配列の一体型。35キーと43キーの構成があり、Alps互換またはMX互換スイッチをPro Microに手配線する。",
+  "descriptionEn": "An ortholinear unibody with a 3u spacebar and a choice of 35 or 43 keys. Alps or MX switches are handwired to a Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottoalp",
+  "tags": ["一体型", "40%", "オーソリニア", "MX互換", "Alps互換", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "MX-compatible", "Alps-compatible", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Sofle Pico",
+  "designer": "Ryan Neff",
+  "description": "左右それぞれに4行6列と親指5キーを配した58キーの分割型。左右にRaspberry Pi Picoと128×64のOLEDを搭載し、MX互換ホットスワップソケット、各キーのRGB LED、ロータリーエンコーダに対応する。",
+  "descriptionEn": "A 58-key column-staggered split with four rows of six and five thumb keys per side. Each half uses a Raspberry Pi Pico and a 128×64 OLED. It supports MX hotswap sockets, per-key RGB and rotary encoders.",
+  "url": "https://www.soflepico.com/build/build-guide",
+  "tags": ["分割", "60%", "カラムスタッガード", "MX互換", "ホットスワップ", "RP2040", "OLED", "ロータリーエンコーダ", "RGB LED", "3Dプリント"],
+  "tagsEn": ["split", "60%", "column-staggered", "MX-compatible", "hotswap", "RP2040", "OLED", "rotary encoder", "RGB LED", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

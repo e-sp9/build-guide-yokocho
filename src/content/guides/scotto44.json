@@ -1,0 +1,11 @@
+{
+  "name": "Scotto44",
+  "designer": "Joe Scotto",
+  "description": "38キーと44キーから選べるカラムスタッガードの分割型。左右それぞれのRaspberry Pi PicoにMX互換スイッチを手配線し、USB-Cケーブルで左右を接続する。",
+  "descriptionEn": "A column-staggered split with 38- and 44-key layouts. Each half has MX switches handwired to a Raspberry Pi Pico, with a USB-C cable linking the two sides.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scotto44",
+  "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "RP2040", "USB-C", "3Dプリント", "手配線"],
+  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible", "RP2040", "USB-C", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

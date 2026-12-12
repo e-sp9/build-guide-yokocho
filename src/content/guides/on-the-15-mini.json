@@ -1,0 +1,11 @@
+{
+  "name": "On the 15 mini",
+  "designer": "Taro Hayashi",
+  "description": "60キーのコンパクトなキーボードキット。ATmega32U2、Type-Cレセプタクル、水晶振動子、抵抗やコンデンサを自分ではんだ付けし、Kailhのロープロファイルスイッチ60個とCFXプロファイルのキーキャップで組み立てる。",
+  "descriptionEn": "A compact 60-key keyboard kit. You solder the ATmega32U2, USB-C receptacle, crystal, resistors, and capacitors yourself, then build it with 60 Kailh low-profile switches and CFX-profile keycaps.",
+  "url": "https://github.com/Taro-Hayashi/On-the-15-mini",
+  "tags": ["一体型", "ロープロファイル", "USB-C"],
+  "tagsEn": ["unibody", "low-profile", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

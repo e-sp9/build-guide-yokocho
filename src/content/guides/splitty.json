@@ -1,0 +1,11 @@
+{
+  "name": "Splitty",
+  "designer": "schodet",
+  "description": "ErgoDoxをベースに、独立した親指キー群を省いた64キーの分割型。片側の基板にATmega32U4を1個とMX互換スイッチを32個実装し、左右をMicro USBケーブルでつなぐ。",
+  "descriptionEn": "A 64-key split based on the ErgoDox layout without its separate thumb clusters. Each PCB carries an ATmega32U4 and 32 MX switches. A Micro USB cable connects the halves.",
+  "url": "https://github.com/schodet/splitty/blob/master/build.md",
+  "tags": ["分割", "60%", "カラムスタッガード", "MX互換"],
+  "tagsEn": ["split", "60%", "column-staggered", "MX-compatible"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

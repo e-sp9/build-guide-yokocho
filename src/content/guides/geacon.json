@@ -1,0 +1,11 @@
+{
+  "name": "Geacon",
+  "designer": "teporz",
+  "description": "34mmトラックボールを備えた62キーの一体型キーボード。日本語配列と英語配列でMXソケットを取り付ける位置が変わり、電池を追加すると無線でも使える。",
+  "descriptionEn": "A 62-key unibody keyboard with a 34 mm trackball. MX socket positions depend on the Japanese or US layout, and an optional battery enables wireless use.",
+  "url": "https://te9no.github.io/NarehatePlayground/guides/31geacon/",
+  "tags": ["一体型", "60%", "MX互換", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス"],
+  "tagsEn": ["unibody", "60%", "MX-compatible", "hotswap", "wireless", "trackball", "pointing device"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

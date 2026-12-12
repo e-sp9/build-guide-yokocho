@@ -1,0 +1,11 @@
+{
+  "name": "Nyquist Rev. 1",
+  "designer": "Keebio",
+  "description": "左右に5行6列ずつキーを並べた60キーの分割キーボード。MXまたはAlpsスイッチをはんだ付けしてから、左右のPro Microを取り付ける。",
+  "descriptionEn": "A 60-key split keyboard with a 5×6 grid on each half. The MX or Alps switches are soldered in before the two Pro Micros.",
+  "url": "https://github.com/keebio/keebio-docs/blob/master/docs/nyquist-build-guide.md",
+  "tags": ["分割", "60%", "オーソリニア", "MX互換", "Alps互換", "RGB LED"],
+  "tagsEn": ["split", "60%", "ortholinear", "MX-compatible", "Alps-compatible", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

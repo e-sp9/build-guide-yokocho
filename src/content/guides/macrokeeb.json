@@ -1,0 +1,11 @@
+{
+  "name": "macrokeeb",
+  "designer": "Mihael Šegulja",
+  "description": "MX互換スイッチを2行5列に手配線した10キーのマクロパッド。ロータリーエンコーダは回すと音量を調整し、押すと5つのレイヤーを切り替える。OLEDに現在の割り当てを表示する。",
+  "descriptionEn": "A handwired 2×5 MX macropad. Turn the rotary encoder to change volume or press it to cycle through five layers. An OLED shows the current key assignments.",
+  "url": "https://github.com/mihaelsegulja/macrokeeb",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ロータリーエンコーダ", "OLED", "3Dプリント", "手配線"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "rotary encoder", "OLED", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

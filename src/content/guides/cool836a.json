@@ -1,0 +1,11 @@
+{
+  "name": "cool836A Black",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "36個のMXスイッチを使うAlice配列キーボード。Pro Microを取り付け、トッププレートと4枚のボトムプレートで基板を挟んで固定する。",
+  "descriptionEn": "A 36-key Alice-layout keyboard with MX switches and a Pro Micro. The PCB sits between the top plate and a four-piece bottom plate assembly.",
+  "url": "https://github.com/telzo2000/cool836A/blob/master/buildguide_black.md",
+  "tags": ["一体型", "30%", "Alice配列", "MX互換"],
+  "tagsEn": ["unibody", "30%", "Alice layout", "MX-compatible"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

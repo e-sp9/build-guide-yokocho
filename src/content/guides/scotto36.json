@@ -1,0 +1,11 @@
+{
+  "name": "Scotto36",
+  "designer": "Joe Scotto",
+  "description": "左右の格子配列をそれぞれ15度傾けた36キーの一体型。MX互換スイッチと0.91インチのOLEDをPro Microに手配線する。",
+  "descriptionEn": "A 36-key ortholinear unibody with each side angled 15 degrees. MX switches and a 0.91-inch OLED are handwired to a Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scotto36",
+  "tags": ["一体型", "40%", "オーソリニア", "MX互換", "OLED", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "MX-compatible", "OLED", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

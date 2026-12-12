@@ -1,0 +1,11 @@
+{
+  "name": "Plaid-Pad",
+  "designer": "Keycapsss",
+  "description": "4行4列のスルーホール式マクロパッド。MX互換とChoc互換のスイッチに対応し、最大4か所をロータリーエンコーダに置き換えられる。OLEDやホットスワップ用ソケットも追加できる。",
+  "descriptionEn": "A 4×4 through-hole macropad for MX or low-profile Choc switches. Up to four positions accept rotary encoders in place of keys. An OLED and hotswap sockets are optional.",
+  "url": "https://help.keycapsss.com/build-guides/plaid-pad/",
+  "tags": ["マクロパッド", "テンキー", "オーソリニア", "MX互換", "Choc互換", "ロープロファイル", "スルーホール", "ホットスワップ", "ロータリーエンコーダ", "OLED", "USB-C"],
+  "tagsEn": ["macropad", "numpad", "ortholinear", "MX-compatible", "Choc-compatible", "low-profile", "through-hole", "hotswap", "rotary encoder", "OLED", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

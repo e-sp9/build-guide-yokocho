@@ -1,0 +1,11 @@
+{
+  "name": "ScottoHazard",
+  "designer": "Joe Scotto",
+  "description": "片側4行5列または4行6列で組める40／48キーの分割型。MX互換スイッチを左右のRP2040 Pro Microに手配線し、TRRSケーブルでつなぐ。",
+  "descriptionEn": "A 40- or 48-key split with a 4×5 or 4×6 grid on each side. MX switches are handwired to a pair of RP2040 Pro Micros linked by TRRS.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottohazard",
+  "tags": ["分割", "45%", "オーソリニア", "MX互換", "RP2040", "3Dプリント", "手配線"],
+  "tagsEn": ["split", "45%", "ortholinear", "MX-compatible", "RP2040", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

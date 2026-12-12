@@ -1,0 +1,11 @@
+{
+  "name": "RoMac",
+  "designer": "TheRoyalSweatshirt",
+  "description": "12キーを4行3列に並べたマクロパッド。MX互換版とロープロファイルのChoc互換版がある。プレートを使わず、四隅から順にスイッチを基板にはんだ付けする。",
+  "descriptionEn": "A four-row, three-column macropad in MX and low-profile Choc variants. The plateless build starts with the four corner switches before soldering the remaining switches to the PCB.",
+  "url": "https://guides-mechboards.gitbook.io/guides/mbuk-build-guides/list-of-other-build-guides/the-romac-build-guide",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "Choc互換", "ロープロファイル", "スルーホール"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "Choc-compatible", "low-profile", "through-hole"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

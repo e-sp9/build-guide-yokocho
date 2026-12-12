@@ -1,0 +1,11 @@
+{
+  "name": "Spreadwriter",
+  "designer": "takashicompany",
+  "description": "遊舎工房のGL516ケースに対応した53キーの50%キーボード。放射状のキーレイアウトにMX互換スイッチとソケット、Pro Microを使い、キーを照らすLEDやロータリーエンコーダも搭載できる。",
+  "descriptionEn": "A 53-key 50% keyboard for the GL516 case. Its radial layout uses MX-compatible switches in hotswap sockets and a Pro Micro, with optional key lighting LEDs and a rotary encoder.",
+  "url": "https://github.com/takashicompany/spreadwriter",
+  "tags": ["一体型", "50%", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "RGB LED"],
+  "tagsEn": ["unibody", "50%", "MX-compatible", "hotswap", "rotary encoder", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "yuwol",
+  "designer": "yuburoll",
+  "description": "ilwolの親指周りに角度をつけた73〜78キーの分割型。左右共通の基板にMX互換ホットスワップソケットとPro Micro互換ボードを実装する。USB-Cを使う有線版とドングルを使う無線版を選べる。",
+  "descriptionEn": "A 73- to 78-key split with angled thumb keys derived from ilwol. Reversible PCBs take MX hotswap sockets and Pro Micro-compatible controllers. The guide covers wired USB-C and wireless dongle builds.",
+  "url": "https://github.com/yuburoll/yuwol/blob/main/docs/buildGuide.md",
+  "tags": ["分割", "60%", "ロウスタッガード", "MX互換", "ホットスワップ", "無線", "USB-C", "3Dプリント"],
+  "tagsEn": ["split", "60%", "row-staggered", "MX-compatible", "hotswap", "wireless", "USB-C", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

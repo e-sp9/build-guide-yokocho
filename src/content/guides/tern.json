@@ -1,0 +1,11 @@
+{
+  "name": "Tern",
+  "designer": "Ryan Schenk",
+  "description": "Hummingbirdをベースに小指の列を下げた30キーの一体型。XIAO RP2040などのマイコンとChoc v1用ホットスワップソケットを使い、Chosfox CFXキーキャップに合わせて間隔を詰めている。",
+  "descriptionEn": "A 30-key unibody derived from the Hummingbird with lowered pinky columns. It uses a controller such as the XIAO RP2040 and Choc v1 hotswap sockets spaced closely for Chosfox CFX keycaps.",
+  "url": "https://github.com/rschenk/tern/blob/main/docs/build_guide.md",
+  "tags": ["一体型", "30%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "RP2040"],
+  "tagsEn": ["unibody", "30%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Lancer",
+  "designer": "subrezon",
+  "description": "中央にPro Micro互換ボードを置き、横幅を11uに収めた36キーの一体型。格子配列に親指用の6キーを備え、MX互換ホットスワップソケット、無線接続、OLEDの追加に対応する。",
+  "descriptionEn": "A 36-key ortholinear unibody just 11u wide with a central Pro Micro-compatible controller and six thumb keys. It supports MX hotswap sockets, wireless operation and an optional OLED.",
+  "url": "https://github.com/subrezon/lancer/blob/master/docs/build-guide.md",
+  "tags": ["一体型", "40%", "オーソリニア", "MX互換", "ホットスワップ", "無線", "OLED"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "MX-compatible", "hotswap", "wireless", "OLED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

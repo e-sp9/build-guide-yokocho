@@ -1,0 +1,11 @@
+{
+  "name": "Quick7",
+  "designer": "遊舎工房",
+  "description": "9キーのMX互換マクロパッドキット。Pro Microとコンスルー、バックライト兼アンダーグロー用のLEDを取り付け、キーの代わりに1〜2個のロータリーエンコーダも搭載できる。",
+  "descriptionEn": "A 9-key MX-compatible macropad kit. It uses a Pro Micro with spring pin headers and LEDs for backlight and underglow, and one or two rotary encoders can replace keys.",
+  "url": "https://github.com/yushakobo/build-documents/blob/master/Quick7/BuildGuide.md",
+  "tags": ["マクロパッド", "MX互換", "ロータリーエンコーダ", "RGB LED"],
+  "tagsEn": ["macropad", "MX-compatible", "rotary encoder", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

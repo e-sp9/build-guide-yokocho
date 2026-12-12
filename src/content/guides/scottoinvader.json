@@ -1,0 +1,11 @@
+{
+  "name": "ScottoInvader",
+  "designer": "Joe Scotto",
+  "description": "指ごとにキーの列をずらした36キーの一体型。3Dプリントしたケースに1uのキーを並べ、MX互換スイッチをPro Microに手配線する。",
+  "descriptionEn": "A 36-key column-staggered unibody built in a 3D-printed case. All keys are 1u, with MX switches handwired to a Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottoinvader",
+  "tags": ["一体型", "40%", "カラムスタッガード", "MX互換", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "40%", "column-staggered", "MX-compatible", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

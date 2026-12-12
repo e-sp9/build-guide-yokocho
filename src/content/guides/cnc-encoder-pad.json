@@ -1,0 +1,11 @@
+{
+  "name": "CNC Encoder Pad",
+  "designer": "Pierre Constantineau",
+  "description": "動画編集向けの無線マクロパッド。9個のMX互換キーを備え、工作機械用の直径60mmのロータリーエンコーダをジョグホイールとして使う。",
+  "descriptionEn": "A wireless video editing pad with nine MX keys. A 60 mm rotary encoder originally intended as a CNC handwheel serves as a jog wheel.",
+  "url": "https://github.com/jpconstantineau/CNC_encoder_pad/blob/main/BuildInstructions.md",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ロータリーエンコーダ", "無線"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "rotary encoder", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

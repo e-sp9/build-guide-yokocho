@@ -1,0 +1,11 @@
+{
+  "name": "Monokey",
+  "designer": "takashicompany",
+  "description": "キーホルダーとして持ち歩ける1キーのUSBキーボード入門キット。XIAO RP2040を搭載し、MX互換またはKailh Choc v1スイッチを基板に直接はんだ付けする。",
+  "descriptionEn": "A beginner-friendly kit for a single-key USB keyboard that fits on a keychain. It uses a XIAO RP2040 and an MX-compatible or Kailh Choc v1 switch soldered directly to the PCB.",
+  "url": "https://github.com/takashicompany/monokey",
+  "tags": ["マクロパッド", "MX互換", "Choc互換", "RP2040"],
+  "tagsEn": ["macropad", "MX-compatible", "Choc-compatible", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

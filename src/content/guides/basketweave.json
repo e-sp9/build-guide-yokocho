@@ -1,0 +1,11 @@
+{
+  "name": "Basketweave",
+  "designer": "null-ll",
+  "description": "矢印キーとロータリーエンコーダを備えた68キーのAlice配列。USB-C端子やコントローラー周辺のスルーホール部品からMX互換スイッチまで、順に実装する。",
+  "descriptionEn": "A 68-key Alice-style board with arrow keys and a rotary encoder. The guide covers the USB-C port, through-hole controller circuitry and 68 MX switches.",
+  "url": "https://github.com/null-ll/basketweave/blob/master/doc/build.md",
+  "tags": ["一体型", "65%", "Alice配列", "ロウスタッガード", "MX互換", "スルーホール", "ロータリーエンコーダ", "USB-C"],
+  "tagsEn": ["unibody", "65%", "Alice layout", "row-staggered", "MX-compatible", "through-hole", "rotary encoder", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

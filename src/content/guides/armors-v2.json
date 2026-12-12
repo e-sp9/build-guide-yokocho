@@ -1,0 +1,11 @@
+{
+  "name": "Armors v2",
+  "designer": "Taro Hayashi",
+  "description": "XIAO RP2040を使う17キーのキーパッド。Kailh・Lofree・Gateronのロープロファイルスイッチに対応し、アクリルプレートで組み立てる。オプションでLEDも追加できる。",
+  "descriptionEn": "A 17-key keypad built around a XIAO RP2040 and acrylic plates. It accepts low-profile switches from Kailh, Lofree and Gateron, with optional LED lighting.",
+  "url": "https://github.com/Taro-Hayashi/Armors-v2",
+  "tags": ["マクロパッド", "ロープロファイル", "RGB LED", "RP2040"],
+  "tagsEn": ["macropad", "low-profile", "RGB LED", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

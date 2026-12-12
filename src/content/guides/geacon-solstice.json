@@ -1,0 +1,11 @@
+{
+  "name": "GeaconSolstice",
+  "designer": "teporz",
+  "description": "Geaconを分割し、34mmトラックボールとアナログスティックを組み込んだモデル。US配列は63キー、JIS配列は64キーで、MXとChoc V2から選べる。",
+  "descriptionEn": "A split version of Geacon with a 34 mm trackball and an analog stick. It takes MX or Choc V2 switches, with 63 keys in the US layout or 64 in JIS.",
+  "url": "https://te9no.github.io/NarehatePlayground/guides/32geaconsolstice/",
+  "tags": ["分割", "60%", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "OLED"],
+  "tagsEn": ["split", "60%", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "OLED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

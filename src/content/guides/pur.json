@@ -1,0 +1,11 @@
+{
+  "name": "PUR",
+  "designer": "1000eyed",
+  "description": "スペースバーのある段を横にずらした38キーの一体型。薄型のGateron KS27／KS33とロータリーエンコーダをはんだ付けし、nice!nanoで無線接続する。3Dプリントケースと曲げ加工した金属ケースの組み方を紹介している。",
+  "descriptionEn": "A 38-key ortholinear unibody with an offset bottom row. It uses soldered Gateron KS27 or KS33 low-profile switches, a rotary encoder and a nice!nano for wireless operation. The guide covers 3D-printed and bent-metal cases.",
+  "url": "https://github.com/1000eyed/pur/blob/main/prod/build.md",
+  "tags": ["一体型", "40%", "オーソリニア", "ロープロファイル", "無線", "ロータリーエンコーダ", "3Dプリント"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "low-profile", "wireless", "rotary encoder", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

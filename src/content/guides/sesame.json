@@ -1,0 +1,11 @@
+{
+  "name": "Sesame",
+  "designer": "kb-elmo",
+  "description": "左右の文字キーを内側に傾けたAlice配列の一体型キーボード。Backspaceと右Shiftの構成で64〜66キーを選べる。USB-C端子やスルーホール部品、MX互換スイッチを実装する。",
+  "descriptionEn": "An Alice-style unibody with angled key groups and 64–66 MX switches depending on the Backspace and right Shift layout. The guide covers the USB-C port and through-hole components.",
+  "url": "https://guides-mechboards.gitbook.io/guides/mbuk-build-guides/list-of-other-build-guides/the-sesame-build-guide",
+  "tags": ["一体型", "60%", "Alice配列", "ロウスタッガード", "MX互換", "スルーホール", "USB-C"],
+  "tagsEn": ["unibody", "60%", "Alice layout", "row-staggered", "MX-compatible", "through-hole", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

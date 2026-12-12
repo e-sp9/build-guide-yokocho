@@ -1,0 +1,11 @@
+{
+  "name": "Treadstone60",
+  "designer": "marksard",
+  "description": "59〜62キーから選べる左右対称の60%キーボード。GH60系のトレイケースに収めるためのHキー用MXソケットの加工方法も紹介する。",
+  "descriptionEn": "A symmetric 60% keyboard with 59 to 62 keys. The guide shows how to modify the MX socket under H to fit a GH60-style tray case.",
+  "url": "https://github.com/marksard/Keyboards/blob/master/treadstone60/documents/treadstone60_buildguide.md",
+  "tags": ["一体型", "60%", "ロウスタッガード", "MX互換", "ホットスワップ"],
+  "tagsEn": ["unibody", "60%", "row-staggered", "MX-compatible", "hotswap"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Mode Envoy",
+  "designer": "Mode Designs",
+  "description": "ANSI配列で67キーの65%キーボード。一体構造のケースに6個のブロックを取り付けてプレートを支える。MX互換スイッチのホットスワップとはんだ付けの両方を解説する。",
+  "descriptionEn": "A 65% keyboard with a 67-key ANSI layout and six mounting blocks set into a one-piece case. The guide covers both hotswap and solder builds with MX switches and a USB-C daughterboard.",
+  "url": "https://modedesigns.com/pages/envoy-guide",
+  "tags": ["一体型", "65%", "ロウスタッガード", "MX互換", "ホットスワップ", "USB-C"],
+  "tagsEn": ["unibody", "65%", "row-staggered", "MX-compatible", "hotswap", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

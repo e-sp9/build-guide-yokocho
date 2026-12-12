@@ -1,0 +1,11 @@
+{
+  "name": "cool640tb",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "40キーの格子配列に12mmトラックボールを組み込んだ無線キーボード。Choc v1・v2に対応し、スイッチを差し込んでからトラックボールを取り付ける。",
+  "descriptionEn": "A wireless 40-key ortholinear keyboard with a 12 mm trackball. The trackball goes in after the Choc v1 or v2 switches.",
+  "url": "https://github.com/telzo2000/cool640tb/blob/main/buildguide_for_cool640tb.md",
+  "tags": ["一体型", "40%", "オーソリニア", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "3Dプリント"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

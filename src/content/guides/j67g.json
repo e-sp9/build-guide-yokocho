@@ -1,0 +1,11 @@
+{
+  "name": "J67G",
+  "designer": "サリチル酸",
+  "description": "日本語配列への対応を目指した67キーキーボード。マイコンを基板に直付けしており、はんだ付けなしでMX互換スイッチ、スタビライザー、プレート、アクリルチルトバーをネジ止めして組み立てられる。",
+  "descriptionEn": "A 67-key keyboard designed with Japanese layouts in mind. The MCU is mounted on the PCB, so it is built without soldering by fitting MX-compatible switches, stabilizers, plates, and acrylic tilt bars.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/j67g-build-guide",
+  "tags": ["一体型", "MX互換"],
+  "tagsEn": ["unibody", "MX-compatible"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

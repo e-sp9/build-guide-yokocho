@@ -1,0 +1,11 @@
+{
+  "name": "cool640db",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "左右に12mmトラックボールを1個ずつ備えた無線分割キーボード。片側20個のChocキーを格子状に並べ、内側にトラックボール基板を取り付ける。",
+  "descriptionEn": "A wireless split keyboard with a 12 mm trackball on each side. Each half has a grid of 20 Choc keys with a trackball PCB mounted along the inner edge.",
+  "url": "https://github.com/telzo2000/cool640db/blob/main/buildguide_for_cool640db.md",
+  "tags": ["分割", "40%", "オーソリニア", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "3Dプリント"],
+  "tagsEn": ["split", "40%", "ortholinear", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ScottoChoczard",
+  "designer": "Joe Scotto",
+  "description": "左右にnice!nanoと750mAhのバッテリーを1つずつ搭載する無線分割型。48個のChocスイッチを格子状に並べて手配線する。",
+  "descriptionEn": "A wireless ortholinear split with 48 handwired Choc switches. Each half houses a nice!nano and a 750 mAh battery.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottochoczard",
+  "tags": ["分割", "45%", "オーソリニア", "Choc互換", "ロープロファイル", "無線", "3Dプリント", "手配線"],
+  "tagsEn": ["split", "45%", "ortholinear", "Choc-compatible", "low-profile", "wireless", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

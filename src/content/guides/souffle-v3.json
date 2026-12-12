@@ -1,0 +1,11 @@
+{
+  "name": "Soufflé v3",
+  "designer": "Jesus Climent",
+  "description": "Sofleをベースに小指側の2列を下げ、親指キーの位置を調整した分割キーボード。内側のキーをロータリーエンコーダに置き換えられる。",
+  "descriptionEn": "A Sofle-based split keyboard with two lowered pinky columns and repositioned thumb keys. Rotary encoders can replace the innermost switches.",
+  "url": "https://github.com/climent/SouffleKeyboard/blob/main/docs/build_guide.md",
+  "tags": ["分割", "60%", "カラムスタッガード", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "OLED", "無線", "RP2040"],
+  "tagsEn": ["split", "60%", "column-staggered", "MX-compatible", "hotswap", "rotary encoder", "OLED", "wireless", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

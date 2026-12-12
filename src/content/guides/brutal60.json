@@ -1,0 +1,11 @@
+{
+  "name": "Brutal60",
+  "designer": "Upas / CannonKeys",
+  "description": "配列に応じて60〜64キーで組める60%キーボード。MX互換スイッチを使い、Oリングでプレートを挟むバーガーマウントに対応。Brutalシリーズ共通の手順で、はんだ付け基板の組み方を紹介する。",
+  "descriptionEn": "A 60% keyboard with 60–64 keys, MX switches and a burger mount that sandwiches the plate between O-rings. The shared Brutal series guide shows the soldered build. Hotswap PCBs are also available.",
+  "url": "https://docs.cannonkeys.com/brutal/brutal_build/",
+  "tags": ["一体型", "60%", "ロウスタッガード", "MX互換", "ホットスワップ", "USB-C"],
+  "tagsEn": ["unibody", "60%", "row-staggered", "MX-compatible", "hotswap", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

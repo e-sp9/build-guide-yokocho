@@ -1,0 +1,11 @@
+{
+  "name": "Nordic split",
+  "designer": "NoseFa",
+  "description": "北欧のISO配列を格子状に並べた74キーの無線分割型。左右の基板にChoc v1用ホットスワップソケットとnRF52840ボードを取り付け、ZMKで動かす。",
+  "descriptionEn": "A 74-key wireless split that arranges a Nordic ISO layout on an ortholinear grid. Each half uses Choc v1 hotswap sockets and an nRF52840 board running ZMK.",
+  "url": "https://github.com/NoseFa/splitkb/blob/main/buildGuide.md",
+  "tags": ["分割", "70%", "オーソリニア", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "3Dプリント"],
+  "tagsEn": ["split", "70%", "ortholinear", "Choc-compatible", "low-profile", "hotswap", "wireless", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

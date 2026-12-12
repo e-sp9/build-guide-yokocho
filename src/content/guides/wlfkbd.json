@@ -1,0 +1,11 @@
+{
+  "name": "WLF Keyboard",
+  "designer": "WillACosta",
+  "description": "小指側の最外列を2キーに絞り、親指に3キーを配した40キーの無線分割型。XIAO nRF52840とRGB表示灯を搭載する。基板はMX互換だが、公開されているケースは薄型のGateron KS33B専用。",
+  "descriptionEn": "A 40-key wireless split with two outer pinky keys and three thumb keys per side. It uses XIAO nRF52840 controllers and RGB indicators. The PCB supports MX switches, while the published case fits only low-profile Gateron KS33B switches.",
+  "url": "https://github.com/WillACosta/wlfkbd/blob/main/docs/build_guide/README.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "ホットスワップ", "無線", "ロープロファイル", "RGB LED", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible", "hotswap", "wireless", "low-profile", "RGB LED", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

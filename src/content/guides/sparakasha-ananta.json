@@ -1,0 +1,11 @@
+{
+  "name": "SparAkashaAnanta",
+  "designer": "teporz",
+  "description": "MX・Choc V2・Alpsに対応した46キーの分割キーボード。左右に交換式モジュールを装着でき、IQSモジュールを使う側はOLEDを取り付けずに組む。",
+  "descriptionEn": "A 46-key split keyboard for MX, Choc V2 or Alps switches. Each half accepts an interchangeable module. An IQS module takes the place of the OLED.",
+  "url": "https://te9no.github.io/NarehatePlayground/guides/22sparakashaananta/",
+  "tags": ["分割", "45%", "MX互換", "Choc互換", "Alps互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ", "OLED"],
+  "tagsEn": ["split", "45%", "MX-compatible", "Choc-compatible", "Alps-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "rotary encoder", "OLED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

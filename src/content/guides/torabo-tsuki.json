@@ -1,0 +1,11 @@
+{
+  "name": "torabo-tsuki",
+  "designer": "sekigon-gonnoc / のぎけす屋",
+  "description": "34mmトラックボールを左右どちらにも取り付けられる無線分割キーボード。S・M・LでMXスイッチをそれぞれ34・42・56個使い、各サイズにChocスイッチ5個を組み合わせる。",
+  "descriptionEn": "A wireless split keyboard with a 34 mm trackball on either side. The S, M and L sizes use 34, 42 and 56 MX switches respectively, plus five Choc switches each.",
+  "url": "https://github.com/sekigon-gonnoc/torabo-tsuki/blob/main/build-guide.md",
+  "tags": ["分割", "MX互換", "Choc互換", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス"],
+  "tagsEn": ["split", "MX-compatible", "Choc-compatible", "hotswap", "wireless", "trackball", "pointing device"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

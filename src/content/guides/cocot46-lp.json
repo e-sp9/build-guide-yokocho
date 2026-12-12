@@ -1,0 +1,11 @@
+{
+  "name": "cocot46-lp",
+  "designer": "aki27",
+  "description": "cocot46のロープロファイル版。中央にミニトラックボールとロータリーエンコーダを備えた46キーのカラムスタッガード一体型キーボードで、Choc v1と18×17mmピッチで薄く小さくまとめた。BLE Micro Proで無線化もできる。",
+  "descriptionEn": "The low-profile version of cocot46: a 46-key column-staggered unibody keyboard with a mini trackball and a rotary encoder in the center. Choc v1 switches and an 18 x 17 mm pitch keep it thin and small, and a BLE Micro Pro makes it wireless.",
+  "url": "https://github.com/aki27kbd/cocot46-lp/blob/master/doc/buildguide.md",
+  "tags": ["一体型", "カラムスタッガード", "Choc互換", "ロープロファイル", "トラックボール", "ロータリーエンコーダ", "無線"],
+  "tagsEn": ["unibody", "column-staggered", "Choc-compatible", "low-profile", "trackball", "rotary encoder", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

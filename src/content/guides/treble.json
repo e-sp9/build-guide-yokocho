@@ -1,0 +1,11 @@
+{
+  "name": "Treble",
+  "designer": "kkckrnz",
+  "description": "列のずれを控えめにし、左右に3つずつ親指キーを配した42キーの一体型。Choc v1スイッチを使い、搭載するPro Micro互換ボードに応じて有線と無線のどちらでも組める。",
+  "descriptionEn": "A 42-key low-profile unibody with a mild column stagger and three thumb keys per hand. It uses Choc v1 switches and supports wired or wireless operation depending on the Pro Micro-compatible controller.",
+  "url": "https://github.com/kkckrnz/treble/blob/main/docs/treble_build_guide.md",
+  "tags": ["一体型", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "無線"],
+  "tagsEn": ["unibody", "40%", "column-staggered", "Choc-compatible", "low-profile", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

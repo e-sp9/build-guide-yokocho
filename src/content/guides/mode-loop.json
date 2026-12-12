@@ -1,0 +1,11 @@
+{
+  "name": "Mode Loop",
+  "designer": "Mode Designs",
+  "description": "87キーのANSI配列で組めるテンキーレスキーボード。プレートの7か所に格子状または中実のブロックを取り付けて打鍵感を調整できる。MX互換スイッチのホットスワップとはんだ付けに対応。",
+  "descriptionEn": "A tenkeyless keyboard available in an 87-key ANSI layout with seven plate tabs that take lattice or solid mounting blocks to vary the feel. It accepts MX switches on a hotswap or solder PCB.",
+  "url": "https://modedesigns.com/pages/loop-guide",
+  "tags": ["一体型", "80%", "TKL", "ロウスタッガード", "MX互換", "ホットスワップ", "USB-C"],
+  "tagsEn": ["unibody", "80%", "TKL", "row-staggered", "MX-compatible", "hotswap", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

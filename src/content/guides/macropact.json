@@ -1,0 +1,11 @@
+{
+  "name": "MacroPact",
+  "designer": "Sean Yin / kbjunky",
+  "description": "17個の薄型Choc V1スイッチと2個のロータリーエンコーダを手配線するマクロパッド。Raspberry Pi PicoでKMKを動かし、IPS液晶にレイヤーごとの操作案内を表示する。",
+  "descriptionEn": "A handwired pad with 17 low-profile Choc V1 switches and two rotary encoders. A Raspberry Pi Pico runs KMK and displays a visual reference for each layer on an IPS screen.",
+  "url": "https://github.com/kbjunky/MacroPact",
+  "tags": ["マクロパッド", "オーソリニア", "Choc互換", "ロープロファイル", "ロータリーエンコーダ", "RP2040", "3Dプリント", "RGB LED", "USB-C", "手配線"],
+  "tagsEn": ["macropad", "ortholinear", "Choc-compatible", "low-profile", "rotary encoder", "RP2040", "3D-printed", "RGB LED", "USB-C", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

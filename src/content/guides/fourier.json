@@ -1,0 +1,11 @@
+{
+  "name": "Fourier",
+  "designer": "Keebio",
+  "description": "MXとAlpsに対応する40%の分割ロウスタッガードキーボード。左右にPro Microを取り付け、TRRSケーブルで接続する。",
+  "descriptionEn": "A 40% row-staggered split keyboard supporting MX and Alps switches. Each half gets its own Pro Micro, with a TRRS cable linking the two.",
+  "url": "https://github.com/keebio/keebio-docs/blob/master/docs/fourier-build-guide.md",
+  "tags": ["分割", "40%", "ロウスタッガード", "MX互換", "Alps互換", "RGB LED"],
+  "tagsEn": ["split", "40%", "row-staggered", "MX-compatible", "Alps-compatible", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

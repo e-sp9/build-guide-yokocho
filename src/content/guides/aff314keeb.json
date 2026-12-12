@@ -1,0 +1,11 @@
+{
+  "name": "AFF314KEEB",
+  "designer": "Aff314",
+  "description": "左右のキー群を1枚の基板に収めた36キーの無線一体型。nRF52840を搭載し、Choc v1スイッチの直付けとホットスワップに対応する。中央にホイール式のエンコーダを組み込める。",
+  "descriptionEn": "A 36-key wireless unibody with an nRF52840 controller and staggered columns. Choc v1 switches can be soldered or socketed, and the center accepts a roller encoder.",
+  "url": "https://github.com/Aff314/AFF314KEEB/blob/main/BUILDGUIDE.md",
+  "tags": ["一体型", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "3Dプリント", "ロータリーエンコーダ"],
+  "tagsEn": ["unibody", "40%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless", "3D-printed", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

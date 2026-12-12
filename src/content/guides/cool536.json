@@ -1,0 +1,11 @@
+{
+  "name": "cool536",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "36キーの分割カラムスタッガードキーボード。ロータリーエンコーダを最大4個搭載でき、左側のエンコーダを省けばOLEDも取り付けられる。",
+  "descriptionEn": "A 36-key column-staggered split keyboard with room for up to four rotary encoders. Leaving out the left encoders makes room for an OLED.",
+  "url": "https://github.com/telzo2000/cool536/blob/main/buildguide_for_cool536.md",
+  "tags": ["分割", "30%", "カラムスタッガード", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "ロータリーエンコーダ", "OLED", "トラックボール", "ポインティングデバイス"],
+  "tagsEn": ["split", "30%", "column-staggered", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "rotary encoder", "OLED", "trackball", "pointing device"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

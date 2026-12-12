@@ -1,0 +1,11 @@
+{
+  "name": "Tightwriter",
+  "designer": "takashicompany",
+  "description": "35キーのコンパクトな一体型キーボード。MX互換スイッチをキースイッチソケットで取り付け、Pro Microと遊舎工房製のアクリルケースで組み立てる。底面を光らせるアンダーグロウLEDも追加できる。",
+  "descriptionEn": "A compact 35-key unibody keyboard. MX-compatible switches go into hotswap sockets, and it is built with a Pro Micro and an acrylic case ordered from Yushakobo. Underglow LEDs can be added.",
+  "url": "https://github.com/takashicompany/tightwriter",
+  "tags": ["一体型", "30%", "MX互換", "ホットスワップ", "RGB LED"],
+  "tagsEn": ["unibody", "30%", "MX-compatible", "hotswap", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

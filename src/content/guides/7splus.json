@@ -1,0 +1,11 @@
+{
+  "name": "7sPlus",
+  "designer": "サリチル酸",
+  "description": "英語配列ベースの85キー75%分割キーボード。7sProやJISplit89と違いコストを抑えるため全パーツをはんだ付けするキットで、MX互換スイッチを使い、BLE Micro Proなどで無線化もできる。",
+  "descriptionEn": "An 85-key 75% split keyboard based on the US layout. Unlike 7sPro and JISplit89, every part is soldered by hand to keep costs down. It uses MX-compatible switches and can go wireless with a BLE Micro Pro.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/7splus-build-guide",
+  "tags": ["分割", "75%", "ロウスタッガード", "MX互換", "無線"],
+  "tagsEn": ["split", "75%", "row-staggered", "MX-compatible", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Zireael",
+  "designer": "Mposiblee",
+  "description": "左右各22キーの無線分割型。MINEW MS88SF2を搭載し、18×17mm間隔でChoc用ホットスワップソケットを配置する。ベースとなったDaoから親指キーの配置を変え、バッテリーの収納場所を設けている。",
+  "descriptionEn": "A 44-key wireless split using MINEW MS88SF2 modules and Choc hotswap sockets on 18 × 17 mm spacing. It adapts the Dao layout with revised thumb clusters and dedicated battery space.",
+  "url": "https://github.com/Mposiblee/Zireael/blob/main/doc/build_guide.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線"],
+  "tagsEn": ["split", "40%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

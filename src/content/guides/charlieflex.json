@@ -1,0 +1,11 @@
+{
+  "name": "Charlieflex",
+  "designer": "ctranstrum",
+  "description": "小指の列を大きく下げ、中央のロータリーエンコーダを左右どちらの手でも操作できる30〜32キーの一体型。Choc v1／v2のホットスワップに対応し、無線版にはXIAO BLE、有線版にはXIAO RP2040を使う。",
+  "descriptionEn": "A 30- to 32-key unibody with a deep pinky stagger and a central rotary encoder reachable by either hand. It takes Choc v1 or v2 hotswap switches and a XIAO BLE for wireless use or a XIAO RP2040 for wired use.",
+  "url": "https://github.com/ctranstrum/chuck/blob/main/BUILD.md",
+  "tags": ["一体型", "30%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "RP2040", "ロータリーエンコーダ", "RGB LED", "3Dプリント"],
+  "tagsEn": ["unibody", "30%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless", "RP2040", "rotary encoder", "RGB LED", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

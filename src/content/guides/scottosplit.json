@@ -1,0 +1,11 @@
+{
+  "name": "ScottoSplit",
+  "designer": "Joe Scotto",
+  "description": "1枚のPro Microで左右を制御する36キーの分割型。カラムスタッガードに並べたMX互換スイッチを手配線し、VGAケーブルで左右をつなぐ。",
+  "descriptionEn": "A 36-key column-staggered split with one Pro Micro driving both halves. It uses handwired MX switches and a VGA cable for the interconnect.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottosplit",
+  "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "3Dプリント", "手配線"],
+  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

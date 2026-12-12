@@ -1,0 +1,11 @@
+{
+  "name": "Choco60 rev2",
+  "designer": "recompile keys",
+  "description": "62キーの分割キーボード。MXスイッチを基板にはんだ付けし、アクリルプレートで挟んで固定する。スペースバーの位置には3つのキーが並ぶ。",
+  "descriptionEn": "A 62-key split keyboard with soldered MX switches and an acrylic sandwich case. Three keys take the place of a single spacebar.",
+  "url": "https://keys.recompile.net/docs/choco60-rev2-build-guide/",
+  "tags": ["分割", "60%", "ロウスタッガード", "MX互換", "USB-C"],
+  "tagsEn": ["split", "60%", "row-staggered", "MX-compatible", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

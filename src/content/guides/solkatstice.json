@@ -1,0 +1,11 @@
+{
+  "name": "Solkatstice",
+  "designer": "teporz",
+  "description": "25mmトラックボールとアナログスティックを搭載した40キーの一体型試作機。組み立て前に必要な基板の修正から、MXソケットの取り付けまでを解説する。",
+  "descriptionEn": "A 40-key unibody prototype with a 25 mm trackball and an analog stick. The guide covers PCB corrections needed before assembly and installation of the MX sockets.",
+  "url": "https://te9no.github.io/NarehatePlayground/guides/30solkatstice/",
+  "tags": ["一体型", "40%", "MX互換", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "OLED"],
+  "tagsEn": ["unibody", "40%", "MX-compatible", "hotswap", "wireless", "trackball", "pointing device", "OLED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

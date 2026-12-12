@@ -1,0 +1,11 @@
+{
+  "name": "Cornison",
+  "designer": "natewlew",
+  "description": "左右の格子配列に左手用の修飾キーと右手用の矢印キーを加えた48キーの分割型。Pro MicroとOLEDを左右に搭載し、MX互換ホットスワップソケットとRGB LEDに対応する。",
+  "descriptionEn": "A 48-key ortholinear split with extra modifiers on the left and arrow keys on the right. Each half uses a Pro Micro and an OLED. It supports MX hotswap sockets and optional RGB LEDs.",
+  "url": "https://github.com/natewlew/cornison/blob/main/docs/buildguide.md",
+  "tags": ["分割", "45%", "オーソリニア", "MX互換", "ホットスワップ", "OLED", "RGB LED", "3Dプリント"],
+  "tagsEn": ["split", "45%", "ortholinear", "MX-compatible", "hotswap", "OLED", "RGB LED", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

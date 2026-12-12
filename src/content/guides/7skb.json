@@ -1,0 +1,11 @@
+{
+  "name": "7sKB",
+  "designer": "サリチル酸",
+  "description": "Happy Hacking系の配列を踏襲した63キーのロウスタッガードキーボード。Kailh Chocスイッチを使い、左右を切り離すと分割型、そのままなら一体型として使える。BLE Micro Proで無線化もできる。",
+  "descriptionEn": "A 63-key row-staggered keyboard with a Happy Hacking-style layout and Kailh Choc switches. Leave the halves joined for a unibody build or separate them for a split. Wireless builds use a BLE Micro Pro.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/7skb-choc-build-guide",
+  "tags": ["分割", "60%", "ロウスタッガード", "Choc互換", "ロープロファイル", "無線"],
+  "tagsEn": ["split", "60%", "row-staggered", "Choc-compatible", "low-profile", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Keymini",
+  "designer": "TeXitoi",
+  "description": "底面が平らで、ノートPCのキーボードに重ねて使える36キーの一体型。カラムスタッガード配列のChoc v1スイッチを基板に直接はんだ付けし、USB-Cで接続する。",
+  "descriptionEn": "A low-profile 36-key unibody with staggered columns and a flat underside for use on top of a laptop keyboard. Choc v1 switches solder directly to the PCB, and the board connects over USB-C.",
+  "url": "https://github.com/TeXitoi/keymini/blob/main/BUILDING.md",
+  "tags": ["一体型", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "USB-C"],
+  "tagsEn": ["unibody", "40%", "column-staggered", "Choc-compatible", "low-profile", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

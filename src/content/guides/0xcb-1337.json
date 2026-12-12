@@ -1,0 +1,11 @@
+{
+  "name": "0xCB 1337",
+  "designer": "0xCB",
+  "description": "8個のMX互換キーにロータリーエンコーダとOLEDを組み合わせたマクロパッド。ホットスワップ対応の本体にスイッチとキーキャップを取り付け、Vialでレイヤーやノブの動作を設定する。",
+  "descriptionEn": "An eight-key macropad with an OLED and a rotary encoder. Fit MX switches into the preassembled hotswap board, add keycaps, then configure layers and encoder actions in Vial.",
+  "url": "https://docs.keeb.supply/instructions/0xcb-1337/guide/",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ホットスワップ", "OLED", "ロータリーエンコーダ", "RGB LED"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "hotswap", "OLED", "rotary encoder", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

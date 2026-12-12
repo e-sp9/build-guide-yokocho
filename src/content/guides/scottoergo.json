@@ -1,0 +1,11 @@
+{
+  "name": "ScottoErgo",
+  "designer": "Joe Scotto",
+  "description": "中央にRaspberry Pi Picoを配置した36キーの一体型。左右のキー群に20度の開きと10度の傾斜をつけ、MX互換スイッチを手配線する。USB接続にはGX16コネクタを使う。",
+  "descriptionEn": "A 36-key column-staggered unibody with a central Raspberry Pi Pico, a 20-degree angle and 10 degrees of tilt. It uses handwired MX switches and a GX16 connector for USB.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottoergo",
+  "tags": ["一体型", "40%", "カラムスタッガード", "MX互換", "RP2040", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "40%", "column-staggered", "MX-compatible", "RP2040", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

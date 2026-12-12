@@ -1,0 +1,11 @@
+{
+  "name": "cool640",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "単体では4行5列のマクロパッド、2台つなぐと40キーの分割キーボードになる。Pro MicroとRaspberry Pi Picoでは基板上の取り付け位置が異なる。",
+  "descriptionEn": "A 4×5 macropad that pairs with a second unit to form a 40-key split keyboard. The PCB has separate mounting positions for a Pro Micro and a Raspberry Pi Pico.",
+  "url": "https://github.com/telzo2000/cool640/blob/main/buildguide_for_cool640.md",
+  "tags": ["分割", "マクロパッド", "40%", "オーソリニア", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "RP2040"],
+  "tagsEn": ["split", "macropad", "40%", "ortholinear", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

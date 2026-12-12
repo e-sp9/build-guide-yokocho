@@ -1,0 +1,11 @@
+{
+  "name": "cool436",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "36個のChocスイッチを使う無線キーボード。XIAO BLEにZMKを書き込み、3Dプリントしたケースに収める。Choc v1とv2の両方に対応する。",
+  "descriptionEn": "A wireless 36-key board with sockets for Choc v1 or v2 switches. A XIAO BLE running ZMK sits inside a 3D-printed case.",
+  "url": "https://github.com/telzo2000/cool436/blob/main/buildguide_for_cool436.md",
+  "tags": ["一体型", "30%", "ロウスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "3Dプリント"],
+  "tagsEn": ["unibody", "30%", "row-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

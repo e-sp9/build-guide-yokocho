@@ -1,0 +1,11 @@
+{
+  "name": "KOMETA",
+  "designer": "inpudiy",
+  "description": "Choc v1／v2スイッチを19mm間隔で並べた42キーの無線分割型。スイッチに加え、基板の切り欠きに取り付けるPro MicroサイズのnRF52840ボードもホットスワップできる。",
+  "descriptionEn": "A 42-key wireless split with staggered columns and 19 mm spacing for Choc v1 or v2 switches. Both the switches and the mid-mounted Pro Micro-sized nRF52840 controllers are hot-swappable.",
+  "url": "https://github.com/inpudiy/KOMETA/blob/main/BUILD.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

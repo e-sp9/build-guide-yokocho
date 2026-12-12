@@ -1,0 +1,11 @@
+{
+  "name": "ScottoCMD",
+  "designer": "Joe Scotto",
+  "description": "6.25uのスペースバーと4つの専用ファンクションキーを備えた40キーの一体型。格子状に並べたMX互換スイッチと0.96インチのOLEDをPro Microに配線する。",
+  "descriptionEn": "A 40-key ortholinear unibody with a 6.25u spacebar and four dedicated function keys. MX switches and a 0.96-inch OLED are wired to a Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottocmd",
+  "tags": ["一体型", "40%", "オーソリニア", "MX互換", "OLED", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "MX-compatible", "OLED", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

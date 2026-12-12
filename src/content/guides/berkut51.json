@@ -1,0 +1,11 @@
+{
+  "name": "Berkut51",
+  "designer": "teporz",
+  "description": "中央のトラックボールを挟んで左右のキー部が動く一体型キーボード。48個のMXスイッチと3個のマウススイッチを使い、3枚の基板をフラットケーブルでつなぐ。",
+  "descriptionEn": "A unibody keyboard with movable key sections on either side of a central trackball. It uses 48 MX switches and three mouse switches, with flat cables linking the three PCBs.",
+  "url": "https://te9no.github.io/NarehatePlayground/guides/21berkut51/",
+  "tags": ["一体型", "50%", "MX互換", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス"],
+  "tagsEn": ["unibody", "50%", "MX-compatible", "hotswap", "wireless", "trackball", "pointing device"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

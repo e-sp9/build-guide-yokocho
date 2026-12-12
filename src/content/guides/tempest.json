@@ -1,0 +1,11 @@
+{
+  "name": "TEMPEST",
+  "designer": "thrly",
+  "description": "外側のキーを左右1つずつ切り離し、38キーから36キーに変更できる分割型。小指と薬指の列を開いた配列で、Choc v1のホットスワップとnice!nanoによる無線接続に対応する。",
+  "descriptionEn": "A split with 38 keys, or 36 after breaking off one outer key per side. It has splayed pinky and ring columns, Choc v1 hotswap sockets and wireless support with nice!nano controllers.",
+  "url": "https://github.com/thrly/tempest/blob/master/build-guide.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

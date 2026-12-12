@@ -1,0 +1,11 @@
+{
+  "name": "Rhino Pad",
+  "designer": "Kea Workshop",
+  "description": "CAD操作向けの13キーとロータリーエンコーダを備えたマクロパッド。MX互換とChoc互換のどちらも19.05mm間隔で配置し、ホットスワップできる。無線化やOLEDの追加にも対応。",
+  "descriptionEn": "A 13-key CAD macropad with a rotary encoder. Hotswap MX and low-profile Choc builds both use 19.05 mm key spacing. A wireless controller and an OLED are optional.",
+  "url": "https://github.com/klouderone/therhinopad",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "ロータリーエンコーダ", "OLED", "無線"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "rotary encoder", "OLED", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

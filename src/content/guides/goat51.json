@@ -1,0 +1,11 @@
+{
+  "name": "GOAT51",
+  "designer": "takashicompany",
+  "description": "放射状レイアウトの51キー一体型キーボード。MX互換とChoc v1スイッチに対応し、中央にはお気に入りのキーキャップを飾るスペースがある。MXソケットやバックライト、アンダーグロウLEDも選べる。",
+  "descriptionEn": "A 51-key unibody keyboard with a radial layout. It supports MX-compatible and Choc v1 switches and has a center spot to display a favorite keycap. Hotswap MX sockets, backlight, and underglow LEDs are options.",
+  "url": "https://github.com/takashicompany/goat51",
+  "tags": ["一体型", "MX互換", "Choc互換", "ホットスワップ", "RGB LED"],
+  "tagsEn": ["unibody", "MX-compatible", "Choc-compatible", "hotswap", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}
