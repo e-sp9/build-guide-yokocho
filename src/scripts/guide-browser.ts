@@ -63,6 +63,12 @@ function init(root: HTMLElement) {
   const facetLabel = new Map(config.facets.map((g) => [g.id, new Map(g.options.map((o) => [o.value, o.label]))]));
   const tagLabel = new Map(config.featureTags.map((t) => [t.key, t.label]));
 
+  // サーバー描画の初期表示（条件なし・新着順・1 ページ目）。データが無い間に条件なしへ戻したら、これを復元する
+  const initialView = {
+    summary: els.summary.textContent ?? "",
+    pagerHidden: els.pager.hidden,
+  };
+
   let state: BrowserState = parseState(location.search, vocab);
   let index: IndexedGuide[] | null = null;
   let loadStatus: "loading" | "ready" | "error" = "loading";
@@ -214,22 +220,28 @@ function init(root: HTMLElement) {
   }
 
   /** 検索用データがまだ無い（読み込み中・失敗）ときの表示 */
+  /**
+   * 検索用データがまだ無い（読み込み中・失敗）ときの表示。
+   * 一覧・ページ送りはサーバー描画のまま（条件なし・新着順・1 ページ目の内容）なので:
+   * - 条件なしの 1 ページ目: そのまま正しいので、初期の件数表示・一覧・ページ送りを見せる
+   * - 条件付き: 絞り込まれていない一覧・ページ送りは隠し、読み込み中か失敗かを件数表示に出す
+   * 失敗中は、条件の有無にかかわらず再試行の案内を出す（検索・絞り込みが使えないため）。
+   */
   function renderUnavailable() {
     const isDefault = !isFiltered(state) && state.page === 1 && state.sort === null;
-    if (loadStatus === "loading") {
-      // 条件なしならサーバー描画の一覧がそのまま正しいので、読み込み中の表示にしない
-      els.grid.setAttribute("aria-busy", String(!isDefault));
-      els.loadError.hidden = true;
+    els.empty.hidden = true;
+    els.loadError.hidden = loadStatus !== "error";
+    if (isDefault) {
+      els.grid.hidden = false;
+      els.grid.setAttribute("aria-busy", "false");
+      els.pager.hidden = initialView.pagerHidden;
+      els.summary.textContent = initialView.summary;
       return;
     }
-    // 失敗: 条件なしの 1 ページ目はサーバー描画の内容がそのまま正しいので残す。
-    // 条件付きのときは、絞り込まれていない一覧を検索結果のように見せない。
-    els.grid.setAttribute("aria-busy", "false");
-    els.loadError.hidden = false;
-    els.empty.hidden = true;
-    els.grid.hidden = !isDefault;
+    els.grid.hidden = true;
     els.pager.hidden = true;
-    if (!isDefault) els.summary.textContent = config.text.loadErrorSummary;
+    els.grid.setAttribute("aria-busy", String(loadStatus === "loading"));
+    els.summary.textContent = loadStatus === "loading" ? config.text.loadingData : config.text.loadErrorSummary;
   }
 
   function updateCounts() {
@@ -484,7 +496,6 @@ function init(root: HTMLElement) {
   }
 
   syncControls();
-  if (isFiltered(state) || state.page > 1 || state.sort) els.grid.setAttribute("aria-busy", "true");
 
   function load(): Promise<void> {
     loadStatus = "loading";
@@ -513,8 +524,12 @@ function init(root: HTMLElement) {
     });
   });
 
-  load().finally(() => {
-    document.documentElement.classList.add("browser-ready");
+  const loading = load();
+  // 初期表示の切り替え（読み込み中は件数表示に「読み込み中」、条件付きなら一覧を隠す）はここで済んでいるので、
+  // 読み込みの完了を待たずに表示する（読み込みが遅いときも「読み込み中」を出し続けるため）
+  document.documentElement.dataset.browserInit = "1";
+  document.documentElement.classList.add("browser-ready");
+  loading.finally(() => {
     // 条件付き URL で開いた場合は、一覧の位置までスクロールしておく
     if (location.search && !location.hash && (isFiltered(state) || state.page > 1)) {
       els.summary.scrollIntoView({ block: "start" });

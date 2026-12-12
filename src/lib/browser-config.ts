@@ -31,6 +31,7 @@ export type BrowserConfig = {
     features: string;
     sortRelevance: string;
     loading: string;
+    loadingData: string;
     loadErrorSummary: string;
   };
   facets: { id: FacetGroupId; label: string; options: { value: string; label: string }[] }[];
@@ -85,6 +86,7 @@ export function buildBrowserConfig(lang: Locale, payload: ClientPayload): Browse
       features: t("browser.features"),
       sortRelevance: t("browser.sort.relevance"),
       loading: t("browser.loading"),
+      loadingData: t("browser.loadingData"),
       loadErrorSummary: t("browser.loadErrorSummary"),
     },
     facets: FACET_GROUPS.map((g) => ({

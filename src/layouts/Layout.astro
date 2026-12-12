@@ -67,10 +67,14 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
         } catch {
           /* noop */
         }
-        // 検索条件付き URL で開いたときは、クライアント描画が終わるまで一覧を隠す（最大 4 秒）
+        // 検索条件付き URL で開いたときは、検索 UI のスクリプトが表示を切り替えるまで一覧を隠す。
+        // スクリプト自体が 4 秒以内に動かなかった場合（JavaScript が使えない・読み込めない）だけ、静的な一覧を見せる。
+        // スクリプトが動いた後は、読み込み中・失敗の表示はスクリプト側が管理する。
         if (/[?&](q|form|size|layout|switch|tag|shop|sort|page)=/.test(location.search)) {
           root.classList.add("has-query");
-          setTimeout(() => root.classList.add("browser-ready"), 4000);
+          setTimeout(() => {
+            if (!root.dataset.browserInit) root.classList.add("browser-ready");
+          }, 4000);
         }
       })();
     </script>
