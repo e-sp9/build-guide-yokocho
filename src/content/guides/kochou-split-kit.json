@@ -6,6 +6,8 @@
   "url": "https://modpc.mukuness.com/kochou-build-guide-split-kit/",
   "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "ホットスワップ", "RP2040"],
   "tagsEn": ["split", "40%", "column-staggered", "MX-compatible", "hotswap", "RP2040"],
-  "shopLinks": [{ "name": "BOOTH", "url": "https://booth.pm/ja/items/8143533" }],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/8143533" }
+  ],
   "addedAt": "2026-07-23"
 }

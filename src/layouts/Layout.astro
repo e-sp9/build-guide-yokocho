@@ -1,17 +1,28 @@
 ---
+import { Font } from "astro:assets";
+import "../styles/global.css";
 import type { Locale } from "../i18n/ui";
-import { useTranslations, getAlternateLocalePath } from "../i18n/utils";
+import { useTranslations, getAlternateLocalePath, getLocalePath } from "../i18n/utils";
+import { SITE_URL } from "../lib/site";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 
 type Props = {
   title: string;
   description?: string;
   lang?: Locale;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: "website" | "article";
   canonical?: string;
   robots?: string;
+  /** 言語切り替え先のパス（省略時は現在のパスから推定） */
+  alternatePath?: string;
+  /** 構造化データ（JSON-LD） */
+  jsonLd?: unknown;
+  /** 先読みするデータ（検索用 JSON など） */
+  preloadData?: string;
 };
-
-const SITE_URL = "https://yokocho.build";
 
 const lang = Astro.props.lang ?? "ja";
 const t = useTranslations(lang);
@@ -23,65 +34,84 @@ const {
   title,
   description = t("meta.description"),
   ogImage: ogImageProp,
+  ogImageAlt,
+  ogType = "website",
   canonical: canonicalProp,
   robots,
+  jsonLd,
+  preloadData,
 } = Astro.props;
 
+const pathname = Astro.url.pathname;
+const alternatePath = Astro.props.alternatePath ?? getAlternateLocalePath(lang, pathname);
 const ogImage = ogImageProp ?? `${SITE_URL}/og.png`;
-const canonicalURL = canonicalProp
-  ? new URL(canonicalProp)
-  : new URL(Astro.url.pathname, SITE_URL);
-const pageURL = new URL(Astro.url.pathname, SITE_URL);
-const alternateURL = new URL(
-  getAlternateLocalePath(lang, Astro.url.pathname),
-  SITE_URL
-);
+const canonicalURL = canonicalProp ? new URL(canonicalProp, SITE_URL) : new URL(pathname, SITE_URL);
+const jaURL = new URL(lang === "ja" ? pathname : alternatePath, SITE_URL);
+const enURL = new URL(lang === "en" ? pathname : alternatePath, SITE_URL);
+const feedPath = getLocalePath(lang, "/feed.xml");
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <script is:inline>
-      (function () {
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
         try {
-          var stored = localStorage.getItem("theme");
-          var prefersDark =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = stored === "light" || stored === "dark"
-            ? stored
-            : prefersDark
-            ? "dark"
-            : "light";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {
+          const stored = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = stored === "light" || stored === "dark" ? stored : prefersDark ? "dark" : "light";
+          root.setAttribute("data-theme", theme);
+        } catch {
           /* noop */
+        }
+        // 検索条件付き URL で開いたときは、クライアント描画が終わるまで一覧を隠す（最大 4 秒）
+        if (/[?&](q|form|size|layout|switch|tag|shop|sort|page)=/.test(location.search)) {
+          root.classList.add("has-query");
+          setTimeout(() => root.classList.add("browser-ready"), 4000);
         }
       })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#17140f" media="(prefers-color-scheme: dark)" />
-    <title>{title}</title>
-
-    <link rel="canonical" href={canonicalURL.href} />
-    <link rel="alternate" hreflang={lang} href={canonicalURL.href} />
-    <link rel="alternate" hreflang={alternateLang} href={alternateURL.href} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
     {robots && <meta name="robots" content={robots} />}
 
+    <link rel="canonical" href={canonicalURL.href} />
+    {
+      !robots?.includes("noindex") && (
+        <>
+          <link rel="alternate" hreflang="ja" href={jaURL.href} />
+          <link rel="alternate" hreflang="en" href={enURL.href} />
+          <link rel="alternate" hreflang="x-default" href={jaURL.href} />
+        </>
+      )
+    }
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={t("meta.siteName")} href={feedPath} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <Font cssVariable="--font-inter" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-pixel" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-dot" />
+    {preloadData && <link rel="preload" href={preloadData} as="fetch" crossorigin="anonymous" />}
+
     <!-- OGP -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={pageURL.href} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={ogImageAlt ?? title} />
     <meta property="og:site_name" content={t("meta.siteName")} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={alternateLocale} />
@@ -92,131 +122,17 @@ const alternateURL = new URL(
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=DotGothic16&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">{t("a11y.skip")}</a>
+    <SiteHeader lang={lang} alternatePath={alternatePath} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+    <script>
+      import "../scripts/site";
+    </script>
   </body>
 </html>
-
-<style is:global>
-  :root {
-    --bg: #f4f1ea;
-    --bg-soft: #ebe5d5;
-    --bg-elev: #fbf9f2;
-    --text: #1a1a1a;
-    --text-soft: #5c564a;
-    --text-mute: #8b8473;
-    --border: #d8d2c2;
-    --border-strong: #b8b0a0;
-    --accent: #e85d04;
-    --accent-hover: #c44a02;
-    --accent-soft: #fbe2d2;
-    --header-bg: rgba(244, 241, 234, 0.85);
-    --dot-color: rgba(26, 26, 26, 0.06);
-    --shadow-soft: rgba(0, 0, 0, 0.06);
-    --shadow-strong: rgba(0, 0, 0, 0.12);
-
-    --font-display: "Pixelify Sans", "DotGothic16", system-ui, sans-serif;
-    --font-body: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont,
-      "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
-    --font-jp-display: "DotGothic16", "Pixelify Sans", system-ui, sans-serif;
-
-    color-scheme: light;
-  }
-
-  :root[data-theme="dark"] {
-    --bg: #17140f;
-    --bg-soft: #201c15;
-    --bg-elev: #252017;
-    --text: #f4f1ea;
-    --text-soft: #c5beac;
-    --text-mute: #8b8473;
-    --border: #3a342a;
-    --border-strong: #544d41;
-    --accent: #ff7a2e;
-    --accent-hover: #ff9354;
-    --accent-soft: #3a2216;
-    --header-bg: rgba(23, 20, 15, 0.85);
-    --dot-color: rgba(244, 241, 234, 0.05);
-    --shadow-soft: rgba(0, 0, 0, 0.35);
-    --shadow-strong: rgba(0, 0, 0, 0.5);
-
-    color-scheme: dark;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    scroll-behavior: smooth;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.65;
-    font-feature-settings: "kern", "liga", "calt";
-    background-image:
-      radial-gradient(var(--dot-color) 1px, transparent 1px);
-    background-size: 22px 22px;
-    background-position: 0 0;
-    min-height: 100dvh;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  button {
-    font-family: inherit;
-    cursor: pointer;
-    background: none;
-    border: none;
-    color: inherit;
-  }
-
-  input {
-    font-family: inherit;
-  }
-
-  ::selection {
-    background: var(--accent);
-    color: var(--bg);
-  }
-
-  .sr-live {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-</style>

@@ -7,10 +7,7 @@
   "tags": ["一体型", "65%", "ロウスタッガード", "MX互換", "スルーホール", "ロータリーエンコーダ", "OLED"],
   "tagsEn": ["unibody", "65%", "row-staggered", "MX-compatible", "through-hole", "rotary encoder", "OLED"],
   "shopLinks": [
-    {
-      "name": "STHLM kb",
-      "url": "https://sthlmkb.com/shop/lagom-keyboard-kit/"
-    }
+    { "name": "STHLM kb", "url": "https://sthlmkb.com/shop/lagom-keyboard-kit/" }
   ],
   "addedAt": "2026-08-05"
 }

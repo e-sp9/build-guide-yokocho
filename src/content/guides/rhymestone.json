@@ -7,10 +7,7 @@
   "tags": ["分割", "40%", "オーソリニア", "MX互換", "ホットスワップ", "RGB LED", "OLED"],
   "tagsEn": ["split", "40%", "ortholinear", "MX-compatible", "hotswap", "RGB LED", "OLED"],
   "shopLinks": [
-    {
-      "name": "Custom KBD",
-      "url": "https://customkbd.com/products/rhymestone-keyboard-kit"
-    }
+    { "name": "Custom KBD", "url": "https://customkbd.com/products/rhymestone-keyboard-kit" }
   ],
   "addedAt": "2026-07-21"
 }

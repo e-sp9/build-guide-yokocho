@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { useTranslations } from "../i18n/utils";
+
+export const prerender = true;
+
+const lang = "ja" as const;
+const t = useTranslations(lang);
+const en = useTranslations("en");
+---
+
+<Layout title={`404 — ${t("meta.siteName")}`} lang={lang} robots="noindex" alternatePath="/en/">
+  <section class="nf">
+    <div class="container">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 class="nf-title">{t("404.title")}</h1>
+      <p class="nf-body">{t("404.body")}</p>
+      <p class="nf-body" lang="en">{en("404.title")} — {en("404.body")}</p>
+      <p class="nf-actions">
+        <a class="btn btn--accent" href="/">{t("404.back")}</a>
+        <a class="btn" href="/guides/">{t("index.title")}</a>
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nf {
+    padding: 96px 0 120px;
+  }
+  .nf-code {
+    font-family: var(--font-display);
+    font-size: clamp(96px, 18vw, 200px);
+    font-weight: 600;
+    line-height: 0.9;
+    color: var(--accent);
+  }
+  .nf-title {
+    margin: 24px 0 12px;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+  }
+  .nf-body {
+    font-size: 16px;
+    color: var(--text-soft);
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+</style>

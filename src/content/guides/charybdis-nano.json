@@ -4,8 +4,9 @@
   "description": "3x5+3配列の分割コンケーブトラックボールキーボード。コンパクトで静音性を意識した設計で、左右にUSB-Cと3.5mmジャックを備える。",
   "descriptionEn": "A compact 3x5+3 split concave trackball keyboard designed with quiet operation in mind, with USB-C and 3.5 mm jacks on both halves.",
   "url": "https://docs.bastardkb.com/bg_cnano/01index.html",
-  "tags": ["分割", "カラムスタッガード"],
-  "tagsEn": ["split", "column-staggered"],
+  "tags": ["分割", "カラムスタッガード", "トラックボール"],
+  "tagsEn": ["split", "column-staggered", "trackball"],
   "shopLinks": [],
-  "addedAt": "2026-04-15"
+  "addedAt": "2026-04-15",
+  "updatedAt": "2026-12-12"
 }

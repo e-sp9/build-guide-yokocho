@@ -7,10 +7,7 @@
   "tags": ["一体型", "40%", "ロウスタッガード", "MX互換", "スルーホール", "ロータリーエンコーダ", "OLED"],
   "tagsEn": ["unibody", "40%", "row-staggered", "MX-compatible", "through-hole", "rotary encoder", "OLED"],
   "shopLinks": [
-    {
-      "name": "STHLM kb",
-      "url": "https://sthlmkb.com/shop/litl-keyboard-kit/"
-    }
+    { "name": "STHLM kb", "url": "https://sthlmkb.com/shop/litl-keyboard-kit/" }
   ],
   "addedAt": "2026-08-05"
 }

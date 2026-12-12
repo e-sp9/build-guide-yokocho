@@ -7,10 +7,7 @@
   "tags": ["一体型", "40%", "ロウスタッガード", "Choc互換", "ロープロファイル"],
   "tagsEn": ["unibody", "40%", "row-staggered", "Choc-compatible", "low-profile"],
   "shopLinks": [
-    {
-      "name": "Keeb-On!",
-      "url": "https://keeb-on.com/products/focus40-%E9%BB%92ver?variant=41921219067998"
-    }
+    { "name": "Keeb-On!", "url": "https://keeb-on.com/products/focus40-%E9%BB%92ver?variant=41921219067998" }
   ],
   "addedAt": "2026-07-14"
 }

@@ -7,10 +7,7 @@
   "tags": ["マクロパッド", "オーソリニア", "Choc互換", "ロープロファイル", "RGB LED", "無線"],
   "tagsEn": ["macropad", "ortholinear", "Choc-compatible", "low-profile", "RGB LED", "wireless"],
   "shopLinks": [
-    {
-      "name": "遊舎工房",
-      "url": "https://shop.yushakobo.jp/products/11992"
-    }
+    { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/11992" }
   ],
   "addedAt": "2026-07-21"
 }

@@ -7,10 +7,7 @@
   "tags": ["分割", "60%", "ロウスタッガード", "MX互換", "ホットスワップ", "RGB LED", "ガスケットマウント", "磁気式"],
   "tagsEn": ["split", "60%", "row-staggered", "MX-compatible", "hotswap", "RGB LED", "gasket mount", "magnetic"],
   "shopLinks": [
-    {
-      "name": "RGBKB Sol 3 PCB",
-      "url": "https://www.rgbkb.net/products/sol-3-pcb"
-    }
+    { "name": "RGBKB Sol 3 PCB", "url": "https://www.rgbkb.net/products/sol-3-pcb" }
   ],
   "addedAt": "2026-06-13"
 }

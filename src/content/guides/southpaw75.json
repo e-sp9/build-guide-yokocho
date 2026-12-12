@@ -6,6 +6,8 @@
   "url": "https://github.com/kelvinhall05/southpaw75",
   "tags": ["一体型", "75%", "ロウスタッガード", "MX互換", "スルーホール", "テンキー"],
   "tagsEn": ["unibody", "75%", "row-staggered", "MX-compatible", "through-hole", "numpad"],
-  "shopLinks": [{ "name": "42. Keebs", "url": "https://42keebs.eu/shop/kits/pro-micro-based/southpaw75-ansi-iso-60-numpad-kit/" }],
+  "shopLinks": [
+    { "name": "42. Keebs", "url": "https://42keebs.eu/shop/kits/pro-micro-based/southpaw75-ansi-iso-60-numpad-kit/" }
+  ],
   "addedAt": "2026-08-02"
 }

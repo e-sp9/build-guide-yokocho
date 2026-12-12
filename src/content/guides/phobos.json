@@ -7,10 +7,7 @@
   "tags": ["分割", "60%", "カラムスタッガード", "MX互換", "ホットスワップ", "RGB LED", "ガスケットマウント", "磁気式"],
   "tagsEn": ["split", "60%", "column-staggered", "MX-compatible", "hotswap", "RGB LED", "gasket mount", "magnetic"],
   "shopLinks": [
-    {
-      "name": "RGBKB Phobos PCB",
-      "url": "https://www.rgbkb.net/products/phobos-pcb"
-    }
+    { "name": "RGBKB Phobos PCB", "url": "https://www.rgbkb.net/products/phobos-pcb" }
   ],
   "addedAt": "2026-06-13"
 }

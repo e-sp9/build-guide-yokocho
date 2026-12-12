@@ -7,10 +7,8 @@
   "tags": ["分割", "オーソリニア", "MX互換"],
   "tagsEn": ["split", "ortholinear", "MX-compatible"],
   "shopLinks": [
-    {
-      "name": "Keebio",
-      "url": "https://keeb.io/products/foldkb"
-    }
+    { "name": "Keebio", "url": "https://keeb.io/products/foldkb-rev-2-hotswap-pcb-kit" }
   ],
-  "addedAt": "2026-04-27"
+  "addedAt": "2026-04-27",
+  "updatedAt": "2026-12-12"
 }

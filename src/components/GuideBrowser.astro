@@ -1,0 +1,199 @@
+---
+import "../styles/browser.css";
+import type { Locale } from "../i18n/ui";
+import { useTranslations, fillTemplate, getLocalePath } from "../i18n/utils";
+import { buildBrowserConfig } from "../lib/browser-config";
+import type { ClientPayload } from "../lib/guides";
+import { renderGuideCard } from "../lib/render-card";
+import { renderPager } from "../lib/render-pager";
+import { buildIndex, emptyState, facetCounts, runQuery } from "../lib/search";
+import { toQueryString } from "../lib/url-state";
+import { todayInJst } from "../lib/dates";
+import { NEW_GUIDE_ISSUE_URL } from "../lib/site";
+
+type Props = { lang: Locale; payload: ClientPayload };
+const { lang, payload } = Astro.props;
+const t = useTranslations(lang);
+const config = buildBrowserConfig(lang, payload);
+
+// 初期表示（条件なし・新着順・1ページ目）をサーバーで描画しておく
+const index = buildIndex(payload.guides, payload.tags);
+const state = emptyState();
+const result = runQuery(index, state, config.pageSize);
+const counts = facetCounts(index, state);
+const tagsByKey = new Map(payload.tags.map((tag) => [tag.key, tag]));
+const today = todayInJst();
+const cardsHtml = result.pageItems
+  .map((ix, i) =>
+    renderGuideCard(ix.guide, result.pageInfo.start + i + 1, {
+      lang,
+      labels: config.cardLabels,
+      tagsByKey,
+      today,
+      freshDays: config.freshDays,
+      detailHref: (id) => `${config.guideBase}${id}/`,
+      eager: i < 3,
+    })
+  )
+  .join("");
+const pagerHtml = renderPager(
+  result.pageInfo,
+  (page) => `${config.basePath}${toQueryString({ ...state, page })}`,
+  config.pagerLabels
+);
+const summary = fillTemplate(config.text.summary, {
+  total: result.pageInfo.total,
+  from: result.pageInfo.from,
+  to: result.pageInfo.to,
+});
+
+const sortOptions = [
+  { value: "relevance", label: t("browser.sort.relevance") },
+  { value: "new", label: t("browser.sort.new") },
+  { value: "updated", label: t("browser.sort.updated") },
+  { value: "name", label: t("browser.sort.name") },
+  { value: "designer", label: t("browser.sort.designer") },
+];
+---
+
+<section class="browser" id="guides" aria-labelledby="guides-title" data-guide-browser>
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="guides-title"><span class="section-marker" aria-hidden="true">●</span>{t("browser.title")}</h2>
+      <p class="section-lead">{t("browser.lead")}</p>
+    </div>
+
+    <div class="browser-controls">
+      <form class="search" role="search" action={getLocalePath(lang, "/")} method="get" data-search-form>
+        <label for="guide-search" class="sr-only">{t("browser.searchLabel")}</label>
+        <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input
+          id="guide-search"
+          class="search__input"
+          name="q"
+          type="search"
+          placeholder={t("browser.searchPlaceholder")}
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          maxlength="100"
+          aria-describedby="guide-search-hint"
+          data-search-input
+        />
+        <kbd class="search__kbd" aria-hidden="true">/</kbd>
+        <button type="button" class="search__clear" data-search-clear hidden aria-label={t("browser.clearSearch")}>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </form>
+      <p id="guide-search-hint" class="search__hint">{t("browser.searchHint")}</p>
+
+      <div class="toolbar">
+        <button type="button" class="filters-toggle" aria-expanded="false" aria-controls="filter-panel" data-filters-toggle>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+          {t("browser.filtersToggle")}
+          <span class="filters-toggle__count" data-filter-count></span>
+          <span class="filters-toggle__chevron" aria-hidden="true">▾</span>
+        </button>
+        <label class="sort">
+          <span>{t("browser.sort")}</span>
+          <select data-sort>
+            {sortOptions.map((o) => <option value={o.value} selected={o.value === "new"}>{o.label}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-panel" id="filter-panel" data-filter-panel>
+        {
+          config.facets.map((group) => (
+            <div class="facet" role="group" aria-labelledby={`facet-${group.id}-label`}>
+              <span class="facet__label" id={`facet-${group.id}-label`}>{group.label}</span>
+              <div class="facet__options">
+                {group.options.map((o) => {
+                  const n = counts[group.id][o.value] ?? 0;
+                  return (
+                    <button type="button" class="chip" aria-pressed="false" data-facet={group.id} data-value={o.value} disabled={n === 0}>
+                      {o.label}
+                      <span class="chip__count" data-count>{n}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))
+        }
+        <div class="facet facet--tags" role="group" aria-labelledby="facet-tags-label">
+          <span class="facet__label" id="facet-tags-label">{t("browser.features")}</span>
+          <div class="facet__options is-collapsed" id="feature-tag-options" data-tag-options>
+            {
+              config.featureTags.map((tag) => {
+                const n = counts.tags[tag.key] ?? 0;
+                return (
+                  <button type="button" class="chip" aria-pressed="false" data-tag={tag.key} data-extra={tag.extra ? "" : undefined} disabled={n === 0}>
+                    {tag.label}
+                    <span class="chip__count" data-count>{n}</span>
+                  </button>
+                );
+              })
+            }
+            {
+              config.featureTags.some((tag) => tag.extra) && (
+                <button type="button" class="more-tags" aria-expanded="false" aria-controls="feature-tag-options" data-more-tags data-label-more={t("browser.moreTags")} data-label-less={t("browser.lessTags")}>
+                  {t("browser.moreTags")}
+                </button>
+              )
+            }
+          </div>
+        </div>
+        <div class="facet" role="group" aria-labelledby="facet-shop-label">
+          <span class="facet__label" id="facet-shop-label">{t("browser.shopGroup")}</span>
+          <div class="facet__options">
+            <button type="button" class="chip" aria-pressed="false" data-shop>
+              {t("browser.shop")}
+              <span class="chip__count" data-count>{counts.shop}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="active-filters" data-active-filters hidden>
+        <span class="active-filters__label">{t("browser.active")}</span>
+        <ul class="active-filters__list" data-active-list></ul>
+        <button type="button" class="clear-all" data-clear-all>{t("browser.clearAll")}</button>
+      </div>
+    </div>
+
+    <div class="results-head">
+      <p class="results-summary" id="results-summary" tabindex="-1" data-summary>{summary}</p>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-live></p>
+
+    <div class="card-grid" id="guide-results" data-grid aria-busy="false" set:html={cardsHtml} />
+
+    <div class="empty" data-empty hidden>
+      <p class="empty__sign" aria-hidden="true">─ 0 GUIDES ─</p>
+      <p class="empty__title">{t("browser.emptyTitle")}</p>
+      <p class="empty__body jp-wrap">{t("browser.emptyBody")}</p>
+      <div class="empty__actions">
+        <button type="button" class="btn" data-clear-all>{t("browser.emptyReset")}</button>
+        <a class="text-link" href={NEW_GUIDE_ISSUE_URL} target="_blank" rel="noopener noreferrer">
+          {t("browser.emptyRequest")}<span class="sr-only">{t("a11y.newTab")}</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label={t("pager.label")} data-pager hidden={result.pageInfo.totalPages <= 1} set:html={pagerHtml} />
+
+    <noscript>
+      <p class="noscript">
+        {t("browser.noscript")}
+        <a class="text-link" href={getLocalePath(lang, "/guides/")}>{t("index.title")}</a>
+      </p>
+    </noscript>
+  </div>
+  <script type="application/json" data-browser-config set:html={JSON.stringify(config).replace(/</g, "\\u003c")} />
+</section>
+
+<script>
+  import "../scripts/guide-browser";
+</script>

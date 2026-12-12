@@ -6,6 +6,8 @@
   "url": "https://github.com/nullbitsco/docs/blob/main/tidbit/build_guide_en.md",
   "tags": ["マクロパッド", "テンキー", "MX互換", "スルーホール", "ロータリーエンコーダ", "OLED", "RGB LED"],
   "tagsEn": ["macropad", "numpad", "MX-compatible", "through-hole", "rotary encoder", "OLED", "RGB LED"],
-  "shopLinks": [{ "name": "nullbits", "url": "https://nullbits.co/tidbit/" }],
+  "shopLinks": [
+    { "name": "nullbits", "url": "https://nullbits.co/tidbit/" }
+  ],
   "addedAt": "2026-07-31"
 }

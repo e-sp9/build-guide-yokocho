@@ -26,3 +26,7 @@ dist/
 # os
 .DS_Store
 Thumbs.db
+
+# tests
+playwright-report/
+test-results/

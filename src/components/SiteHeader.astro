@@ -1,0 +1,249 @@
+---
+import type { Locale } from "../i18n/ui";
+import { languages } from "../i18n/ui";
+import { useTranslations, getLocalePath, getAlternateLang } from "../i18n/utils";
+import { REPO_URL } from "../lib/site";
+
+type Props = { lang: Locale; alternatePath: string };
+const { lang, alternatePath } = Astro.props;
+const t = useTranslations(lang);
+const home = getLocalePath(lang);
+const alternateLang = getAlternateLang(lang);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={home} class="logo" aria-label="build guide yokocho — ビルドガイド横丁">
+      <span class="logo-mark" aria-hidden="true">◉</span>
+      <span class="logo-text" aria-hidden="true">build guide <span class="logo-accent">yokocho</span></span>
+    </a>
+    <nav class="nav" aria-label={t("nav.label")}>
+      <ul class="nav-links">
+        <li><a href={`${home}#guides`}>{t("nav.guides")}</a></li>
+        <li class="nav-optional"><a href={`${home}#updates`}>{t("nav.updates")}</a></li>
+        <li class="nav-optional"><a href={`${home}#about`}>{t("nav.about")}</a></li>
+        <li>
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="nav-github">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="nav-github-label">GitHub</span>
+            <span class="sr-only">{t("a11y.newTab")}</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label={t("nav.toggleTheme")} title={t("nav.toggleTheme")}>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a href={alternatePath} class="lang-toggle" data-lang-toggle hreflang={alternateLang} title={languages[alternateLang]}>
+        <span class:list={["lang-label", { active: lang === "ja" }]}>JA</span>
+        <span class="lang-track" aria-hidden="true"><span class:list={["lang-thumb", { "is-en": lang === "en" }]}></span></span>
+        <span class:list={["lang-label", { active: lang === "en" }]}>EN</span>
+        <span class="sr-only">{t("nav.switchLang")}</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: var(--header-h);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .logo-mark {
+    color: var(--accent);
+    font-size: 14px;
+  }
+
+  .logo-accent {
+    color: var(--accent-text);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 8px;
+  }
+
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-soft);
+    transition: color 0.15s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--accent-text);
+  }
+
+  .theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-soft);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle:hover {
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .theme-icon {
+    position: absolute;
+    transition:
+      transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.2s ease;
+  }
+
+  :global(:root:not([data-theme="dark"])) .theme-icon-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+
+  :global(:root[data-theme="dark"]) .theme-icon-moon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lang-label {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-mute);
+    transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .lang-label.active {
+    color: var(--text);
+  }
+
+  .lang-toggle:hover .lang-label.active {
+    color: var(--accent-text);
+  }
+
+  .lang-track {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    background: var(--border-strong);
+    border-radius: 10px;
+    transition: background-color 0.35s ease;
+  }
+
+  .lang-thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 12px;
+    height: 12px;
+    background: var(--bg);
+    border-radius: 50%;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .lang-thumb.is-en {
+    transform: translateX(16px);
+  }
+
+  .lang-toggle:hover .lang-track,
+  .lang-toggle.is-animating .lang-track {
+    background: var(--accent);
+  }
+
+  @media (max-width: 860px) {
+    .nav-optional {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .logo {
+      font-size: 18px;
+    }
+    .logo-text {
+      display: none;
+    }
+    .nav {
+      gap: 6px;
+    }
+    .nav-links {
+      margin-right: 0;
+    }
+    .nav-links a {
+      padding: 0 10px;
+    }
+    .nav-github-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+  }
+
+  @media (min-width: 641px) and (max-width: 760px) {
+    .logo-text {
+      font-size: 18px;
+    }
+  }
+</style>

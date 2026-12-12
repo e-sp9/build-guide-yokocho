@@ -4,8 +4,9 @@
   "description": "4x6+5配列の分割コンケーブキーボード。親指近くのトラックボールと5キーのサムクラスタを備え、キーウェル形状で指の移動量を抑える。",
   "descriptionEn": "A 4x6+5 split concave keyboard with a thumb-side trackball and five-key thumb cluster. Its keywell shape reduces finger travel while keeping pointing close at hand.",
   "url": "https://docs.bastardkb.com/bg_charybdis/01index.html",
-  "tags": ["分割", "カラムスタッガード"],
-  "tagsEn": ["split", "column-staggered"],
+  "tags": ["分割", "カラムスタッガード", "トラックボール"],
+  "tagsEn": ["split", "column-staggered", "trackball"],
   "shopLinks": [],
-  "addedAt": "2026-04-15"
+  "addedAt": "2026-04-15",
+  "updatedAt": "2026-12-12"
 }

@@ -4,11 +4,12 @@
   "description": "44キーの分割カラムスタッガードトラックボールキーボード。親指近くの34mmトラックボールを備え、Keyball39/61系から親指キー位置とMXスイッチ向きを見直したレイアウト。",
   "descriptionEn": "A 44-key split column-staggered trackball keyboard with a thumb-side 34 mm ball. Compared with the Keyball39/61 line, it revises thumb key positions and MX switch orientation.",
   "url": "https://github.com/Yowkees/keyball/blob/main/keyball44/doc/rev1/buildguide_jp.md",
-  "tags": ["分割", "40%", "カラムスタッガード", "MX互換"],
-  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible"],
+  "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "トラックボール"],
+  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible", "trackball"],
   "shopLinks": [
     { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/8337" },
     { "name": "白銀ラボ", "url": "https://shiroganelab.com/products/keyball44" }
   ],
-  "addedAt": "2026-04-20"
+  "addedAt": "2026-04-20",
+  "updatedAt": "2026-12-12"
 }

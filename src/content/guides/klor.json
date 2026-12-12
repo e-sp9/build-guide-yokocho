@@ -4,8 +4,9 @@
   "description": "36〜42キーのカラムスタッガード分割キーボード。ブレークオフで4つのレイアウトに対応し、RGB、エンコーダ、OLED、ハプティクス、スピーカー、Pixart Paw3204トラックボールに対応する。",
   "descriptionEn": "A 36- to 42-key column-staggered split keyboard with break-offs for four layouts. It supports RGB, encoders, OLEDs, haptics, a speaker, and a Pixart Paw3204 trackball.",
   "url": "https://github.com/GEIGEIGEIST/KLOR#build-guide",
-  "tags": ["分割", "40%", "カラムスタッガード"],
-  "tagsEn": ["split", "40%", "column-staggered"],
+  "tags": ["分割", "40%", "カラムスタッガード", "トラックボール", "ロータリーエンコーダ", "OLED"],
+  "tagsEn": ["split", "40%", "column-staggered", "trackball", "rotary encoder", "OLED"],
   "shopLinks": [],
-  "addedAt": "2026-04-15"
+  "addedAt": "2026-04-15",
+  "updatedAt": "2026-12-12"
 }

@@ -1,4 +1,4 @@
-import { ui, defaultLocale, type Locale } from "./ui";
+import { ui, defaultLocale, type Locale, type UiKey } from "./ui";
 
 export function getLangFromUrl(url: URL): Locale {
   const [, lang] = url.pathname.split("/");
@@ -7,14 +7,23 @@ export function getLangFromUrl(url: URL): Locale {
 }
 
 export function useTranslations(lang: Locale) {
-  return function t(key: keyof (typeof ui)[typeof defaultLocale]): string {
+  return function t(key: UiKey): string {
     return ui[lang][key] ?? ui[defaultLocale][key];
   };
+}
+
+/** "{total} 件" のようなテンプレートに値を埋め込む */
+export function fillTemplate(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`));
 }
 
 export function getLocalePath(lang: Locale, path: string = "/"): string {
   if (lang === defaultLocale) return path;
   return `/${lang}${path}`;
+}
+
+export function guidePath(lang: Locale, id: string): string {
+  return getLocalePath(lang, `/guides/${id}/`);
 }
 
 export function getAlternateLang(lang: Locale): Locale {

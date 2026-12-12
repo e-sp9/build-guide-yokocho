@@ -7,10 +7,7 @@
   "tags": ["一体型", "60%", "ロウスタッガード", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "ポインティングデバイス", "トラックボール"],
   "tagsEn": ["unibody", "60%", "row-staggered", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "pointing device", "trackball"],
   "shopLinks": [
-    {
-      "name": "yimamura BOOTH",
-      "url": "https://booth.pm/ja/items/7761398"
-    }
+    { "name": "yimamura BOOTH", "url": "https://booth.pm/ja/items/7761398" }
   ],
   "addedAt": "2026-09-10"
 }

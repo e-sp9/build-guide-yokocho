@@ -1,0 +1,14 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import GuideIndex from "../../components/GuideIndex.astro";
+import { useTranslations } from "../../i18n/utils";
+
+export const prerender = true;
+
+const lang = "ja" as const;
+const t = useTranslations(lang);
+---
+
+<Layout title={`${t("index.title")} — ${t("meta.siteName")}`} description={t("index.lead")} lang={lang}>
+  <GuideIndex lang={lang} />
+</Layout>

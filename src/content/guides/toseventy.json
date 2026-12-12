@@ -7,10 +7,7 @@
   "tags": ["一体型", "65%", "Choc互換", "ロープロファイル"],
   "tagsEn": ["unibody", "65%", "Choc-compatible", "low-profile"],
   "shopLinks": [
-    {
-      "name": "BOOTH",
-      "url": "https://salicylic-acid3.booth.pm/items/8341113"
-    }
+    { "name": "BOOTH", "url": "https://salicylic-acid3.booth.pm/items/8341113" }
   ],
   "addedAt": "2026-07-12"
 }

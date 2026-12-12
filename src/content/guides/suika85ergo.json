@@ -6,6 +6,8 @@
   "url": "https://github.com/suikagiken/suika85ergo/blob/main/buildguide_2.0.md",
   "tags": ["一体型", "カラムスタッガード", "MX互換", "Choc互換"],
   "tagsEn": ["unibody", "column-staggered", "MX-compatible", "Choc-compatible"],
-  "shopLinks": [{ "name": "BOOTH", "url": "https://booth.pm/ja/items/6307161" }],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/6307161" }
+  ],
   "addedAt": "2026-07-20"
 }

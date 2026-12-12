@@ -1,0 +1,183 @@
+---
+import type { Locale } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+import { formatDate } from "../lib/dates";
+
+type Props = {
+  lang: Locale;
+  totalGuides: number;
+  totalDesigners: number;
+  lastUpdated: string;
+};
+
+const { lang, totalGuides, totalDesigners, lastUpdated } = Astro.props;
+const t = useTranslations(lang);
+const taglineLines = t("hero.tagline").split("\n");
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-meta">
+      <span class="hero-badge">{t("hero.badge")}</span>
+      <span class="hero-badge-line">{t("hero.badgeLine")}</span>
+    </div>
+    <h1 class="hero-title" id="hero-title">
+      <span class="hero-title-en">Build Guide</span>
+      <span class="hero-title-jp" lang="ja">ビルドガイド横丁</span>
+    </h1>
+    <p class="hero-tagline jp-wrap">
+      {taglineLines.map((line, i) => (
+        <>
+          {line}
+          {i < taglineLines.length - 1 && <br />}
+        </>
+      ))}
+    </p>
+    <dl class="hero-stats">
+      <div class="stat">
+        <dt class="stat-label">{t("hero.statGuides")}</dt>
+        <dd class="stat-num">{String(totalGuides).padStart(3, "0")}</dd>
+      </div>
+      <div class="stat">
+        <dt class="stat-label">{t("hero.statDesigners")}</dt>
+        <dd class="stat-num">{String(totalDesigners).padStart(3, "0")}</dd>
+      </div>
+      <div class="stat stat--date">
+        <dt class="stat-label">{t("hero.statUpdated")}</dt>
+        <dd class="stat-num"><time datetime={lastUpdated}>{formatDate(lastUpdated)}</time></dd>
+      </div>
+    </dl>
+    <a class="btn btn--accent hero-cta" href="#guides">{t("hero.cta")} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 104px 0 88px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-bottom: 36px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+  }
+
+  .hero-badge {
+    padding: 5px 10px 4px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+
+  .hero-title {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title-en {
+    font-size: clamp(60px, 11vw, 168px);
+  }
+
+  .hero-title-jp {
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: clamp(32px, 5.2vw, 72px);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+
+  .hero-tagline {
+    max-width: 680px;
+    margin-bottom: 56px;
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--text-soft);
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 64px;
+    padding-top: 28px;
+    margin-bottom: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat--date .stat-num {
+    font-family: var(--font-sans);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    padding-top: 10px;
+    color: var(--accent-text);
+  }
+
+  .stat-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-mute);
+  }
+
+  .hero-cta {
+    font-size: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding: 56px 0 56px;
+    }
+    .hero-meta {
+      font-size: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-tagline {
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+    .hero-tagline br {
+      display: none;
+    }
+    .hero-stats {
+      gap: 20px 32px;
+    }
+    .stat-num {
+      font-size: 38px;
+    }
+    .stat--date .stat-num {
+      font-size: 24px;
+      padding-top: 8px;
+    }
+    .hero-cta {
+      width: 100%;
+    }
+  }
+</style>

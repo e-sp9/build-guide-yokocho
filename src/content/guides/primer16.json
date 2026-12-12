@@ -6,6 +6,8 @@
   "url": "https://github.com/yushakobo/build-documents/blob/master/Primer16/readme.md",
   "tags": ["マクロパッド", "テンキー", "MX互換", "ロータリーエンコーダ", "無線"],
   "tagsEn": ["macropad", "numpad", "MX-compatible", "rotary encoder", "wireless"],
-  "shopLinks": [{ "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/5386" }],
+  "shopLinks": [
+    { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/5386" }
+  ],
   "addedAt": "2026-07-31"
 }

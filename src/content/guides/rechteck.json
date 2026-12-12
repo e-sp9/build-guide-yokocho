@@ -7,10 +7,7 @@
   "tags": ["一体型", "60%", "ロウスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線"],
   "tagsEn": ["unibody", "60%", "row-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless"],
   "shopLinks": [
-    {
-      "name": "Boardsource",
-      "url": "https://boardsource.xyz/products/rechteck"
-    }
+    { "name": "Boardsource", "url": "https://boardsource.xyz/products/rechteck" }
   ],
   "addedAt": "2026-07-12"
 }

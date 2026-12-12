@@ -6,6 +6,8 @@
   "url": "https://salicylic-acid3.hatenablog.com/entry/ergo-arrows-build-guide",
   "tags": ["分割", "65%", "カラムスタッガード", "MX互換", "Choc互換", "RGB LED", "無線"],
   "tagsEn": ["split", "65%", "column-staggered", "MX-compatible", "Choc-compatible", "RGB LED", "wireless"],
-  "shopLinks": [{ "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/ergoarrows" }],
+  "shopLinks": [
+    { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/ergoarrows" }
+  ],
   "addedAt": "2026-07-30"
 }

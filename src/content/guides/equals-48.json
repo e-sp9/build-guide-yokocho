@@ -7,10 +7,7 @@
   "tags": ["一体型", "40%", "オーソリニア", "MX互換", "ホットスワップ"],
   "tagsEn": ["unibody", "40%", "ortholinear", "MX-compatible", "hotswap"],
   "shopLinks": [
-    {
-      "name": "Boardsource",
-      "url": "https://boardsource.xyz/products/equals-48"
-    }
+    { "name": "Boardsource", "url": "https://boardsource.xyz/products/equals-48" }
   ],
   "addedAt": "2026-07-12"
 }

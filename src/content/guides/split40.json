@@ -6,6 +6,8 @@
   "url": "https://note.com/hirotomi0/n/ne55badaec3f9",
   "tags": ["分割", "一体型", "40%", "ロウスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線"],
   "tagsEn": ["split", "unibody", "40%", "row-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless"],
-  "shopLinks": [{ "name": "BOOTH", "url": "https://booth.pm/ja/items/7427738" }],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/7427738" }
+  ],
   "addedAt": "2026-07-23"
 }

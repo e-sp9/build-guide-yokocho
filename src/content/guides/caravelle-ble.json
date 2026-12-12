@@ -5,7 +5,7 @@
   "descriptionEn": "A wireless 40% split keyboard with a top-mount 3D-printed case. The guide walks through installing a BLE Micro Pro, switches, and keycaps to complete the build.",
   "url": "https://github.com/satt99/caravelle-build-guide",
   "tags": ["分割", "40%", "MX互換", "無線", "3Dプリント"],
-  "tagsEn": ["split", "40%", "MX-compatible", "wireless", "3D printed"],
+  "tagsEn": ["split", "40%", "MX-compatible", "wireless", "3D-printed"],
   "shopLinks": [],
   "addedAt": "2026-07-13"
 }

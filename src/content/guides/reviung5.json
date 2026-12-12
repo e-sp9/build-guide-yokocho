@@ -7,10 +7,7 @@
   "tags": ["マクロパッド", "MX互換", "ロータリーエンコーダ", "RGB LED"],
   "tagsEn": ["macropad", "MX-compatible", "rotary encoder", "RGB LED"],
   "shopLinks": [
-    {
-      "name": "Custom KBD",
-      "url": "https://customkbd.com/products/reviung-5"
-    }
+    { "name": "Custom KBD", "url": "https://customkbd.com/products/reviung-5" }
   ],
   "addedAt": "2026-07-21"
 }
