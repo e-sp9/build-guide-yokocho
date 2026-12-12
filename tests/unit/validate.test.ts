@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatGuideJson } from "../../src/lib/guide-format";
-import { normalizeUrl, validateGuides } from "../../src/lib/validate";
+import { isImageRef, isSafeSitePath } from "../../src/lib/guide-schema";
+import { findDuplicates, normalizeUrl, planFormatFixes, validateGuides } from "../../src/lib/validate";
 import type { GuideFile } from "../../src/lib/validate";
 
 const TODAY = "2026-12-12";
@@ -45,6 +46,8 @@ describe("validateGuides", () => {
 
   it("URL の形式を検証する", () => {
     expect(errors([file("a.json", { ...valid, url: "github.com/foo" })]).some((i) => i.field === "url")).toBe(true);
+    expect(errors([file("e.json", { ...valid, url: "https:///github.com/foo" })]).some((i) => i.field === "url")).toBe(true);
+    expect(errors([file("f.json", { ...valid, url: "https://" })]).some((i) => i.field === "url")).toBe(true);
     expect(errors([file("b.json", { ...valid, url: "ftp://example.com/x" })]).some((i) => i.field === "url")).toBe(true);
     expect(warnings([file("c.json", { ...valid, url: "http://example.com/x" })]).some((i) => i.message.includes("https"))).toBe(true);
     expect(
@@ -110,5 +113,111 @@ describe("normalizeUrl", () => {
   it("末尾スラッシュ・www・#・utm を無視する", () => {
     expect(normalizeUrl("https://www.example.com/a/?utm_source=x#top")).toBe(normalizeUrl("http://example.com/a"));
     expect(normalizeUrl("https://example.com/a?b=1")).not.toBe(normalizeUrl("https://example.com/a?b=2"));
+  });
+});
+
+describe("画像の指定", () => {
+  it("ホスト付きの https URL と、public/ 配下の画像パスだけを受け付ける", () => {
+    expect(isImageRef("https://example.com/a.jpg")).toBe(true);
+    expect(isImageRef("https://cdn.example.com/img?id=1")).toBe(true);
+    expect(isImageRef("/images/guides/corne.webp")).toBe(true);
+    for (const bad of [
+      "https://",
+      "https:///a.png",
+      "https://localhost/a.png",
+      "http://example.com/a.png",
+      "https://user:pass@example.com/a.png",
+      "javascript:alert(1)",
+      "/../package.json",
+      "/images/../../package.json",
+      "/images/./a.png",
+      "//evil.example.com/a.png",
+      "/images\\a.png",
+      "/images/%2e%2e/a.png",
+      "/images/a.png?x=1",
+      "/images/a.txt",
+      "images/a.png",
+    ]) {
+      expect(isImageRef(bad), bad).toBe(false);
+    }
+  });
+
+  it("スキーマでも不正な画像指定はエラーになる", () => {
+    for (const image of ["https://", "/../package.json"]) {
+      expect(errors([file("a.json", { ...valid, image, imageAlt: "a" })]).some((i) => i.field === "image"), image).toBe(true);
+    }
+  });
+
+  it("サイト内パスの形式", () => {
+    expect(isSafeSitePath("/og/corne.png")).toBe(true);
+    expect(isSafeSitePath("/og//corne.png")).toBe(false);
+    expect(isSafeSitePath("/")).toBe(false);
+  });
+});
+
+describe("書式の自動修正（--fix）", () => {
+  const messy = JSON.stringify(valid);
+
+  it("指定したファイルだけを対象にする", () => {
+    const plan = planFormatFixes(
+      [
+        { file: "a.json", raw: messy },
+        { file: "b.json", raw: messy },
+      ],
+      ["a.json"]
+    );
+    expect(plan.fixes.map((f) => f.file)).toEqual(["a.json"]);
+    expect(plan.fixes[0].output).toBe(formatGuideJson(valid));
+  });
+
+  it("JSON が壊れている・スキーマに合わないファイルは書き換えない", () => {
+    const plan = planFormatFixes([
+      { file: "broken.json", raw: "{ name: " },
+      { file: "bad-shop.json", raw: JSON.stringify({ ...valid, shopLinks: ["遊舎工房"] }) },
+      { file: "ok.json", raw: messy },
+    ]);
+    expect(plan.fixes.map((f) => f.file)).toEqual(["ok.json"]);
+    expect(plan.skipped.map((s) => s.file).sort()).toEqual(["bad-shop.json", "broken.json"]);
+  });
+
+  it("想定外の型の shopLinks を 1 文字ずつのオブジェクトに壊さない", () => {
+    const out = formatGuideJson({ ...valid, shopLinks: ["abc"] });
+    expect(JSON.parse(out).shopLinks).toEqual(["abc"]);
+    expect(out).not.toContain('"0"');
+  });
+
+  it("書式が揃っているファイルは変更しない", () => {
+    expect(planFormatFixes([{ file: "a.json", raw: formatGuideJson(valid) }]).fixes).toEqual([]);
+  });
+});
+
+describe("findDuplicates（guide:new の重複判定）", () => {
+  const existing = [
+    { file: "alpha.json", name: "Alpha", url: "https://example.com/alpha" },
+    { file: "beta.json", name: "Beta", url: "https://example.com/shared" },
+  ];
+
+  it("名前と URL が別々のガイドで一致しても『同じ名前・同じ URL』とはみなさない", () => {
+    const d = findDuplicates({ id: "new-one", name: "Alpha", url: "https://example.com/shared/" }, existing);
+    expect(d).toEqual([
+      { file: "alpha.json", reasons: ["name"] },
+      { file: "beta.json", reasons: ["url"] },
+    ]);
+    expect(d.some((x) => x.reasons.includes("name") && x.reasons.includes("url"))).toBe(false);
+  });
+
+  it("同じガイドで名前と URL が一致すれば両方の理由を返す", () => {
+    const d = findDuplicates({ id: "x", name: "ALPHA", url: "http://www.example.com/alpha#top" }, existing);
+    expect(d).toEqual([{ file: "alpha.json", reasons: ["name", "url"] }]);
+  });
+
+  it("ID の一致は大文字小文字を区別せずに検出する", () => {
+    expect(findDuplicates({ id: "Beta", name: "Other", url: "https://example.com/o" }, existing)).toEqual([
+      { file: "beta.json", reasons: ["id"] },
+    ]);
+  });
+
+  it("一致しなければ空", () => {
+    expect(findDuplicates({ id: "gamma", name: "Gamma", url: "https://example.com/gamma" }, existing)).toEqual([]);
   });
 });

@@ -3,6 +3,7 @@ import { emptyState } from "../../src/lib/search";
 import {
   activeFilterCount,
   isFiltered,
+  parsePage,
   parseState,
   serializeState,
   toQueryString,
@@ -53,6 +54,17 @@ describe("URL ⇔ 状態", () => {
     expect(s.sort).toBeNull();
     expect(s.page).toBe(1);
     expect(s.shop).toBe(false);
+  });
+
+  it("page は文字列全体が 1 以上の整数のときだけ受け付ける", () => {
+    expect(parsePage("2")).toBe(2);
+    expect(parsePage("120")).toBe(120);
+    for (const bad of ["2junk", "1e3", "02", "0", "-1", "1.5", " 2", "2 ", "", "abc", "99999999999999999999"]) {
+      expect(parsePage(bad), bad).toBe(1);
+    }
+    expect(parsePage(null)).toBe(1);
+    expect(parseState("?page=2junk", vocab).page).toBe(1);
+    expect(toQueryString(parseState("?page=2junk&form=split", vocab))).toBe("?form=split");
   });
 
   it("既定値は URL に含めない", () => {
