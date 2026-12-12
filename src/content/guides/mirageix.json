@@ -1,0 +1,11 @@
+{
+  "name": "MirageiX",
+  "designer": "takashicompany",
+  "description": "PCBを極限まで切り詰め、透明なアクリルケースでキーキャップだけが浮いて見える44キーの一体型キーボード。TRONを参考にした配列で、キースイッチソケットとPro MicroまたはRP2040-Zeroを使い、ロータリーエンコーダも取り付けられる。",
+  "descriptionEn": "A trimmed-down PCB and a clear acrylic case give the 44 keys a floating appearance. This TRON-inspired unibody uses hotswap sockets and a Pro Micro or RP2040-Zero. It also supports a rotary encoder.",
+  "url": "https://github.com/takashicompany/mirageix",
+  "tags": ["一体型", "40%", "MX互換", "ホットスワップ", "ロータリーエンコーダ"],
+  "tagsEn": ["unibody", "40%", "MX-compatible", "hotswap", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

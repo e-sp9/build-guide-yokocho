@@ -1,0 +1,11 @@
+{
+  "name": "Treadstone32 Lite",
+  "designer": "marksard",
+  "description": "Pro Microを使う32キーの左右対称キーボード。1Uキー30個と2Uキー2個を組み合わせ、底面にはLEDテープを追加できる。",
+  "descriptionEn": "A symmetric 32-key board powered by a Pro Micro. It pairs thirty 1u keys with two 2u keys and has room for an optional underglow strip.",
+  "url": "https://github.com/marksard/Keyboards/blob/master/treadstone32/documents/treadstone32lite_buildguide.md",
+  "tags": ["一体型", "30%", "ロウスタッガード", "MX互換", "RGB LED"],
+  "tagsEn": ["unibody", "30%", "row-staggered", "MX-compatible", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Armors",
+  "designer": "Taro Hayashi",
+  "description": "17キーのキーパッド。Kailh Choc V1/V2スイッチとPro Microを使い、ダイオードやリセットスイッチをはんだ付けしてプレートを重ねて組み立てる。SK6812MINI-Eでバックライトも追加できる。",
+  "descriptionEn": "A 17-key keypad. It uses Kailh Choc V1/V2 switches and a Pro Micro, with diodes and a reset switch soldered before stacking the plates. SK6812MINI-E LEDs add backlighting.",
+  "url": "https://github.com/Taro-Hayashi/Armors",
+  "tags": ["マクロパッド", "Choc互換", "ロープロファイル", "RGB LED"],
+  "tagsEn": ["macropad", "Choc-compatible", "low-profile", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

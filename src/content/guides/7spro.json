@@ -1,0 +1,11 @@
+{
+  "name": "7sPro",
+  "designer": "サリチル酸",
+  "description": "7sKBをMX互換スイッチ専用にした63キーの分割キーボード。基板にはホットスワップソケットが実装されている。BLE Micro Proで無線化でき、もう片方の基板にはLPME-IOも使える。",
+  "descriptionEn": "A 63-key split based on the 7sKB, redesigned for MX-compatible switches. The partially assembled PCB comes with hotswap sockets. Wireless builds use a BLE Micro Pro, with an optional LPME-IO on the other half.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/7spro-build-guide",
+  "tags": ["分割", "60%", "ロウスタッガード", "MX互換", "ホットスワップ", "無線"],
+  "tagsEn": ["split", "60%", "row-staggered", "MX-compatible", "hotswap", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

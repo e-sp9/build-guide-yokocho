@@ -1,0 +1,11 @@
+{
+  "name": "Shorky21",
+  "designer": "gzowski",
+  "description": "21個のMX互換スイッチと2個のロータリーエンコーダを備えた無線マクロパッド。nice!nanoなどでZMKを動かし、中央の矢印キーにはLEDを追加できる。",
+  "descriptionEn": "A wireless ZMK macropad with 21 MX switches, two rotary encoders and a nice!nano or equivalent controller. The central arrow keys can take individual LEDs.",
+  "url": "https://github.com/gzowski/shorky21",
+  "tags": ["マクロパッド", "MX互換", "ロータリーエンコーダ", "無線"],
+  "tagsEn": ["macropad", "MX-compatible", "rotary encoder", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

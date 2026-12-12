@@ -1,0 +1,11 @@
+{
+  "name": "modubu",
+  "designer": "yuburoll",
+  "description": "行と列の両方をずらした38キーの分割型。左右のRP2040 ZeroをTRRSケーブルでつなぐ。MX互換スイッチを直付けする基板とホットスワップ対応基板があり、組み立て手順は韓国語で読める。",
+  "descriptionEn": "A 38-key split combining row and column stagger. A TRRS cable links the RP2040 Zero controllers. PCB options include soldered or hot-swappable MX switches. The assembly guide is in Korean.",
+  "url": "https://github.com/yuburoll/modubu/blob/main/documents/buildGuide_ko.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "ロウスタッガード", "MX互換", "ホットスワップ", "RP2040", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "row-staggered", "MX-compatible", "hotswap", "RP2040", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

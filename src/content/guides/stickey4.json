@@ -1,0 +1,11 @@
+{
+  "name": "stickey4 v2",
+  "designer": "Daily Craft Keyboard",
+  "description": "ダイオードを使わない4キーのシンプルなマクロパッド。Choc v1専用の17×18mm狭ピッチで、スイッチは基板に直接はんだ付けする。拡張プレートでロータリーエンコーダを使え、BLE Micro Proで無線化もできる。",
+  "descriptionEn": "A simple 4-key macropad with no diodes. It is Choc v1 only with a narrow 17 x 18 mm pitch and switches soldered directly to the PCB. Expansion plates add a rotary encoder, and a BLE Micro Pro makes it wireless.",
+  "url": "https://docs.dailycraft.jp/buildguides/stickey4v2/buildguide.html",
+  "tags": ["マクロパッド", "Choc互換", "ロープロファイル", "ロータリーエンコーダ", "無線"],
+  "tagsEn": ["macropad", "Choc-compatible", "low-profile", "rotary encoder", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

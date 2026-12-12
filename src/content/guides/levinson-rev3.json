@@ -1,0 +1,11 @@
+{
+  "name": "Levinson Rev. 3",
+  "designer": "Keebio",
+  "description": "MX・Alps・Chocに対応した46〜48キーの分割格子配列。2Uキー用スタビライザーやキーごとのLED、底面のRGBテープを追加できる。",
+  "descriptionEn": "A split ortholinear keyboard with 46 to 48 MX, Alps or Choc switches. Options include stabilizers for 2u keys, in-switch LEDs and an RGB underglow strip.",
+  "url": "https://github.com/keebio/keebio-docs/blob/master/docs/levinson-rev3-build-guide.md",
+  "tags": ["分割", "40%", "オーソリニア", "MX互換", "Alps互換", "Choc互換", "ロープロファイル", "RGB LED"],
+  "tagsEn": ["split", "40%", "ortholinear", "MX-compatible", "Alps-compatible", "Choc-compatible", "low-profile", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

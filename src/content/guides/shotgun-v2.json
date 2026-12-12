@@ -1,0 +1,11 @@
+{
+  "name": "Shotgun v2",
+  "designer": "Taro Hayashi",
+  "description": "XIAO RP2040を使う18キーのテンキーパッド。Kailh・Lofree・Gateronのロープロファイルスイッチに対応し、アクリルプレートで組み立てる。オプションでバックライトとアンダーグロウのLEDも追加できる。",
+  "descriptionEn": "An 18-key numpad with a XIAO RP2040 and acrylic plates. It accepts low-profile switches from Kailh, Lofree and Gateron. Backlighting and underglow are optional.",
+  "url": "https://github.com/Taro-Hayashi/Shotgun-v2",
+  "tags": ["マクロパッド", "テンキー", "ロープロファイル", "RGB LED", "RP2040"],
+  "tagsEn": ["macropad", "numpad", "low-profile", "RGB LED", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

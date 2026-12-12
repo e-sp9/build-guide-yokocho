@@ -1,0 +1,11 @@
+{
+  "name": "Pico Mpad",
+  "designer": "Dmytro Panin",
+  "description": "12個のMX互換スイッチを格子状に手配線し、Raspberry Pi Picoにつなぐマクロパッド。ケースの上下とふたに加え、キーキャップも3Dプリントできる。",
+  "descriptionEn": "A 12-key pad with a handwired matrix of MX switches connected to a Raspberry Pi Pico. The top, bottom, lid and keycaps can all be 3D printed.",
+  "url": "https://github.com/dr-mod/pico-mpad",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "RP2040", "3Dプリント", "手配線"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "RP2040", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

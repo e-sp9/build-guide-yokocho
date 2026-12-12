@@ -1,0 +1,11 @@
+{
+  "name": "Envoy Numpad",
+  "designer": "JeJeff",
+  "description": "0、＋、Enterをそれぞれ2キーに分けられる17〜20キーのテンキー。MX互換スイッチをホットスワップでき、ロータリーエンコーダを最大4個取り付けられる。",
+  "descriptionEn": "A 17–20-key numpad with hotswap MX sockets. Zero, plus and Enter can each split into two 1u keys. The PCB also accepts up to four rotary encoders.",
+  "url": "https://github.com/JeJeff/Envoy/blob/main/Build-Guide.md",
+  "tags": ["マクロパッド", "テンキー", "オーソリニア", "MX互換", "ホットスワップ", "ロータリーエンコーダ"],
+  "tagsEn": ["macropad", "numpad", "ortholinear", "MX-compatible", "hotswap", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

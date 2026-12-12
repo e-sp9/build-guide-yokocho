@@ -1,0 +1,11 @@
+{
+  "name": "Naked64SF",
+  "designer": "サリチル酸",
+  "description": "Nakedシリーズの64キーキーボード。MX互換スイッチ用のソケット、2Uスタビライザー、LEDテープを取り付ける。有線ではPro Micro、無線ではBLE Micro Proと電池を使う。",
+  "descriptionEn": "A 64-key keyboard in the Naked series with MX hotswap sockets, 2u stabilizers and an LED strip. Choose a Pro Micro for wired use or a BLE Micro Pro and batteries for wireless use.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/naked64SF-build-guide",
+  "tags": ["一体型", "60%", "MX互換", "ホットスワップ", "RGB LED", "無線"],
+  "tagsEn": ["unibody", "60%", "MX-compatible", "hotswap", "RGB LED", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

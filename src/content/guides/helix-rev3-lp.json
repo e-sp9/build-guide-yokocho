@@ -1,0 +1,11 @@
+{
+  "name": "Helix rev3 LP",
+  "designer": "Makoto Kurauchi / 遊舎工房",
+  "description": "Helixのロープロファイル版。左右に分かれた格子配列の基板にKailh ChocまたはChoc v2スイッチを最大64個取り付け、Pro Micro、TRRSジャック、OLEDを実装する。",
+  "descriptionEn": "A low-profile Helix with a split ortholinear layout. It takes up to 64 Kailh Choc or Choc v2 switches and uses Pro Micros, TRRS jacks and OLED displays.",
+  "url": "https://github.com/yushakobo/build-documents/blob/master/helix_rev3/BuildGuide_LP.md",
+  "tags": ["分割", "60%", "オーソリニア", "Choc互換", "ロープロファイル", "OLED"],
+  "tagsEn": ["split", "60%", "ortholinear", "Choc-compatible", "low-profile", "OLED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

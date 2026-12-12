@@ -1,0 +1,11 @@
+{
+  "name": "J-Pad",
+  "designer": "J-a-c-c-o",
+  "description": "4行4列の右上をロータリーエンコーダにした15キーのマクロパッド。MX互換スイッチとダイオードを手配線し、Raspberry Pi PicoでQMKを動かす。",
+  "descriptionEn": "A 4×4 grid with a rotary encoder at the upper right and 15 MX switches. The guide shows how to handwire the matrix and diodes to a Raspberry Pi Pico running QMK.",
+  "url": "https://github.com/J-a-c-c-o/J-Pad/blob/main/hardware/assembly.md",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ロータリーエンコーダ", "RP2040", "手配線", "3Dプリント"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "rotary encoder", "RP2040", "handwired", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

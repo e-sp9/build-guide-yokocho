@@ -1,0 +1,11 @@
+{
+  "name": "PISIC",
+  "designer": "yuburoll",
+  "description": "GRINに着想を得たロウスタッガード配列を42〜44キーで組める分割型。標準は43キーで、MX互換ホットスワップソケットと左右のPro Micro互換ボードを使い、TRRSケーブルで接続する。",
+  "descriptionEn": "A GRIN-inspired row-staggered split with 42 to 44 keys and a standard 43-key layout. It uses MX hotswap sockets and two Pro Micro-compatible controllers linked by TRRS.",
+  "url": "https://github.com/yuburoll/PISIC/blob/main/documents/buildGuide.md",
+  "tags": ["分割", "40%", "ロウスタッガード", "MX互換", "ホットスワップ", "3Dプリント"],
+  "tagsEn": ["split", "40%", "row-staggered", "MX-compatible", "hotswap", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

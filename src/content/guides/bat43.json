@@ -1,0 +1,11 @@
+{
+  "name": "bat43",
+  "designer": "yfuku / Daily Craft Keyboard",
+  "description": "Claw44のキー配置を受け継いだ43キーの一体型キーボード。Choc v1専用で縦17mm×横18mmの狭ピッチ。SMDダイオードとスイッチソケットを実装し、BLE Micro Proと電池で無線化もできる。",
+  "descriptionEn": "A 43-key unibody keyboard that inherits the Claw44 key layout. It is Choc v1 only with a narrow 17 x 18 mm pitch, uses SMD diodes and hotswap sockets, and can go wireless with a BLE Micro Pro and coin cells.",
+  "url": "https://docs.dailycraft.jp/buildguides/bat43v1.1/buildguide.html",
+  "tags": ["一体型", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線"],
+  "tagsEn": ["unibody", "40%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

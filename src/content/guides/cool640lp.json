@@ -1,0 +1,11 @@
+{
+  "name": "cool640lp",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "Choc V2用ソケットを40個使う一体型の格子配列。BLE Micro ProとPro Microの取り付けや、3Dプリントしたスイッチプレートの固定方法を紹介する。",
+  "descriptionEn": "A unibody ortholinear keyboard with 40 Choc V2 sockets. The guide covers mounting either a BLE Micro Pro or a Pro Micro and securing the 3D-printed switch plate.",
+  "url": "https://github.com/telzo2000/cool640lp/blob/main/buildguide_for_cool640lp.md",
+  "tags": ["一体型", "40%", "オーソリニア", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "3Dプリント"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "Choc-compatible", "low-profile", "hotswap", "wireless", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

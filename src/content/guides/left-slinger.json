@@ -1,0 +1,11 @@
+{
+  "name": "Left Slinger",
+  "designer": "takashicompany",
+  "description": "ジョイスティックとロータリーエンコーダを搭載した18キーの左手用マクロパッド。奥の放射状キーと手前の矢印キーを組み合わせ、RP2040-Zeroとキースイッチソケットで組み立てる。ジョイスティックはポインター操作やキー入力に使える。",
+  "descriptionEn": "An 18-key left-hand macropad with a joystick and a rotary encoder. It combines radial keys at the back with arrow keys in front and is built with an RP2040-Zero and hotswap sockets. The joystick works as a pointer or as key input.",
+  "url": "https://github.com/takashicompany/left_slinger",
+  "tags": ["マクロパッド", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "ポインティングデバイス", "RP2040"],
+  "tagsEn": ["macropad", "MX-compatible", "hotswap", "rotary encoder", "pointing device", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

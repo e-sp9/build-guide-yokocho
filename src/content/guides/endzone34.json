@@ -1,0 +1,11 @@
+{
+  "name": "EndZone34",
+  "designer": "takashicompany",
+  "description": "LED、OLED、MXソケットに対応した34キーのミニマルな一体型キーボード。MX互換スイッチを直接はんだ付けするか、スペーサーを追加してMXソケットで交換できるように組み立てるかを選べる。",
+  "descriptionEn": "A minimal 34-key unibody keyboard with LED, OLED, and MX socket support. You can solder MX-compatible switches directly or add spacers and use hotswap MX sockets.",
+  "url": "https://github.com/takashicompany/endzone34",
+  "tags": ["一体型", "30%", "MX互換", "ホットスワップ", "OLED", "RGB LED"],
+  "tagsEn": ["unibody", "30%", "MX-compatible", "hotswap", "OLED", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

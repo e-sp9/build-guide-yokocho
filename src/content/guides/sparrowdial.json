@@ -1,0 +1,11 @@
+{
+  "name": "SparrowDial",
+  "designer": "Atsushi Morimoto (@74th)",
+  "description": "56個のMXスイッチとM5Stack Core2、M5Dialを組み合わせた格子配列キーボード。タッチ操作でポインターを動かし、ダイヤルでスクロールできる。",
+  "descriptionEn": "An ortholinear keyboard combining 56 MX switches with an M5Stack Core2 and an M5Dial. Touch input moves the pointer and the dial handles scrolling.",
+  "url": "https://github.com/74th/sparrow62-buildguide/blob/master/SparrowDial.md",
+  "tags": ["一体型", "60%", "オーソリニア", "MX互換", "ホットスワップ", "ポインティングデバイス", "ロータリーエンコーダ", "RGB LED", "USB-C", "RP2040"],
+  "tagsEn": ["unibody", "60%", "ortholinear", "MX-compatible", "hotswap", "pointing device", "rotary encoder", "RGB LED", "USB-C", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

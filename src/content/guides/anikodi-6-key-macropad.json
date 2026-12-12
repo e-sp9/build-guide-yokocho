@@ -1,0 +1,11 @@
+{
+  "name": "6-Key Macropad",
+  "designer": "anikodi0907",
+  "description": "MX互換スイッチを2行3列に並べたホットスワップ対応マクロパッド。ダイオードとソケットを先にはんだ付けしてからPro Microを取り付け、VIAでキー割り当てを変更する。",
+  "descriptionEn": "A 2×3 macropad with hotswap MX sockets. Solder the diodes and sockets before fitting the Pro Micro, then use VIA to remap the keys.",
+  "url": "https://github.com/anikodi0907/6-key-macropad/blob/main/Build%20guide.md",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ホットスワップ"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "hotswap"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

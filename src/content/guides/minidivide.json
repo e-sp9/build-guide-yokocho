@@ -1,0 +1,11 @@
+{
+  "name": "miniDivide",
+  "designer": "takashicompany",
+  "description": "16mmの狭キーピッチを採用した38キーの分割キーボード。Kailh Choc v1スイッチと0.8uキーキャップで小さく薄く仕上げ、BLE Micro Proとコイン電池でBluetooth接続にも対応する。",
+  "descriptionEn": "A 38-key split keyboard with a narrow 16 mm key pitch. Kailh Choc v1 switches and 0.8u keycaps keep it small and thin, and a BLE Micro Pro with coin cells adds Bluetooth.",
+  "url": "https://github.com/takashicompany/minidivide",
+  "tags": ["分割", "40%", "Choc互換", "ロープロファイル", "無線", "RGB LED"],
+  "tagsEn": ["split", "40%", "Choc-compatible", "low-profile", "wireless", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

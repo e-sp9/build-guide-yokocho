@@ -1,0 +1,11 @@
+{
+  "name": "coron47plus",
+  "designer": "aki27",
+  "description": "中央に25mmトラックボールを搭載した47キーのロウスタッガード40%キーボード。Pro Microとコンスルーを使い、マルチレイアウトに合わせて44〜47個のMX互換スイッチを取り付ける。",
+  "descriptionEn": "A 47-key row-staggered 40% keyboard with a 25 mm trackball in the center. It uses a Pro Micro with spring pin headers and takes 44 to 47 MX-compatible switches depending on the chosen layout.",
+  "url": "https://github.com/aki27kbd/coron47plus/blob/main/doc/buildguide.md",
+  "tags": ["一体型", "40%", "ロウスタッガード", "MX互換", "トラックボール"],
+  "tagsEn": ["unibody", "40%", "row-staggered", "MX-compatible", "trackball"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

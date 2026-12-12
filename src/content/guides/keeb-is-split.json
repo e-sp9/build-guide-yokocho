@@ -1,0 +1,11 @@
+{
+  "name": "Keeb Is Split",
+  "designer": "Magnum-Monk",
+  "description": "片側3行6列に親指キーを3つ加えた42キーの分割型。MX互換ホットスワップソケットとPro Micro互換ボードを取り付ける。両端がUSB-Aのケーブルで左右をつなぐ。",
+  "descriptionEn": "A 42-key split with three rows of six column-staggered keys and three thumb keys per side. It uses MX hotswap sockets and Pro Micro-compatible controllers. A USB-A to USB-A cable connects the two halves.",
+  "url": "https://github.com/Magnum-Monk/KeebIsSplit/blob/main/DOC/build_guide.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "ホットスワップ", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible", "hotswap", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

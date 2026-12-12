@@ -1,0 +1,11 @@
+{
+  "name": "Mode Encore (2026)",
+  "designer": "Mode Designs",
+  "description": "木材とアルミを組み合わせた65%キーボード。6.25uのスペースバーを使うANSI配列なら67キー。波形ばねを使うCrownマウントとトップマウントを選べ、MX互換のホットスワップ基板にも対応。",
+  "descriptionEn": "A 65% board with hardwood and aluminum construction. The ANSI layout with a 6.25u spacebar has 67 keys. Choose a wave spring Crown mount or a top mount, and a hotswap or solder PCB for MX switches.",
+  "url": "https://modedesigns.com/pages/encore-2026-guide",
+  "tags": ["一体型", "65%", "ロウスタッガード", "MX互換", "ホットスワップ"],
+  "tagsEn": ["unibody", "65%", "row-staggered", "MX-compatible", "hotswap"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

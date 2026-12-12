@@ -1,0 +1,11 @@
+{
+  "name": "Yggdrasil",
+  "designer": "LoyalPotato",
+  "description": "列を扇状に広げ、片側に18キーを配置した36キーの分割型。左右共通の基板はMX互換とChocの両方に対応する。USB-C版のPro Microとホットスワップソケットを実装し、左右をTRRSで接続する。",
+  "descriptionEn": "A 36-key split with splayed columns and 18 keys per side. The reversible PCB supports MX and Choc footprints. The build uses USB-C Pro Micros, hotswap sockets and a TRRS link.",
+  "url": "https://github.com/LoyalPotato/yggdrasil/blob/main/docs/build.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "USB-C"],
+  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

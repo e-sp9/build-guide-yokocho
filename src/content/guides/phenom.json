@@ -1,0 +1,11 @@
+{
+  "name": "Phenom",
+  "designer": "ergohaven",
+  "description": "指ごとにキーの高さと角度を変えた立体的な分割キーボード。標準は58キーで、46キーと40キーの小型版もある。RP2040とMX互換ホットスワップソケットを使い、左右どちらにもトラックボールやタッチパッド、ロータリーエンコーダを追加できる。",
+  "descriptionEn": "A sculpted split with 58 keys in the standard layout and 46- and 40-key variants. It uses RP2040 controllers and MX hotswap sockets. Either half accepts a trackball, touchpad or rotary encoder module.",
+  "url": "https://github.com/ergohaven/phenom/blob/main/build_guide/body.md",
+  "tags": ["分割", "60%", "カラムスタッガード", "MX互換", "ホットスワップ", "RP2040", "USB-C", "3Dプリント", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ"],
+  "tagsEn": ["split", "60%", "column-staggered", "MX-compatible", "hotswap", "RP2040", "USB-C", "3D-printed", "trackball", "pointing device", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

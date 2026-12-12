@@ -1,0 +1,11 @@
+{
+  "name": "SparAkasha",
+  "designer": "teporz",
+  "description": "MeKaBuのモジュールを装着できる46キーの分割キーボード。MXスイッチにはソケットを使い、Choc V2は基板に直接はんだ付けする。",
+  "descriptionEn": "A 46-key split keyboard that takes MeKaBu modules. MX switches use sockets, while Choc V2 switches solder directly to the PCB.",
+  "url": "https://te9no.github.io/NarehatePlayground/guides/10sparakasha/",
+  "tags": ["分割", "45%", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ"],
+  "tagsEn": ["split", "45%", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

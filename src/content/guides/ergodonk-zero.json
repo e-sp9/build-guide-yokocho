@@ -1,0 +1,11 @@
+{
+  "name": "ErgoDonk Zero",
+  "designer": "JellyTitan",
+  "description": "RP2040 Zeroで制御する分割格子配列キーボード。MXまたはChoc v1用ソケットの取り付けに加え、左手側の基板に載せるソレノイドの配線を解説する。",
+  "descriptionEn": "A split ortholinear keyboard driven by the RP2040 Zero. The guide covers MX or Choc v1 sockets and wiring the solenoid on the left half.",
+  "url": "https://www.ergodonk.com/build/build-guide",
+  "tags": ["分割", "オーソリニア", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "ロータリーエンコーダ", "RP2040", "ソレノイド"],
+  "tagsEn": ["split", "ortholinear", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "rotary encoder", "RP2040", "solenoid"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

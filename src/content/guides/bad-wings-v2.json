@@ -1,0 +1,11 @@
+{
+  "name": "Bad Wings v2",
+  "designer": "hazels-garage",
+  "description": "薬指と小指の列を扇状に開いた36キーの一体型キーボード。中央にCirqueタッチパッドを追加し、フラットケーブルをプレートと基板に通して接続できる。",
+  "descriptionEn": "A 36-key unibody keyboard with splayed ring and pinky columns. An optional central Cirque touchpad connects via a ribbon cable routed through the switch plate and PCB.",
+  "url": "https://github.com/hazels-garage/bad-wings/blob/master/v2/README.md",
+  "tags": ["一体型", "30%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "ポインティングデバイス", "3Dプリント"],
+  "tagsEn": ["unibody", "30%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "pointing device", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

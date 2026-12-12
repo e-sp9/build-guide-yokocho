@@ -1,0 +1,11 @@
+{
+  "name": "owl8 v2",
+  "designer": "Daily Craft Keyboard",
+  "description": "8キーのChoc v1専用マクロパッド。キースイッチ拡張、Kailh X Switch、ロータリーエンコーダ用の拡張プレートを選べ、BLE Micro Proと電池セットで無線化もできる。",
+  "descriptionEn": "An 8-key Choc v1 macropad. Expansion plates add extra switches, a Kailh X Switch, or a rotary encoder, and a BLE Micro Pro with the battery set makes it wireless.",
+  "url": "https://docs.dailycraft.jp/buildguides/owl8v2/buildguide.html",
+  "tags": ["マクロパッド", "Choc互換", "ロープロファイル", "ロータリーエンコーダ", "無線"],
+  "tagsEn": ["macropad", "Choc-compatible", "low-profile", "rotary encoder", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

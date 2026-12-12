@@ -1,0 +1,11 @@
+{
+  "name": "Sparrow60C",
+  "designer": "Atsushi Morimoto (@74th)",
+  "description": "GH60互換ケースに収まる60キーの格子配列キーボード。トッププレート中央にStickPointVを取り付け、ジョイスティックでマウスカーソルを動かせる。",
+  "descriptionEn": "A 60-key ortholinear board for GH60-compatible cases. A StickPointV joystick mounted in the middle of the top plate controls the mouse pointer.",
+  "url": "https://github.com/74th/sparrow62-buildguide/blob/master/Sparrow60c.md",
+  "tags": ["一体型", "60%", "オーソリニア", "MX互換", "ホットスワップ", "ポインティングデバイス", "RGB LED", "USB-C", "RP2040"],
+  "tagsEn": ["unibody", "60%", "ortholinear", "MX-compatible", "hotswap", "pointing device", "RGB LED", "USB-C", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

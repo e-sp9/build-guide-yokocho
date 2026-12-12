@@ -1,0 +1,11 @@
+{
+  "name": "cocot micro",
+  "designer": "aki27",
+  "description": "キーボード部品で作る自作トラックボールキット。34mmボール、PMW3360センサー、ボールを囲むリングエンコーダと8個のMX互換スイッチを備え、トラックボールマウスとしても、ポインティングデバイス付きマクロパッドとしても使える。",
+  "descriptionEn": "A DIY trackball kit made from keyboard parts. It has a 34 mm ball, a PMW3360 sensor, a ring encoder around the ball, and eight MX-compatible switches, so it works as a trackball mouse or a macropad with a pointing device.",
+  "url": "https://github.com/aki27kbd/cocot_micro/blob/main/doc/buildguide.md",
+  "tags": ["マクロパッド", "MX互換", "トラックボール", "ロータリーエンコーダ", "3Dプリント"],
+  "tagsEn": ["macropad", "MX-compatible", "trackball", "rotary encoder", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

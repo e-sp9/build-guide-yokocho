@@ -1,0 +1,11 @@
+{
+  "name": "dabao",
+  "designer": "justinmklam",
+  "description": "磁石で一体化でき、左右を離すときはUSB-Cケーブルでつなぐ36キーの分割型。1枚のnice!nanoとI/Oエキスパンダーで左右を制御し、PCには無線で接続する。親指用のポインティングスティックを備え、Choc v1／v2のホットスワップにも対応する。",
+  "descriptionEn": "A 36-key split that joins magnetically or connects the halves over USB-C. One nice!nano and an I/O expander handle both sides with a wireless host connection. It has a thumb pointing stick and optional Choc v1/v2 hotswap sockets.",
+  "url": "https://github.com/justinmklam/dabao/blob/main/docs/build-guide.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "ポインティングデバイス", "USB-C", "OLED", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless", "pointing device", "USB-C", "OLED", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

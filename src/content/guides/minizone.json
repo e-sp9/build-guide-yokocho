@@ -1,0 +1,11 @@
+{
+  "name": "miniZone",
+  "designer": "takashicompany",
+  "description": "iPad miniと同じ横幅に収めた0.8u（16mm）ピッチの38キーキーボード。Kailh Choc v1スイッチを使い、アンダーグロウLED、OLED、トラックボールモジュール、BLE Micro ProによるBluetooth接続を追加できる。",
+  "descriptionEn": "A 38-key keyboard with a 0.8u (16 mm) pitch, as wide as an iPad mini. It uses Kailh Choc v1 switches and can add underglow LEDs, an OLED, a trackball module, and Bluetooth via BLE Micro Pro.",
+  "url": "https://github.com/takashicompany/minizone",
+  "tags": ["一体型", "40%", "Choc互換", "ロープロファイル", "トラックボール", "OLED", "RGB LED", "無線"],
+  "tagsEn": ["unibody", "40%", "Choc-compatible", "low-profile", "trackball", "OLED", "RGB LED", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

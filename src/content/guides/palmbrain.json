@@ -1,0 +1,11 @@
+{
+  "name": "Palmbrain",
+  "designer": "takashicompany",
+  "description": "17mm（0.9u）の狭ピッチを採用した34キーの分割キーボード。ダイオード不要の基板にChoc v1/v2スイッチを使い、3Dプリントケースで組み立てる。BLE Micro Proとコイン電池でBluetooth接続にも対応する。",
+  "descriptionEn": "A 34-key split keyboard with a narrow 17 mm (0.9u) pitch. The diode-free PCB takes Choc v1 or v2 switches in a 3D-printed case, and a BLE Micro Pro with coin cells adds Bluetooth.",
+  "url": "https://github.com/takashicompany/palmbrain",
+  "tags": ["分割", "30%", "Choc互換", "ロープロファイル", "無線", "3Dプリント"],
+  "tagsEn": ["split", "30%", "Choc-compatible", "low-profile", "wireless", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

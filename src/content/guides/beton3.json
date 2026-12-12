@@ -1,0 +1,11 @@
+{
+  "name": "Béton3",
+  "designer": "adamlechowicz",
+  "description": "3個のMX互換キーとOLEDを備えた手配線のマクロパッド。ロータリーエンコーダにはコンクリート製のノブを取り付け、回転で音量を調整し、押し込みでミュートを切り替える。",
+  "descriptionEn": "A handwired three-key MX macropad with an OLED and a rotary encoder. Turn the cast concrete knob to adjust the volume or press it to toggle mute.",
+  "url": "https://github.com/adamlechowicz/Beton3/tree/master/Build%20Guide",
+  "tags": ["マクロパッド", "MX互換", "ロータリーエンコーダ", "OLED", "手配線", "3Dプリント"],
+  "tagsEn": ["macropad", "MX-compatible", "rotary encoder", "OLED", "handwired", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

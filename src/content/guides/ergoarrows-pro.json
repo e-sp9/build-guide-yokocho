@@ -1,0 +1,11 @@
+{
+  "name": "ErgoArrowsPro",
+  "designer": "サリチル酸",
+  "description": "アルミ削り出しケースを使ったErgoArrowsの上位モデル。指の長さに合わせてキーを配置し、独立した矢印キーにはKailh Choc、ほかのキーにはMX互換スイッチを使う。全キーがホットスワップに対応し、BLE Micro Proで無線化もできる。",
+  "descriptionEn": "A split keyboard with a CNC-machined aluminum case and columns staggered to follow finger lengths. All switches are hot-swappable, with Kailh Choc for the dedicated arrows and MX-compatible switches elsewhere. A BLE Micro Pro enables wireless operation.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/ergoarrows-pro-build-guide",
+  "tags": ["分割", "MX互換", "Choc互換", "ホットスワップ", "無線"],
+  "tagsEn": ["split", "MX-compatible", "Choc-compatible", "hotswap", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Navpad 1.0",
+  "designer": "遊舎工房",
+  "description": "ナビゲーションキーとテンキーを組み合わせた35キー前後のキーパッド。スルーホールダイオード、Pro Micro、ロータリーエンコーダ、インジケーター用LEDをはんだ付けし、テンキー部のレイアウトを選んで組み立てる。",
+  "descriptionEn": "A keypad that combines navigation keys with a numpad, using about 35 MX-compatible switches. You solder through-hole diodes, a Pro Micro, a rotary encoder, and indicator LEDs, and choose the numpad layout.",
+  "url": "https://github.com/yushakobo/build-documents/blob/master/Navpad_10/readme.md",
+  "tags": ["マクロパッド", "テンキー", "MX互換", "ロータリーエンコーダ", "スルーホール"],
+  "tagsEn": ["macropad", "numpad", "MX-compatible", "rotary encoder", "through-hole"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

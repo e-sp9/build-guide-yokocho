@@ -1,0 +1,11 @@
+{
+  "name": "Scotto55",
+  "designer": "Joe Scotto",
+  "description": "左にテンキー、中央に大型ロータリーエンコーダ、右に矢印キーを配した55キーの一体型。MX互換スイッチをRP2040 Pro Microに手配線する。",
+  "descriptionEn": "A 55-key ortholinear unibody with a left numpad, a large central rotary encoder and an arrow cluster on the right. MX switches are handwired to an RP2040 Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scotto55",
+  "tags": ["一体型", "50%", "オーソリニア", "MX互換", "RP2040", "ロータリーエンコーダ", "テンキー", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "50%", "ortholinear", "MX-compatible", "RP2040", "rotary encoder", "numpad", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

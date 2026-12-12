@@ -1,0 +1,11 @@
+{
+  "name": "Runner3680",
+  "designer": "omkbd",
+  "description": "基板の不要な行と列を切り離し、片側3〜5行、6〜8列に調整できる分割格子配列。Chocスイッチを使う場合はアクリルプレートを外して組み立てる。",
+  "descriptionEn": "A split ortholinear keyboard with breakaway rows and columns for three to five rows and six to eight columns per half. Choc builds omit the acrylic plate.",
+  "url": "https://github.com/omkbd/Runner3680/blob/master/Doc/build.md",
+  "tags": ["分割", "オーソリニア", "MX互換", "Choc互換", "ロープロファイル", "RGB LED"],
+  "tagsEn": ["split", "ortholinear", "MX-compatible", "Choc-compatible", "low-profile", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Hub20",
+  "designer": "Josh Johnson",
+  "description": "左手用と右手用の配列に対応したテンキー。MX互換スイッチを17〜20個使い、全キーを1uにそろえた格子配列にもできる。ロータリーエンコーダ2個とUSBハブを搭載。",
+  "descriptionEn": "A numpad for left- or right-handed layouts with 17–20 MX switches. It also supports a 4×5 grid of 1u keys and includes two rotary encoders and a USB hub.",
+  "url": "https://github.com/joshajohnson/Hub20/blob/master/documents/keyboard-assembly.md",
+  "tags": ["マクロパッド", "テンキー", "オーソリニア", "MX互換", "ロータリーエンコーダ", "RGB LED", "USB-C"],
+  "tagsEn": ["macropad", "numpad", "ortholinear", "MX-compatible", "rotary encoder", "RGB LED", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

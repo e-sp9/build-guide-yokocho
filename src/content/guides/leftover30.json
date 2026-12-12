@@ -1,0 +1,11 @@
+{
+  "name": "Leftover30",
+  "designer": "marksard / yohewi / hdbx",
+  "description": "5ピンのMXスイッチを使う小型ロウスタッガードキーボード。ロータリーエンコーダ用のカバーは左下用と右上用が付属する。",
+  "descriptionEn": "A compact row-staggered keyboard for five-pin MX switches. The kit includes covers for mounting a rotary encoder at the bottom left or top right.",
+  "url": "https://github.com/marksard/Keyboards/blob/master/leftover30/documents/leftover30_buildguide.md",
+  "tags": ["一体型", "30%", "ロウスタッガード", "MX互換", "ロータリーエンコーダ"],
+  "tagsEn": ["unibody", "30%", "row-staggered", "MX-compatible", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

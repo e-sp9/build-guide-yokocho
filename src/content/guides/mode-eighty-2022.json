@@ -1,0 +1,11 @@
+{
+  "name": "Mode Eighty (2022)",
+  "designer": "Mode Designs",
+  "description": "ANSI配列のホットスワップ版は87キーのテンキーレスキーボード。シリコーン製のキャップを介してプレートを固定するトップマウントと、基板の下にポロンを敷くスタックマウントに対応。MX互換スイッチを使用する。",
+  "descriptionEn": "A tenkeyless board with a silicone-isolated top mount or a stack mount that places Poron under the PCB. The ANSI hotswap PCB takes 87 MX switches. A solder PCB is also available.",
+  "url": "https://modedesigns.com/pages/eighty-guide-2022",
+  "tags": ["一体型", "80%", "TKL", "ロウスタッガード", "MX互換", "ホットスワップ"],
+  "tagsEn": ["unibody", "80%", "TKL", "row-staggered", "MX-compatible", "hotswap"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

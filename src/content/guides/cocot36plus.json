@@ -1,0 +1,11 @@
+{
+  "name": "cocot36plus",
+  "designer": "aki27",
+  "description": "中央に34mmトラックボールとスクロールリングを備えた36キーのカラムスタッガード30%キーボード。オンボードRP2040、PMW3360センサー、OLED、バックライトとアンダーグロウLEDを搭載し、MX互換スイッチをソケットで取り付ける。",
+  "descriptionEn": "A 36-key column-staggered 30% keyboard with a central 34 mm trackball and a scroll ring encoder. It has an onboard RP2040, PMW3360 sensor, OLED, and backlight plus underglow LEDs, with MX-compatible switches in hotswap sockets.",
+  "url": "https://github.com/aki27kbd/cocot36plus/blob/main/doc/buildguide.md",
+  "tags": ["一体型", "30%", "カラムスタッガード", "MX互換", "ホットスワップ", "トラックボール", "ロータリーエンコーダ", "OLED", "RGB LED", "RP2040"],
+  "tagsEn": ["unibody", "30%", "column-staggered", "MX-compatible", "hotswap", "trackball", "rotary encoder", "OLED", "RGB LED", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

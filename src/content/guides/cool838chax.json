@@ -1,0 +1,11 @@
+{
+  "name": "cool838chax",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "cool838axのキー間隔を狭めた38キーのAlice配列。Chocスイッチを使い、RP2040-Zero版とRP2040-Tiny版で異なる組み立て手順を紹介する。",
+  "descriptionEn": "A 38-key Alice layout with tighter spacing than the cool838ax. It uses Choc switches, with separate assembly steps for the RP2040-Zero and RP2040-Tiny versions.",
+  "url": "https://github.com/telzo2000/cool838chax/blob/main/buildguide_for_cool838chax.md",
+  "tags": ["一体型", "40%", "Alice配列", "Choc互換", "ロープロファイル", "ホットスワップ", "RP2040", "3Dプリント", "ガスケットマウント"],
+  "tagsEn": ["unibody", "40%", "Alice layout", "Choc-compatible", "low-profile", "hotswap", "RP2040", "3D-printed", "gasket mount"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

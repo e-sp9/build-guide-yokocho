@@ -1,0 +1,11 @@
+{
+  "name": "Ferris v0.1",
+  "designer": "Pierre Chevalier",
+  "description": "34キーの分割キーボード。部品表と実装図をカードにまとめ、マイコンやI/Oエキスパンダのはんだ付けからスイッチを取り付ける前の入力テストまでを案内する。",
+  "descriptionEn": "A 34-key split keyboard. Illustrated assembly cards cover component placement, soldering the microcontroller and I/O expander, and testing all inputs before fitting the switches.",
+  "url": "https://github.com/pierrechevalier83/ferris/blob/main/docs/assembly_guide.md",
+  "tags": ["分割", "30%", "カラムスタッガード", "Choc互換", "MX互換", "ロープロファイル", "USB-C"],
+  "tagsEn": ["split", "30%", "column-staggered", "Choc-compatible", "MX-compatible", "low-profile", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Lintilla",
+  "designer": "ctranstrum",
+  "description": "小指の列を大きくずらして外側に開いた42キーの無線分割型。XIAO BLEを使い、Choc v1のホットスワップソケットを標準のChoc配列より広い18.5×18mm間隔で並べる。",
+  "descriptionEn": "A 42-key wireless split with pronounced pinky stagger and splay. XIAO BLE controllers drive Choc v1 hotswap switches on a slightly wider 18.5 × 18 mm grid.",
+  "url": "https://github.com/ctranstrum/lintilla/blob/main/BUILD.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "RGB LED", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless", "RGB LED", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

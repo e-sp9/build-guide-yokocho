@@ -1,0 +1,11 @@
+{
+  "name": "Mode Tempo",
+  "designer": "Mode Designs",
+  "description": "MX互換の60%キーボード。ホットスワップ版は通常のBackspaceで59キー、分割すると60キーになる。ケース内の6か所に取り付けるブロックの硬さで打鍵感を調整する。",
+  "descriptionEn": "A 60% keyboard for MX switches. The hotswap PCBs provide 59 keys with a full Backspace or 60 with split Backspace. Six mounting blocks of varying firmness let you tune the feel.",
+  "url": "https://modedesigns.com/pages/tempo-build-guide",
+  "tags": ["一体型", "60%", "ロウスタッガード", "MX互換", "ホットスワップ", "USB-C"],
+  "tagsEn": ["unibody", "60%", "row-staggered", "MX-compatible", "hotswap", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

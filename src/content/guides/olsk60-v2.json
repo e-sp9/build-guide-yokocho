@@ -1,0 +1,11 @@
+{
+  "name": "OLSK60 v2",
+  "designer": "techmech-keeb",
+  "description": "トラックポイントを備えた60%の格子配列キーボード。GH60互換ケースに収まり、スペースキーは3分割と6.25Uの構成を選べる。",
+  "descriptionEn": "An ortholinear 60% keyboard with a TrackPoint that fits GH60-compatible cases. Spacebar options include a three-key split and a single 6.25u bar.",
+  "url": "https://github.com/techmech-keeb/OLSK60_v2/blob/main/docs/buildguide.md",
+  "tags": ["一体型", "60%", "オーソリニア", "MX互換", "ホットスワップ", "ポインティングデバイス", "USB-C", "RP2040"],
+  "tagsEn": ["unibody", "60%", "ortholinear", "MX-compatible", "hotswap", "pointing device", "USB-C", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

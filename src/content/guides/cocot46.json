@@ -1,0 +1,11 @@
+{
+  "name": "cocot46",
+  "designer": "aki27",
+  "description": "中央に1uサイズのトラックボールを備えた46キーのカラムスタッガード一体型キーボード。親指キーの中央にロータリーエンコーダを置き、MXソケット、アンダーグロウLED、アクリル積層ケースを選べる。BLE Micro Proで無線化もできる。",
+  "descriptionEn": "A 46-key column-staggered unibody keyboard with a 1u-sized trackball in the center and a rotary encoder between the thumb keys. It offers hotswap MX sockets, underglow LEDs, and a stacked acrylic case, and a BLE Micro Pro makes it wireless.",
+  "url": "https://github.com/aki27kbd/cocot46/blob/main/doc/buildguide.md",
+  "tags": ["一体型", "カラムスタッガード", "MX互換", "ホットスワップ", "トラックボール", "ロータリーエンコーダ", "RGB LED", "無線"],
+  "tagsEn": ["unibody", "column-staggered", "MX-compatible", "hotswap", "trackball", "rotary encoder", "RGB LED", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

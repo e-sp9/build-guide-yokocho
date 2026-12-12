@@ -1,0 +1,11 @@
+{
+  "name": "cool445",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "Pro MicroとRaspberry Pi Picoからマイコンを選べる45キーのロウスタッガードキーボード。MXとChocでアクリルプレートの固定方法が異なる。",
+  "descriptionEn": "A 45-key row-staggered keyboard that accepts either a Pro Micro or a Raspberry Pi Pico. The acrylic plate mounting differs between MX and Choc builds.",
+  "url": "https://github.com/telzo2000/cool445/blob/main/buildguide_for_cool445.md",
+  "tags": ["一体型", "45%", "ロウスタッガード", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "RP2040"],
+  "tagsEn": ["unibody", "45%", "row-staggered", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

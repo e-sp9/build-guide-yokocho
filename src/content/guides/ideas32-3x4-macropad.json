@@ -1,0 +1,11 @@
+{
+  "name": "3x4 Macropad",
+  "designer": "ideas32",
+  "description": "12個のMX互換キーを3×4の格子状に並べたガスケットマウントのマクロパッド。ホットスワップソケット、OLED、ロータリーエンコーダを実装し、各キーと底面を別々のRGB LEDで照らせる。",
+  "descriptionEn": "A gasket-mounted 3×4 macropad with hotswap MX sockets, an OLED and a rotary encoder. The guide covers both per-key RGB lighting and underglow.",
+  "url": "https://github.com/ideas32/3x4-macropad/blob/main/Build%20Guide.md",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "OLED", "RGB LED", "ガスケットマウント", "RP2040", "3Dプリント", "USB-C"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "hotswap", "rotary encoder", "OLED", "RGB LED", "gasket mount", "RP2040", "3D-printed", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

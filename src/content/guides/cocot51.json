@@ -1,0 +1,11 @@
+{
+  "name": "cocot51",
+  "designer": "aki27",
+  "description": "中央に1uサイズの7mmオプティカルトラックボールモジュールを備えた51キーのカラムスタッガード一体型キーボード。MXソケット、OLED、アンダーグロウLEDに対応し、トラックボールなしでも組み立てられる。",
+  "descriptionEn": "A 51-key column-staggered unibody keyboard with a 1u-sized 7 mm optical trackball module in the center. It supports hotswap MX sockets, an OLED, and underglow LEDs, and can also be built without the trackball.",
+  "url": "https://github.com/aki27kbd/cocot51/blob/main/doc/buildguide.md",
+  "tags": ["一体型", "カラムスタッガード", "MX互換", "ホットスワップ", "トラックボール", "OLED", "RGB LED"],
+  "tagsEn": ["unibody", "column-staggered", "MX-compatible", "hotswap", "trackball", "OLED", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

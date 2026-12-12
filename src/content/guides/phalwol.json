@@ -1,0 +1,11 @@
+{
+  "name": "phalwol",
+  "designer": "yuburoll",
+  "description": "Hatsukey70に着想を得たロウスタッガードの分割型。左右のPro Micro互換ボードをTRRSでつなぎ、MX互換スイッチをホットスワップで実装する。シフトや親指キーの分け方で73〜78キーを選べる。",
+  "descriptionEn": "A row-staggered split inspired by Hatsukey70. It uses MX hotswap sockets and Pro Micro-compatible controllers linked by TRRS. Splitting keys such as Shift and the thumb keys allows layouts from 73 to 78 keys.",
+  "url": "https://github.com/yuburoll/phalwol/blob/main/docs/buildGuide.md",
+  "tags": ["分割", "60%", "ロウスタッガード", "MX互換", "ホットスワップ", "3Dプリント"],
+  "tagsEn": ["split", "60%", "row-staggered", "MX-compatible", "hotswap", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

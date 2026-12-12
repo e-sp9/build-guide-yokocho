@@ -1,0 +1,11 @@
+{
+  "name": "arnav-hackpad",
+  "designer": "arnavshah100",
+  "description": "10個のMX互換キーと2個のロータリーエンコーダを使うテンキー。XIAO RP2040を搭載し、3Dプリントしたケース上部にプレートをねじ留めする。",
+  "descriptionEn": "A numpad with ten MX switches, two rotary encoders and a XIAO RP2040. The plate screws into the top half of the 3D-printed case.",
+  "url": "https://github.com/arnavshah100/arnav-hackpad",
+  "tags": ["マクロパッド", "テンキー", "オーソリニア", "MX互換", "ロータリーエンコーダ", "RP2040", "3Dプリント", "USB-C"],
+  "tagsEn": ["macropad", "numpad", "ortholinear", "MX-compatible", "rotary encoder", "RP2040", "3D-printed", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Odyssey67",
+  "designer": "aurelmid",
+  "description": "Elite-Cを使う67キーの65%キーボード。スルーホールダイオードとMX互換スイッチをはんだ付けし、スイッチプレートと底板をスペーサーでつなぐ。",
+  "descriptionEn": "A 67-key 65% board powered by an Elite-C. Solder the through-hole diodes and MX switches, then join the switch plate and bottom plate with standoffs.",
+  "url": "https://github.com/aurelmid/Odyssey67/blob/master/BUILD_GUIDE.md",
+  "tags": ["一体型", "65%", "ロウスタッガード", "MX互換", "スルーホール", "USB-C"],
+  "tagsEn": ["unibody", "65%", "row-staggered", "MX-compatible", "through-hole", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Oceanwave",
+  "designer": "XCMKB",
+  "description": "左右の3行6列に親指キーを3つずつ加え、中央にもMX用ソケットを備えた一体型。MX互換とChoc v1のホットスワップに対応する。Pro Microやnice!nanoを使い、無線接続、OLED、エンコーダの構成を選べる。",
+  "descriptionEn": "A unibody with splayed 3×6 key groups, three thumb keys on each side and an extra central MX socket. It supports MX and Choc v1 hotswap switches. Build options include Pro Micro or nice!nano controllers, wireless operation, an OLED and encoders.",
+  "url": "https://github.com/superxc3/oceanwave/blob/main/build%20guide.md",
+  "tags": ["一体型", "40%", "カラムスタッガード", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "OLED", "ロータリーエンコーダ", "RGB LED", "無線"],
+  "tagsEn": ["unibody", "40%", "column-staggered", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "OLED", "rotary encoder", "RGB LED", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

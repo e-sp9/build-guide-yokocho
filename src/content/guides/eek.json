@@ -1,0 +1,11 @@
+{
+  "name": "eek!",
+  "designer": "Klackygears",
+  "description": "左右のキー群を90度に配置した36キーの一体型キーボード。基板を裏返して組むとUSB端子の向きを変えられ、キーごとにRGB LEDを取り付けられる。",
+  "descriptionEn": "A 36-key unibody keyboard with the two key groups set at 90 degrees. Flipping the PCB changes which way the USB port faces. Each key can have its own RGB LED.",
+  "url": "https://docs.cbkbd.com/build-guides/eek.html",
+  "tags": ["一体型", "30%", "MX互換", "Choc互換", "Alps互換", "ロープロファイル", "RGB LED"],
+  "tagsEn": ["unibody", "30%", "MX-compatible", "Choc-compatible", "Alps-compatible", "low-profile", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

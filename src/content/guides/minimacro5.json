@@ -1,0 +1,11 @@
+{
+  "name": "miniMACRO5",
+  "designer": "LeafCutterLabs",
+  "description": "5か所にMX互換スイッチとロータリーエンコーダを自由に組み合わせられるマクロパッド。Pro Microを使い、3Dプリントしたケースに収める。底面にRGB LEDも追加できる。",
+  "descriptionEn": "A Pro Micro macropad with five positions for any combination of MX switches and rotary encoders. It fits a 3D-printed case and supports optional RGB underglow.",
+  "url": "https://github.com/LeafCutterLabs/miniMACRO5/blob/master/ASSEMBLY.md",
+  "tags": ["マクロパッド", "MX互換", "ロータリーエンコーダ", "RGB LED", "3Dプリント"],
+  "tagsEn": ["macropad", "MX-compatible", "rotary encoder", "RGB LED", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

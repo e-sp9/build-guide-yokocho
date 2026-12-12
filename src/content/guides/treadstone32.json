@@ -1,0 +1,11 @@
+{
+  "name": "Treadstone32",
+  "designer": "marksard",
+  "description": "左右対称の配列に親指キーを2つ残した32キー機。ATmega32U4やMicro USB端子、MXソケットを基板にはんだ付けする。",
+  "descriptionEn": "A symmetric 32-key keyboard that retains two thumb keys. The build includes soldering the ATmega32U4, Micro USB connector and MX sockets onto the PCB.",
+  "url": "https://github.com/marksard/Keyboards/blob/master/treadstone32/documents/treadstone32_buildguide.md",
+  "tags": ["一体型", "30%", "ロウスタッガード", "MX互換", "ホットスワップ", "RGB LED"],
+  "tagsEn": ["unibody", "30%", "row-staggered", "MX-compatible", "hotswap", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

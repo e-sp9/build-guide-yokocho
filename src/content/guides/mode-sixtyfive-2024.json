@@ -1,0 +1,11 @@
+{
+  "name": "Mode SixtyFive (2024)",
+  "designer": "Mode Designs",
+  "description": "背面の装飾パーツを磁石で固定する65%キーボード。ANSI配列なら67キーで組める。格子状のブロックでプレートを支える方式とトップマウントを選べる。MX互換のホットスワップ基板にも対応。",
+  "descriptionEn": "A 65% board with a magnetic rear accent and a 67-key ANSI option. The plate rests on lattice blocks or attaches to the top case. Both hotswap and solder PCBs take MX switches.",
+  "url": "https://modedesigns.com/pages/sixtyfive-guide-2024",
+  "tags": ["一体型", "65%", "ロウスタッガード", "MX互換", "ホットスワップ"],
+  "tagsEn": ["unibody", "65%", "row-staggered", "MX-compatible", "hotswap"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

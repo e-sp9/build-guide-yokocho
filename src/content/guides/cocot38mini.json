@@ -1,0 +1,11 @@
+{
+  "name": "cocot38mini",
+  "designer": "aki27",
+  "description": "25mmトラックボール専用に設計した37〜38キーのカラムスタッガード30%キーボード。専用の3Dプリントケース、センサー基板、ジルコニアの支持球で組み立て、オプションでロータリーエンコーダも付けられる。",
+  "descriptionEn": "A column-staggered 30% keyboard with 37 or 38 keys arranged around a 25 mm trackball. The build uses a custom 3D-printed case, a sensor board and zirconia support balls. A rotary encoder is optional.",
+  "url": "https://github.com/aki27kbd/cocot38mini/blob/main/doc/buildguide.md",
+  "tags": ["一体型", "30%", "カラムスタッガード", "MX互換", "トラックボール", "ロータリーエンコーダ", "3Dプリント"],
+  "tagsEn": ["unibody", "30%", "column-staggered", "MX-compatible", "trackball", "rotary encoder", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

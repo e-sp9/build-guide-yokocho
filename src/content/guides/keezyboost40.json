@@ -1,0 +1,11 @@
+{
+  "name": "keezyboost40",
+  "designer": "ChrisChrisLoLo",
+  "description": "4行10列の中央に液晶画面を配した40キーの一体型。Raspberry Pi PicoとChoc用ホットスワップソケットを使い、最下段だけダイオードの向きを変えて実装する。",
+  "descriptionEn": "A 40-key low-profile unibody with an LCD in the middle of a 4×10 grid. It uses a Raspberry Pi Pico and Choc hotswap sockets. The bottom row takes diodes in the opposite orientation.",
+  "url": "https://github.com/ChrisChrisLoLo/keezyboost40/blob/master/ASSEMBLY.md",
+  "tags": ["一体型", "40%", "オーソリニア", "Choc互換", "ロープロファイル", "ホットスワップ", "RP2040"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "Choc-compatible", "low-profile", "hotswap", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

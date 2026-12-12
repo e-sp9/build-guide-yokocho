@@ -1,0 +1,11 @@
+{
+  "name": "SplayBreak Model A",
+  "designer": "flhps",
+  "description": "列ごとに角度をつけた36キーの無線分割型。左右共通の基板にBluetooth対応のPro Micro互換ボードとMX用ホットスワップソケットを取り付ける。3Dプリントしたケースにガスケットでプレートを固定する。",
+  "descriptionEn": "A 36-key wireless split with splayed columns. Reversible PCBs carry Bluetooth-capable Pro Micro controllers and MX hotswap sockets. The plates sit on gaskets in 3D-printed cases.",
+  "url": "https://github.com/flhps/splaybreak-keyboard/blob/main/build-guide-a.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "ホットスワップ", "無線", "ガスケットマウント", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible", "hotswap", "wireless", "gasket mount", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

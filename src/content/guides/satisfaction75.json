@@ -1,0 +1,11 @@
+{
+  "name": "Satisfaction75",
+  "designer": "Upas / CannonKeys",
+  "description": "標準配列で81キーの75%キーボード。右上にロータリーエンコーダとOLEDを備える。MX互換スイッチをはんだ付けし、プレートの両面をOリングで挟んで固定する。",
+  "descriptionEn": "A 75% board with 81 keys in the default layout, an OLED and a rotary encoder at the upper right. Solder the MX switches and mount the plate between pairs of O-rings.",
+  "url": "https://docs.cannonkeys.com/satisfaction75/build_guide/",
+  "tags": ["一体型", "75%", "ロウスタッガード", "MX互換", "ロータリーエンコーダ", "OLED"],
+  "tagsEn": ["unibody", "75%", "row-staggered", "MX-compatible", "rotary encoder", "OLED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Juno",
+  "designer": "madebyperce",
+  "description": "MX互換スイッチ1個のマクロパッド。ダイオードとスイッチを基板に実装し、裏面にPro Micro互換機を取り付ける。標準のQMK設定では登録した文字列をランダムに入力できる。",
+  "descriptionEn": "A single MX key with a diode and a Pro Micro-compatible controller on the back of the PCB. The example QMK keymap types a random string from a predefined list.",
+  "url": "https://github.com/madebyperce/juno-pcb/blob/main/docs/buildguide.md",
+  "tags": ["マクロパッド", "MX互換", "スルーホール"],
+  "tagsEn": ["macropad", "MX-compatible", "through-hole"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

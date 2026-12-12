@@ -1,0 +1,11 @@
+{
+  "name": "Pando58",
+  "designer": "jyap808",
+  "description": "左右のRP2040 ZeroをRJ45ケーブルでつなぐ58キーのカラムスタッガード分割型。MX互換スイッチの直付けとホットスワップに対応し、ガイドでは基板をプレートで挟んで組み立てる。",
+  "descriptionEn": "A 58-key column-staggered split with RP2040 Zero controllers linked by an RJ45 cable. MX switches can be soldered or socketed. The guide covers the layered build with switch and bottom plates.",
+  "url": "https://github.com/jyap808/pando58/blob/main/docs/build.md",
+  "tags": ["分割", "60%", "カラムスタッガード", "MX互換", "ホットスワップ", "RP2040", "3Dプリント"],
+  "tagsEn": ["split", "60%", "column-staggered", "MX-compatible", "hotswap", "RP2040", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

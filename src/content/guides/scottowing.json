@@ -1,0 +1,11 @@
+{
+  "name": "ScottoWing",
+  "designer": "Joe Scotto",
+  "description": "34キーと40キーを選べる薄型の一体型。Chocスイッチを横18mm、縦17mm間隔のカラムスタッガードに並べ、RP2040 ZeroまたはPro Microに手配線する。",
+  "descriptionEn": "A low-profile column-staggered unibody with 34 or 40 keys. Choc switches on 18 × 17 mm spacing are handwired to an RP2040 Zero or Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottowing",
+  "tags": ["一体型", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "RP2040", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "40%", "column-staggered", "Choc-compatible", "low-profile", "RP2040", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

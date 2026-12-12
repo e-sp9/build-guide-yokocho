@@ -1,0 +1,11 @@
+{
+  "name": "Quick17",
+  "designer": "遊舎工房",
+  "description": "遊舎工房のマクロパッドキット。スルーホールダイオード、Pro Micro、SK6812MINI-E LEDをはんだ付けし、オプションのロータリーエンコーダを追加できる。プレートセットとスチールケースセットの組み立て手順を含む。",
+  "descriptionEn": "A macropad kit from Yushakobo. You solder through-hole diodes, a Pro Micro, and SK6812MINI-E LEDs, and can add an optional rotary encoder. The guide covers both the plate set and the steel case set.",
+  "url": "https://github.com/yushakobo/build-documents/blob/master/Quick17/readme.md",
+  "tags": ["マクロパッド", "MX互換", "ロータリーエンコーダ", "RGB LED", "スルーホール"],
+  "tagsEn": ["macropad", "MX-compatible", "rotary encoder", "RGB LED", "through-hole"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

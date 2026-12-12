@@ -1,0 +1,11 @@
+{
+  "name": "YK60",
+  "designer": "遊舎工房",
+  "description": "GH60互換ケースに収める60%キーボードキット。部品実装済みの基板とプレートに63個のMX互換スイッチとスタビライザーを取り付けてケースに固定する。LEDはオプションではんだ付けする。",
+  "descriptionEn": "A 60% keyboard kit for GH60-compatible cases. You fit 63 MX-compatible switches and stabilizers to the pre-assembled PCB and plate, then mount it in the case. LEDs are an optional soldering step.",
+  "url": "https://github.com/yushakobo/build-documents/blob/master/YK60/readme.md",
+  "tags": ["一体型", "60%", "ロウスタッガード", "MX互換"],
+  "tagsEn": ["unibody", "60%", "row-staggered", "MX-compatible"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Seagull Macropad",
+  "designer": "Kea Workshop",
+  "description": "磁石で上下を固定するケースに、4行4列の16キーとロータリーエンコーダを収める。MX互換とChoc互換のホットスワップに対応。OLEDや無線コントローラーも取り付けられる。",
+  "descriptionEn": "A 4×4 grid and a rotary encoder in a magnetic sandwich case. The PCB supports hotswap MX or low-profile Choc switches, an optional OLED and a wireless controller.",
+  "url": "https://github.com/klouderone/SeagullMacropad",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "ロータリーエンコーダ", "OLED", "無線"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "rotary encoder", "OLED", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

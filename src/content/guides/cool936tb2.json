@@ -1,0 +1,11 @@
+{
+  "name": "cool936tb2",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "36キーの分割キーボードに12mmトラックボールとロータリーエンコーダを搭載。Choc版とMX版でソケットの実装手順が異なる。",
+  "descriptionEn": "A 36-key split keyboard with a 12 mm trackball and a rotary encoder. The guide distinguishes socket installation for the Choc and MX versions.",
+  "url": "https://github.com/telzo2000/cool936tb2/blob/main/buildguide_for_cool936tb2.md",
+  "tags": ["分割", "30%", "ロウスタッガード", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ", "3Dプリント"],
+  "tagsEn": ["split", "30%", "row-staggered", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "rotary encoder", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

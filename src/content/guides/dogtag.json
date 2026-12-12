@@ -1,0 +1,11 @@
+{
+  "name": "DogTag",
+  "designer": "takashicompany",
+  "description": "100mm四方以内のPCBから組み立てる9キーのマクロパッド。リバーシブル基板で、2台をTRRS接続すると分割マクロパッドにもなる。MXソケット、ロータリーエンコーダ、アンダーグロウLEDを追加できる。",
+  "descriptionEn": "A 9-key macropad built from a PCB under 100 x 100 mm. The board is reversible, and two units joined by TRRS act as a split macropad. Hotswap MX sockets, a rotary encoder, and underglow LEDs are options.",
+  "url": "https://github.com/takashicompany/dogtag",
+  "tags": ["マクロパッド", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "RGB LED"],
+  "tagsEn": ["macropad", "MX-compatible", "hotswap", "rotary encoder", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

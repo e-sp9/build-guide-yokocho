@@ -1,0 +1,11 @@
+{
+  "name": "Sinc LM",
+  "designer": "Keebio",
+  "description": "Choc V2用のホットスワップソケットを備えた薄型の75%分割キーボード。左右をUSB-Cでつなぎ、ケースに収める前にすべてのキーをテストする。",
+  "descriptionEn": "A low-profile 75% split keyboard with Choc V2 hotswap sockets. A USB-C cable links the halves for testing every key before final case assembly.",
+  "url": "https://github.com/keebio/keebio-docs/blob/master/docs/sinc-lm-build-guide.md",
+  "tags": ["分割", "75%", "ロウスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "RGB LED", "USB-C"],
+  "tagsEn": ["split", "75%", "row-staggered", "Choc-compatible", "low-profile", "hotswap", "RGB LED", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

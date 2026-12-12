@@ -1,0 +1,11 @@
+{
+  "name": "Getta25 Rev2",
+  "designer": "サリチル酸",
+  "description": "25キーのテンキーキット。CherryMX互換スイッチをスイッチソケットで取り付け、Pro Micro、オプションのOLEDやLEDで組み立てる。3.5mmケーブルでNaked64SFとつないで使うこともできる。",
+  "descriptionEn": "A 25-key numpad kit. MX-compatible switches go into hotswap sockets, with a Pro Micro and optional OLED and LEDs. It can also be linked to a Naked64SF with a 3.5 mm cable.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/getta25-rev2-build-guide",
+  "tags": ["マクロパッド", "テンキー", "MX互換", "ホットスワップ", "OLED", "RGB LED"],
+  "tagsEn": ["macropad", "numpad", "MX-compatible", "hotswap", "OLED", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

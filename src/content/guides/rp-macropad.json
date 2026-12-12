@@ -1,0 +1,11 @@
+{
+  "name": "RP-Macropad",
+  "designer": "William Beasley",
+  "description": "3DプリントしたケースにMX互換スイッチを3行3列に並べ、Raspberry Pi Picoに手配線する。普段のキー操作と重なりにくいF13〜F24をショートカットに使える。",
+  "descriptionEn": "A 3D-printed 3×3 macropad with nine MX switches wired directly to individual GPIO pins on a Raspberry Pi Pico. The firmware supports F13–F24 for shortcuts that leave the usual function keys free.",
+  "url": "https://github.com/WillBeasley/RP-Macropad",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "RP2040", "3Dプリント", "手配線"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "RP2040", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

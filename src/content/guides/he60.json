@@ -1,0 +1,11 @@
+{
+  "name": "HE60",
+  "designer": "peppapighs",
+  "description": "ホールセンサーと磁気式スイッチを使う60%キーボード。分割スペースバーやTsangan配列に対応する。専用プレートと基板をスペーサーでつなぎ、GH60規格のケースに収められる。",
+  "descriptionEn": "A 60% Hall effect keyboard with magnetic switches, split spacebar and Tsangan options. Standoffs secure the dedicated switch plate to the PCB for installation in a GH60 tray mount case.",
+  "url": "https://github.com/peppapighs/HE60",
+  "tags": ["一体型", "60%", "ロウスタッガード", "磁気式", "USB-C"],
+  "tagsEn": ["unibody", "60%", "row-staggered", "magnetic", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

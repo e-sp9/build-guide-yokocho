@@ -1,0 +1,11 @@
+{
+  "name": "ximi v1",
+  "designer": "Sadek Baroudi",
+  "description": "外側の列を切り離して42キーから36キーに変更できる分割キーボード。34mmトラックボールやCirqueトラックパッド、触覚フィードバックを追加できる。",
+  "descriptionEn": "A split keyboard with breakaway outer columns for a choice of 42 or 36 keys. Options include a 34 mm trackball, a Cirque trackpad and haptic feedback.",
+  "url": "https://github.com/sadekbaroudi/fingerpunch/blob/master/keyboards/ximi/v1/BUILDGUIDE.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ", "RGB LED", "RP2040", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "trackball", "pointing device", "rotary encoder", "RGB LED", "RP2040", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "duckboard",
+  "designer": "doodboard",
+  "description": "21キーのテンキーにOLEDとロータリーエンコーダを搭載。MX互換スイッチは直接はんだ付けするほか、ホットスワップ用ソケットにも取り付けられる。裏面にはRGB LEDを追加できる。",
+  "descriptionEn": "A 21-key numpad with an OLED and a rotary encoder. Solder the MX switches directly or fit hotswap sockets. Optional RGB LEDs light the underside.",
+  "url": "https://github.com/doodboard/tutorial",
+  "tags": ["マクロパッド", "テンキー", "オーソリニア", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "OLED", "RGB LED", "スルーホール"],
+  "tagsEn": ["macropad", "numpad", "ortholinear", "MX-compatible", "hotswap", "rotary encoder", "OLED", "RGB LED", "through-hole"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

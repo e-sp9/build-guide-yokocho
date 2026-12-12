@@ -1,0 +1,11 @@
+{
+  "name": "kagura42",
+  "designer": "Daily Craft Keyboard",
+  "description": "42キーのChoc v1専用一体型キーボードキット。1枚の基板にSMDダイオードとPro Microを実装してプレートを重ね、拡張プレートでキーの追加やロータリーエンコーダの搭載ができる。キーマップはRemapで変更する。",
+  "descriptionEn": "A 42-key Choc v1 unibody keyboard kit. SMD diodes and a Pro Micro go on a single PCB under stacked plates, and expansion plates add extra keys or a rotary encoder. Keymaps are edited with Remap.",
+  "url": "https://docs.dailycraft.jp/buildguides/kagura42v1/buildguide.html",
+  "tags": ["一体型", "40%", "Choc互換", "ロープロファイル", "ロータリーエンコーダ"],
+  "tagsEn": ["unibody", "40%", "Choc-compatible", "low-profile", "rotary encoder"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

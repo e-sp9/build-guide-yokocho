@@ -1,0 +1,11 @@
+{
+  "name": "picot_r40",
+  "designer": "aki27",
+  "description": "マイコンとトラックボールセンサーを一体化したpicot5400モジュールを使うロウスタッガード40%キーボード。25mm/34mmボールに対応し、スイッチソケット、水平ホイール型エンコーダ、専用3Dプリントケースで組み立てる。",
+  "descriptionEn": "A row-staggered 40% keyboard built around the picot5400 MCU and trackball sensor module. It takes a 25 or 34 mm ball and is assembled with hotswap sockets, a horizontal wheel encoder, and a dedicated 3D-printed case.",
+  "url": "https://github.com/aki27kbd/picot_r40/blob/main/doc/buildguide.md",
+  "tags": ["一体型", "40%", "ロウスタッガード", "MX互換", "ホットスワップ", "トラックボール", "ロータリーエンコーダ", "3Dプリント"],
+  "tagsEn": ["unibody", "40%", "row-staggered", "MX-compatible", "hotswap", "trackball", "rotary encoder", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

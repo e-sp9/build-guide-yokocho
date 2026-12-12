@@ -1,0 +1,11 @@
+{
+  "name": "GeaconEquinox",
+  "designer": "teporz",
+  "description": "左に光学ダイヤル、右に19mmトラックボールを備えた無線分割キーボード。Choc V2ソケットの取り付け位置をUS配列63キーとJIS配列64キーで切り替えて確認できる。",
+  "descriptionEn": "A wireless split keyboard with an optical dial on the left and a 19 mm trackball on the right. The guide shows Choc V2 socket positions for both 63-key US and 64-key JIS layouts.",
+  "url": "https://te9no.github.io/NarehatePlayground/guides/equinox/",
+  "tags": ["分割", "60%", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス"],
+  "tagsEn": ["split", "60%", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "cool650",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "両面を使える25キーの基板を2枚つなぐと、50キーの分割格子配列になる。1枚でマクロパッドとして使うほか、2枚を共通のケースに収めることもできる。",
+  "descriptionEn": "Two reversible 25-key PCBs form a 50-key ortholinear split. One board works as a macropad, and both can also share a single case.",
+  "url": "https://github.com/telzo2000/cool650/blob/main/build_guide_for_cool650.md",
+  "tags": ["分割", "マクロパッド", "50%", "オーソリニア", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "RGB LED"],
+  "tagsEn": ["split", "macropad", "50%", "ortholinear", "MX-compatible", "hotswap", "rotary encoder", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

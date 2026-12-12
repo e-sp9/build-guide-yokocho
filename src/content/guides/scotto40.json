@@ -1,0 +1,11 @@
+{
+  "name": "Scotto40",
+  "designer": "Joe Scotto",
+  "description": "4行10列に40個のMX互換スイッチを並べる一体型。3Dプリントしたケースに組み込み、行と列をPro Microに直接配線する。",
+  "descriptionEn": "A 40-key ortholinear unibody with a 3D-printed case. The 4×10 matrix of MX switches is handwired to a Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scotto40",
+  "tags": ["一体型", "40%", "オーソリニア", "MX互換", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "MX-compatible", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

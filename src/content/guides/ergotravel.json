@@ -1,0 +1,11 @@
+{
+  "name": "ErgoTravel",
+  "designer": "Pierre Constantineau",
+  "description": "親指部分の1uキーを2uキーに置き換えて52〜54キーに調整できる分割型。左右にPro Microを搭載し、MX互換スイッチのほか、基板によってはAlps互換スイッチも使える。",
+  "descriptionEn": "A column-staggered split with 52 to 54 keys depending on the mix of 1u and 2u thumb keys. It uses a Pro Micro on each side and supports MX switches, with Alps support on select PCBs.",
+  "url": "https://github.com/jpconstantineau/ErgoTravel/blob/master/BuildInstructions.md",
+  "tags": ["分割", "50%", "カラムスタッガード", "MX互換", "Alps互換"],
+  "tagsEn": ["split", "50%", "column-staggered", "MX-compatible", "Alps-compatible"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

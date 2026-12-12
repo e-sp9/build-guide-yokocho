@@ -1,0 +1,11 @@
+{
+  "name": "Petrichor",
+  "designer": "AKB / CannonKeys",
+  "description": "ファンクション列を省き、テンキーを残した1800配列。標準は80キーで、USBハブとRGBインジケーターを内蔵する。ガスケットでプレートを挟み、MX互換のホットスワップ基板も使える。",
+  "descriptionEn": "An 1800 layout without the function row, with 80 keys by default, a numpad, a USB hub and RGB indicators. The gasket-mounted plate accepts MX switches with a solder or hotswap PCB.",
+  "url": "https://docs.cannonkeys.com/petrichor-guide/",
+  "tags": ["一体型", "1800", "ロウスタッガード", "テンキー", "MX互換", "ホットスワップ", "ガスケットマウント", "RGB LED", "USB-C"],
+  "tagsEn": ["unibody", "1800", "row-staggered", "numpad", "MX-compatible", "hotswap", "gasket mount", "RGB LED", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

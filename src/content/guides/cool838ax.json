@@ -1,0 +1,11 @@
+{
+  "name": "cool838ax",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "RP2040-Zeroで動く38キーのAlice配列キーボード。MX用ソケットを実装し、ボトムケースの4か所に取り付けたOリングでプレートを支える。",
+  "descriptionEn": "A 38-key Alice-layout keyboard powered by an RP2040-Zero. It uses MX sockets and a plate supported by four O-rings in the bottom case.",
+  "url": "https://github.com/telzo2000/cool838ax/blob/main/buildguide_for_cool838ax.md",
+  "tags": ["一体型", "40%", "Alice配列", "MX互換", "ホットスワップ", "RP2040", "3Dプリント", "ガスケットマウント"],
+  "tagsEn": ["unibody", "40%", "Alice layout", "MX-compatible", "hotswap", "RP2040", "3D-printed", "gasket mount"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

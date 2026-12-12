@@ -1,0 +1,11 @@
+{
+  "name": "0xCB TutelPad",
+  "designer": "ItsFiremanSam / 0xCB",
+  "description": "2行4列のMX互換スイッチと128×64ピクセルのOLEDを備えたマクロパッド。Pro Micro互換機を画面の裏側に配置する。Mill-Maxソケットでホットスワップにも対応できる。",
+  "descriptionEn": "A 2×4 MX macropad with a 128×64 OLED and a Pro Micro-compatible controller on the opposite side of the PCB. Optional Mill-Max sockets allow hotswapping.",
+  "url": "https://docs.keeb.supply/instructions/0xcb-tutel-pad/assembly/",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ホットスワップ", "OLED", "RGB LED"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "hotswap", "OLED", "RGB LED"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

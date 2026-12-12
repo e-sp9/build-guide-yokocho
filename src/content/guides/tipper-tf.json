@@ -1,0 +1,11 @@
+{
+  "name": "Tipper-TF",
+  "designer": "weteor",
+  "description": "1.54インチの電子ペーパーを搭載した34キーの無線キーボード。列を扇状に開き、スペーサー基板の枚数で外側の列の高さを調整できる。",
+  "descriptionEn": "A wireless 34-key keyboard with a 1.54-inch e-paper display and splayed columns. Stacking spacer PCBs adjusts the height of the outer columns.",
+  "url": "https://github.com/weteor/Tipper-TF/blob/main/production/build_instructions.md",
+  "tags": ["一体型", "30%", "カラムスタッガード", "Choc互換", "ロープロファイル", "無線", "USB-C", "3Dプリント"],
+  "tagsEn": ["unibody", "30%", "column-staggered", "Choc-compatible", "low-profile", "wireless", "USB-C", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

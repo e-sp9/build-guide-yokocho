@@ -1,0 +1,11 @@
+{
+  "name": "On the 17",
+  "designer": "Taro Hayashi",
+  "description": "62〜64キーにトラックボールを組み合わせたキーボードキット。MXスイッチソケット、34mm/25mmボール用の支柱とベアリング、PMW3360センサー、アクリルケースで組み立てる。",
+  "descriptionEn": "A keyboard kit with 62 to 64 keys and a built-in trackball. It uses MX hotswap sockets, supports and bearings for a 25 or 34 mm ball, a PMW3360 sensor and an acrylic case.",
+  "url": "https://github.com/Taro-Hayashi/Onthe17",
+  "tags": ["一体型", "MX互換", "ホットスワップ", "トラックボール"],
+  "tagsEn": ["unibody", "MX-compatible", "hotswap", "trackball"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

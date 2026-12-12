@@ -1,0 +1,11 @@
+{
+  "name": "Lexicon",
+  "designer": "Ewen Cluney",
+  "description": "文章入力向けのショートカットを備えた69キーの65%キーボード。QWERTY配列のスペースバー部分を3キーに分け、MX互換スイッチをはんだ付けする。",
+  "descriptionEn": "A 69-key 65% QWERTY keyboard with shortcuts for writing and formatting text. The spacebar area holds three keys, and the MX switches solder to the PCB.",
+  "url": "https://raw.githubusercontent.com/nekoewen/lexicon/main/Lexicon%20Build%20Guide.pdf",
+  "tags": ["一体型", "65%", "ロウスタッガード", "MX互換", "USB-C"],
+  "tagsEn": ["unibody", "65%", "row-staggered", "MX-compatible", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

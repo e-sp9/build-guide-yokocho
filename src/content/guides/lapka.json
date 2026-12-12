@@ -1,0 +1,11 @@
+{
+  "name": "Lapka",
+  "designer": "braindefender",
+  "description": "小さな手に合わせて列を扇状に広げた36キーの無線分割型。Choc v1／v2スイッチを直付けし、左右にnice!nanoなどのnRF52840ボードを載せる。ドングルを使う構成も選べる。",
+  "descriptionEn": "A 36-key wireless split with splayed columns for smaller hands. It uses soldered Choc v1 or v2 switches, an nRF52840 controller such as the nice!nano on each side and an optional dongle.",
+  "url": "https://github.com/braindefender/lapka/blob/master/Guide/build-guide-en.md",
+  "tags": ["分割", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "無線", "3Dプリント"],
+  "tagsEn": ["split", "40%", "column-staggered", "Choc-compatible", "low-profile", "wireless", "3D-printed"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

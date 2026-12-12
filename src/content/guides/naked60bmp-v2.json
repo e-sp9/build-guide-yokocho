@@ -1,0 +1,11 @@
+{
+  "name": "Naked60BMP v2",
+  "designer": "サリチル酸",
+  "description": "左右に格子状のキーを配置した60キーの一体型。Kailhのロープロファイルスイッチをソケットに取り付ける。有線ではPro Micro、無線ではBLE Micro Proとコイン電池を使う。",
+  "descriptionEn": "A 60-key unibody with two ortholinear key clusters and hotswap sockets for Kailh low-profile switches. Use a Pro Micro for a wired build or a BLE Micro Pro and coin cells for a wireless build.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/naked60bmp-v2-build-guide",
+  "tags": ["一体型", "60%", "オーソリニア", "Choc互換", "ロープロファイル", "ホットスワップ", "無線"],
+  "tagsEn": ["unibody", "60%", "ortholinear", "Choc-compatible", "low-profile", "hotswap", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

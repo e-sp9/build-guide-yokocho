@@ -1,0 +1,11 @@
+{
+  "name": "ScottoLong",
+  "designer": "Joe Scotto",
+  "description": "7uの長いスペースバーと2つの1.5uファンクションキーを備えた33キーの一体型。格子状に並べたMX互換スイッチをRaspberry Pi Picoに手配線する。",
+  "descriptionEn": "A 33-key ortholinear unibody with a long 7u spacebar and two 1.5u function keys. MX switches are handwired to a Raspberry Pi Pico.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottolong",
+  "tags": ["一体型", "30%", "オーソリニア", "MX互換", "RP2040", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "30%", "ortholinear", "MX-compatible", "RP2040", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

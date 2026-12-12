@@ -1,0 +1,11 @@
+{
+  "name": "Laplace",
+  "designer": "Keebio",
+  "description": "横幅13Uに4段のキーを収めた40%キーボード。Pro Microの下に隠れる2個のスイッチを先にはんだ付けする手順を写真で確認できる。",
+  "descriptionEn": "A 40% keyboard with four staggered rows in a 13u width. The photo guide shows how to solder the two switches that will sit under the Pro Micro before fitting the controller.",
+  "url": "https://github.com/keebio/keebio-docs/blob/master/docs/laplace-build-log.md",
+  "tags": ["一体型", "40%", "ロウスタッガード", "MX互換", "Alps互換"],
+  "tagsEn": ["unibody", "40%", "row-staggered", "MX-compatible", "Alps-compatible"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Pop'n Top",
+  "designer": "Taro Hayashi",
+  "description": "Kailh Choc V1/V2スイッチを使う50キーの分割キーボード。2枚のメインボードにダイオード、Pro Micro、TRRSジャックをはんだ付けし、アクリルプレートを重ねて組み立てる。",
+  "descriptionEn": "A 50-key split keyboard that uses Kailh Choc V1 or V2 switches. You solder diodes, Pro Micros, and TRRS jacks to the two main boards and stack acrylic plates around them.",
+  "url": "https://github.com/Taro-Hayashi/Pop-n-Top",
+  "tags": ["分割", "Choc互換", "ロープロファイル"],
+  "tagsEn": ["split", "Choc-compatible", "low-profile"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

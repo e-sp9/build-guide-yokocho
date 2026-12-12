@@ -1,0 +1,11 @@
+{
+  "name": "ScottoGame",
+  "designer": "Joe Scotto",
+  "description": "分割スペースバーと2.75uのアクションキーを備えた42キーの一体型。格子配列のMX互換スイッチと0.96インチのOLEDをPro Microに手配線する。",
+  "descriptionEn": "A 42-key ortholinear unibody with a split spacebar and a 2.75u action key. MX switches and a 0.96-inch OLED are handwired to a Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottogame",
+  "tags": ["一体型", "40%", "オーソリニア", "MX互換", "OLED", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "40%", "ortholinear", "MX-compatible", "OLED", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

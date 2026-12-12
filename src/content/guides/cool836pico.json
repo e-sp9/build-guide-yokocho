@@ -1,0 +1,11 @@
+{
+  "name": "cool836pico",
+  "designer": "telzo2000 / mki0002ozlet",
+  "description": "Raspberry Pi Picoを搭載する36キーのAlice配列。FR4製プレートで基板を挟み、MXとChocそれぞれに合ったソケットとプレートを取り付ける。",
+  "descriptionEn": "A 36-key Alice layout built around a Raspberry Pi Pico. FR4 plates sandwich the PCB, with sockets and plate hardware chosen for MX or Choc switches.",
+  "url": "https://github.com/telzo2000/cool836pico/blob/main/buildguide_cool836pico.md",
+  "tags": ["一体型", "30%", "Alice配列", "MX互換", "Choc互換", "ロープロファイル", "ホットスワップ", "RP2040"],
+  "tagsEn": ["unibody", "30%", "Alice layout", "MX-compatible", "Choc-compatible", "low-profile", "hotswap", "RP2040"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

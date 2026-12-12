@@ -1,0 +1,11 @@
+{
+  "name": "Sharkropad",
+  "designer": "mawaeg",
+  "description": "12個のMX互換キーとOLED、ロータリーエンコーダを備えたマクロパッド。ホットスワップ対応の基板を3Dプリントしたケースに収める。底面のRGB LEDを使う場合の追加配線も解説。",
+  "descriptionEn": "A 12-key hotswap MX pad with an OLED and a rotary encoder in a 3D-printed case. The guide includes the extra wire needed to enable RGB underglow on the PCB.",
+  "url": "https://github.com/mawaeg/Sharkropad",
+  "tags": ["マクロパッド", "オーソリニア", "MX互換", "ホットスワップ", "ロータリーエンコーダ", "OLED", "RGB LED", "3Dプリント", "USB-C"],
+  "tagsEn": ["macropad", "ortholinear", "MX-compatible", "hotswap", "rotary encoder", "OLED", "RGB LED", "3D-printed", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

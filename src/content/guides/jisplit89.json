@@ -1,0 +1,11 @@
+{
+  "name": "JISplit89",
+  "designer": "サリチル酸",
+  "description": "JISキーボードの配列をベースにした89キーの分割キーボード。表面実装部品を工場で実装済みの基板にスイッチソケットを備え、MX互換スイッチを差し込んで組み立てる。BLE Micro Proで無線化もできる。",
+  "descriptionEn": "An 89-key split keyboard based on the JIS layout. Surface-mount parts come factory-assembled, MX-compatible switches go into hotswap sockets, and a BLE Micro Pro makes it wireless.",
+  "url": "https://salicylic-acid3.hatenablog.com/entry/jisplit89-build-guide",
+  "tags": ["分割", "ロウスタッガード", "MX互換", "ホットスワップ", "RGB LED", "無線"],
+  "tagsEn": ["split", "row-staggered", "MX-compatible", "hotswap", "RGB LED", "wireless"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}

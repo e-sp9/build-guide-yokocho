@@ -1,0 +1,11 @@
+{
+  "name": "ScottoSlant",
+  "designer": "Joe Scotto",
+  "description": "各段を0.25uずつずらした37キーの一体型。36個の1uキーとスタビライザー付きの2uスペースバーを備え、MX互換スイッチをPro Microに手配線する。",
+  "descriptionEn": "A 37-key unibody with a 0.25u row stagger, 36 single-unit keys and a stabilized 2u spacebar. MX switches are handwired to a Pro Micro.",
+  "url": "https://scottokeebs.com/blogs/keyboards/scottoslant",
+  "tags": ["一体型", "40%", "ロウスタッガード", "MX互換", "3Dプリント", "手配線"],
+  "tagsEn": ["unibody", "40%", "row-staggered", "MX-compatible", "3D-printed", "handwired"],
+  "shopLinks": [],
+  "addedAt": "2026-12-12"
+}
