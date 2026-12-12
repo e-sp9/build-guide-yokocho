@@ -3,6 +3,7 @@ import { emptyState } from "../../src/lib/search";
 import {
   activeFilterCount,
   isFiltered,
+  isInitialListing,
   parsePage,
   parseState,
   serializeState,
@@ -97,5 +98,20 @@ describe("状態の更新", () => {
 
   it("選択中の条件数を数える（検索語は含めない）", () => {
     expect(activeFilterCount({ ...emptyState(), q: "x", form: ["split"], tags: ["wireless"], shop: true })).toBe(3);
+  });
+});
+
+describe("isInitialListing（サーバー描画の初期一覧と同じ内容か）", () => {
+  it("条件なし・1 ページ目・実際の並びが新着順なら true", () => {
+    expect(isInitialListing(emptyState())).toBe(true);
+    expect(isInitialListing(parseState("?sort=new", vocab))).toBe(true);
+    // キーワードなしの関連度順は新着順として扱われる
+    expect(isInitialListing(parseState("?sort=relevance", vocab))).toBe(true);
+  });
+
+  it("検索語・絞り込み・2 ページ目以降・新着順以外の並びなら false", () => {
+    for (const qs of ["?q=keyball&sort=new", "?form=split", "?tag=wireless", "?shop=1", "?page=2", "?sort=name", "?sort=updated"]) {
+      expect(isInitialListing(parseState(qs, vocab)), qs).toBe(false);
+    }
   });
 });
