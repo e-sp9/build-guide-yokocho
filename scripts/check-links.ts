@@ -76,9 +76,11 @@ for (const id of ids) {
   const g = JSON.parse(readFileSync(join(GUIDES_DIR, `${id}.json`), "utf8")) as {
     name: string;
     url: string;
+    native?: true;
     shopLinks?: { name: string; url: string }[];
   };
-  targets.push({ id, kind: "guide", label: g.name, url: g.url });
+  // PR では未公開のサイト内ガイドをビルド結果で検証する。定期チェックでは本番にもアクセスする。
+  if (!g.native || changed === undefined) targets.push({ id, kind: "guide", label: g.name, url: g.url });
   if (includeShops) for (const s of g.shopLinks ?? []) targets.push({ id, kind: "shop", label: s.name, url: s.url });
 }
 

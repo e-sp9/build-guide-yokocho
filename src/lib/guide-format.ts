@@ -9,6 +9,7 @@ export const GUIDE_KEY_ORDER = [
   "description",
   "descriptionEn",
   "url",
+  "native",
   "tags",
   "tagsEn",
   "shopLinks",

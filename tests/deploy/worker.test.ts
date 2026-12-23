@@ -106,6 +106,10 @@ describe("workerd での配信", () => {
     ["/en/guides/corne-classic/", "en/guides/corne-classic/index.html", "text/html"],
     ["/share/corne-classic/", "share/corne-classic/index.html", "text/html"],
     ["/en/share/corne-classic/", "en/share/corne-classic/index.html", "text/html"],
+    ["/guides/omnis/", "guides/omnis/index.html", "text/html"],
+    ["/en/guides/omnis/", "en/guides/omnis/index.html", "text/html"],
+    ["/og/omnis.png", "og/omnis.png", "image/png"],
+    ["/og/en/omnis.png", "og/en/omnis.png", "image/png"],
     ["/og.png", "og.png", "image/png"],
     ["/og/corne-classic.png", "og/corne-classic.png", "image/png"],
     ["/favicon.svg", "favicon.svg", "image/svg+xml"],
@@ -119,6 +123,19 @@ describe("workerd での配信", () => {
     expect(res.status).toBe(200);
     expect(res.type).toContain(type);
     expect(res.body.equals(dist(file))).toBe(true);
+  });
+
+  it("Omnis の全13図を原稿と同じ WebP で配信する", async () => {
+    const html = (await request("/guides/omnis/")).body.toString();
+    const images = [...html.matchAll(/<img [^>]*src="(\/_astro\/(fig-[^.]+)\.[^"]+\.webp)"/g)];
+    expect(images).toHaveLength(13);
+    for (const [, path, name] of images) {
+      const res = await request(path);
+      expect(res.status, path).toBe(200);
+      expect(res.type).toContain("image/webp");
+      const original = readFileSync(resolve(root, "src/content/native-guides/omnis/images", `${name}.webp`));
+      expect(res.body.equals(original), path).toBe(true);
+    }
   });
 
   it.each(["/en", "/guides", "/guides/corne-classic", "/en/guides/corne-classic", "/share/corne-classic"])(

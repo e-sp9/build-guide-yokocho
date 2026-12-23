@@ -2,22 +2,20 @@
 import type { Locale } from "../i18n/ui";
 import { useTranslations, getLocalePath, guidePath } from "../i18n/utils";
 import { formatDate } from "../lib/dates";
-import { buildTagDictionary, relatedGuides, toClientGuide } from "../lib/guides";
+import { buildTagDictionary, toClientGuide } from "../lib/guides";
 import type { GuideRecord } from "../lib/guides";
 import { FACET_GROUPS } from "../lib/facets";
-import { renderGuideCard, renderThumb } from "../lib/render-card";
-import { cardLabels } from "../lib/browser-config";
+import { renderThumb } from "../lib/render-card";
 import { REPO_URL } from "../lib/site";
 
 type Props = { lang: Locale; guide: GuideRecord; guides: GuideRecord[] };
 const { lang, guide, guides } = Astro.props;
 const t = useTranslations(lang);
+const Specs = guide.native ? "details" : "div";
 const dict = buildTagDictionary(guides);
 const dictByJa = new Map(dict.map((d) => [d.ja, d]));
-const tagsByKey = new Map(dict.map((d) => [d.key, d]));
 const view = toClientGuide(guide, lang, dictByJa);
 const home = getLocalePath(lang);
-const labels = cardLabels(lang);
 
 const specs = [...FACET_GROUPS, { id: "tags", label: { [lang]: t("detail.features") }, options: [] }].map((group) => {
   const links = guide.tags.flatMap((ja, i) => {
@@ -30,14 +28,10 @@ const specs = [...FACET_GROUPS, { id: "tags", label: { [lang]: t("detail.feature
   });
   return { label: group.label[lang], links };
 }).filter((group) => group.links.length > 0);
-const related = relatedGuides(guide, guides, 4);
-const relatedHtml = related.map((g) => renderGuideCard(toClientGuide(g, lang, dictByJa), {
-  lang, labels, tagsByKey, headingLevel: 3, detailHref: (id) => guidePath(lang, id),
-})).join("");
 const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内容の修正: ${guide.name}`)}&body=${encodeURIComponent(`対象: src/content/guides/${guide.id}.json\n\n修正したい内容:\n`)}`;
 ---
 
-<article class="detail" aria-labelledby="detail-title">
+<article class="detail" data-native={guide.native} aria-labelledby="detail-title">
   <div class="detail-nav container">
     <a href={home} data-back>←&nbsp; {t("detail.back")}</a>
     <button type="button" data-share-path={guidePath(lang, guide.id)} data-share-title={guide.name}
@@ -51,13 +45,26 @@ const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内�
       <h1 id="detail-title">{guide.name}</h1>
       <a class="designer" href={`${home}?q=${encodeURIComponent(guide.designer)}`}>{guide.designer}</a>
       <p class="jp-wrap">{view.description}</p>
-      <a class="btn btn--accent detail-guide-link" href={guide.url} target="_blank" rel="noopener noreferrer">
-        {t("card.openGuide")}<span aria-hidden="true">↗</span><span class="sr-only">{t("a11y.newTab")}</span>
-      </a>
+      {guide.native ? (
+        <a class="btn btn--accent detail-guide-link" href="#guide">
+          {t("card.readGuide")}<span aria-hidden="true">↓</span>
+        </a>
+      ) : (
+        <a class="btn btn--accent detail-guide-link" href={guide.url} target="_blank" rel="noopener noreferrer">
+          {t("card.openGuide")}<span aria-hidden="true">↗</span><span class="sr-only">{t("a11y.newTab")}</span>
+        </a>
+      )}
     </div>
 
-    <div class="detail-side">
-      {view.image && <div class="detail-thumb" set:html={renderThumb(view, true)} />}
+    <Specs class="detail-side">
+      {guide.native && (
+        <summary>
+          {view.keyCount !== null && <span class="count">{view.keyCount} {lang === "ja" ? "キー" : "keys"}</span>}
+          <span class="summary-specs">{specs.slice(0, 4).flatMap(({ links }) => links.map(({ label }) => label)).join("　·　")}</span>
+          <span>{lang === "ja" ? "仕様とタグ" : "Specs and tags"}</span>
+        </summary>
+      )}
+      {!guide.native && view.image && <div class="detail-thumb" set:html={renderThumb(view, true)} />}
       <dl>
         {view.keyCount !== null && (
           <div>
@@ -89,29 +96,22 @@ const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内�
         {view.updatedAt && <time datetime={view.updatedAt}>{t("detail.updated")} {formatDate(view.updatedAt)}</time>}
         <a href={reportUrl} target="_blank" rel="noopener noreferrer">{t("detail.report")}<span class="sr-only">{t("a11y.newTab")}</span></a>
       </div>
-    </div>
+    </Specs>
   </div>
-  {related.length > 0 && (
-    <section aria-labelledby="related-title">
-      <h2 class="container" id="related-title">{t("detail.related")}</h2>
-      <div class="card-grid" set:html={relatedHtml} />
-    </section>
-  )}
+  <script>
+    // 一覧から来たときは、検索条件を保った一覧へ戻す。
+    const back = document.querySelector<HTMLAnchorElement>("[data-back]");
+    if (back && document.referrer) {
+      const previous = new URL(document.referrer);
+      if (previous.origin === location.origin && previous.pathname === back.pathname) {
+        back.search = previous.search;
+      }
+    }
+  </script>
 </article>
 
-<script>
-  // 一覧から来たときは、検索条件を保った一覧へ戻す。
-  const back = document.querySelector<HTMLAnchorElement>("[data-back]");
-  if (back && document.referrer) {
-    const previous = new URL(document.referrer);
-    if (previous.origin === location.origin && previous.pathname === back.pathname) {
-      back.search = previous.search;
-    }
-  }
-</script>
-
 <style>
-  .detail-nav, h2 {
+  .detail-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -181,10 +181,60 @@ const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内�
   .detail-info a { margin-left: auto; }
   @media (max-width: 800px) {
     .detail-grid { grid-template-columns: minmax(0, 1fr); }
-    .detail-nav, h2 { min-height: 52px; font-size: 13px; }
+    .detail-nav { min-height: 52px; font-size: 13px; }
     .detail-main { padding-block: 36px; }
     .detail-main p { margin-block: 24px; font-size: 15px; }
     .detail-side { border: none; border-top: 1px solid var(--border); padding-block: 10px 32px; }
     .detail-info a { margin: 0; }
+  }
+  [data-native] .detail-nav { min-height: 48px; font-size: 13px; }
+  [data-native] :is(button, .designer, .detail-side a) {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  [data-native] .detail-grid { display: block; }
+  [data-native] .detail-main {
+    display: grid;
+    grid-template-columns: 25% 2fr 1fr;
+    align-items: center;
+    padding: 24px 0;
+  }
+  [data-native] h1 { font-size: clamp(50px, 5.4vw, 104px); padding-inline: var(--gutter); }
+  [data-native] .designer { margin: 0 var(--gutter); grid-row: 2; justify-self: start; font-size: 17px; }
+  [data-native] p {
+    margin: 0;
+    grid-area: 1 / 2 / 3 / 3;
+    max-width: 52em;
+    padding-inline: var(--gutter);
+    font-size: 15px;
+  }
+  [data-native] p:lang(ja) { word-break: auto-phrase; }
+  [data-native] .detail-guide-link { grid-area: 1 / 3 / 3 / 4; margin-right: var(--gutter); justify-self: end; }
+  @media (min-width: 961px) and (max-width: 1050px) {
+    [data-native] .detail-guide-link { gap: 10px; padding-inline: 14px; }
+  }
+  details.detail-side { border: none; border-top: 1px solid var(--border); padding: 0 var(--gutter); }
+  summary {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    font-size: 13px;
+    cursor: pointer;
+    gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary span:last-child { margin-left: auto; }
+  summary::after { content: "+"; font: 20px var(--mono); }
+  details[open] summary::after { content: "−"; }
+  .summary-specs { color: var(--text-mute); }
+  details .detail-info { margin-block: 8px; align-items: center; }
+  details dl > div { padding-block: 0; }
+  @media (max-width: 960px) {
+    [data-native] .detail-main { display: block; }
+    [data-native] .detail-guide-link { margin-left: var(--gutter); }
+    [data-native] p { margin: 6px 0 24px; }
+    .summary-specs { display: none; }
   }
 </style>

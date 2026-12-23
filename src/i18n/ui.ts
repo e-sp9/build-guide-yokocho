@@ -65,6 +65,8 @@ export const ui = {
 
     // Card
     "card.openGuide": "ビルドガイドを開く",
+    "card.readGuide": "ビルドガイドを読む",
+    "native.toc": "目次",
     "card.share": "共有",
     "card.copied": "リンクをコピーしました",
     "card.copyFailed": "リンクのコピーに失敗しました",
@@ -83,6 +85,7 @@ export const ui = {
     "detail.report": "掲載内容の誤りを報告",
     "detail.metaTitle": "{name} のビルドガイド",
     "detail.metaDescription": "{name}（{designer}）のビルドガイドへのリンクと概要。{description}",
+    "detail.metaDescriptionNative": "{name}（{designer}）のビルドガイド。{description}",
 
     // Index page
     "index.title": "ガイド一覧（A–Z）",
@@ -153,6 +156,8 @@ export const ui = {
 
     // Card
     "card.openGuide": "Open build guide",
+    "card.readGuide": "Read build guide",
+    "native.toc": "Contents",
     "card.share": "Share",
     "card.copied": "Link copied",
     "card.copyFailed": "Failed to copy link",
@@ -170,6 +175,7 @@ export const ui = {
     "detail.report": "Report a mistake",
     "detail.metaTitle": "{name} build guide",
     "detail.metaDescription": "Build guide link and overview for {name} by {designer}. {description}",
+    "detail.metaDescriptionNative": "Build guide for {name} by {designer}. {description}",
 
     "index.title": "All guides (A–Z)",
     "index.lead": "Every build guide on the site, sorted by name.",

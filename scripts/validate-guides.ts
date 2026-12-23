@@ -8,7 +8,7 @@
  *   pnpm validate --json          # 機械可読な JSON で出力
  *   pnpm validate corne.json ...  # 指定したファイルの問題だけを表示（重複チェックは全体で行う）
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { globSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { todayInJst } from "../src/lib/dates";
 import { planFormatFixes, summarize, validateGuides } from "../src/lib/validate";
@@ -41,6 +41,7 @@ if (flags.has("--fix")) {
 const { issues, guides } = validateGuides(files, {
   today: todayInJst(),
   publicFileExists: (p) => publicFileExists(join(ROOT, "public"), p),
+  nativeFiles: new Set(globSync("*/{ja,en}.md", { cwd: join(ROOT, "src/content/native-guides") }).map((p) => p.replaceAll("\\", "/"))),
   checkFormat: true,
 });
 
