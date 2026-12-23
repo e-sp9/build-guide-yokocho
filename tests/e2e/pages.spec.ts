@@ -13,6 +13,45 @@ test("ガイド詳細ページ: 見出し・外部リンク・構造化データ
   await expect(page.getByRole("heading", { name: /似ているガイド/ })).toBeVisible();
 });
 
+for (const path of [
+  "/",
+  "/en/",
+  "/?q=A%27sKey",
+  "/en/?q=A%27sKey",
+  "/?form=split&page=2",
+  ...["moon83s-v2", "earth-horizon", "sylvatwin", "geacon-equinox"].flatMap((id) => [`/guides/${id}/`, `/en/guides/${id}/`]),
+]) {
+  test(`実物と異なるキー配列図を出さない: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    if (!path.includes("/guides/")) await expect(page.locator("html")).toHaveClass(/browser-ready/);
+    await expect(page.locator(".guide-card").first()).toBeVisible();
+    // カードと詳細ページに残る図版は、共有ボタンのアイコンだけ
+    const figures = await page
+      .locator(":is(.guide-card, .detail) :is(svg, img, canvas, picture)")
+      .evaluateAll((els) => els.filter((el) => !el.closest(".guide-card__share")).map((el) => el.outerHTML.slice(0, 120)));
+    expect(figures).toEqual([]);
+    await expect(page.locator(".guide-card__thumb, .detail-thumb")).toHaveCount(0);
+  });
+}
+
+test("登録された画像は表示し、読み込めなければ枠ごと取り除く", async ({ page }) => {
+  await page.route("**/data/guides-ja.json", async (route) => {
+    const response = await route.fetch();
+    const data = await response.json();
+    for (const g of data.guides) {
+      if (g.id === "moon83s-v2") Object.assign(g, { image: "/og.png", imageAlt: "写真" });
+      if (g.id === "sylvatwin") Object.assign(g, { image: "/missing.png", imageAlt: "写真" });
+    }
+    await route.fulfill({ response, json: data });
+  });
+  await page.goto("/?q=A%27sKey");
+  const card = (id: string) => page.locator(`[data-grid] [data-guide-id="${id}"]`);
+  await expect(card("moon83s-v2").locator(".guide-card__thumb img")).toBeVisible();
+  await expect(card("sylvatwin")).toBeVisible();
+  await expect(card("sylvatwin").locator(".guide-card__thumb")).toHaveCount(0);
+  await expect(card("earth-horizon").locator(".guide-card__thumb")).toHaveCount(0);
+});
+
 test("旧シェア URL はガイド詳細ページへ転送する", async ({ page }) => {
   await page.goto("/share/corne-classic/");
   await expect(page).toHaveURL(/\/guides\/corne-classic\/$/);

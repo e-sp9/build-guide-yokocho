@@ -105,14 +105,13 @@ document.addEventListener("click", async (e) => {
   }, 1600);
 });
 
-// ---- サムネイルが読み込めなかったら、横丁のピクセルアートに戻す ------------
+// ---- サムネイルが読み込めなかったら、枠ごと取り除く --------------------------
 document.addEventListener(
   "error",
   (e) => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement) || !img.hasAttribute("data-thumb-img")) return;
-    img.hidden = true;
-    img.closest(".guide-thumb")?.classList.remove("has-image");
+    img.closest(".guide-card__thumb, .detail-thumb")?.remove();
   },
   true
 );

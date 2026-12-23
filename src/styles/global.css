@@ -21,7 +21,6 @@
   --on-accent: #1a1a1a;
   --header-bg: rgba(244, 241, 234, 0.9);
   --dot-color: rgba(26, 26, 26, 0.06);
-  --glyph-key: #8f8778;
   --shadow-soft: rgba(0, 0, 0, 0.06);
   --focus: #e85d04;
 
@@ -52,7 +51,6 @@
   --on-accent: #17140f;
   --header-bg: rgba(23, 20, 15, 0.9);
   --dot-color: rgba(244, 241, 234, 0.05);
-  --glyph-key: #7a7262;
   --shadow-soft: rgba(0, 0, 0, 0.35);
   --focus: #ff7a2e;
 
@@ -345,11 +343,13 @@ ol[class] {
 
 .guide-card {
   position: relative;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
-  padding: 22px 24px 22px;
+  /* 上端は文字の行なので、行の余白ぶんを引いて四辺の見た目を揃える */
+  padding: 18px 24px 24px;
   background: var(--bg);
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -366,7 +366,7 @@ ol[class] {
 
 .guide-card__thumb {
   display: block;
-  margin-bottom: 4px;
+  margin-top: 6px;
 }
 
 .guide-thumb {
@@ -374,35 +374,7 @@ ol[class] {
   aspect-ratio: 5 / 2;
   overflow: hidden;
   border: 1px solid var(--border);
-  background-color: var(--bg-soft);
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 10px 10px;
-}
-
-.guide-thumb .kb-glyph {
-  position: absolute;
-  inset: 12px 16px;
-  width: calc(100% - 32px);
-  height: calc(100% - 24px);
-}
-
-.kb-glyph__keys {
-  fill: var(--glyph-key);
-  transition: fill 0.2s ease;
-}
-
-.kb-glyph__accent {
-  fill: var(--accent);
-}
-
-.kb-glyph__extra circle {
-  fill: none;
-  stroke: var(--glyph-key);
-  stroke-width: 1.5;
-}
-
-.guide-card:hover .kb-glyph__keys {
-  fill: var(--text-mute);
+  background: var(--bg-soft);
 }
 
 .guide-thumb__img {
@@ -411,18 +383,14 @@ ol[class] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: var(--bg-soft);
-}
-
-.guide-thumb__img[hidden] {
-  display: none;
 }
 
 .guide-card__meta {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 22px;
+  /* バッジの有無・種類で行の高さが変わらないようにして、横に並ぶカードの見出しを揃える */
+  min-height: 24px;
   font-size: 13px;
   line-height: 1.4;
   color: var(--text-mute);
@@ -432,6 +400,7 @@ ol[class] {
   font-weight: 700;
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .guide-card__rule {
@@ -443,6 +412,14 @@ ol[class] {
 .guide-card__meta time {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* 狭いカードでも、番号・バッジ・英語の日付（Updated 2026.12.12）を 1 行に収める */
+@container (max-width: 280px) {
+  .guide-card__meta {
+    gap: 7px;
+    font-size: 12px;
+  }
 }
 
 .guide-card__title {
@@ -470,6 +447,7 @@ ol[class] {
 }
 
 .guide-card__designer {
+  margin-top: -10px;
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-mute);
@@ -573,6 +551,7 @@ ol[class] {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
+  margin: -4px 0;
 }
 
 .guide-card__shop {
@@ -604,7 +583,7 @@ ol[class] {
 
 @media (max-width: 640px) {
   .guide-card {
-    padding: 18px 16px 18px;
+    padding: 14px 16px 18px;
   }
   .guide-card__title {
     font-size: 21px;

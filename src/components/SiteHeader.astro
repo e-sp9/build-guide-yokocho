@@ -79,7 +79,7 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
 
   .logo {
     --logo-ink: var(--text);
-    --logo-key: var(--glyph-key);
+    --logo-key: #8f8778;
     --logo-accent: #c44a02;
     --logo-spark: #e85d04;
     display: flex;
@@ -90,6 +90,7 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
   }
 
   :global(:root[data-theme="dark"]) .logo {
+    --logo-key: #7a7262;
     --logo-accent: #ff7a2e;
     --logo-spark: #ff9354;
   }

@@ -17,6 +17,7 @@ const dict = buildTagDictionary(guides);
 const dictByJa = new Map(dict.map((d) => [d.ja, d]));
 const tagsByKey = new Map(dict.map((d) => [d.key, d]));
 const view = toClientGuide(guide, lang, dictByJa);
+const thumbHtml = renderThumb(view, true);
 const home = getLocalePath(lang, "/");
 const indexPath = getLocalePath(lang, "/guides/");
 
@@ -90,7 +91,7 @@ const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内�
       </div>
 
       <aside class="detail-side">
-        <div class="detail-thumb" set:html={renderThumb(view, guide.tags, true)} />
+        {thumbHtml && <div class="detail-thumb" set:html={thumbHtml} />}
         <dl class="spec">
           <div>
             <dt>{t("detail.designer")}</dt>
@@ -268,8 +269,11 @@ const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内�
     aspect-ratio: 16 / 9;
   }
 
-  .spec {
+  .detail-thumb + .spec {
     margin-top: 24px;
+  }
+
+  .spec {
     border-top: 1px solid var(--border);
   }
 
