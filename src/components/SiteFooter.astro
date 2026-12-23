@@ -1,113 +1,33 @@
 ---
 import type { Locale } from "../i18n/ui";
 import { useTranslations, getLocalePath } from "../i18n/utils";
-import { getGuides } from "../lib/content";
-import { lastUpdatedOf } from "../lib/guides";
-import { formatDate } from "../lib/dates";
 import { CONTRIBUTING_URL, NEW_GUIDE_ISSUE_URL, REPO_URL } from "../lib/site";
 
 type Props = { lang: Locale };
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const lastUpdated = lastUpdatedOf(await getGuides());
 ---
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <p class="footer-logo"><span aria-hidden="true">◉</span> build guide yokocho</p>
-      <p class="footer-tagline">{t("footer.tagline")}</p>
-      {
-        lastUpdated && (
-          <p class="footer-updated">
-            {t("footer.updated")} <time datetime={lastUpdated}>{formatDate(lastUpdated)}</time>
-          </p>
-        )
-      }
-    </div>
-    <ul class="footer-links">
-      <li><a href={getLocalePath(lang, "/guides/")}>{t("footer.index")}</a></li>
-      <li><a href={CONTRIBUTING_URL} target="_blank" rel="noopener noreferrer">{t("footer.contribute")}<span class="sr-only">{t("a11y.newTab")}</span></a></li>
-      <li><a href={NEW_GUIDE_ISSUE_URL} target="_blank" rel="noopener noreferrer">{t("footer.request")}<span class="sr-only">{t("a11y.newTab")}</span></a></li>
-      <li><a href={getLocalePath(lang, "/feed.xml")}>{t("footer.feed")}</a></li>
-      <li><a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only">{t("a11y.newTab")}</span></a></li>
-    </ul>
-    <p class="footer-copy">{t("footer.copy")}</p>
-  </div>
+<footer class="container">
+  <a href={getLocalePath(lang)}>{t("meta.siteName")}</a>
+  <ul>
+    <li><a href={getLocalePath(lang, "/guides/")}>{t("footer.index")}</a></li>
+    <li><a href={CONTRIBUTING_URL}>{t("footer.contribute")}</a></li>
+    <li><a href={NEW_GUIDE_ISSUE_URL}>{t("footer.request")}</a></li>
+    <li><a href={getLocalePath(lang, "/feed.xml")}>{t("footer.feed")}</a></li>
+    <li><a href={REPO_URL}>GitHub</a></li>
+  </ul>
 </footer>
 
 <style>
-  .site-footer {
-    border-top: 1px solid var(--border);
-    padding: 48px 0 40px;
-    background: var(--bg);
-  }
-
-  .footer-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 24px 48px;
-    align-items: start;
-  }
-
-  .footer-logo {
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 600;
-  }
-
-  .footer-logo span {
-    color: var(--accent);
-    font-size: 12px;
-  }
-
-  .footer-tagline,
-  .footer-updated,
-  .footer-copy {
-    font-size: 14px;
+  footer, ul { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  footer {
+    justify-content: space-between;
+    align-items: baseline;
+    padding-block: 36px;
     color: var(--text-mute);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
   }
-
-  .footer-updated time {
-    font-variant-numeric: tabular-nums;
-    color: var(--text-soft);
-    font-weight: 700;
-  }
-
-  .footer-links {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    gap: 0 32px;
-  }
-
-  .footer-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    font-size: 15px;
-    color: var(--text-soft);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 3px;
-  }
-
-  .footer-links a:hover {
-    color: var(--accent-text);
-    text-decoration-color: currentColor;
-  }
-
-  .footer-copy {
-    grid-column: 1 / -1;
-    padding-top: 20px;
-    border-top: 1px dashed var(--border);
-  }
-
-  @media (max-width: 640px) {
-    .footer-inner {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .footer-links {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
+  a:hover { text-decoration: underline; }
 </style>

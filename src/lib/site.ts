@@ -6,6 +6,3 @@ export const CONTRIBUTING_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 
 /** 1ページあたりの表示件数。1/2/3/4 列のどれでも行が揃う 24 件。 */
 export const PAGE_SIZE = 24;
-
-/** 「NEW」「UPDATED」バッジを表示する日数。 */
-export const FRESH_DAYS = 30;

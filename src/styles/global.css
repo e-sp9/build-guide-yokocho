@@ -1,591 +1,244 @@
-/* ==========================================================================
-   ビルドガイド横丁 — グローバルスタイル
-   役割の分離:
-   - --font-display / --font-sign … 看板・大見出し（ピクセル書体・ドット書体）
-   - --font-sans                    … 本文・カード・タグ・検索 UI（Inter + BIZ UDPゴシック）
-   ========================================================================== */
-
+@font-face {
+  font-family: "Yokocho Digits";
+  src: url("./yokocho-digits.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
 :root {
-  --bg: #f4f1ea;
-  --bg-soft: #ebe5d5;
-  --bg-elev: #fbf9f2;
-  --text: #1a1a1a;
-  --text-soft: #4f4a3f;
-  --text-mute: #67604f;
-  --border: #d8d2c2;
-  --border-strong: #8f8778;
-  --accent: #e85d04;
-  --accent-text: #a94400;
-  --accent-hover: #c44a02;
-  --accent-soft: #fbe2d2;
-  --on-accent: #1a1a1a;
-  --header-bg: rgba(244, 241, 234, 0.9);
-  --dot-color: rgba(26, 26, 26, 0.06);
-  --shadow-soft: rgba(0, 0, 0, 0.06);
-  --focus: #e85d04;
-
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-pixel);
-  --font-sign: var(--font-dot);
-
-  --container: 1240px;
-  --gutter: 32px;
-  --header-h: 68px;
-
   color-scheme: light;
+  --bg: #f7f7f5;
+  --text: #111;
+  --text-mute: #656565;
+  --text-soft: #444;
+  --border: #e2e2df;
+  --gutter: clamp(24px, 2.5vw, 48px);
+  --font-sans: "Geist Variable", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", Meiryo, "Noto Sans CJK JP", sans-serif;
+  --mono: "IBM Plex Mono", "Hiragino Sans", "BIZ UDPGothic", Meiryo, "Noto Sans CJK JP", monospace;
 }
-
 :root[data-theme="dark"] {
-  --bg: #17140f;
-  --bg-soft: #201c15;
-  --bg-elev: #252017;
-  --text: #f4f1ea;
-  --text-soft: #d6cfbd;
-  --text-mute: #a39b88;
-  --border: #3a342a;
-  --border-strong: #7a7262;
-  --accent: #ff7a2e;
-  --accent-text: #ff9354;
-  --accent-hover: #ff9354;
-  --accent-soft: #3a2216;
-  --on-accent: #17140f;
-  --header-bg: rgba(23, 20, 15, 0.9);
-  --dot-color: rgba(244, 241, 234, 0.05);
-  --shadow-soft: rgba(0, 0, 0, 0.35);
-  --focus: #ff7a2e;
-
   color-scheme: dark;
+  --bg: #141414;
+  --text: #f7f7f5;
+  --text-soft: #d6d6d5;
+  --text-mute: #aaa;
+  --border: #333;
 }
-
-@media (max-width: 640px) {
-  :root {
-    --gutter: 16px;
-    --header-h: 60px;
-  }
-}
-
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
 html {
-  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
 body {
-  background-color: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.75;
-  font-feature-settings: "kern";
-  font-kerning: normal;
+  background: var(--bg);
+  font: 400 16px/1.6 var(--font-sans);
   line-break: strict;
   overflow-wrap: anywhere;
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 22px 22px;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
-
-main {
-  flex: 1;
-}
-
+main { flex: 1; }
 a {
   color: inherit;
   text-decoration: none;
+  text-underline-offset: .22em;
 }
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
+button, input, select {
   color: inherit;
-}
-
-button {
-  cursor: pointer;
+  font: inherit;
   background: none;
   border: none;
+  border-radius: 0;
 }
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-ul[class],
-ol[class] {
-  list-style: none;
-}
-
-/* display を指定したクラスより hidden 属性を優先する（JS で隠した一覧・パネルが見えたままにならないように） */
-[hidden] {
-  display: none !important;
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
+button, select { cursor: pointer; }
+button:disabled { cursor: default; }
+img, svg { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+::selection { color: var(--bg); background: var(--text); }
 .sr-only {
   position: absolute !important;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
-
-.container {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
 .skip-link {
   position: absolute;
   left: 16px;
   top: -100px;
-  z-index: 100;
-  padding: 12px 16px;
-  background: var(--text);
+  z-index: 1;
+  padding: 12px;
   color: var(--bg);
-  font-weight: 700;
-}
-
-.skip-link:focus {
-  top: 12px;
-}
-
-/* 日本語の自然な改行（対応ブラウザのみ文節単位） */
-.jp-wrap {
-  word-break: auto-phrase;
-  text-wrap: pretty;
-}
-
-/* --------------------------------------------------------------------------
-   セクション見出し（看板）
-   -------------------------------------------------------------------------- */
-
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 24px;
-  margin-bottom: 28px;
-}
-
-.section-title {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.section-marker {
-  color: var(--accent);
-  font-size: 10px;
-  transform: translateY(-4px);
-}
-
-.section-lead {
-  font-size: 15px;
-  color: var(--text-mute);
-}
-
-@media (max-width: 640px) {
-  .section-title {
-    font-size: 26px;
-  }
-  .section-lead {
-    font-size: 14px;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   バッジ
-   -------------------------------------------------------------------------- */
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 7px 1px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.badge--new {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.badge--updated {
-  border: 1px solid var(--accent);
-  color: var(--accent-text);
-}
-
-/* --------------------------------------------------------------------------
-   ボタン類
-   -------------------------------------------------------------------------- */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--text);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.3;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.btn:hover {
   background: var(--text);
-  color: var(--bg);
 }
-
-.btn--accent {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-.btn--accent:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--on-accent);
-}
-
-.text-link {
-  color: var(--accent-text);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.text-link:hover {
-  text-decoration-thickness: 2px;
-}
-
-/* --------------------------------------------------------------------------
-   ガイドカード（サーバー・クライアント共通の HTML）
-   -------------------------------------------------------------------------- */
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
-}
-
-@media (max-width: 1080px) {
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 680px) {
-  .card-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.guide-card {
-  position: relative;
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-  /* 上端は文字の行なので、行の余白ぶんを引いて四辺の見た目を揃える */
-  padding: 18px 24px 24px;
-  background: var(--bg);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  transition: background-color 0.2s ease;
-}
-
-.guide-card:hover {
-  background: var(--bg-elev);
-}
-
-.guide-card.is-highlight {
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-
-.guide-card__thumb {
-  display: block;
-  margin-top: 6px;
-}
-
-.guide-thumb {
-  position: relative;
-  aspect-ratio: 5 / 2;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--bg-soft);
-}
-
-.guide-thumb__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.guide-card__meta {
-  display: flex;
+.skip-link:focus { top: 12px; }
+.container { padding-inline: var(--gutter); }
+.jp-wrap { text-wrap: pretty; }
+.btn, .text-link {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  /* バッジの有無・種類で行の高さが変わらないようにして、横に並ぶカードの見出しを揃える */
-  min-height: 24px;
-  font-size: 13px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.btn--accent {
+  padding: 12px 22px;
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 500;
+}
+.btn:hover, .text-link:hover { opacity: .8; }
+.btn--accent:focus-visible { outline-color: var(--text); }
+
+/* 罫線は各セルの左と下。最後の行に空きがあっても余分な箱を描かない。 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.guide-card {
+  position: relative;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  padding: clamp(26px, 2.47vw, 48px) var(--gutter);
+  border-bottom: 1px solid var(--border);
+}
+.guide-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-left: 1px solid var(--border);
+}
+.guide-card__thumb { grid-row: 1; padding-bottom: 16px; }
+.guide-thumb__img { width: 100%; height: auto; }
+.guide-card__head {
+  grid-row: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.guide-card__head:has(.guide-card__shop) { margin-right: -13px; }
+.guide-card__meta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 32px;
+  color: var(--text-mute);
+}
+.guide-card__keys {
+  font: 16px/1 "Yokocho Digits", var(--mono);
+  white-space: nowrap;
+}
+.guide-card__title {
+  min-width: 0;
+  font-size: clamp(22px, 1.95vw, 36px);
+  font-weight: 535;
+  line-height: 1.17;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.guide-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.guide-card__title a:focus-visible { outline: none; }
+.guide-card__title a:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.guide-card__designer {
+  grid-row: 3;
+  margin-top: 5px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--text-mute);
 }
-
-.guide-card__num {
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.guide-card__rule {
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
-.guide-card__meta time {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* 狭いカードでも、番号・バッジ・英語の日付（Updated 2026.12.12）を 1 行に収める */
-@container (max-width: 280px) {
-  .guide-card__meta {
-    gap: 7px;
-    font-size: 12px;
-  }
-}
-
-.guide-card__title {
-  font-family: var(--font-sans);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.005em;
-  text-wrap: balance;
-}
-
-.guide-card__title a {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition:
-    color 0.15s ease,
-    text-decoration-color 0.15s ease;
-}
-
-.guide-card__title a:hover {
-  color: var(--accent-text);
-  text-decoration-color: currentColor;
-}
-
-.guide-card__designer {
-  margin-top: -10px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-mute);
-}
-
-.guide-card__designer span {
-  color: var(--accent-text);
-  font-weight: 700;
-}
-
-.guide-card__desc {
-  font-size: 15px;
-  line-height: 1.8;
+.guide-card__specs {
+  grid-row: 4;
+  align-self: start;
+  margin-top: clamp(22px, 2.15vw, 44px);
+  font: 400 12.5px/1.6 var(--mono);
   color: var(--text-soft);
-  text-wrap: pretty;
 }
-
-.guide-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 2px;
-}
-
-.guide-card__tags li {
-  padding: 2px 8px;
-  border: 1px solid var(--border);
-  background: var(--bg-soft);
-  color: var(--text-soft);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.guide-card__actions {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px dashed var(--border-strong);
-}
-
-.guide-card__guide {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--text);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.3;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.guide-card__guide:hover {
-  background: var(--text);
-  color: var(--bg);
-}
-
-.guide-card__share {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 44px;
-  width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--border-strong);
-  color: var(--text-soft);
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.guide-card__share:hover {
-  color: var(--accent-text);
-  border-color: var(--accent);
-}
-
-.guide-card__share[data-copied="true"]::after {
-  content: attr(data-copied-label);
-  position: absolute;
-  bottom: calc(100% + 8px);
-  right: 0;
-  padding: 4px 8px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.guide-card__shops {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: -4px 0;
-}
-
+.guide-card__specs span::before { content: "· "; }
+.guide-card__specs span { word-break: keep-all; }
 .guide-card__shop {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 32px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
 }
-
-.guide-card__shop:hover {
-  text-decoration-thickness: 2px;
+.bag {
+  position: relative;
+  display: inline-block;
+  width: 15px;
+  height: 13px;
+  border: 1.4px solid currentColor;
+  margin-top: 3px;
 }
-
-.ext {
-  font-size: 0.9em;
-  transition: transform 0.2s ease;
+.bag::before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -5px;
+  border: 1.4px solid currentColor;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
 }
-
-.guide-card__guide:hover .ext,
-.guide-card__shop:hover .ext {
-  transform: translate(2px, -2px);
-}
-
-@media (max-width: 640px) {
-  .guide-card {
-    padding: 14px 16px 18px;
+@media (hover: hover) {
+  .guide-card:hover {
+    background: var(--text);
+    color: var(--bg);
   }
-  .guide-card__title {
-    font-size: 21px;
+  .guide-card:hover :is(.guide-card__designer, .guide-card__specs, .guide-card__meta) {
+    color: inherit;
   }
+  .guide-card__shop:hover .bag { background: currentColor; }
+}
+@media (min-width: 1160px) {
+  .guide-card:nth-child(4n + 1)::before { display: none; }
+}
+@media (min-width: 850px) and (max-width: 1159px) {
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guide-card:nth-child(3n + 1)::before { display: none; }
+}
+@media (max-width: 849px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-card:nth-child(odd)::before { display: none; }
+}
+@media (max-width: 600px) {
+  :root { --gutter: clamp(14px, 4.4vw, 22px); }
+  .guide-card { padding-block: 22px; }
+  .guide-card__title { font-size: 20px; }
+  .guide-card__designer { font-size: 13px; }
+  .guide-card__specs { font-size: 12px; margin-top: 16px; text-wrap: balance; }
+  .guide-card__meta { height: 24px; }
+}
+/* 1列が260px未満になる手前で、型番とショップリンクに行の全幅を使う。 */
+@media (width < 520px) {
+  .card-grid { grid-template-columns: minmax(0, 1fr); }
+  .guide-card { padding-block: 16px; }
+  .guide-card::before { display: none; }
+  .guide-card__specs { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

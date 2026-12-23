@@ -1,4 +1,4 @@
-/** 全ページ共通: テーマ切り替え・言語切り替え・シェア・サムネイル読み込み失敗時の処理。 */
+/** 全ページ共通: テーマ切り替え・シェア・サムネイル読み込み失敗時の処理。 */
 
 // ---- テーマ切り替え -------------------------------------------------------
 const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
@@ -6,11 +6,12 @@ if (themeToggle) {
   const applyTheme = (theme: "light" | "dark") => {
     document.documentElement.setAttribute("data-theme", theme);
     themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    const background = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      meta.content = background;
+    }
   };
-  themeToggle.setAttribute(
-    "aria-pressed",
-    document.documentElement.getAttribute("data-theme") === "dark" ? "true" : "false"
-  );
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   themeToggle.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     try {
@@ -29,27 +30,6 @@ if (themeToggle) {
       /* noop */
     }
     if (stored !== "light" && stored !== "dark") applyTheme(e.matches ? "dark" : "light");
-  });
-}
-
-// ---- 言語切り替え（アニメーション後に遷移） --------------------------------
-const langToggle = document.querySelector<HTMLAnchorElement>("[data-lang-toggle]");
-if (langToggle) {
-  langToggle.addEventListener("click", (e) => {
-    const ev = e as MouseEvent;
-    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    e.preventDefault();
-    if (langToggle.classList.contains("is-animating")) return;
-    const href = langToggle.getAttribute("href");
-    if (!href) return;
-    langToggle.classList.add("is-animating");
-    langToggle.querySelector(".lang-thumb")?.classList.toggle("is-en");
-    langToggle.querySelectorAll(".lang-label").forEach((l) => l.classList.toggle("active"));
-    const go = () => {
-      window.location.href = href + (location.hash && location.hash !== "#main" ? location.hash : "");
-    };
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.setTimeout(go, reduce ? 0 : 320);
   });
 }
 

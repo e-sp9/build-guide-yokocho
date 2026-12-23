@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import GuideDetail from "./GuideDetail.astro";
 import type { Locale } from "../i18n/ui";
-import { useTranslations, fillTemplate, guidePath } from "../i18n/utils";
+import { useTranslations, fillTemplate, guidePath, guideOgPath } from "../i18n/utils";
 import { getGuides } from "../lib/content";
 import type { GuideRecord } from "../lib/guides";
 import { guideJsonLd } from "../lib/seo";
@@ -27,7 +27,7 @@ const alternate = guidePath(lang === "ja" ? "en" : "ja", guide.id);
   description={metaDescription}
   lang={lang}
   ogType="article"
-  ogImage={`${SITE_URL}/og/${guide.id}.png`}
+  ogImage={`${SITE_URL}${guideOgPath(lang, guide.id)}`}
   ogImageAlt={`${guide.name} — ${guide.designer}`}
   alternatePath={alternate}
   jsonLd={guideJsonLd(guide, lang)}

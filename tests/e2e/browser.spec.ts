@@ -29,13 +29,13 @@ async function ready(page: Page) {
   await expect(page.locator("[data-grid]")).toHaveAttribute("aria-busy", "false");
 }
 
-test("初期表示: 新着順で 1 ページ目と件数・ページ送りを表示する", async ({ page }) => {
+test("初期表示: 更新日順で 1 ページ目と件数・ページ送りを表示する", async ({ page }) => {
   await page.goto("/");
   await ready(page);
   const total = payload.guides.length;
   await expect(cards(page)).toHaveCount(Math.min(PAGE_SIZE, total));
-  await expect(summary(page)).toHaveText(`全 ${total} 件中 1–${Math.min(PAGE_SIZE, total)} 件を表示`);
-  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(payload.guides[0].name);
+  await expect(summary(page)).toHaveText(`${total} 件`);
+  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({})[0].guide.name);
   const pages = Math.ceil(total / PAGE_SIZE);
   await expect(page.getByRole("navigation", { name: "ページ送り" })).toContainText(`1 / ${pages} ページ`);
 });
@@ -46,7 +46,7 @@ test("検索: 入力に合わせて絞り込み、URL に反映し、クリア�
   await search(page).fill("keyball");
   await expect(page).toHaveURL(/\?q=keyball$/);
   const total = expected({ q: "keyball" }).length;
-  await expect(summary(page)).toContainText(`${total} 件が見つかりました`);
+  await expect(summary(page)).toContainText(`${total} 件`);
   // 1 ページ 24 件まで。Stage 2 で一致件数が 25 件以上になっても成り立つ
   await expect(cards(page)).toHaveCount(shown(total));
   // 関連度順: 名前に一致するものが先頭に来る
@@ -63,11 +63,11 @@ test("検索: 全角・大文字でも同じ結果になる", async ({ page }) =
   await page.goto("/?q=keyball");
   await ready(page);
   const total = expected({ q: "keyball" }).length;
-  await expect(summary(page)).toContainText(`${total} 件が見つかりました`);
+  await expect(summary(page)).toContainText(`${total} 件`);
   await search(page).fill("ＫＥＹＢＡＬＬ");
   // デバウンス後に URL が全角の検索語へ更新されるのを待ってから比べる
   await expect(page).toHaveURL(/\?q=%EF%BC%AB%EF%BC%A5%EF%BC%B9/);
-  await expect(summary(page)).toContainText(`${total} 件が見つかりました`);
+  await expect(summary(page)).toContainText(`${total} 件`);
   await expect(cards(page)).toHaveCount(shown(total));
 });
 
@@ -83,22 +83,25 @@ test("0 件: 丁寧なメッセージとリセット導線を出す", async ({ p
   await expect(cards(page)).toHaveCount(PAGE_SIZE);
 });
 
-test("絞り込み: チップで絞り込み、件数・URL・選択中の条件を更新する", async ({ page }) => {
+test("絞り込み: 項目を開いて絞り込み、件数・URL・選択中の条件を更新する", async ({ page }) => {
   await page.goto("/");
   await ready(page);
   const splitCount = expected({ form: ["split"] }).length;
   const chip = page.locator('[data-facet="form"][data-value="split"]');
+  await page.locator('[data-group="form"]').click();
   await chip.click();
   await expect(chip).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/\?form=split$/);
-  await expect(summary(page)).toContainText(`${splitCount} 件が見つかりました`);
+  await expect(summary(page)).toContainText(`${splitCount} 件`);
   await expect(page.locator("[data-active-filters]")).toBeVisible();
 
   const wireless = payload.tags.find((t) => t.ja === "無線")!;
+  await page.locator('[data-group="tags"]').click();
+  await expect(chip).toBeHidden();
   await page.locator(`[data-tag="${wireless.key}"]`).click();
   await expect(page).toHaveURL(new RegExp(`form=split&tag=${wireless.key}`));
   const both = expected({ form: ["split"], tags: [wireless.key] }).length;
-  await expect(summary(page)).toContainText(`${both} 件が見つかりました`);
+  await expect(summary(page)).toContainText(`${both} 件`);
 
   await page.getByRole("button", { name: `条件を外す: 分割` }).click();
   await expect(page).toHaveURL(new RegExp(`\\?tag=${wireless.key}$`));
@@ -110,9 +113,9 @@ test("ページ送り: 2 ページ目へ移動し、戻る/進むで状態が戻
   const nav = page.getByRole("navigation", { name: "ページ送り" });
   await nav.getByRole("link", { name: "次へ" }).click();
   await expect(page).toHaveURL(/\?page=2$/);
-  await expect(cards(page).first().locator(".guide-card__num")).toHaveText("N°025");
-  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(payload.guides[PAGE_SIZE].name);
-  await expect(summary(page)).toContainText(`25–${Math.min(48, payload.guides.length)} 件`);
+  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({})[PAGE_SIZE].guide.id);
+  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({})[PAGE_SIZE].guide.name);
+  await expect(nav.locator('[aria-current="page"]')).toHaveText("2");
   // 一覧の先頭へスクロールし、件数表示にフォーカスを移している
   await expect
     .poll(async () => summary(page).evaluate((el) => Math.round(el.getBoundingClientRect().top)), { timeout: 5000 })
@@ -124,10 +127,10 @@ test("ページ送り: 2 ページ目へ移動し、戻る/進むで状態が戻
   await expect(page).toHaveURL(/\?page=3$/);
   await page.goBack();
   await expect(page).toHaveURL(/\?page=2$/);
-  await expect(cards(page).first().locator(".guide-card__num")).toHaveText("N°025");
+  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({})[PAGE_SIZE].guide.id);
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
-  await expect(cards(page).first().locator(".guide-card__num")).toHaveText("N°001");
+  await expect(page.locator('[data-pager] [aria-current="page"]')).toHaveText("1");
   await page.goForward();
   await expect(page).toHaveURL(/\?page=2$/);
 });
@@ -135,10 +138,10 @@ test("ページ送り: 2 ページ目へ移動し、戻る/進むで状態が戻
 test("条件を変えると 1 ページ目に戻る", async ({ page }) => {
   await page.goto("/?page=3");
   await ready(page);
-  await expect(cards(page).first().locator(".guide-card__num")).toHaveText("N°049");
+  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({})[PAGE_SIZE * 2].guide.id);
   await page.locator("[data-sort]").selectOption("name");
   await expect(page).toHaveURL(/\?sort=name$/);
-  await expect(cards(page).first().locator(".guide-card__num")).toHaveText("N°001");
+  await expect(page.locator('[data-pager] [aria-current="page"]')).toHaveText("1");
 });
 
 test("URL を直接開くと状態を復元し、リロードしても保たれる", async ({ page }) => {
@@ -165,10 +168,30 @@ test("範囲外のページ番号は最後のページに丸める", async ({ pa
   await expect(page).toHaveURL(new RegExp(`page=${pages}$`));
 });
 
-test("言語切り替えで検索条件を引き継ぐ", async ({ page }) => {
-  await page.goto("/?form=split");
+test("全種類の条件と並び順を組み合わせて日英を切り替えられる", async ({ page }) => {
+  await page.goto("/");
   await ready(page);
-  await expect(page.locator("[data-lang-toggle]")).toHaveAttribute("href", "/en/?form=split");
+  for (const [group, value] of [["form", "split"], ["size", "40"], ["layout", "column"], ["switch", "mx"]]) {
+    await page.locator(`[data-group="${group}"]`).click();
+    await page.locator(`[data-facet="${group}"][data-value="${value}"]`).click();
+  }
+  await page.locator('[data-group="tags"]').click();
+  await page.locator('[data-tag="trackball"]').click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator('[data-group="tags"]')).toHaveAttribute("aria-expanded", "false");
+  await page.locator("[data-shop]").click();
+  await page.locator("[data-sort]").selectOption("name");
+  const query = "?form=split&size=40&layout=column&switch=mx&tag=trackball&shop=1&sort=name";
+  const ids = () => cards(page).evaluateAll((els) => els.map((el) => el.getAttribute("data-guide-id")));
+  const selected = await ids();
+  expect(selected).toContain("keyball44");
+  await expect(page.locator("[data-lang-toggle]")).toHaveAttribute("href", "/en/" + query);
+  await page.locator("[data-lang-toggle]").click();
+  await expect(page).toHaveURL("/en/" + query);
+  await ready(page);
+  expect(await ids()).toEqual(selected);
+  await expect(page.locator("[data-sort]")).toHaveValue("name");
+  await expect(page.locator("[data-lang-toggle]")).toHaveAttribute("href", "/" + query);
 });
 
 // ---------------------------------------------------------------------------
@@ -201,7 +224,7 @@ test.describe("回帰: 入力直後の操作", () => {
     await expect(cards(page)).toHaveCount(shown(payload.guides.length));
   });
 
-  test("入力直後に『条件をすべてクリア』しても、検索が復活しない", async ({ page }) => {
+  test("入力直後に『すべて解除』しても、検索が復活しない", async ({ page }) => {
     await page.goto("/?form=split");
     await ready(page);
     await typeThen(page, "keyball", "[data-active-filters] [data-clear-all]");
@@ -225,6 +248,7 @@ test.describe("回帰: 入力直後の操作", () => {
   test("入力直後に『戻る』を押しても、古い検索が実行されず『進む』の履歴が残る", async ({ page }) => {
     await page.goto("/");
     await ready(page);
+    await page.locator('[data-group="form"]').click();
     await page.locator('[data-facet="form"][data-value="split"]').click();
     await expect(page).toHaveURL(/\?form=split$/);
     await typeThen(page, "corne", "");
@@ -249,11 +273,11 @@ test.describe("回帰: IME（日本語入力）", () => {
     await expect(search(page)).toHaveValue("むせ");
     await page.waitForTimeout(500);
     await expect(page).toHaveURL(/\/$/);
-    await expect(summary(page)).toContainText(`全 ${payload.guides.length} 件中`);
+    await expect(summary(page)).toContainText(`${payload.guides.length} 件`);
 
     await cdp.send("Input.insertText", { text: "無線" });
     await expect(page).toHaveURL(/\?q=%E7%84%A1%E7%B7%9A$/);
-    await expect(summary(page)).toContainText(`${expected({ q: "無線" }).length} 件が見つかりました`);
+    await expect(summary(page)).toContainText(`${expected({ q: "無線" }).length} 件`);
   });
 });
 
@@ -273,6 +297,7 @@ test.describe("回帰: Enter キーと履歴", () => {
   test("入力直後の Enter でも直前の履歴を消さない（戻ると絞り込みだけの状態に戻る）", async ({ page }) => {
     await page.goto("/");
     await ready(page);
+    await page.locator('[data-group="form"]').click();
     await page.locator('[data-facet="form"][data-value="split"]').click();
     await expect(page).toHaveURL(/\?form=split$/);
     await typeThen(page, "keyball", "submit");
@@ -300,24 +325,25 @@ test.describe("回帰: URL とヘッダーのリンク", () => {
     await page.goto("/?page=2junk&form=split");
     await ready(page);
     await expect(page).toHaveURL(/\?form=split$/);
-    await expect(cards(page).first().locator(".guide-card__num")).toHaveText("N°001");
+    await expect(page.locator('[data-pager] [aria-current="page"]')).toHaveText("1");
   });
 
-  test("トップページでヘッダーの『ガイド』を押しても、絞り込み条件を保つ", async ({ page }) => {
+  test("一覧の空白を押して詳細へ移動し、一覧に戻ると絞り込み条件が残る", async ({ page }) => {
     await page.goto("/?form=split&sort=name");
     await ready(page);
-    const link = page.getByRole("navigation", { name: "メインメニュー" }).getByRole("link", { name: "ガイド", exact: true });
-    await expect(link).toHaveAttribute("href", "#guides");
-    await link.click();
-    await expect(page).toHaveURL(/\?form=split&sort=name#guides$/);
+    const card = cards(page).first();
+    const id = await card.getAttribute("data-guide-id");
+    await card.click({ position: { x: 8, y: 10 } });
+    await expect(page).toHaveURL(`/guides/${id}/`);
+    await page.locator("[data-back]").click();
+    await expect(page).toHaveURL(/\?form=split&sort=name$/);
     await expect(page.locator('[data-facet="form"][data-value="split"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(summary(page)).toContainText(`${expected({ form: ["split"] }).length} 件が見つかりました`);
+    await expect(summary(page)).toContainText(`${expected({ form: ["split"] }).length} 件`);
   });
 
-  test("ほかのページのヘッダーの『ガイド』はトップの一覧へ移動する", async ({ page }) => {
+  test("索引からヘッダーのロゴで一覧に戻れる", async ({ page }) => {
     await page.goto("/guides/");
-    const link = page.getByRole("navigation", { name: "メインメニュー" }).getByRole("link", { name: "ガイド", exact: true });
-    await expect(link).toHaveAttribute("href", "/#guides");
+    await expect(page.locator(".site-header .logo")).toHaveAttribute("href", "/");
   });
 });
 
@@ -337,6 +363,7 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
     await expect(summary(page)).toContainText("検索結果を表示できません");
 
     // 失敗中に条件を変えても、読み込み中のまま固まらない
+    await page.locator('[data-group="form"]').click();
     await page.locator('[data-facet="form"][data-value="split"]').click();
     await expect(page).toHaveURL(/\?q=keyball&form=split$/);
     await expect(page.locator("[data-grid]")).toHaveAttribute("aria-busy", "false");
@@ -346,7 +373,7 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
     await alert.getByRole("button", { name: "再試行する" }).click();
     await expect(alert).toBeHidden();
     const total = expected({ q: "keyball", form: ["split"] }).length;
-    await expect(summary(page)).toContainText(`${total} 件が見つかりました`);
+    await expect(summary(page)).toContainText(`${total} 件`);
     await expect(cards(page)).toHaveCount(shown(total));
   });
 
@@ -359,7 +386,7 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
     await page.locator("[data-active-filters] [data-clear-all]").click();
     await expect(page).toHaveURL(/\/$/);
     const total = payload.guides.length;
-    await expect(summary(page)).toHaveText(`全 ${total} 件中 1–${shown(total)} 件を表示`);
+    await expect(summary(page)).toHaveText(`${total} 件`);
     await expect(page.locator("[data-grid]")).toBeVisible();
     await expect(cards(page)).toHaveCount(shown(total));
     await expect(page.locator("[data-pager]")).toBeVisible();
@@ -367,10 +394,10 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
     await expect(page.getByRole("alert").getByRole("button", { name: "再試行する" })).toBeVisible();
   });
 
-  for (const how of ["検索語を消す", "条件をすべてクリア"] as const) {
-    test(`?q=keyball&sort=new で失敗した後に『${how}』と、新着順の初期の件数表示・一覧・ページ送りに戻る`, async ({ page }) => {
+  for (const how of ["検索語を消す", "すべて解除"] as const) {
+    test(`?q=keyball&sort=updated で失敗した後に『${how}』と、更新日順の初期の件数表示・一覧・ページ送りに戻る`, async ({ page }) => {
       await page.route("**/data/guides-ja.json", (route) => route.abort());
-      await page.goto("/?q=keyball&sort=new");
+      await page.goto(how === "検索語を消す" ? "/?q=keyball&sort=updated" : "/?q=keyball&form=split&sort=updated");
       await expect(page.getByRole("alert")).toBeVisible();
       await expect(summary(page)).toContainText("検索結果を表示できません");
       await expect(page.locator("[data-grid]")).toBeHidden();
@@ -380,13 +407,13 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
       } else {
         await page.locator("[data-active-filters] [data-clear-all]").click();
       }
-      // 並び順の指定（新着順）は残るが、表示はサーバー描画の初期一覧と同じになる
-      await expect(page).toHaveURL(/\/\?sort=new$/);
+      // 並び順の指定（更新日順）は残るが、表示はサーバー描画の初期一覧と同じになる
+      await expect(page).toHaveURL(/\/\?sort=updated$/);
       const total = payload.guides.length;
-      await expect(summary(page)).toHaveText(`全 ${total} 件中 1–${shown(total)} 件を表示`);
+      await expect(summary(page)).toHaveText(`${total} 件`);
       await expect(page.locator("[data-grid]")).toBeVisible();
       await expect(cards(page)).toHaveCount(shown(total));
-      await expect(cards(page).first().locator(".guide-card__title")).toHaveText(payload.guides[0].name);
+      await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({})[0].guide.name);
       const pages = Math.ceil(total / PAGE_SIZE);
       const pager = page.locator("[data-pager]");
       await expect(pager).toBeVisible();
@@ -418,6 +445,7 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
     await expect(page.locator("[data-pager]")).toBeHidden();
 
     // 読み込み中に条件を変えても、未絞り込みの一覧やページ送りは出てこない
+    await page.locator('[data-group="form"]').click();
     await page.locator('[data-facet="form"][data-value="split"]').click();
     await search(page).fill("corne");
     await expect(page).toHaveURL(/\?q=corne&form=split$/);
@@ -428,7 +456,7 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
 
     release();
     const total = expected({ q: "corne", form: ["split"] }).length;
-    await expect(summary(page)).toContainText(`${total} 件が見つかりました`);
+    await expect(summary(page)).toContainText(`${total} 件`);
     await expect(grid).toBeVisible();
     await expect(cards(page)).toHaveCount(shown(total));
   });
@@ -452,7 +480,7 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
 
     release();
     const total = expected({ q: "keyball" }).length;
-    await expect(summary(page)).toContainText(`${total} 件が見つかりました`);
+    await expect(summary(page)).toContainText(`${total} 件`);
     await expect(cards(page)).toHaveCount(shown(total));
   });
 

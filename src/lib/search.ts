@@ -17,7 +17,7 @@ export type BrowserState = {
   tags: string[];
   /** 購入リンクがあるガイドだけ */
   shop: boolean;
-  /** null のときは自動（キーワードがあれば関連度順、なければ新着順） */
+  /** null のときは自動（キーワードがあれば関連度順、なければ更新日順） */
   sort: SortKey | null;
   page: number;
 };
@@ -75,7 +75,16 @@ export type IndexedGuide = {
   hayCompact: string;
   sortName: string;
   updatedKey: string;
+  tieBreak: number;
 };
+
+// 一括更新された機種がシリーズごとに続かないよう、同日のみ ID 由来の固定順にする。
+// FNV-1a を使い、言語切替・再読み込み・ページ送りでも順序を保つ。
+function updateOrder(id: string): number {
+  let hash = 0x811c9dc5;
+  for (const c of `self-made:${id}`) hash = Math.imul(hash ^ c.charCodeAt(0), 0x01000193);
+  return hash >>> 0;
+}
 
 export function buildIndex(guides: readonly ClientGuide[], tags: readonly TagInfo[]): IndexedGuide[] {
   const byKey = new Map(tags.map((t) => [t.key, t]));
@@ -104,6 +113,7 @@ export function buildIndex(guides: readonly ClientGuide[], tags: readonly TagInf
       hay,
       hayCompact: compactText(hay),
       sortName: guide.name.normalize("NFKC").toLowerCase(),
+      tieBreak: updateOrder(guide.id),
       updatedKey: guide.updatedAt && guide.updatedAt > guide.addedAt ? guide.updatedAt : guide.addedAt,
     };
   });
@@ -185,8 +195,8 @@ export function facetCounts(index: readonly IndexedGuide[], state: BrowserState)
 
 export function effectiveSort(state: Pick<BrowserState, "q" | "sort">): SortKey {
   const hasQuery = tokenize(state.q).length > 0;
-  if (state.sort === null) return hasQuery ? "relevance" : "new";
-  if (state.sort === "relevance" && !hasQuery) return "new";
+  if (state.sort === null) return hasQuery ? "relevance" : "updated";
+  if (state.sort === "relevance" && !hasQuery) return "updated";
   return state.sort;
 }
 
@@ -223,7 +233,9 @@ export function sortGuides(list: readonly IndexedGuide[], state: Pick<BrowserSta
     }
     case "updated":
       return out.sort((a, b) =>
-        a.updatedKey === b.updatedKey ? byNewest(a, b) : a.updatedKey < b.updatedKey ? 1 : -1
+        a.updatedKey === b.updatedKey
+          ? a.tieBreak - b.tieBreak || byNewest(a, b)
+          : a.updatedKey < b.updatedKey ? 1 : -1
       );
     case "name":
       return out.sort((a, b) => collator.compare(a.sortName, b.sortName) || byNewest(a, b));

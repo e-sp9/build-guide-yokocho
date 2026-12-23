@@ -5,6 +5,7 @@
 import { diffInDays, maxDate } from "./dates";
 import { FACET_GROUPS, FACET_TAGS, FEATURE_TAG_PRIORITY, facetValuesFor, tagKeyFrom } from "./facets";
 import type { FacetGroupId } from "./facets";
+import { extractKeyCount } from "./key-count";
 import type { GuideData } from "./guide-schema";
 import type { Locale } from "../i18n/ui";
 
@@ -25,6 +26,7 @@ export type ClientGuide = {
   name: string;
   designer: string;
   description: string;
+  keyCount: number | null;
   url: string;
   /** タグキー（データの tags と同じ順） */
   tags: string[];
@@ -43,7 +45,7 @@ export type ClientPayload = {
   guides: ClientGuide[];
 };
 
-/** 新着順（掲載日の新しい順 → ID 順）。サイト全体の既定の並び。 */
+/** 新着順（掲載日の新しい順 → ID 順）。データの格納順とフィードに使用。 */
 export function sortByNewest<T extends { id: string; addedAt: string }>(list: T[]): T[] {
   return [...list].sort((a, b) =>
     a.addedAt === b.addedAt ? a.id.localeCompare(b.id) : a.addedAt < b.addedAt ? 1 : -1
@@ -108,6 +110,7 @@ export function toClientGuide(g: GuideRecord, lang: Locale, dict: Map<string, Ta
     name: g.name,
     designer: g.designer,
     description: lang === "en" && g.descriptionEn ? g.descriptionEn : g.description,
+    keyCount: extractKeyCount(g),
     url: g.url,
     tags: g.tags.map((t) => dict.get(t)?.key ?? tagKeyFrom(t)),
     shops: g.shopLinks.map((s) => ({ name: s.name, url: s.url })),
