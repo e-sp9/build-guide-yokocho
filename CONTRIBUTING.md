@@ -54,7 +54,7 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 | `shopLinks`     | -    | `{ "name", "url" }` の配列。**現在購入できる**キット・完成品のみ                            |
 | `addedAt`       | ✓    | 掲載日（`YYYY-MM-DD`）。新着順・「NEW」表示・更新履歴に使う                                |
 | `updatedAt`     | -    | URL・説明・タグ・ショップを見直した日（`YYYY-MM-DD`）。`addedAt` 以降。更新日順・「UPDATED」表示に使う |
-| `image`         | -    | サムネイル画像。ホスト付きの `https://` URL か、`public/` 配下に実在する画像ファイルのパス（例: `/images/guides/corne.webp`。`..` などで `public/` の外は指せない）。未設定ならタグから描いたピクセルアートを表示 |
+| `image`         | -    | サムネイル画像。ホスト付きの `https://` URL か、`public/` 配下に実在する画像ファイルのパス（例: `/images/guides/corne.webp`。`..` などで `public/` の外は指せない）。未設定なら画像の枠は表示しない |
 | `imageAlt`      | -    | 画像の代替テキスト（`image` を設定したら必須）                                             |
 
 \* スキーマ上は任意ですが、`pnpm validate` では必須として扱います（日英ページの両方で使うため）。

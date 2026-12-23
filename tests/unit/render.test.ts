@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keyboardGlyphSvg } from "../../src/lib/glyph";
-import { escapeHtml, renderGuideCard } from "../../src/lib/render-card";
+import { escapeHtml, renderGuideCard, renderThumb } from "../../src/lib/render-card";
 import type { CardContext } from "../../src/lib/render-card";
 import { renderPager } from "../../src/lib/render-pager";
 import { paginate } from "../../src/lib/search";
@@ -47,12 +46,24 @@ describe("カード", () => {
     expect(html).toContain("遊舎工房");
   });
 
-  it("サムネイル画像は遅延読み込み・サイズ指定つきで、ピクセルアートのフォールバックを持つ", () => {
+  it("画像の無いガイドには図も枠も出さない（タグから配列を推測して描かない）", () => {
+    for (const g of payloadJa.guides) {
+      expect(g.image).toBeUndefined();
+      expect(renderThumb(g)).toBe("");
+      const html = renderGuideCard(g, 1, ctx);
+      expect(html).not.toContain("thumb");
+      expect(html).not.toContain("<img");
+      // 残る SVG は共有ボタンのアイコンだけ
+      expect(html.replace(/<button[^>]*class="guide-card__share"[\s\S]*?<\/button>/, "")).not.toContain("<svg");
+    }
+  });
+
+  it("登録された画像は、遅延読み込み・サイズ指定つきで表示する", () => {
     const g = { ...payloadJa.guides[0], image: "https://example.com/a.jpg", imageAlt: "写真" };
     const html = renderGuideCard(g, 1, ctx);
-    expect(html).toMatch(/<img[^>]+loading="lazy"[^>]+decoding="async"/);
+    expect(html).toContain('class="guide-card__thumb"');
+    expect(html).toMatch(/<img[^>]+src="https:\/\/example\.com\/a\.jpg" alt="写真"[^>]+loading="lazy"[^>]+decoding="async"/);
     expect(html).toMatch(/width="640" height="320"/);
-    expect(html).toContain("kb-glyph");
   });
 
   it("鮮度バッジ: 30 日以内の掲載は NEW、更新は UPDATED", () => {
@@ -62,17 +73,6 @@ describe("カード", () => {
     expect(renderGuideCard(updated, 1, ctx)).toContain("badge--updated");
     const old = { ...payloadJa.guides[0], addedAt: "2026-01-01", updatedAt: undefined };
     expect(renderGuideCard(old, 1, ctx)).not.toContain("badge--");
-  });
-});
-
-describe("キーボードのピクセルアート", () => {
-  it("形状ごとに異なる SVG を返す", () => {
-    const split = keyboardGlyphSvg(["分割", "40%", "カラムスタッガード"]);
-    const uni = keyboardGlyphSvg(["一体型", "60%", "ロウスタッガード"]);
-    const macro = keyboardGlyphSvg(["マクロパッド"]);
-    expect(split).toMatch(/^<svg/);
-    expect(new Set([split, uni, macro]).size).toBe(3);
-    expect(keyboardGlyphSvg(["分割", "トラックボール"])).toContain("<circle");
   });
 });
 
