@@ -43,7 +43,7 @@ export type ClientPayload = {
   guides: ClientGuide[];
 };
 
-/** 新着順（掲載日の新しい順 → ID 順）。サイト全体の既定の並び。 */
+/** 新着順（掲載日の新しい順 → ID 順）。データの格納順とフィードに使用。 */
 export function sortByNewest<T extends { id: string; addedAt: string }>(list: T[]): T[] {
   return [...list].sort((a, b) =>
     a.addedAt === b.addedAt ? a.id.localeCompare(b.id) : a.addedAt < b.addedAt ? 1 : -1

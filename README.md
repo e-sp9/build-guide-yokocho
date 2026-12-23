@@ -10,15 +10,15 @@
 
 - キーボード名・設計者・説明・タグ・ショップ名を横断する検索（全角/半角・大文字/小文字を区別しない、スペース区切りで AND）
 - 形状・サイズ・配列・スイッチ・特徴・購入リンクの有無で絞り込み（選択肢ごとの件数つき）
-- 新着順・更新日順・名前順・設計者順・関連度順の並び替えと、24 件ずつのページ送り
+- 更新日順（既定）・新着順・名前順・設計者順・関連度順の並び替えと、24 件ずつのページ送り
 - 検索条件はすべて URL に保存（リロード・戻る/進む・URL 共有に対応）
 - ガイドごとの詳細ページ（構造化データ・OGP・似ているガイド）、A–Z 一覧、RSS フィード、サイトマップ
-- 最近の追加・更新履歴、「NEW」「UPDATED」表示
+- 罫線で区切った一覧から詳細へ移動。バッグのアイコンからショップへ（販売元が複数ならショップ一覧へ）
 - PR ベースのコミュニティ運営と、リンク切れ・新規候補の定期レポート
 
 ## Tech Stack
 
-- [Astro](https://astro.build/) v6 — 静的サイト生成（Fonts API でフォントをセルフホスト）
+- [Astro](https://astro.build/) v6 — 静的サイト生成（Fontsource でフォントをセルフホスト）
 - TypeScript + Zod — 型安全なコンテンツ管理（サイトと CLI でスキーマを共有）
 - [Cloudflare Workers](https://workers.cloudflare.com/) — ホスティング
 - [Satori](https://github.com/vercel/satori) + Resvg — OG 画像の自動生成（差分のみ）
@@ -50,7 +50,7 @@ src/
 ├── content.config.ts      # Content Collection 定義（スキーマは lib/guide-schema.ts）
 ├── lib/                   # 検索・絞り込み・URL 同期・カード描画・検証などのロジック
 ├── scripts/               # ブラウザで動くスクリプト（検索 UI・テーマ・シェア）
-├── components/            # ヘッダー、ヒーロー、更新履歴、一覧、詳細ページなど
+├── components/            # ヘッダー、検索、一覧、詳細ページなど
 ├── layouts/Layout.astro   # 共通レイアウト（メタタグ・OGP・JSON-LD・フォント）
 ├── styles/                # グローバルスタイル（配色トークン・カード・検索 UI）
 └── pages/                 # トップ、/guides/<id>/、/guides/（A–Z）、フィード、サイトマップ、検索用 JSON

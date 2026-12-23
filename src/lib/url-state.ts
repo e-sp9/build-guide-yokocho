@@ -69,11 +69,11 @@ export function isFiltered(state: BrowserState): boolean {
 }
 
 /**
- * サーバーが描画する初期一覧（条件なし・新着順・1 ページ目）と同じ内容になる状態か。
- * ?sort=new のように並び順を明示していても、実際の並びが新着順なら同じ一覧になる。
+ * サーバーが描画する初期一覧（条件なし・更新日順・1 ページ目）と同じ内容になる状態か。
+ * ?sort=updated のように並び順を明示していても、実際の並びが更新日順なら同じ一覧になる。
  */
 export function isInitialListing(state: BrowserState): boolean {
-  return !isFiltered(state) && state.page === 1 && effectiveSort(state) === "new";
+  return !isFiltered(state) && state.page === 1 && effectiveSort(state) === "updated";
 }
 
 export function activeFilterCount(state: BrowserState): number {

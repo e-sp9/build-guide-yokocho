@@ -52,8 +52,8 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 | `tags`          | ✓    | 日本語タグの配列（重複不可・カンマ不可）。既存タグを優先                                   |
 | `tagsEn`        | ✓\*  | `tags` と**同じ数・同じ順序**の英語タグ                                                    |
 | `shopLinks`     | -    | `{ "name", "url" }` の配列。**現在購入できる**キット・完成品のみ                            |
-| `addedAt`       | ✓    | 掲載日（`YYYY-MM-DD`）。新着順・「NEW」表示・更新履歴に使う                                |
-| `updatedAt`     | -    | URL・説明・タグ・ショップを見直した日（`YYYY-MM-DD`）。`addedAt` 以降。更新日順・「UPDATED」表示に使う |
+| `addedAt`       | ✓    | 掲載日（`YYYY-MM-DD`）。新着順と詳細表示に使う                                |
+| `updatedAt`     | -    | URL・説明・タグ・ショップを見直した日（`YYYY-MM-DD`）。`addedAt` 以降。更新日順と詳細表示に使う |
 | `image`         | -    | サムネイル画像。ホスト付きの `https://` URL か、`public/` 配下に実在する画像ファイルのパス（例: `/images/guides/corne.webp`。`..` などで `public/` の外は指せない）。未設定なら画像の枠は表示しない |
 | `imageAlt`      | -    | 画像の代替テキスト（`image` を設定したら必須）                                             |
 
@@ -130,4 +130,4 @@ UI、検索、デザイン、SEO などの改善 PR も歓迎します。大き�
 
 - 一覧のカードとページ送りは、サーバーとブラウザの両方で同じ関数（`src/lib/render-card.ts` / `src/lib/render-pager.ts`）から描画しています
 - 検索・絞り込みのロジックは `src/lib/search.ts`、URL との同期は `src/lib/url-state.ts` にあり、ユニットテストで確認しています
-- フォントは「看板（Pixelify Sans / DotGothic16）」と「本文・UI（Inter + 各 OS の和文ゴシック）」に役割を分けています
+- ロゴは SVG の丸い点で組み、本文は Geist、仕様は IBM Plex Mono、和文は各 OS のゴシック体を使います

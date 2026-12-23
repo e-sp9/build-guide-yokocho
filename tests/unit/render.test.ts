@@ -9,22 +9,10 @@ import { payloadJa, records } from "./fixtures";
 const ctx: CardContext = {
   lang: "ja",
   labels: {
-    by: "by",
-    openGuide: "ビルドガイドを開く",
     newTab: "（新しいタブで開きます）",
-    share: "リンクをシェア",
-    copied: "コピーしました",
-    copyFailed: "失敗",
-    added: "掲載",
-    updated: "更新",
-    badgeNew: "NEW",
-    badgeUpdated: "UPDATED",
-    tags: "タグ",
     shops: "ショップ",
   },
   tagsByKey: new Map(payloadJa.tags.map((t) => [t.key, t])),
-  today: "2026-12-12",
-  freshDays: 30,
   detailHref: (id) => `/guides/${id}/`,
 };
 
@@ -32,17 +20,18 @@ describe("カード", () => {
   it("HTML をエスケープする", () => {
     expect(escapeHtml(`<a href="x">&'`)).toBe("&lt;a href=&quot;x&quot;&gt;&amp;&#39;");
     const guide = { ...payloadJa.guides[0], name: "<script>alert(1)</script>" };
-    const html = renderGuideCard(guide, 1, ctx);
+    const html = renderGuideCard(guide, ctx);
     expect(html).not.toContain("<script>");
     expect(html).toContain("&lt;script&gt;");
   });
 
-  it("詳細ページ・外部ガイドへのリンクと番号を出す", () => {
+  it("詳細ページ、実際の仕様とショップへのリンクを出す", () => {
     const g = payloadJa.guides.find((x) => x.id === "corne-classic")!;
-    const html = renderGuideCard(g, 25, ctx);
+    const html = renderGuideCard(g, ctx);
     expect(html).toContain('href="/guides/corne-classic/"');
-    expect(html).toContain('href="https://github.com/foostan/crkbd" target="_blank" rel="noopener noreferrer"');
-    expect(html).toContain("N°025");
+    expect(html).toContain('href="https://shop.yushakobo.jp/products/corne" target="_blank" rel="noopener noreferrer"');
+    expect(html).toContain("分割 · 40% <span>MX</span>");
+    expect(html).not.toContain(g.url);
     expect(html).toContain("遊舎工房");
   });
 
@@ -50,29 +39,27 @@ describe("カード", () => {
     for (const g of payloadJa.guides) {
       expect(g.image).toBeUndefined();
       expect(renderThumb(g)).toBe("");
-      const html = renderGuideCard(g, 1, ctx);
+      const html = renderGuideCard(g, ctx);
       expect(html).not.toContain("thumb");
       expect(html).not.toContain("<img");
-      // 残る SVG は共有ボタンのアイコンだけ
-      expect(html.replace(/<button[^>]*class="guide-card__share"[\s\S]*?<\/button>/, "")).not.toContain("<svg");
+      expect(html).not.toContain("<svg");
     }
   });
 
   it("登録された画像は、遅延読み込み・サイズ指定つきで表示する", () => {
     const g = { ...payloadJa.guides[0], image: "https://example.com/a.jpg", imageAlt: "写真" };
-    const html = renderGuideCard(g, 1, ctx);
+    const html = renderGuideCard(g, ctx);
     expect(html).toContain('class="guide-card__thumb"');
     expect(html).toMatch(/<img[^>]+src="https:\/\/example\.com\/a\.jpg" alt="写真"[^>]+loading="lazy"[^>]+decoding="async"/);
     expect(html).toMatch(/width="640" height="320"/);
   });
 
-  it("鮮度バッジ: 30 日以内の掲載は NEW、更新は UPDATED", () => {
-    const fresh = { ...payloadJa.guides[0], addedAt: "2026-12-01" };
-    expect(renderGuideCard(fresh, 1, ctx)).toContain("badge--new");
-    const updated = { ...payloadJa.guides[0], addedAt: "2026-01-01", updatedAt: "2026-11-30" };
-    expect(renderGuideCard(updated, 1, ctx)).toContain("badge--updated");
-    const old = { ...payloadJa.guides[0], addedAt: "2026-01-01", updatedAt: undefined };
-    expect(renderGuideCard(old, 1, ctx)).not.toContain("badge--");
+  it("日時や通し番号を載せず、販売元が複数ある場合は全ショップを選べる詳細へ案内する", () => {
+    const g = payloadJa.guides.find((x) => x.id === "corne-classic")!;
+    const html = renderGuideCard({ ...g, shops: [...g.shops, { name: "Shop", url: "https://example.com/" }] }, ctx);
+    expect(html).toContain('href="/guides/corne-classic/#shops"');
+    expect(html).not.toMatch(/N°|badge|<time|<button/);
+    expect(renderGuideCard({ ...g, shops: [] }, ctx)).not.toContain("guide-card__shop");
   });
 });
 

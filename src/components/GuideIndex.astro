@@ -65,7 +65,7 @@ const keys = [...groups.keys()];
     color: var(--text-mute);
   }
   .breadcrumb li + li::before {
-    content: "/";
+    content: "›";
     margin: 0 10px;
   }
   .breadcrumb a {
@@ -76,7 +76,7 @@ const keys = [...groups.keys()];
   .index-title {
     margin: 40px 0 12px;
     font-size: clamp(32px, 5vw, 52px);
-    font-weight: 700;
+    font-weight: 550;
     line-height: 1.2;
   }
   .index-lead {
@@ -98,14 +98,13 @@ const keys = [...groups.keys()];
     min-width: 44px;
     min-height: 44px;
     padding: 0 8px;
-    border: 1px solid var(--border-strong);
-    font-family: var(--font-display);
+    font-family: var(--mono);
     font-size: 16px;
     font-weight: 600;
   }
   .index-jump a:hover {
-    border-color: var(--accent);
-    color: var(--accent-text);
+    text-decoration: underline;
+    color: var(--text);
   }
   .index-group {
     padding: 20px 0;
@@ -113,14 +112,14 @@ const keys = [...groups.keys()];
   }
   .index-letter {
     margin-bottom: 12px;
-    font-family: var(--font-display);
+    font-family: var(--mono);
     font-size: 28px;
     font-weight: 600;
-    color: var(--accent-text);
+    color: var(--text);
   }
   .index-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
     gap: 4px 24px;
     list-style: none;
   }
@@ -130,16 +129,16 @@ const keys = [...groups.keys()];
     align-items: baseline;
     gap: 0 8px;
     padding: 6px 0;
-    border-bottom: 1px dashed var(--border);
+    border-bottom: 1px solid var(--border);
   }
   .index-list a {
-    font-weight: 700;
+    font-weight: 550;
     text-decoration: underline;
-    text-decoration-color: var(--border-strong);
+    text-decoration-color: var(--border);
     text-underline-offset: 3px;
   }
   .index-list a:hover {
-    color: var(--accent-text);
+    color: var(--text);
     text-decoration-color: currentColor;
   }
   .index-designer {

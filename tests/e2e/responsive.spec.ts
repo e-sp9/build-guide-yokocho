@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import type { ClientPayload } from "../../src/lib/guides";
 
 for (const path of ["/", "/guides/", "/guides/corne-classic/", "/en/"]) {
   test(`横スクロールが発生しない: ${path}`, async ({ page }) => {
@@ -12,54 +13,62 @@ for (const path of ["/", "/guides/", "/guides/corne-classic/", "/en/"]) {
   });
 }
 
-test("カードの日付行は 320px 幅の英語表示でも 1 行に収まる", async ({ page }) => {
-  await page.goto("/en/?q=A%27sKey");
-  const metas = page.locator("[data-grid] .guide-card__meta");
-  await expect(metas.first()).toBeVisible();
-  // 681px は 2 列表示の中でカードがいちばん狭くなる幅
-  for (const width of [320, 340, 681]) {
-    await page.setViewportSize({ width, height: 800 });
-    const rows = await metas.evaluateAll((els) =>
-      els.map((el) => ({
-        height: el.getBoundingClientRect().height,
-        overflow: Math.max(...[...el.children].map((c) => c.getBoundingClientRect().right)) - el.getBoundingClientRect().right,
-      }))
-    );
-    for (const row of rows) {
-      expect(row.height, `${width}px: 高さ`).toBeLessThanOrEqual(24);
-      expect(row.overflow, `${width}px: 右端`).toBeLessThanOrEqual(0.5);
+for (const lang of ["ja", "en"]) {
+  test(`全ページの行内位置、リンク、表示幅を確認する（${lang}）`, async ({ page, request, isMobile }) => {
+    const base = lang === "ja" ? "/" : "/en/";
+    const { guides }: ClientPayload = await (await request.get(`/data/guides-${lang}.json`)).json();
+    await page.goto(base);
+    await expect(page.locator("html")).toHaveClass(/browser-ready/);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of isMobile ? [320, 390] : [768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const result = await page.evaluate(({ base, guides }) => {
+        const records = new Map(guides.map((g) => [g.id, g]));
+        const seen: string[] = [];
+        const issues: string[] = [];
+        let visible = 0;
+        for (;;) {
+          const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-grid] .guide-card"));
+          const rows = new Map<number, number[]>();
+          for (const card of cards) {
+            const id = card.dataset.guideId!;
+            const { top, bottom } = card.getBoundingClientRect();
+            if (bottom <= innerHeight && top >= 0 && !location.search) visible++;
+            seen.push(id);
+            const url = `${base}guides/${id}/`;
+            if (card.querySelector(".guide-card__title a")?.getAttribute("href") !== url) issues.push(id + " detail");
+            const shops = records.get(id)!.shops;
+            const shop = shops.length > 1 ? url + "#shops" : shops[0]?.url;
+            if (card.querySelector(".guide-card__shop")?.getAttribute("href") !== shop) issues.push(id + " shop");
+            const ys = [".guide-card__title", ".guide-card__designer", ".guide-card__specs"].map((sel) => {
+              const el = card.querySelector(sel)!;
+              if (sel === ".guide-card__specs" && el.clientHeight > parseFloat(getComputedStyle(el).lineHeight) * 2 + 1) {
+                issues.push(id + " specs > 2 lines");
+              }
+              if (el.scrollWidth > el.clientWidth) issues.push(id + sel + " overflow");
+              return el.getBoundingClientRect().top;
+            });
+            if (rows.has(top) && !ys.every((y, i) => Math.abs(y - rows.get(top)![i]) < 0.5)) issues.push(id + " alignment");
+            rows.set(top, ys);
+            if (card.querySelector("img:not([data-thumb-img]), picture, svg, canvas")) issues.push(id + " figure");
+          }
+          if (document.documentElement.scrollWidth > innerWidth) issues.push(location.search + " overflow");
+          const next = document.querySelector<HTMLAnchorElement>('[data-pager] a[rel="next"]');
+          if (!next || issues.length || seen.length >= guides.length) break;
+          next.click();
+        }
+        document.querySelector<HTMLAnchorElement>('[data-pager] a[data-page="1"]')?.click();
+        return { seen, issues, visible };
+      }, { base, guides });
+      expect(result.issues, `${width}px`).toEqual([]);
+      expect(result.seen.sort()).toEqual(guides.map((g) => g.id).sort());
+      if (width === 1440) expect(result.visible).toBeGreaterThanOrEqual(16);
     }
-  }
-});
-
-test("横に並ぶカードは、バッジやショップの有無が違っても見出しとボタンの高さが揃う", async ({ page, request, isMobile }) => {
-  test.skip(isMobile, "複数列の幅のみ");
-  const { guides } = await (await request.get("/data/guides-ja.json")).json();
-  // ショップのあるカードと無いカードが同じ行に並ぶページを開く
-  const mixed = guides.findIndex(
-    (_: unknown, i: number) => i % 3 === 0 && new Set(guides.slice(i, i + 3).map((g: { shops: unknown[] }) => g.shops.length > 0)).size > 1
-  );
-  expect(mixed).toBeGreaterThanOrEqual(0);
-  await page.goto(`/?page=${Math.floor(mixed / 24) + 1}`);
-  await expect(page.locator("html")).toHaveClass(/browser-ready/);
-  const rows = await page.locator("[data-grid] .guide-card").evaluateAll((cards) => {
-    const byTop = new Map<number, { title: number; actions: number }[]>();
-    for (const card of cards) {
-      const top = Math.round(card.getBoundingClientRect().top);
-      const y = (sel: string) => Math.round(card.querySelector(sel)!.getBoundingClientRect().top - top);
-      byTop.set(top, [...(byTop.get(top) ?? []), { title: y(".guide-card__title"), actions: y(".guide-card__actions") }]);
-    }
-    return [...byTop.values()];
   });
-  expect(rows[0]).toHaveLength(3);
-  for (const row of rows) {
-    expect(new Set(row.map((c) => c.title)).size).toBe(1);
-    expect(new Set(row.map((c) => c.actions)).size).toBe(1);
-  }
-});
+}
 
 test("スマホでは絞り込みパネルを開閉できる", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "モバイルのみ");
+  if (!isMobile) await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/");
   const toggle = page.locator("[data-filters-toggle]");
   const panel = page.locator("[data-filter-panel]");
@@ -67,15 +76,19 @@ test("スマホでは絞り込みパネルを開閉できる", async ({ page, is
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(panel).toBeVisible();
+  await page.locator('[data-group="form"]').click();
   await page.locator('[data-facet="form"][data-value="split"]').click();
   await expect(page).toHaveURL(/form=split/);
   await expect(page.locator("[data-filter-count]")).toHaveText("1");
+  await toggle.click();
+  await expect(panel).toBeHidden();
+  await expect(page.locator("[data-active-filters]")).toBeVisible();
 });
 
 test("タップ領域が 44px 以上（主要な操作）", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "モバイルのみ");
+  if (!isMobile) await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/");
-  for (const sel of [".theme-toggle", ".guide-card__guide", ".guide-card__share", "[data-filters-toggle]", "[data-sort]"]) {
+  for (const sel of [".theme-toggle", ".guide-card", ".guide-card__shop", "[data-filters-toggle]", "[data-sort]"]) {
     const box = await page.locator(sel).first().boundingBox();
     expect(box?.height ?? 0, sel).toBeGreaterThanOrEqual(44);
   }
@@ -83,29 +96,21 @@ test("タップ領域が 44px 以上（主要な操作）", async ({ page, isMob
 
 for (const [path, name] of [
   ["/", "ビルドガイド横丁"],
-  ["/en/", "ビルドガイド横丁 (build guide yokocho)"],
+  ["/en/", "Build Guide Yokocho"],
 ]) {
-  test(`ヘッダー: F-1 ロゴと 44px のテーマ切替を含む右ナビが 1 行に収まる: ${path}`, async ({ page, isMobile }) => {
-    const sizes = isMobile
-      ? [
-          { width: 430, logoWidth: 142.5, logoHeight: 24 },
-          { width: 390, logoWidth: 142.5, logoHeight: 24 },
-          { width: 375, logoWidth: 142.5, logoHeight: 24 },
-          { width: 360, logoWidth: 142.5, logoHeight: 24 },
-          { width: 320, logoWidth: 118.75, logoHeight: 20 },
-        ]
-      : [{ width: 1440, logoWidth: 190, logoHeight: 32 }];
+  test(`ヘッダー: ドットロゴと 44px のテーマ切替を含む右ナビが 1 行に収まる: ${path}`, async ({ page, isMobile }) => {
+    const sizes = isMobile ? [430, 390, 375, 360, 320] : [1440, 768];
     await page.goto(path);
     const logo = page.locator(".site-header .logo");
     const svg = logo.locator(".logo-svg");
     await expect(logo).toHaveAccessibleName(name);
     await expect(logo).toHaveAttribute("href", path);
-    for (const { width, logoWidth, logoHeight } of sizes) {
+    for (const width of sizes) {
       await page.setViewportSize({ width, height: 800 });
       await expect(svg, `${width}px`).toBeVisible();
       const svgBox = await svg.boundingBox();
-      expect(svgBox?.width ?? 0, `${width}px: ロゴの幅`).toBeCloseTo(logoWidth, 1);
-      expect(svgBox?.height ?? 0, `${width}px: ロゴの高さ`).toBeCloseTo(logoHeight, 1);
+      expect(svgBox!.width / svgBox!.height).toBeCloseTo(260 / 36, 1);
+      await expect(svg.locator('circle[fill="#D71921"]')).toHaveCount(1);
       const layout = await page.evaluate(() => {
         const header = document.querySelector(".header-inner")!.getBoundingClientRect();
         const logoBox = document.querySelector(".site-header .logo")!.getBoundingClientRect();

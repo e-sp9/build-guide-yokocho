@@ -112,9 +112,15 @@ describe("絞り込み", () => {
 });
 
 describe("並び替え", () => {
-  it("既定は新着順（掲載日の新しい順）", () => {
-    expect(effectiveSort(state())).toBe("new");
-    expect(ids(sortGuides(index, state()))).toEqual(["sofle-choc", "bdn9", "mint60", "keyball44", "corne-classic"]);
+  it("既定は更新日順で、同じ日の並びは入力順が変わっても同じ", () => {
+    expect(effectiveSort(state())).toBe("updated");
+    const sorted = ids(sortGuides(index, state()));
+    expect(sorted[0]).toBe("keyball44");
+    expect(ids(sortGuides([...index].reverse(), state()))).toEqual(sorted);
+  });
+
+  it("新着順（掲載日の新しい順）", () => {
+    expect(ids(sortGuides(index, state({ sort: "new" })))).toEqual(["sofle-choc", "bdn9", "mint60", "keyball44", "corne-classic"]);
   });
 
   it("キーワードがあると関連度順（名前の一致を優先）", () => {
@@ -123,8 +129,8 @@ describe("並び替え", () => {
     expect(list[0].guide.id).toBe("keyball44");
   });
 
-  it("キーワードなしで関連度順を指定したら新着順として扱う", () => {
-    expect(effectiveSort(state({ sort: "relevance" }))).toBe("new");
+  it("キーワードなしで関連度順を指定したら更新日順として扱う", () => {
+    expect(effectiveSort(state({ sort: "relevance" }))).toBe("updated");
   });
 
   it("更新日順・名前順・設計者順", () => {
@@ -153,7 +159,7 @@ describe("ページ分割", () => {
   });
 
   it("runQuery はページ内の項目だけを返す", () => {
-    const r = runQuery(index, state({ page: 2 }), 2);
+    const r = runQuery(index, state({ page: 2, sort: "new" }), 2);
     expect(r.pageInfo).toMatchObject({ page: 2, totalPages: 3, from: 3, to: 4 });
     expect(ids(r.pageItems)).toEqual(["mint60", "keyball44"]);
   });

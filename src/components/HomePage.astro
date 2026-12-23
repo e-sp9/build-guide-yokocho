@@ -1,24 +1,12 @@
 ---
 import type { Locale } from "../i18n/ui";
 import { getGuides } from "../lib/content";
-import { buildClientPayload, buildUpdateLog } from "../lib/guides";
-import Hero from "./Hero.astro";
-import UpdatesBoard from "./UpdatesBoard.astro";
-import TodaysPick from "./TodaysPick.astro";
+import { buildClientPayload } from "../lib/guides";
 import GuideBrowser from "./GuideBrowser.astro";
-import About from "./About.astro";
 
 type Props = { lang: Locale };
 const { lang } = Astro.props;
-
-const guides = await getGuides();
-const payload = buildClientPayload(guides, lang);
-const designers = new Set(guides.map((g) => g.designer.trim().toLowerCase())).size;
-const log = buildUpdateLog(guides, 5);
+const payload = buildClientPayload(await getGuides(), lang);
 ---
 
-<Hero lang={lang} totalGuides={guides.length} totalDesigners={designers} lastUpdated={payload.lastUpdated} />
-<UpdatesBoard lang={lang} log={log} />
-<TodaysPick lang={lang} payload={payload} />
 <GuideBrowser lang={lang} payload={payload} />
-<About lang={lang} />

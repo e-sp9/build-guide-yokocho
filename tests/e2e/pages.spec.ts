@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import type { ClientPayload } from "../../src/lib/guides";
 
 test("ガイド詳細ページ: 見出し・外部リンク・構造化データ・関連ガイド", async ({ page }) => {
   await page.goto("/guides/corne-classic/");
@@ -25,10 +26,9 @@ for (const path of [
     await page.goto(path);
     if (!path.includes("/guides/")) await expect(page.locator("html")).toHaveClass(/browser-ready/);
     await expect(page.locator(".guide-card").first()).toBeVisible();
-    // カードと詳細ページに残る図版は、共有ボタンのアイコンだけ
     const figures = await page
       .locator(":is(.guide-card, .detail) :is(svg, img, canvas, picture)")
-      .evaluateAll((els) => els.filter((el) => !el.closest(".guide-card__share")).map((el) => el.outerHTML.slice(0, 120)));
+      .evaluateAll((els) => els.map((el) => el.outerHTML.slice(0, 120)));
     expect(figures).toEqual([]);
     await expect(page.locator(".guide-card__thumb, .detail-thumb")).toHaveCount(0);
   });
@@ -101,41 +101,55 @@ for (const path of ["/", "/en/"]) {
   }
 }
 
-test("ライトテーマの半透明ヘッダーで、ロゴの文字と看板が必要なコントラストを保つ", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-
-  // SVG の塗り色を半透明ヘッダーの白・黒それぞれの下地と比較する
-  const ratios = await page.locator(".site-header .logo").evaluate((logo) => {
-    const rgba = (value: string) => (value.match(/[\d.]+/g) ?? []).map(Number);
-    const luminance = ([r, g, b]: number[]) => {
-      const lin = (c: number) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
-      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-    };
-    const contrast = (a: number[], b: number[]) => {
-      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-      return (hi + 0.05) / (lo + 0.05);
-    };
-    const [hr, hg, hb, ha = 1] = rgba(getComputedStyle(logo.closest(".site-header")!).backgroundColor);
-    const over = (under: number) => [hr, hg, hb].map((c) => c * ha + under * (1 - ha));
-    const logoStyle = getComputedStyle(logo);
-    const sample = document.createElement("span");
-    sample.hidden = true;
-    logo.append(sample);
-    const ratiosFor = (property: string) => {
-      // カスタムプロパティの色をブラウザーで rgb() に変換する
-      sample.style.color = logoStyle.getPropertyValue(property).trim();
-      if (!sample.style.color) throw new Error(`色を取得できません: ${property}`);
-      const text = rgba(getComputedStyle(sample).color);
-      return { white: contrast(text, over(255)), black: contrast(text, over(0)) };
-    };
-    const ink = ratiosFor("--logo-ink");
-    const accent = ratiosFor("--logo-accent");
-    sample.remove();
-    return { ink, accent };
+for (const theme of ["light", "dark"]) {
+  test(`${theme} のロゴと一覧の主要文字が WCAG AA のコントラストを保つ`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/browser-ready/);
+    const ratios = await page.evaluate(() => {
+      const luminance = (color: string) => {
+        const [r, g, b] = color.match(/[\d.]+/g)!.map(Number).map((c) =>
+          c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4
+        );
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const bg = luminance(getComputedStyle(document.body).backgroundColor);
+      return [".logo-svg circle", ".guide-card__title", ".guide-card__designer", ".guide-card__specs",
+        ".facet-label", ".results-summary", "[data-sort]", "[data-search-input]"].map((selector) => {
+        const el = document.querySelector(selector)!;
+        const style = getComputedStyle(el, selector === "[data-search-input]" ? "::placeholder" : null);
+        const text = luminance(el instanceof SVGElement ? style.fill : style.color);
+        return { selector, ratio: (Math.max(text, bg) + 0.05) / (Math.min(text, bg) + 0.05) };
+      });
+    });
+    for (const { selector, ratio } of ratios) expect(ratio, selector).toBeGreaterThanOrEqual(4.5);
   });
-  expect(ratios.ink.white, "--logo-ink × 白下地").toBeGreaterThanOrEqual(4.5);
-  expect(ratios.ink.black, "--logo-ink × 黒下地").toBeGreaterThanOrEqual(4.5);
-  expect(ratios.accent.white, "--logo-accent × 白下地").toBeGreaterThanOrEqual(4.2);
-  expect(ratios.accent.black, "--logo-accent × 黒下地").toBeGreaterThanOrEqual(3);
-});
+}
+
+for (const lang of ["ja", "en"]) {
+  test(`全詳細のガイド・ショップリンクが登録先と一致し、疑似配列図を含まない（${lang}）`, async ({ page }) => {
+    const base = lang === "ja" ? "/" : "/en/";
+    await page.goto(base);
+    const issues = await page.evaluate(async ({ base, lang }) => {
+      const data: ClientPayload = await (await fetch(`/data/guides-${lang}.json`)).json();
+      const issues: string[] = [];
+      const parser = new DOMParser();
+      for (let i = 0; i < data.guides.length; i += 8) {
+        await Promise.all(data.guides.slice(i, i + 8).map(async (guide) => {
+          const response = await fetch(`${base}guides/${guide.id}/`);
+          const doc = parser.parseFromString(await response.text(), "text/html");
+          if (!response.ok || doc.querySelector("h1")?.textContent !== guide.name) issues.push(guide.id + " page");
+          const links = Array.from(doc.querySelectorAll(".detail-guide-link, #shops a"));
+          const urls = [guide.url, ...guide.shops.map((s) => s.url)];
+          if (links.length !== urls.length || links.some((link, j) =>
+            link.getAttribute("href") !== urls[j] || link.getAttribute("target") !== "_blank" ||
+            !link.matches('[rel~="noopener"][rel~="noreferrer"]')
+          )) issues.push(guide.id + " links");
+          if (doc.querySelector(".detail :is(canvas, svg, picture, img:not([data-thumb-img]))")) issues.push(guide.id + " figure");
+        }));
+      }
+      return issues;
+    }, { base, lang });
+    expect(issues).toEqual([]);
+  });
+}

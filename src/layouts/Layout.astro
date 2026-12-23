@@ -1,5 +1,6 @@
 ---
-import { Font } from "astro:assets";
+import "@fontsource-variable/geist";
+import "@fontsource/ibm-plex-mono/latin-400.css";
 import "../styles/global.css";
 import type { Locale } from "../i18n/ui";
 import { useTranslations, getAlternateLocalePath, getLocalePath } from "../i18n/utils";
@@ -83,8 +84,8 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17140f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     {robots && <meta name="robots" content={robots} />}
 
@@ -102,9 +103,6 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
     <link rel="alternate" type="application/rss+xml" title={t("meta.siteName")} href={feedPath} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-    <Font cssVariable="--font-inter" preload={[{ subset: "latin" }]} />
-    <Font cssVariable="--font-pixel" preload={[{ subset: "latin" }]} />
-    <Font cssVariable="--font-dot" />
     {preloadData && <link rel="preload" href={preloadData} as="fetch" crossorigin="anonymous" />}
 
     <!-- OGP -->
