@@ -73,6 +73,7 @@ export const ui = {
     // Detail
     "detail.home": "トップ",
     "detail.guides": "ガイド一覧",
+    "detail.keys": "キー数",
     "detail.features": "特徴",
     "detail.added": "掲載日",
     "detail.updated": "更新日",
@@ -159,6 +160,7 @@ export const ui = {
 
     "detail.home": "Home",
     "detail.guides": "Guides",
+    "detail.keys": "Keys",
     "detail.features": "Features",
     "detail.added": "Added",
     "detail.updated": "Updated",

@@ -1,6 +1,12 @@
+@font-face {
+  font-family: "Yokocho Digits";
+  src: url("./yokocho-digits.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
 :root {
   color-scheme: light;
-  --bg: #fafaf9;
+  --bg: #f7f7f5;
   --text: #111;
   --text-mute: #656565;
   --text-soft: #444;
@@ -125,15 +131,24 @@ ul, ol { list-style: none; }
   gap: 8px;
 }
 .guide-card__head:has(.guide-card__shop) { margin-right: -13px; }
+.guide-card__meta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 32px;
+  color: var(--text-mute);
+}
+.guide-card__keys {
+  font: 16px/1 "Yokocho Digits", var(--mono);
+  white-space: nowrap;
+}
 .guide-card__title {
+  min-width: 0;
   font-size: clamp(22px, 1.95vw, 36px);
   font-weight: 535;
   line-height: 1.17;
   letter-spacing: -.035em;
   text-wrap: balance;
-}
-@media (min-width: 601px) {
-  .guide-card__title.is-long { font-size: clamp(19px, 1.58vw, 30px); }
 }
 .guide-card__title a::after {
   content: "";
@@ -165,10 +180,8 @@ ul, ol { list-style: none; }
   position: relative;
   display: grid;
   place-items: center;
-  flex: 0 0 44px;
+  width: 44px;
   height: 44px;
-  margin-block: -6px;
-  color: var(--text-mute);
 }
 .bag {
   position: relative;
@@ -195,7 +208,7 @@ ul, ol { list-style: none; }
     background: var(--text);
     color: var(--bg);
   }
-  .guide-card:hover :is(.guide-card__designer, .guide-card__specs, .guide-card__shop) {
+  .guide-card:hover :is(.guide-card__designer, .guide-card__specs, .guide-card__meta) {
     color: inherit;
   }
   .guide-card__shop:hover .bag { background: currentColor; }
@@ -215,13 +228,12 @@ ul, ol { list-style: none; }
   :root { --gutter: clamp(14px, 4.4vw, 22px); }
   .guide-card { padding-block: 22px; }
   .guide-card__title { font-size: clamp(17px, 4.9vw, 22px); }
-  .guide-card__title.is-long { font-size: clamp(16px, 4.2vw, 20px); }
   .guide-card__designer { font-size: 12.5px; }
   .guide-card__specs { font-size: 11.5px; margin-top: 18px; }
   .guide-card__specs span { display: block; }
   .guide-card__specs span::before { content: none; }
-  .guide-card__shop { margin-block: -11px; }
-  .guide-card__head { gap: 0; }
+  .guide-card__meta { height: 22px; }
+  .guide-card__head { gap: 4px; }
   .guide-card__shop .bag { width: 13px; height: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {

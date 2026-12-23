@@ -5,6 +5,7 @@
 import { diffInDays, maxDate } from "./dates";
 import { FACET_GROUPS, FACET_TAGS, FEATURE_TAG_PRIORITY, facetValuesFor, tagKeyFrom } from "./facets";
 import type { FacetGroupId } from "./facets";
+import { extractKeyCount } from "./key-count";
 import type { GuideData } from "./guide-schema";
 import type { Locale } from "../i18n/ui";
 
@@ -25,6 +26,7 @@ export type ClientGuide = {
   name: string;
   designer: string;
   description: string;
+  keyCount: number | null;
   url: string;
   /** タグキー（データの tags と同じ順） */
   tags: string[];
@@ -108,6 +110,7 @@ export function toClientGuide(g: GuideRecord, lang: Locale, dict: Map<string, Ta
     name: g.name,
     designer: g.designer,
     description: lang === "en" && g.descriptionEn ? g.descriptionEn : g.description,
+    keyCount: extractKeyCount(g),
     url: g.url,
     tags: g.tags.map((t) => dict.get(t)?.key ?? tagKeyFrom(t)),
     shops: g.shopLinks.map((s) => ({ name: s.name, url: s.url })),

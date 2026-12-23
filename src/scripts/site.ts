@@ -6,11 +6,12 @@ if (themeToggle) {
   const applyTheme = (theme: "light" | "dark") => {
     document.documentElement.setAttribute("data-theme", theme);
     themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    const background = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      meta.content = background;
+    }
   };
-  themeToggle.setAttribute(
-    "aria-pressed",
-    document.documentElement.getAttribute("data-theme") === "dark" ? "true" : "false"
-  );
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   themeToggle.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     try {

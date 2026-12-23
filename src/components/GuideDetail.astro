@@ -59,6 +59,12 @@ const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内�
     <div class="detail-side">
       {view.image && <div class="detail-thumb" set:html={renderThumb(view, true)} />}
       <dl>
+        {view.keyCount !== null && (
+          <div>
+            <dt>{t("detail.keys")}</dt>
+            <dd>{view.keyCount}</dd>
+          </div>
+        )}
         {specs.map(({ label, links }) => (
           <div>
             <dt>{label}</dt>

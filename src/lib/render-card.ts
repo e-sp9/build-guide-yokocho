@@ -70,11 +70,17 @@ export function renderGuideCard(guide: ClientGuide, ctx: CardContext): string {
   const titleId = `guide-${escapeHtml(guide.id)}-title`;
   const href = ctx.detailHref(guide.id);
   const thumb = renderThumb(guide, ctx.eager);
+  const count = guide.keyCount;
+  const unit = ctx.lang === "ja" ? "キー" : count === 1 ? " key" : " keys";
+  const keys = Number.isInteger(count)
+    ? `<span class="guide-card__keys">${count}<span class="sr-only">${unit}</span></span>`
+    : "";
+  const shop = shopLink(guide, href, ctx.labels);
   return `<article class="guide-card" data-guide-id="${escapeHtml(guide.id)}" aria-labelledby="${titleId}">
 ${thumb ? `<div class="guide-card__thumb">${thumb}</div>` : ""}
 <div class="guide-card__head">
-<h${h} class="guide-card__title${guide.name.length > 21 ? " is-long" : ""}" id="${titleId}"><a href="${escapeHtml(href)}">${escapeHtml(guide.name)}</a></h${h}>
-${shopLink(guide, href, ctx.labels)}
+<h${h} class="guide-card__title" id="${titleId}"><a href="${escapeHtml(href)}">${escapeHtml(guide.name)}</a></h${h}>
+${keys || shop ? `<div class="guide-card__meta">${keys}${shop}</div>` : ""}
 </div>
 <p class="guide-card__designer">${escapeHtml(guide.designer)}</p>
 <p class="guide-card__specs">${specs(guide, ctx)}</p>

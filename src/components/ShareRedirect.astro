@@ -3,7 +3,7 @@
  * 旧シェア URL（/share/<id>/）。SNS のカード表示用に OGP を残しつつ、ガイド詳細ページへ転送する。
  */
 import type { Locale } from "../i18n/ui";
-import { useTranslations, guidePath } from "../i18n/utils";
+import { useTranslations, guidePath, guideOgPath } from "../i18n/utils";
 import type { GuideRecord } from "../lib/guides";
 import { SITE_URL } from "../lib/site";
 
@@ -14,7 +14,7 @@ const target = guidePath(lang, guide.id);
 const targetUrl = new URL(target, SITE_URL).href;
 const title = `${guide.name} — ${t("meta.siteName")}`;
 const description = lang === "en" && guide.descriptionEn ? guide.descriptionEn : guide.description;
-const ogImage = `${SITE_URL}/og/${guide.id}.png`;
+const ogImage = `${SITE_URL}${guideOgPath(lang, guide.id)}`;
 ---
 
 <!doctype html>

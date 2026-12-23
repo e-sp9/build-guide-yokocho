@@ -114,7 +114,7 @@ for (const theme of ["light", "dark"]) {
         return 0.2126 * r + 0.7152 * g + 0.0722 * b;
       };
       const bg = luminance(getComputedStyle(document.body).backgroundColor);
-      return [".logo-svg circle", ".guide-card__title", ".guide-card__designer", ".guide-card__specs",
+      return [".logo-svg circle", ".guide-card__title", ".guide-card__designer", ".guide-card__specs", ".guide-card__keys",
         ".facet-label", ".results-summary", "[data-sort]", "[data-search-input]"].map((selector) => {
         const el = document.querySelector(selector)!;
         const style = getComputedStyle(el, selector === "[data-search-input]" ? "::placeholder" : null);
@@ -133,12 +133,24 @@ for (const lang of ["ja", "en"]) {
     const issues = await page.evaluate(async ({ base, lang }) => {
       const data: ClientPayload = await (await fetch(`/data/guides-${lang}.json`)).json();
       const issues: string[] = [];
+      const counts = new Map(data.guides.map((g) => [g.id, g.keyCount]));
       const parser = new DOMParser();
       for (let i = 0; i < data.guides.length; i += 8) {
         await Promise.all(data.guides.slice(i, i + 8).map(async (guide) => {
           const response = await fetch(`${base}guides/${guide.id}/`);
           const doc = parser.parseFromString(await response.text(), "text/html");
           if (!response.ok || doc.querySelector("h1")?.textContent !== guide.name) issues.push(guide.id + " page");
+          const row = Array.from(doc.querySelectorAll("dt")).find((dt) =>
+            dt.textContent === (lang === "ja" ? "キー数" : "Keys")
+          );
+          if (row?.nextElementSibling?.textContent !== guide.keyCount?.toString()) issues.push(guide.id + " keys");
+          for (const card of doc.querySelectorAll<HTMLElement>(".guide-card")) {
+            const digits = card.querySelector(".guide-card__keys")?.firstChild?.textContent;
+            if (digits !== counts.get(card.dataset.guideId!)?.toString()) issues.push(guide.id + " related keys");
+          }
+          const image = doc.querySelector('meta[property="og:image"]')?.getAttribute("content");
+          const folder = lang === "ja" ? "/og/" : "/og/en/";
+          if (image !== `https://yokocho.build${folder}${guide.id}.png`) issues.push(guide.id + " og");
           const links = Array.from(doc.querySelectorAll(".detail-guide-link, #shops a"));
           const urls = [guide.url, ...guide.shops.map((s) => s.url)];
           if (links.length !== urls.length || links.some((link, j) =>
