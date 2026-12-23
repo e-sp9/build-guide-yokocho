@@ -90,7 +90,8 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 | `pnpm guide:candidates` | GitHub から未掲載のビルドガイド候補を探してレポート（データは変更しない）。`GITHUB_TOKEN` を設定すると多く調べられます。API の制限（429 など。待ち時間の指定がない二次制限は 60 秒から倍々）は待って再試行し、検索の `incomplete_results` やファイル一覧の `truncated` も取り直し・補完します。それでも取得できない・不完全な呼び出しがあれば、レポートを書き出さずに失敗します |
 | `pnpm test` | ユニットテスト（検索・絞り込み・並び替え・ページ送り・URL 同期・バリデーション・実データ） |
 | `pnpm build` | OG 画像の生成（差分のみ）＋本番ビルド |
-| `pnpm test:e2e` | ビルド結果を配信して E2E テスト（要 `pnpm build`。ポートは `E2E_PORT`、既定 4399） |
+| `pnpm test:deploy` | デプロイ設定（`wrangler deploy --dry-run`）と、不正な URL・404・各ページの配信を workerd で確認（要 `pnpm build`） |
+| `pnpm test:e2e` | `test:deploy` の後、ビルド結果を配信して E2E テスト（要 `pnpm build`。ポートは `E2E_PORT`、既定 4399） |
 | `pnpm verify` | validate → lint → 型チェック → ユニットテスト → ビルドをまとめて実行 |
 
 ## 自動化（GitHub Actions）

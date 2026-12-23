@@ -1,0 +1,130 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import http from "node:http";
+import { relative, resolve } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { unstable_readConfig, unstable_startWorker } from "wrangler";
+
+const root = resolve(import.meta.dirname, "../..");
+const dist = (file: string) => readFileSync(resolve(root, "dist", file));
+
+describe("ビルド後のデプロイ設定", () => {
+  it("wrangler deploy が wrangler.jsonc を使い、Worker を含まない", () => {
+    // useRedirectIfAvailable: wrangler deploy と同じく .wrangler/deploy/config.json があればそちらを読む
+    const config = unstable_readConfig({}, { useRedirectIfAvailable: true });
+    expect(relative(root, config.configPath!)).toBe("wrangler.jsonc");
+    expect(config.main).toBeUndefined();
+    expect(resolve(root, config.assets!.directory!)).toBe(resolve(root, "dist"));
+    expect(config.assets!.not_found_handling).toBe("404-page");
+  });
+
+  it("wrangler deploy --dry-run が通る", { timeout: 60_000 }, () => {
+    const output = execFileSync("pnpm", ["exec", "wrangler", "deploy", "--dry-run"], { cwd: root, encoding: "utf8" });
+    expect(output).toContain("No bindings found.");
+    expect(output).not.toContain("redirected");
+  });
+});
+
+describe("workerd での配信", () => {
+  let worker: Awaited<ReturnType<typeof unstable_startWorker>>;
+  let port: string;
+
+  beforeAll(async () => {
+    worker = await unstable_startWorker({
+      dev: { server: { hostname: "127.0.0.1", port: 0 }, inspector: false, persist: false, watch: false, logLevel: "error" },
+    });
+    port = (await worker.url).port;
+  });
+  afterAll(() => worker?.dispose());
+
+  // fetch や new URL は送信前にパスを正規化するため、http.request でそのまま送る
+  const request = (path: string, method = "GET") =>
+    new Promise<{ status: number; location?: string; type?: string; body: Buffer }>((done, fail) => {
+      http
+        .request({ host: "127.0.0.1", port, path, method }, (res) => {
+          const chunks: Buffer[] = [];
+          res.on("data", (chunk) => chunks.push(chunk));
+          res.on("end", () =>
+            done({
+              status: res.statusCode!,
+              location: res.headers.location,
+              type: res.headers["content-type"],
+              body: Buffer.concat(chunks),
+            })
+          );
+        })
+        .on("error", fail)
+        .end();
+    });
+
+  // "/%c0" は 2026-12-23 に本番で scriptThrewException になったパス
+  it.each([
+    "/%c0",
+    "/%",
+    "/%zz",
+    "/%E0%A4%A",
+    "/%c0%ae%c0%ae/",
+    "/guides/%ff",
+    "/en/%80/",
+    "/share/%E3%81",
+    "/og/%C0.png",
+    "/.%2e/%2e%2e/etc/passwd%",
+    "//evil.example/",
+    "//evil.example/%",
+    "/%2F%2Fevil.example/",
+    "/\\evil.example/",
+  ])("不正な URL %s は 500 にならず 404 に行き着く", async (path) => {
+    let res = await request(path);
+    if (res.status === 307) {
+      expect(res.location).toMatch(/^\/(?![/\\])/); // サイト外へは転送しない
+      res = await request(res.location!);
+    }
+    expect(res.status).toBe(404);
+    expect(res.body.equals(dist("404.html"))).toBe(true);
+  });
+
+  it.each(["HEAD", "POST", "PUT", "DELETE", "OPTIONS"])("不正な URL への %s も 500 にならない", async (method) => {
+    expect((await request("/%c0", method)).status).toBe(method === "HEAD" ? 307 : 405);
+  });
+
+  it.each(["/no-such-page", "/en/no-such-page", "/guides/no-such-guide/", "/.env", "/wp-login.php", "/%2f%2eenv/%25"])(
+    "存在しないパス %s は 404 ページを返す",
+    async (path) => {
+      let res = await request(path);
+      if (res.status === 307) res = await request(res.location!);
+      expect(res.status).toBe(404);
+      expect(res.type).toContain("text/html");
+      expect(res.body.equals(dist("404.html"))).toBe(true);
+    }
+  );
+
+  it.each([
+    ["/", "index.html", "text/html"],
+    ["/en/", "en/index.html", "text/html"],
+    ["/guides/", "guides/index.html", "text/html"],
+    ["/guides/corne-classic/", "guides/corne-classic/index.html", "text/html"],
+    ["/en/guides/corne-classic/", "en/guides/corne-classic/index.html", "text/html"],
+    ["/share/corne-classic/", "share/corne-classic/index.html", "text/html"],
+    ["/en/share/corne-classic/", "en/share/corne-classic/index.html", "text/html"],
+    ["/og.png", "og.png", "image/png"],
+    ["/og/corne-classic.png", "og/corne-classic.png", "image/png"],
+    ["/favicon.svg", "favicon.svg", "image/svg+xml"],
+    ["/robots.txt", "robots.txt", "text/plain"],
+    ["/sitemap.xml", "sitemap.xml", "application/xml"],
+    ["/feed.xml", "feed.xml", "application/xml"],
+    ["/en/feed.xml", "en/feed.xml", "application/xml"],
+    ["/data/guides-ja.json", "data/guides-ja.json", "application/json"],
+  ])("%s はビルド結果をそのまま返す", async (path, file, type) => {
+    const res = await request(path);
+    expect(res.status).toBe(200);
+    expect(res.type).toContain(type);
+    expect(res.body.equals(dist(file))).toBe(true);
+  });
+
+  it.each(["/en", "/guides", "/guides/corne-classic", "/en/guides/corne-classic", "/share/corne-classic"])(
+    "%s は末尾スラッシュ付きへ転送する",
+    async (path) => {
+      expect(await request(path)).toMatchObject({ status: 307, location: `${path}/` });
+    }
+  );
+});
