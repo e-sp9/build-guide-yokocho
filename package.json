@@ -14,18 +14,17 @@
     "check": "astro check",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:deploy": "vitest run --config vitest.deploy.config.ts",
+    "test:e2e": "pnpm test:deploy && playwright test",
     "validate": "tsx scripts/validate-guides.ts",
     "check-links": "tsx scripts/check-links.ts",
     "guide:new": "tsx scripts/new-guide.ts",
     "guide:candidates": "tsx scripts/find-candidates.ts",
-    "verify": "pnpm validate && pnpm lint && pnpm check && pnpm test && pnpm build",
-    "generate-types": "wrangler types"
+    "verify": "pnpm validate && pnpm lint && pnpm check && pnpm test && pnpm build"
   },
   "license": "ISC",
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
-    "@astrojs/cloudflare": "^13.1.8",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@resvg/resvg-js": "^2.6.2",

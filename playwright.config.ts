@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * E2E テスト（ビルド済みの dist/client を配信して確認する）。
+ * E2E テスト（ビルド済みの dist を配信して確認する）。
  *   pnpm build && pnpm test:e2e
  * ポートは E2E_PORT（既定 4399）。使用中なら別の値を指定する。
  */

@@ -1,15 +1,9 @@
 {
 	"compatibility_date": "2026-04-11",
-	"compatibility_flags": [
-		"global_fetch_strictly_public"
-	],
 	"name": "build-guide-yokocho",
-	"main": "@astrojs/cloudflare/entrypoints/server",
+	// Worker コード（main）は持たず、静的ファイルだけを配信する
 	"assets": {
 		"directory": "./dist",
-		"binding": "ASSETS"
-	},
-	"observability": {
-		"enabled": true
+		"not_found_handling": "404-page"
 	}
 }

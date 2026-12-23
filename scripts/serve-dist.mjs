@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * ビルド結果（dist/client）をそのまま配信する簡易サーバー。E2E テストと目視確認用。
- * 使い方: node scripts/serve-dist.mjs [--port 4399] [--dir dist/client]
+ * ビルド結果（dist）をそのまま配信する簡易サーバー。E2E テストと目視確認用。
+ * 使い方: node scripts/serve-dist.mjs [--port 4399] [--dir dist]
  * 既定ポートが使用中なら、空いているポートを自動で探す。
  */
 import { createServer } from "node:http";
@@ -14,7 +14,7 @@ const arg = (name, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 
-const root = resolve(arg("dir", "dist/client"));
+const root = resolve(arg("dir", "dist"));
 const preferredPort = Number(arg("port", process.env.PORT ?? "4399"));
 const strictPort = args.includes("--strict-port");
 

@@ -21,7 +21,7 @@
 
 - [Astro](https://astro.build/) v6 — 静的サイト生成（Fontsource でフォントをセルフホスト）
 - TypeScript + Zod — 型安全なコンテンツ管理（サイトと CLI でスキーマを共有）
-- [Cloudflare Workers](https://workers.cloudflare.com/) — ホスティング
+- [Cloudflare Workers](https://workers.cloudflare.com/) — ホスティング（静的ファイルの配信のみ。Worker コードはなし）
 - [Satori](https://github.com/vercel/satori) + Resvg — OG 画像の自動生成（差分のみ）
 - Vitest / Playwright / axe-core — ユニット・E2E・アクセシビリティのテスト
 
