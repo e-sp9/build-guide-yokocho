@@ -82,7 +82,7 @@ ${thumb ? `<div class="guide-card__thumb">${thumb}</div>` : ""}
 <h${h} class="guide-card__title" id="${titleId}"><a href="${escapeHtml(href)}">${escapeHtml(guide.name)}</a></h${h}>
 ${keys || shop ? `<div class="guide-card__meta">${keys}${shop}</div>` : ""}
 </div>
-<p class="guide-card__designer">${escapeHtml(guide.designer)}</p>
+<p class="guide-card__designer">${escapeHtml(guide.designer)}${guide.native ? `<span class="guide-card__native">${ctx.lang === "ja" ? "横丁掲載" : "On Yokocho"}</span>` : ""}</p>
 <p class="guide-card__specs">${specs(guide, ctx)}</p>
 </article>`;
 }

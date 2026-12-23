@@ -49,6 +49,7 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 | `description`   | ✓    | 日本語の説明（280 文字以内）。特徴が伝わる短い文章                                         |
 | `descriptionEn` | ✓\*  | 英語の説明（280 文字以内）。英語ページで使う                                               |
 | `url`           | ✓    | ビルドガイドの URL（https 推奨）。日本語ガイドがあれば優先                                 |
+| `native`        | -    | 横丁に本文を掲載する場合だけ `true` を指定 |
 | `tags`          | ✓    | 日本語タグの配列（重複不可・カンマ不可）。既存タグを優先                                   |
 | `tagsEn`        | ✓\*  | `tags` と**同じ数・同じ順序**の英語タグ                                                    |
 | `shopLinks`     | -    | `{ "name", "url" }` の配列。**現在購入できる**キット・完成品のみ                            |
@@ -61,6 +62,14 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 
 スキーマは [`src/lib/guide-schema.ts`](./src/lib/guide-schema.ts) に定義され、サイトのビルドと `pnpm validate` の両方で使われます。
 未知のキー（`shoplinks` などの打ち間違い）もエラーになります。
+
+### ガイドの本文を横丁に掲載する場合
+
+1. 本文と図の掲載許諾を確認します。登録 JSON では `url` の直後に `"native": true` を加え、`url` に `https://yokocho.build/guides/<id>/` を指定します。
+2. `src/content/native-guides/<id>/` に `ja.md` と `en.md` を置きます。冒頭の frontmatter に `title`（ガイド名）、`hardware`（設計の版）、`status`（`prototype` または `released`）を記入します。
+3. 日英で章（`##`）と節（`###`）の順序をそろえます。`## Phase 1 …` の形式で工程を書くと、目次に番号とショートカットが付きます。対応する節には同じ ID が付き、言語の切り替えやしおりに使われます。
+4. 図を `images/` に WebP で置き、`![代替テキスト](./images/example.webp)` の次の段落を「図1 」または「Figure 1. 」から始めます。安全上の注意や作業を止める条件は常に見える本文に書きます。
+5. `tests/e2e/native.spec.ts` の一覧に ID と図の枚数を加え、`pnpm verify` と `pnpm test:e2e` を実行します。公開前の自サイト URL は外部リンク検査から外し、ビルド結果で検査します。生成した日英の OGP 画像とマニフェストも含めます。
 
 ### タグの方針
 

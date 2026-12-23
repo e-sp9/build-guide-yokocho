@@ -1,0 +1,12 @@
+{
+  "name": "Omnis",
+  "designer": "e-sp9",
+  "description": "39キーの分割無線キーボード。50°傾けた3Dプリントケースの内側の角に、左は水平ダイヤル（ロータリーエンコーダ）、右は直径55mmのトラックボールを備える。キー間隔は17mm、スイッチはホットスワップ対応のChoc V2。左右とも単3電池1本で動く。はんだ付けが必要。",
+  "descriptionEn": "A 39-key wireless split keyboard in a 3D-printed case tilted 50°. The left half has a horizontal dial (rotary encoder) at its inner corner and the right half has a 55 mm trackball. 17 mm pitch, hot-swap Choc V2, one AA cell on either side. Soldering required.",
+  "url": "https://yokocho.build/guides/omnis/",
+  "native": true,
+  "tags": ["分割", "40%", "カラムスタッガード", "Choc互換", "ロープロファイル", "ホットスワップ", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ", "3Dプリント", "USB-C"],
+  "tagsEn": ["split", "40%", "column-staggered", "Choc-compatible", "low-profile", "hotswap", "wireless", "trackball", "pointing device", "rotary encoder", "3D-printed", "USB-C"],
+  "shopLinks": [],
+  "addedAt": "2026-12-24"
+}

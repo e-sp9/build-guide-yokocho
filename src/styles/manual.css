@@ -1,0 +1,380 @@
+/* 本文と目次は一覧の4列の罫線を共有する。 */
+#guide {
+  --signal: #d71921;
+  --ink: #bb161e;
+  --bar: 57px;
+  --line: color-mix(in srgb, var(--text) 25%, var(--bg));
+  --tint: color-mix(in srgb, var(--text) 4%, var(--bg));
+  display: grid;
+  grid-template-columns: minmax(300px, 25%) minmax(0, 1fr);
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+}
+[data-theme="dark"] #guide { --ink: #ff757a; }
+#guide:focus, .manual-body :is(h2, h3):focus { outline: none; }
+#guide :is(button, a) { min-width: 44px; min-height: 44px; }
+#guide :is(button, a, .table-scroll):focus-visible { outline-offset: -2px; }
+#guide :is(.rail, .reader-bar, .outline) :is(button, a) { display: flex; align-items: center; }
+#guide :is(.rail, .reader-bar, .outline) :is(button, a[href]):hover { background: var(--tint); }
+#guide :is(.rail, .outline) a[aria-current] { font-weight: 650; }
+#guide :is(.rail, .outline) a[aria-current]::after,
+.revision::before, .stop::before, .safety::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: var(--signal);
+  border-radius: 50%;
+}
+#guide :is(.rail, .outline) a[aria-current]::after { margin-left: auto; }
+
+.rail {
+  position: sticky;
+  top: 0;
+  max-height: 100dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-bottom: 20px;
+  font-size: 14px;
+}
+.rail-title, .outline-bar {
+  min-height: 57px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-inline: var(--gutter);
+}
+.rail-title button { gap: 12px; font-size: 13px; color: var(--text-soft); }
+.rail-title button span { font-size: 18px; }
+.rail a { padding: 8px var(--gutter); gap: 12px; }
+.rail a:first-of-type { margin-top: 10px; }
+.rail a.sub, .outline a.sub { padding-left: calc(var(--gutter) + 20px); font-size: 13px; color: var(--text-soft); }
+.rail a.sub::before { content: ""; width: 8px; border-bottom: 1px solid var(--text-mute); flex: none; }
+.rail .phase-link { border-top: 1px solid var(--border); min-height: 52px; }
+.rail .phase-link span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 12px var(--mono);
+  white-space: nowrap;
+  color: var(--text-mute);
+}
+.rail .phase-link b { font: 15px "Yokocho Digits", var(--mono); }
+.rail .phase-link[aria-current] span { color: var(--ink); }
+.rail .phase-link:not(.phase-link + .phase-link) { margin-top: 12px; }
+.rail .phase-link + a:not(.phase-link, .sub), .rail .sub + a:last-child { border-top: 1px solid var(--border); }
+
+#guide .rail .fasteners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  font: 13px var(--mono);
+  padding: 0;
+  margin: 24px var(--gutter) 0;
+  border-block: 1px solid var(--border);
+  gap: 0;
+}
+.fasteners > span:first-child {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-block: 10px;
+  font: 13px/1.6 var(--font-sans);
+  color: var(--text-soft);
+}
+.fasteners > span:not(:first-child) {
+  text-align: center;
+  padding-block: 12px;
+  color: var(--text-mute);
+}
+.fasteners > span:nth-child(n+3) { border-left: 1px solid var(--border); }
+.fasteners b { display: block; color: var(--text); font: 22px/1.6 "Yokocho Digits", var(--mono); }
+
+.manual-content { border-left: 1px solid var(--border); min-width: 0; }
+.reader-bar, .outline-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.reader-tools {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  padding: 0 var(--gutter);
+}
+.reader-tools :is(a, button) { justify-content: center; }
+.reader-tools .location {
+  justify-content: flex-start;
+  margin-right: auto;
+  font-weight: 550;
+  gap: 16px;
+}
+[data-chapter] { color: var(--text-mute); font: 13px var(--mono); }
+[data-section]::before { content: "/"; color: var(--text-mute); margin-right: 16px; font: 13px var(--mono); }
+.reader-tools :is(.prev,.next) { font-size: 18px; }
+.reader-tools a:not([href]) { opacity: .35; }
+.reader-tools .manual-lang { font: 13px var(--mono); margin-right: 12px; }
+.pin[aria-pressed="true"] svg { fill: var(--ink); stroke: var(--ink); }
+.reader-tools .saved { font-size: 13px; text-decoration: underline; }
+#guide .reader-tools :is([data-index], .parts-link), .quick { display: none; }
+html:has(#guide dialog[open]) { overflow: hidden; }
+.outline {
+  margin: 0 0 0 auto;
+  inset: 0;
+  width: min(100%, 460px);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  color: var(--text);
+  border: 0;
+  background: var(--bg);
+  overscroll-behavior: contain;
+}
+.outline::backdrop { background: rgb(0 0 0 / .52); }
+.outline-bar { padding-right: 12px; }
+.outline-bar a { margin-left: auto; justify-content: center; }
+.outline-bar button { justify-content: center; font-size: 24px; padding-bottom: 3px; margin-left: 12px; }
+.outline nav a { gap: 12px; font-weight: 550; padding: 10px var(--gutter); font-size: 15px; scroll-margin-top: 58px; }
+.outline nav a:not(.sub) { border-top: 1px solid var(--border); }
+.outline nav a.sub { font-weight: 400; font-size: 14px; }
+
+/* 原稿。冒頭に図がある場合は導入文と見開きにする。 */
+.manual-body {
+  --pad: clamp(30px, 5vw, 94px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  padding: var(--gutter) var(--pad) 96px;
+  margin: auto;
+  max-width: 1180px;
+  row-gap: 20px;
+  line-height: 1.95;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+.manual-body > * { min-width: 0; }
+.manual-body:lang(ja) :is(p, li, h3, figcaption), [data-section]:lang(ja) { word-break: auto-phrase; }
+.manual-body :is(.lead p, figcaption) { text-wrap: balance; }
+.manual-body :is(h2, h3) {
+  scroll-margin-top: calc(var(--bar) + 20px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.manual-body h2 {
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+  margin-top: 56px;
+  margin-bottom: 8px;
+  font-size: clamp(26px, 2.4vw, 40px);
+  letter-spacing: -.025em;
+}
+.manual-body h3 {
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: clamp(20px, 1.55vw, 26px);
+}
+.manual-body h2 + h3 { padding-top: 0; border: none; margin-top: 12px; }
+.manual-body h3[data-step]::before {
+  content: attr(data-step);
+  color: var(--text-mute);
+  font: 15px/1 var(--mono);
+  margin-right: 18px;
+}
+.manual-body .phase {
+  display: block;
+  font: 34px/1.2 "Yokocho Digits", var(--mono);
+  color: var(--text-mute);
+  margin-bottom: 14px;
+}
+.manual-body #manual-title {
+  border: 0;
+  padding: 0;
+  margin: 16px 0 0;
+  font-size: clamp(25px, 2.1vw, 38px);
+}
+.revision {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-soft);
+  font: 13px/1.6 var(--mono);
+}
+.revision span { color: var(--text-mute); }
+.lead p + p { margin-top: 16px; }
+.illustrated { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1180px) {
+  .manual-body:has(> .lead) { grid-template-columns: minmax(0, 1fr) minmax(0, 2.13fr); column-gap: var(--gutter); }
+  .manual-body > * { grid-column: 1 / -1; }
+  .manual-body:has(> .lead) header { grid-area: 1 / 1; align-self: end; }
+  .manual-body > .lead { grid-area: 2 / 1; font-size: 15px; }
+  .manual-body > .lead + figure { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  .manual-body .illustrated {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--gutter);
+  }
+  .manual-body .illustrated figure { position: sticky; top: calc(var(--bar) + 20px); margin: 0; }
+  .manual-body .illustrated ol { font-size: 15px; }
+}
+.manual-body :is(p, li) a {
+  display: inline-block;
+  line-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.manual-body a:hover { color: var(--ink); }
+.manual-body ul { padding-left: 1.25em; list-style: disc; }
+.manual-body ul li::marker { color: var(--text-mute); font-size: 12px; }
+.manual-body ol { list-style: decimal-leading-zero; padding-inline-start: 2.6em; }
+.manual-body ol li { padding-inline-start: 10px; }
+.manual-body ol li::marker { color: var(--text-mute); font: 14px var(--mono); }
+.manual-body li + li { margin-top: 10px; }
+.manual-body li:has(> a:only-child) { margin-top: 0; }
+.manual-body code { font: 14px/1.8 var(--mono); }
+.manual-body pre { overflow: auto; padding: 18px; }
+.manual-body .unit { white-space: nowrap; }
+.manual-body table .unit { font-family: var(--mono); font-size: .96em; }
+.manual-body .safety { border-top-color: var(--signal); }
+.safety::before { display: inline-block; vertical-align: .2em; width: .43em; height: .43em; margin-right: .55em; }
+.manual-body .safety + ol li::marker, .manual-body .caution::marker { color: var(--ink); }
+.manual-body p.caution { padding-inline-start: 20px; border-inline-start: 2px solid var(--signal); }
+
+/* 表は狭いときだけ横に送る。GFM の数値列の右揃えを残す。 */
+.sheet { margin-block: 4px; }
+.table-scroll { overflow-x: auto; overscroll-behavior-x: contain; border-block: 1px solid var(--line); }
+.sheet.fits .table-scroll { overflow: visible; }
+.sheet.fits thead, .sheet.wide::before {
+  position: sticky;
+  top: var(--bar);
+  z-index: 1;
+  background: var(--bg);
+}
+.sheet.wide::before {
+  content: attr(data-hint) "　→";
+  display: block;
+  text-align: right;
+  color: var(--text-mute);
+  font: 12px/2.3 var(--mono);
+}
+.sheet.wide.at-end::before { content: "←　" attr(data-hint); text-align: left; }
+.manual-body table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: normal;
+  text-wrap: wrap;
+}
+.manual-body :is(th, td) {
+  padding: 10px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.manual-body :is(th,td) + :is(th,td) { border-left: 1px solid var(--border); }
+.manual-body th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  background: var(--tint);
+  border-bottom-color: var(--line);
+  white-space: nowrap;
+}
+.manual-body th:not([align]) { text-align: left; }
+.manual-body tbody tr:last-child td { border-bottom: none; }
+.manual-body tbody tr:hover { background: var(--tint); }
+.manual-body td:first-child { font-weight: 520; }
+.manual-body td[align="right"] { font-family: var(--mono); white-space: nowrap; }
+.manual-body td.prose { min-width: 13em; }
+.manual-body td.medium { min-width: 9em; text-wrap: balance; }
+.manual-body td.compact, .stop { white-space: nowrap; }
+.stop::before { display: inline-block; margin-right: 8px; vertical-align: .14em; width: 6px; height: 6px; }
+
+.manual-body figure { margin-block: 8px; }
+.manual-body figure button {
+  display: block;
+  width: 100%;
+  position: relative;
+  cursor: zoom-in;
+}
+.manual-body figure button::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  background: var(--bg);
+  font: 26px var(--mono);
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.manual-body figure:has(figcaption) button::after { top: 100%; bottom: auto; }
+.manual-body figure button:hover::after { color: var(--bg); background: var(--text); }
+.manual-body img { width: 100%; height: auto; }
+.manual-body figcaption {
+  border-block: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-soft);
+  padding-block: 12px;
+  padding-inline-end: 56px;
+  line-height: 1.8;
+}
+.manual-body figcaption b { font-family: var(--mono); font-weight: 550; margin-right: 12px; color: var(--text); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  #guide { display: block; --bar: 107px; }
+  .js .rail { display: none; }
+  .rail { position: static; }
+  .manual-content { border: none; }
+  .reader-tools { padding: 0 6px; min-height: 62px; gap: 4px; }
+  #guide .reader-tools :is([data-index], .parts-link) { display: flex; }
+  #guide .reader-tools .location { flex: 1; flex-direction: column; align-items: start; gap: 2px; font-size: 13px; line-height: 1.35; }
+  [data-chapter] { font-size: 11px; }
+  [data-section]::before { display: none; }
+  .reader-tools :is(.saved, .parts-link) { font-size: 12px; }
+  .quick { display: flex; overflow: auto; border-top: 1px solid var(--border); }
+  .quick a {
+    justify-content: center;
+    flex: 1 0 44px;
+    border-right: 1px solid var(--border);
+    font: 13px var(--mono);
+  }
+  .quick a:first-child, .quick a:nth-child(2) { font-size: 12px; }
+  .quick a:last-child { border: none; }
+  .quick a:nth-child(2):lang(en) { font-size: 11px; }
+  .quick a[aria-current], .parts-link[aria-current] { box-shadow: inset 0 -2px var(--signal); }
+  .manual-body { --pad: var(--gutter); }
+}
+@media (max-width: 640px) {
+  #guide .reader-tools :is(.prev,.next,.manual-lang) { display: none; }
+  .manual-body { padding-top: 28px; row-gap: 16px; font-size: 15px; line-height: 1.85; }
+  .manual-body h2 { padding-top: 22px; margin-top: 36px; }
+  .manual-body .phase { font-size: 23px; }
+  .manual-body h3 { font-size: clamp(18px, 5.2vw, 20px); margin-top: 18px; padding-top: 16px; }
+  .manual-body h3[data-step]::before { font-size: 13px; margin-right: 10px; }
+  .manual-body ol { padding-inline-start: 2em; }
+  .manual-body ol li { padding-inline-start: 4px; }
+  .manual-body ol li::marker { font-size: 12px; }
+  .manual-body p.caution { padding-inline-start: 14px; }
+  .manual-body figure button { width: calc(100% + 2 * var(--pad)); margin-inline: calc(-1 * var(--pad)); }
+  .manual-body figure:has(figcaption) button::after { right: var(--pad); border-right: 1px solid var(--border); }
+  .manual-body .sheet { width: calc(100% + 2 * var(--pad)); margin-inline: calc(-1 * var(--pad)); }
+  .sheet.wide::before { padding-inline: var(--pad); }
+  .manual-body :is(th, td) { padding: 9px 6px; }
+  .manual-body :is(th, td):first-child { padding-inline-start: var(--pad); }
+  .manual-body table { font-size: 13px; }
+  .manual-body th { font-size: 12px; }
+  .manual-body td.prose { min-width: 12em; }
+  .manual-body table:has(th:nth-child(3):last-child) td.prose { min-width: 10em; }
+}
+html:not(.js) #guide :is([data-index],.reader-bar),
+html:not(.js) #guide figure button::after { display: none; }

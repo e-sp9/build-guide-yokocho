@@ -1,0 +1,174 @@
+---
+import type { Locale } from "../i18n/ui";
+type Props = { lang: Locale };
+const ja = Astro.props.lang === "ja";
+---
+<dialog id="viewer" aria-labelledby="view-caption">
+  <div class="controls">
+    <div class="counter">
+      <button type="button" aria-label={ja ? "前の図" : "Previous figure"} data-dir="-1">←</button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label={ja ? "次の図" : "Next figure"} data-dir="1">→</button>
+    </div>
+    <button type="button" data-zoom="0">{ja ? "全体" : "Fit"}</button>
+    <button type="button" data-zoom="1">100%</button>
+    <button type="button" data-zoom="2">200%</button>
+    <button type="button" class="close" aria-label={ja ? "閉じる" : "Close"} autofocus>×</button>
+  </div>
+  <div class="viewport" role="region" tabindex="0" aria-label={ja ? "図の拡大表示" : "Enlarged figure"}></div>
+  <p id="view-caption"></p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#viewer");
+  if (dialog) setupViewer(dialog);
+
+  function setupViewer(dialog: HTMLDialogElement) {
+    const figures = Array.from(document.querySelectorAll<HTMLButtonElement>(".manual-body figure button"));
+    const viewport = dialog.querySelector<HTMLElement>(".viewport")!;
+    const image = new Image();
+    image.draggable = false;
+    dialog.addEventListener("close", () => image.remove());
+    const counter = dialog.querySelector(".counter span")!;
+    const caption = dialog.querySelector("p")!;
+    const scales = dialog.querySelectorAll<HTMLButtonElement>("[data-zoom]");
+    const arrows = dialog.querySelectorAll<HTMLButtonElement>("[data-dir]");
+    let index = 0;
+    let scale = 0;
+    let fullWidth = 0;
+
+    function resize(value: number, x = .5, y = .5) {
+      scale = value;
+      image.style.width = value ? `${fullWidth * value}px` : "";
+      dialog.classList.toggle("zoomed", !!scale);
+      for (const b of scales) b.setAttribute("aria-pressed", String(Number(b.dataset.zoom) === scale));
+      viewport.scrollLeft = image.clientWidth * x - viewport.clientWidth / 2;
+      viewport.scrollTop = image.clientHeight * y - viewport.clientHeight / 2;
+    }
+    function show(i: number) {
+      const source = figures[i].querySelector("img")!;
+      index = i;
+      image.alt = source.alt;
+      fullWidth = Number(source.getAttribute("width"));
+      image.width = fullWidth;
+      image.height = Number(source.getAttribute("height"));
+      image.src = source.currentSrc || source.src;
+      counter.textContent = `${String(i + 1).padStart(2, "0")} / ${figures.length}`;
+      caption.textContent = figures[i].nextElementSibling?.textContent ?? source.alt;
+      arrows[0].disabled = i === 0;
+      arrows[1].disabled = i === figures.length - 1;
+      if (!dialog.open) {
+        viewport.append(image);
+        dialog.showModal();
+      }
+      resize(0);
+    }
+    figures.forEach((button, i) => button.addEventListener("click", () => show(i)));
+    for (const b of arrows) b.addEventListener("click", () => show(index + Number(b.dataset.dir)));
+    for (const b of scales) b.addEventListener("click", () => {
+      const x = image.clientWidth > viewport.clientWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / image.clientWidth : .5;
+      const y = image.clientHeight > viewport.clientHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / image.clientHeight : .5;
+      resize(Number(b.dataset.zoom), x, y);
+    });
+    dialog.querySelector(".close")!.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog || e.target === viewport) dialog.close();
+    });
+
+    // タッチではブラウザのスクロールを使い、マウスでも図をつかんで動かせるようにする。
+    let drag: { x: number; y: number; left: number; top: number } | null;
+    let moved = false;
+    image.addEventListener("pointerdown", (e) => {
+      moved = false;
+      if (scale && e.pointerType === "mouse" && e.button === 0) {
+        image.setPointerCapture(e.pointerId);
+        drag = { x: e.clientX, y: e.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+      }
+    });
+    image.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      moved ||= Math.hypot(drag.x - e.clientX, drag.y - e.clientY) > 4;
+      viewport.scrollLeft = drag.left + drag.x - e.clientX;
+      viewport.scrollTop = drag.top + drag.y - e.clientY;
+    });
+    image.addEventListener("lostpointercapture", () => { drag = null; });
+    image.addEventListener("click", (e) => {
+      if (!moved) resize(scale ? 0 : 1, e.offsetX / image.clientWidth, e.offsetY / image.clientHeight);
+    });
+  }
+</script>
+
+<style>
+  dialog {
+    position: fixed;
+    margin: auto;
+    width: min(94vw, 1680px);
+    max-width: none;
+    height: 94dvh;
+    max-height: none;
+    border: 0;
+    color: var(--text);
+    background: var(--bg);
+  }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  dialog::backdrop { background: rgb(12 12 12 / 84%); }
+  .controls, .counter { display: flex; align-items: center; }
+  .controls {
+    border-bottom: 1px solid var(--border);
+    font: 13px var(--mono);
+    min-height: 54px;
+  }
+  .counter { margin-right: auto; gap: 8px; }
+  .counter span { white-space: nowrap; }
+  button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 14px;
+    color: var(--text-soft);
+  }
+  .counter button { font-size: 19px; }
+  button:disabled { color: var(--text-mute); opacity: .55; }
+  button:hover:not(:disabled), button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .4em; color: var(--text); }
+  .close { font: 26px var(--font-sans); border-left: 1px solid var(--border); margin-left: 16px; }
+  .viewport {
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    min-width: 0;
+    background: #ecebe8;
+  }
+  .viewport :global(img) {
+    flex: none;
+    margin: auto;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    cursor: zoom-in;
+    user-select: none;
+  }
+  .zoomed :global(img) { max-width: none; max-height: none; cursor: grab; }
+  .zoomed :global(img:active) { cursor: grabbing; }
+  p {
+    border-top: 1px solid var(--border);
+    padding-block: 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    text-wrap: pretty;
+    word-break: auto-phrase;
+    padding-inline: clamp(24px, 6vw, 90px);
+    max-height: 25dvh;
+    overflow-y: auto;
+  }
+  :focus-visible { outline-offset: -3px; }
+  @media (max-width: 560px) {
+    dialog { width: 100%; height: fit-content; max-height: 95dvh; }
+    dialog[open] { grid-template-rows: auto min(55dvh, 62.5vw) auto; }
+    dialog[open].zoomed { height: 95dvh; grid-template-rows: auto minmax(0, 1fr) auto; }
+    button { padding-inline: 0; }
+    .counter { gap: 0; }
+    .controls { font-size: 11px; }
+    .close { margin-left: 0; }
+    p { font-size: 13px; padding: 12px; }
+  }
+</style>

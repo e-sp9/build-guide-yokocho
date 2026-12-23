@@ -28,6 +28,7 @@ export type ClientGuide = {
   description: string;
   keyCount: number | null;
   url: string;
+  native?: true;
   /** タグキー（データの tags と同じ順） */
   tags: string[];
   shops: { name: string; url: string }[];
@@ -112,6 +113,7 @@ export function toClientGuide(g: GuideRecord, lang: Locale, dict: Map<string, Ta
     description: lang === "en" && g.descriptionEn ? g.descriptionEn : g.description,
     keyCount: extractKeyCount(g),
     url: g.url,
+    ...(g.native ? { native: g.native } : {}),
     tags: g.tags.map((t) => dict.get(t)?.key ?? tagKeyFrom(t)),
     shops: g.shopLinks.map((s) => ({ name: s.name, url: s.url })),
     addedAt: g.addedAt,

@@ -152,11 +152,13 @@ for (const lang of ["ja", "en"]) {
           const folder = lang === "ja" ? "/og/" : "/og/en/";
           if (image !== `https://yokocho.build${folder}${guide.id}.png`) issues.push(guide.id + " og");
           const links = Array.from(doc.querySelectorAll(".detail-guide-link, #shops a"));
-          const urls = [guide.url, ...guide.shops.map((s) => s.url)];
-          if (links.length !== urls.length || links.some((link, j) =>
-            link.getAttribute("href") !== urls[j] || link.getAttribute("target") !== "_blank" ||
-            !link.matches('[rel~="noopener"][rel~="noreferrer"]')
-          )) issues.push(guide.id + " links");
+          const urls = [guide.native ? "#guide" : guide.url, ...guide.shops.map((s) => s.url)];
+          if (links.length !== urls.length || links.some((link, j) => {
+            if (link.getAttribute("href") !== urls[j]) return true;
+            // サイト内掲載ガイドの導線は同じページの本文へ移るだけなので、新しいタブで開かない。
+            if (guide.native && j === 0) return link.hasAttribute("target") || !doc.getElementById("guide");
+            return link.getAttribute("target") !== "_blank" || !link.matches('[rel~="noopener"][rel~="noreferrer"]');
+          })) issues.push(guide.id + " links");
           if (doc.querySelector(".detail :is(canvas, svg, picture, img:not([data-thumb-img]))")) issues.push(guide.id + " figure");
         }));
       }

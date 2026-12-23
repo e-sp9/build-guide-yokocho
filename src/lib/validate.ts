@@ -2,6 +2,7 @@
  * ガイドデータの検証ロジック（CLI `pnpm validate` とテストで共用）。
  * スキーマ（必須項目・型・文字数・日付形式）に加えて、データ全体での重複や表記揺れを検出する。
  */
+import { SITE_URL } from "./site";
 import { GUIDE_ID_PATTERN, guideSchema } from "./guide-schema";
 import type { GuideData } from "./guide-schema";
 import { formatGuideJson } from "./guide-format";
@@ -27,6 +28,8 @@ export type ValidateOptions = {
   today: string;
   /** /images/... のようなサイト内パスが public/ に存在するか */
   publicFileExists?: (path: string) => boolean;
+  /** src/content/native-guides 配下の本文の相対パス。登録と本文を双方向に照合する。 */
+  nativeFiles?: ReadonlySet<string>;
   /** 書式（キー順・インデント）の揺れも警告する */
   checkFormat?: boolean;
 };
@@ -126,6 +129,19 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
       add("warning", file, `形状タグ（${FORM_TAGS.join(" / ")}）のいずれかを入れると絞り込みに出ます`, "tags");
     }
 
+    const ownUrl = `${SITE_URL}/guides/${id}/`;
+    if (g.native && g.url !== ownUrl) add("error", file, `サイト内掲載ガイドの url は ${ownUrl} にしてください`, "url");
+    if (!g.native && new URL(g.url).hostname.replace(/^www\./, "") === new URL(SITE_URL).hostname) {
+      add("error", file, "このサイトの URL を登録できるのは native: true のガイドだけです", "url");
+    }
+    if (g.native && options.nativeFiles) {
+      for (const lang of ["ja", "en"]) {
+        if (!options.nativeFiles.has(`${id}/${lang}.md`)) {
+          add("error", file, `本文 src/content/native-guides/${id}/${lang}.md がありません`, "native");
+        }
+      }
+    }
+
     const urls = [g.url, ...g.shopLinks.map((s) => s.url)];
     for (const url of urls) {
       if (url.startsWith("http://")) add("warning", file, `https ではない URL です: ${url}`, "url");
@@ -147,6 +163,14 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
   }
 
   // ---- データ全体での検証 ---------------------------------------------
+  const nativeIds = new Set(guides.filter((g) => g.native).map((g) => g.id));
+  for (const path of options.nativeFiles ?? []) {
+    const [id] = path.split("/");
+    if (!nativeIds.has(id)) {
+      add("error", `${id}.json`, `本文 src/content/native-guides/${path} に対応する native: true の登録がありません`, "native");
+    }
+  }
+
   const byUrl = new Map<string, ValidatedGuide[]>();
   const byName = new Map<string, ValidatedGuide[]>();
   for (const g of guides) {

@@ -1,0 +1,103 @@
+---
+import { getEntry, render } from "astro:content";
+import type { Locale } from "../i18n/ui";
+import { getAlternateLang, guidePath, useTranslations } from "../i18n/utils";
+import FigureViewer from "./FigureViewer.astro";
+import "../styles/manual.css";
+
+type Props = { lang: Locale; id: string };
+const { lang, id } = Astro.props;
+const t = useTranslations(lang);
+const ja = lang === "ja";
+const alternate = getAlternateLang(lang);
+const entry = await getEntry("nativeGuides", `${id}/${lang}`);
+if (!entry) throw new Error(`本文がありません: src/content/native-guides/${id}/${lang}.md`);
+const { Content, headings } = await render(entry);
+const { hardware, title, status } = entry.data;
+const overview = ja ? "概要" : "Overview";
+const index = [{ depth: 2, slug: "guide", text: overview }, ...headings.filter((h) => h.depth <= 3)];
+const phases = index.filter((h) => /^phase-\d+$/.test(h.slug));
+const stop = index.find((h) => /止める場所|Where to stop/i.test(h.text));
+const screws = index.find((h) => /ネジとインサート|Screws and inserts/i.test(h.text));
+const parts = index.find((h) => /^(部品表|Parts list)$/i.test(h.text));
+const rail = index.filter((h) => h.depth === 2 || h === screws || h === stop || /困ったとき|Troubleshooting/.test(h.text));
+const quick = [
+  { heading: stop, label: ja ? "停止点" : "Stop" },
+  { heading: screws, label: ja ? "ネジ" : "Screws" },
+  ...phases.map((heading) => ({ heading, label: heading.slug.replace("phase-", "P") })),
+];
+const all = ja ? "すべての節" : "All sections";
+const pin = ja ? "この節にしおりを挟む" : "Bookmark this section";
+const close = ja ? "閉じる" : "Close";
+---
+<section id="guide" aria-labelledby="manual-title" data-key={`guide:${id}:${hardware}`} tabindex="-1">
+  <nav class="rail" aria-label={t("native.toc")}>
+    <div class="rail-title">
+      <strong>{t("native.toc")}</strong>
+      <button type="button" data-index aria-haspopup="dialog">{all} <span aria-hidden="true">＋</span></button>
+    </div>
+    {rail.map((h) => {
+      const number = phases.includes(h) && h.slug.slice(6);
+      return (
+        <a href={`#${h.slug}`} class:list={{ sub: h.depth === 3, "phase-link": !!number }}>
+          {number && <span>Phase <b>{number.padStart(2, "0")}</b></span>}
+          {number ? h.text.replace(/^Phase \d+:?\s*/, "") : h.text}
+        </a>
+      );
+    })}
+    {screws && (
+      <a class="fasteners" href={`#${screws.slug}`} hidden>
+        <span>{ja ? "ネジの本数" : "Screw quantities"} <span aria-hidden="true">→</span></span>
+      </a>
+    )}
+  </nav>
+  <div class="manual-content">
+    <div class="reader-bar">
+      <div class="reader-tools">
+        <button type="button" data-index aria-label={t("native.toc")} aria-haspopup="dialog">
+          <svg width="19" height="16" viewBox="0 0 19 16" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M0 2h2m3 0h14M0 8h2m3 0h14M0 14h2m3 0h14" />
+          </svg>
+        </button>
+        <a class="location" href="#guide"><span data-chapter>{ja ? "ビルドガイド" : "Build guide"}</span><span data-section>{overview}</span></a>
+        {parts && <a class="parts-link" href={`#${parts.slug}`}>{ja ? "部品表" : "Parts"}</a>}
+        <a class="saved" hidden>{ja ? "しおりへ" : "Resume"}</a>
+        <button type="button" class="pin" aria-label={pin} title={pin} aria-pressed="false">
+          <svg width="16" height="20" viewBox="0 0 16 20" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
+            <path d="M2 2h12v16l-6-4-6 4z" />
+          </svg>
+        </button>
+        <a class="manual-lang" href={guidePath(alternate, id)} hreflang={alternate} lang={alternate}>{ja ? "EN" : "日本語"}</a>
+        <a class="prev" aria-label={ja ? "前の節" : "Previous section"}>↑</a>
+        <a class="next" aria-label={ja ? "次の節" : "Next section"}>↓</a>
+      </div>
+      <nav class="quick" aria-label={ja ? "よく使う項目" : "Shortcuts"}>
+        {quick.map(({ heading, label }) => heading && (
+          <a href={`#${heading.slug}`} title={heading.text} aria-label={`${label} · ${heading.text}`}>{label}</a>
+        ))}
+      </nav>
+    </div>
+    <div class="manual-body">
+      <header>
+        <div class="revision">{status === "prototype" ? (ja ? "試作版" : "Prototype") : (ja ? "正式版" : "Released")} <span>{hardware}</span></div>
+        <h2 id="manual-title">{title}</h2>
+      </header>
+      <Content />
+    </div>
+  </div>
+  <dialog class="outline" aria-label={all}>
+    <div class="outline-bar">
+      <strong>{t("native.toc")}</strong>
+      <a href={guidePath(alternate, id)} hreflang={alternate} class="manual-lang" lang={alternate}>{ja ? "English" : "日本語"}</a>
+      <button type="button" aria-label={close}>×</button>
+    </div>
+    <nav aria-label={all}>
+      {index.map((h) => <a class:list={{ sub: h.depth === 3 }} href={`#${h.slug}`}>{h.text}</a>)}
+    </nav>
+  </dialog>
+  <FigureViewer lang={lang} />
+</section>
+
+<script>
+  import "../scripts/manual";
+</script>

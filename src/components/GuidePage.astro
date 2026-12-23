@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import GuideDetail from "./GuideDetail.astro";
+import GuideRelated from "./GuideRelated.astro";
+import NativeGuide from "./NativeGuide.astro";
 import type { Locale } from "../i18n/ui";
 import { useTranslations, fillTemplate, guidePath, guideOgPath } from "../i18n/utils";
 import { getGuides } from "../lib/content";
@@ -14,7 +16,7 @@ const t = useTranslations(lang);
 const guides = await getGuides();
 const description = lang === "en" && guide.descriptionEn ? guide.descriptionEn : guide.description;
 const title = `${fillTemplate(t("detail.metaTitle"), { name: guide.name })} — ${t("meta.siteName")}`;
-const metaDescription = fillTemplate(t("detail.metaDescription"), {
+const metaDescription = fillTemplate(t(guide.native ? "detail.metaDescriptionNative" : "detail.metaDescription"), {
   name: guide.name,
   designer: guide.designer,
   description,
@@ -33,4 +35,6 @@ const alternate = guidePath(lang === "ja" ? "en" : "ja", guide.id);
   jsonLd={guideJsonLd(guide, lang)}
 >
   <GuideDetail lang={lang} guide={guide} guides={guides} />
+  {guide.native && <NativeGuide lang={lang} id={guide.id} />}
+  <GuideRelated lang={lang} guide={guide} guides={guides} />
 </Layout>

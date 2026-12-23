@@ -167,6 +167,20 @@ ul, ol { list-style: none; }
   line-height: 1.4;
   color: var(--text-mute);
 }
+.guide-card__native {
+  display: inline-flex;
+  margin-inline-start: 12px;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.guide-card__native::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d71921;
+}
 .guide-card__specs {
   grid-row: 4;
   align-self: start;

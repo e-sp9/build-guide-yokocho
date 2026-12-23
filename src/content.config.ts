@@ -1,6 +1,6 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
-import { guideSchema } from "./lib/guide-schema";
+import { guideSchema, nativeGuideSchema } from "./lib/guide-schema";
 
 /**
  * ビルドガイドのデータ（1 ファイル 1 ガイド）。
@@ -11,4 +11,10 @@ const guides = defineCollection({
   schema: guideSchema,
 });
 
-export const collections = { guides };
+/** サイト内に載せるガイドの本文。ID は "<ガイド ID>/<言語>"。 */
+const nativeGuides = defineCollection({
+  loader: glob({ pattern: "*/{ja,en}.md", base: "./src/content/native-guides" }),
+  schema: nativeGuideSchema,
+});
+
+export const collections = { guides, nativeGuides };

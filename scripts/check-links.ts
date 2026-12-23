@@ -76,9 +76,11 @@ for (const id of ids) {
   const g = JSON.parse(readFileSync(join(GUIDES_DIR, `${id}.json`), "utf8")) as {
     name: string;
     url: string;
+    native?: true;
     shopLinks?: { name: string; url: string }[];
   };
-  targets.push({ id, kind: "guide", label: g.name, url: g.url });
+  // サイト内掲載は公開前だと必ず 404 になる。ビルド結果に対する E2E で確かめる。
+  if (!g.native) targets.push({ id, kind: "guide", label: g.name, url: g.url });
   if (includeShops) for (const s of g.shopLinks ?? []) targets.push({ id, kind: "shop", label: s.name, url: s.url });
 }
 

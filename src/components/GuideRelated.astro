@@ -1,0 +1,42 @@
+---
+import type { Locale } from "../i18n/ui";
+import { useTranslations, guidePath } from "../i18n/utils";
+import { buildTagDictionary, relatedGuides, toClientGuide } from "../lib/guides";
+import type { GuideRecord } from "../lib/guides";
+import { renderGuideCard } from "../lib/render-card";
+import { cardLabels } from "../lib/browser-config";
+
+type Props = { lang: Locale; guide: GuideRecord; guides: GuideRecord[] };
+const { lang, guide, guides } = Astro.props;
+const t = useTranslations(lang);
+const dict = buildTagDictionary(guides);
+const dictByJa = new Map(dict.map((d) => [d.ja, d]));
+const tagsByKey = new Map(dict.map((d) => [d.key, d]));
+const labels = cardLabels(lang);
+const related = relatedGuides(guide, guides, 4);
+const relatedHtml = related.map((g) => renderGuideCard(toClientGuide(g, lang, dictByJa), {
+  lang, labels, tagsByKey, headingLevel: 3, detailHref: (id) => guidePath(lang, id),
+})).join("");
+---
+
+{related.length > 0 && (
+  <section aria-labelledby="related-title">
+    <h2 class="container" id="related-title">{t("detail.related")}</h2>
+    <div class="card-grid" set:html={relatedHtml} />
+  </section>
+)}
+
+<style>
+  h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 62px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  @media (max-width: 800px) {
+    h2 { min-height: 52px; font-size: 13px; }
+  }
+</style>
