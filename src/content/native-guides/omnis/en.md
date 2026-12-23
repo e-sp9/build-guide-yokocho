@@ -8,7 +8,7 @@ Omnis is a 39-key wireless split keyboard. The left hand has a horizontal dial a
 
 This guide covers the full build in order: preparing the 3D-printed case, soldering the boards, powering them for the first time and installing them in the case. It assumes that the M2 insert nuts are already pressed into the case parts. Everything you can do before the boards arrive is in Phase 1.
 
-![Front view from above of the 50° split pair in solid black. A horizontal dial and three keys face the deep red 55 mm trackball in its octagonal bezel.](./images/fig-01-hero.webp)
+![Front view from above of the 50° split pair in solid black. A horizontal dial and three keys face the matching dark 55 mm trackball in its octagonal bezel.](./images/fig-01-hero.webp)
 
 Figure 1. The finished Omnis. Both hands are tilted 50°, with the dial and the trackball at the inner corners. All 39 caps, including the voice input cap, are the same color.
 
@@ -936,7 +936,7 @@ Switch the power off and unplug the USB cable first. Turning directions are as s
 3. Turn the bezel 18° clockwise and insert its 3 clips into the slots. Turn it 18° counterclockwise until its sides line up with the window.
 4. With a hand ready to catch the ball, check that it turns easily and does not fall out when tilted.
 
-![Bezel, red 55 mm ball and right cup in a column, with an arrow for the 18° counterclockwise turn. At right, a circle marks where to press the lid, and an AA cell goes in negative end first.](./images/fig-12-ball-bezel-and-aa-install.webp)
+![Bezel, dark 55 mm ball and right cup in a column, with an arrow for the 18° counterclockwise turn. At right, a circle marks where to press the lid, and an AA cell goes in negative end first.](./images/fig-12-ball-bezel-and-aa-install.webp)
 
 Figure 13. Fitting the ball and AA cells. Insert the bezel turned 18° clockwise, then turn it 18° in the direction of the arrow to lock it. The red circle at the top right marks the dimple you press to open the lid. Push the negative end of the cell against the spring first, then lower the positive end.
 
