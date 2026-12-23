@@ -79,8 +79,8 @@ for (const id of ids) {
     native?: true;
     shopLinks?: { name: string; url: string }[];
   };
-  // サイト内掲載は公開前だと必ず 404 になる。ビルド結果に対する E2E で確かめる。
-  if (!g.native) targets.push({ id, kind: "guide", label: g.name, url: g.url });
+  // PR では未公開のサイト内ガイドをビルド結果で検証する。定期チェックでは本番にもアクセスする。
+  if (!g.native || changed === undefined) targets.push({ id, kind: "guide", label: g.name, url: g.url });
   if (includeShops) for (const s of g.shopLinks ?? []) targets.push({ id, kind: "shop", label: s.name, url: s.url });
 }
 

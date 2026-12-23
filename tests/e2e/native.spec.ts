@@ -3,8 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { ClientPayload } from "../../src/lib/guides";
 
-const FIGURES: Record<string, number> = { omnis: 12 };
-const WIDTHS = [320, 360, 390, 520, 768, 1440];
+const FIGURES: Record<string, number> = { omnis: 13 };
+const WIDTHS = [320, 360, 390, 430, 520, 626, 768, 1440];
 
 async function checkTargets(page: Page) {
   const small = await page.locator("#guide :is(a[href],button):visible, .detail-guide-link").evaluateAll((els) =>
@@ -61,19 +61,25 @@ for (const [id, figures] of Object.entries(FIGURES)) {
       expect(actual).toEqual(expected);
       await expect(guide.locator("figcaption")).toHaveCount(figures);
       if (id === "omnis") {
+        await expect(guide.locator("table")).toHaveCount(31);
+        await expect(guide.locator(".fasteners b")).toHaveText(["26", "12", "2", "40"]);
+        await expect(guide.locator(".fasteners")).toHaveAttribute("href", "#chapter-3-4");
         const rows = md.split("\n").filter((line) => line.startsWith("|") && !line.includes("---"));
-        const cells = rows.map((row) => row.slice(1, -1).split("|").map((cell) => cell.trim()));
+        const cells = rows.map((row) => row.slice(1, -1).split("|").map((cell) => cell.trim().replace(/`([^`]+)`/g, "$1")));
         expect(await guide.locator("tr").evaluateAll((trs) =>
           (trs as HTMLTableRowElement[]).map((tr) => [...tr.cells].map((c) => c.textContent?.trim())))).toEqual(cells);
       }
       const dead = await guide.locator("a[href^='#']").evaluateAll((els) =>
         els.filter((a) => !document.getElementById(a.getAttribute("href")!.slice(1))).map((a) => a.outerHTML));
       expect(dead).toEqual([]);
-      await expect(guide.locator(".outline nav a")).toHaveCount(await guide.locator(".manual-body :is(h2,h3)").count());
+      const sections = await guide.locator(".outline nav a").evaluateAll((links) =>
+        links.slice(1).map((a) => [a.getAttribute("href"), a.textContent]));
+      expect(sections).toEqual(await guide.locator(".manual-body :is(h2,h3):not(#manual-title)").evaluateAll((headings) =>
+        headings.map((h) => ["#" + h.id, h.textContent])));
       await expect(guide.locator(".manual-body :is(h2,h3,p,li,figure,table):not(:visible)")).toHaveCount(0);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width);
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: `${width}px` }).toBeLessThanOrEqual(width);
         await checkTargets(page);
       }
     });
@@ -110,25 +116,55 @@ test("部品表・停止条件・各工程に直接移動でき、日英で作�
   }
   await page.locator(".reader-bar [data-index]").click();
   await checkTargets(page);
-  await page.locator('.outline a[href="#phase-2-2"]').click();
-  await expect(page.locator(".location")).toHaveAttribute("href", "#phase-2-2");
+  await page.locator(".outline").getByRole("link", { name: "圧入済みインサートの確認" }).click();
+  await expect(page.locator(".location")).toHaveAttribute("href", "#phase-1-2");
   await page.locator(".pin").click();
   await page.goto("/guides/omnis/");
   await page.locator(".saved").click();
   await expect(page.locator(".pin")).toHaveAttribute("aria-pressed", "true");
   await page.locator(".reader-bar [data-index]").click();
   await page.locator(".outline .manual-lang").click();
-  await expect(page).toHaveURL(/\/en\/guides\/omnis\/#phase-2-2$/);
-  await expect(page.locator("[data-section]")).toHaveText("Where to solder");
+  await expect(page).toHaveURL(/\/en\/guides\/omnis\/#phase-1-2$/);
+  await expect(page.locator("[data-section]")).toHaveText("Checking the installed inserts");
   await expect(page.locator(".pin")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("最終節までスクロールすると、画面の下端でも同じ節に言語を切り替えられる", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto("/guides/omnis/#guide");
+  await page.locator(".rail").getByRole("link", { name: "参考リンク" }).click();
+  await expect(page.locator("[data-section]")).toHaveText("参考リンク");
+  await page.locator(".reader-bar .manual-lang").click();
+  await expect(page).toHaveURL(/\/en\/guides\/omnis\/#chapter-10$/);
+  await expect(page.locator("[data-section]")).toHaveText("Links");
+});
+
+test("図を先頭から末尾まで送り、表示番号と画像・代替文・説明を確認する", async ({ page }) => {
+  await page.goto("/guides/omnis/#guide");
+  const figures = page.locator(".manual-body figure");
+  const viewer = page.locator("#viewer");
+  await figures.first().locator("button").click();
+  const next = viewer.getByRole("button", { name: "次の図" });
+  const prev = viewer.getByRole("button", { name: "前の図" });
+  await expect(prev).toBeDisabled();
+  for (let i = 0; i < FIGURES.omnis; i++) {
+    if (i) await next.click();
+    const source = figures.nth(i).locator("img");
+    await expect(viewer.locator(".counter span")).toHaveText(`${String(i + 1).padStart(2, "0")} / ${FIGURES.omnis}`);
+    await expect(viewer.locator("img")).toHaveAttribute("src", await source.evaluate((img: HTMLImageElement) => img.src));
+    await expect(viewer.locator("img")).toHaveAttribute("alt", (await source.getAttribute("alt"))!);
+    await expect(viewer.locator("#view-caption")).toHaveText((await figures.nth(i).locator("figcaption").textContent())!);
+  }
+  await expect(next).toBeDisabled();
+  await prev.click();
+  await expect(viewer.locator(".counter span")).toHaveText("12 / 13");
 });
 
 test("ダークモードと手はんだ図の操作、背景・ボタンで閉じる", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/guides/omnis/#phase-2-2");
-  await expect(page.locator(".manual-body table")).toHaveCount(30);
   await checkAxe(page);
-  const trigger = page.locator("figure button").nth(5);
+  const trigger = page.getByRole("button", { name: "図7を拡大" });
   const viewer = page.locator("#viewer");
   await trigger.click();
   await expect(viewer.locator("img")).toHaveAttribute("src", /handsolder-map/);
@@ -146,7 +182,7 @@ test.describe("片手での操作", () => {
 
   test("タップで図を開いて実寸を確認し、元の手順に戻る", async ({ page }) => {
     await page.goto("/guides/omnis/#phase-2-2");
-    const trigger = page.locator("figure button").nth(5);
+    const trigger = page.getByRole("button", { name: "図7を拡大" });
     const viewer = page.locator("#viewer");
     await trigger.tap();
     await checkTargets(page);

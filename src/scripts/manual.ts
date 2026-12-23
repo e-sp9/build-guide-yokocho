@@ -9,17 +9,17 @@ function setupManual(root: HTMLElement) {
   const headings = links.map((a) => document.getElementById(a.hash.slice(1))!);
   const fasteners = root.querySelector<HTMLAnchorElement>(".fasteners");
   if (fasteners) {
-    // 部品表にネジの品番・本数があるときだけ、小さな早見表にも同じ値を出す。
+    // 早見表には部品表の合計列から、長さ別の本数と総計を表示する。
     const tables = root.querySelectorAll<HTMLTableElement>(".manual-body table");
     const table = [...tables].find(({ rows }) =>
       /^(ネジ|Screw)$/.test(rows[0]?.cells[0]?.textContent ?? "") &&
-      /^(本数|Quantity)$/.test(rows[0]?.cells[2]?.textContent ?? ""));
+      /^(合計|Total)$/.test(rows[0]?.cells[4]?.textContent ?? ""));
     const rows = table?.tBodies[0]?.rows;
     if (rows?.length && rows.length <= 4) {
       for (const row of rows) {
         const pair = document.createElement("span");
         const count = document.createElement("b");
-        count.textContent = row.cells[2].textContent;
+        count.textContent = row.cells[4].textContent;
         pair.append(row.cells[0].textContent!, count);
         fasteners.append(pair);
       }
@@ -79,6 +79,8 @@ function setupManual(root: HTMLElement) {
       if (headings[mid].getBoundingClientRect().top <= offset) i = mid;
       else end = mid;
     }
+    // 最後の見出しがバー直下まで上がらない画面でも、言語切替としおりを最終節に合わせる。
+    if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight) i = headings.length - 1;
     if (current === i) return;
     links[current]?.removeAttribute("aria-current");
     current = i;

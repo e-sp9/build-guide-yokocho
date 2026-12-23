@@ -66,8 +66,8 @@
 .rail .phase-link + a:not(.phase-link, .sub), .rail .sub + a:last-child { border-top: 1px solid var(--border); }
 
 #guide .rail .fasteners {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   font: 13px var(--mono);
   padding: 0;
   margin: 24px var(--gutter) 0;
@@ -75,7 +75,7 @@
   gap: 0;
 }
 .fasteners > span:first-child {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   display: flex;
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
@@ -84,6 +84,7 @@
   color: var(--text-soft);
 }
 .fasteners > span:not(:first-child) {
+  flex: 1;
   text-align: center;
   padding-block: 12px;
   color: var(--text-mute);
@@ -249,7 +250,8 @@ html:has(#guide dialog[open]) { overflow: hidden; }
 /* 表は狭いときだけ横に送る。GFM の数値列の右揃えを残す。 */
 .sheet { margin-block: 4px; }
 .table-scroll { overflow-x: auto; overscroll-behavior-x: contain; border-block: 1px solid var(--line); }
-.sheet.fits .table-scroll { overflow: visible; }
+/* 表見出しを固定したまま、端数の丸めで生じる 1px のはみ出しを表の中に収める。 */
+.sheet.fits .table-scroll { overflow: clip; }
 .sheet.fits thead, .sheet.wide::before {
   position: sticky;
   top: var(--bar);
