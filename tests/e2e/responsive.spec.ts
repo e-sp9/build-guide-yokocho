@@ -23,7 +23,7 @@ for (const lang of ["ja", "en"]) {
       await expect(page.locator("html")).toHaveClass(/browser-ready/);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await page.evaluate(() => document.fonts.ready);
-      for (const width of isMobile ? [320, 390] : [768, 1440]) {
+      for (const width of isMobile ? [320, 360, 375, 390, 430, 520] : [768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const result = await page.evaluate(({ base, guides }) => {
           const records = new Map(guides.map((g) => [g.id, g]));
@@ -44,7 +44,17 @@ for (const lang of ["ja", "en"]) {
               if (bottom <= innerHeight && top >= 0 && !location.search) visible++;
               seen.push(id);
               const url = `${base}guides/${id}/`;
-              if (card.querySelector(".guide-card__title a")?.getAttribute("href") !== url) issues.push(id + " detail");
+              const link = card.querySelector(".guide-card__title a")!;
+              if (link.getAttribute("href") !== url) issues.push(id + " detail");
+              // REVIUNG39 が REVIUNG3 と 9 に分かれるような、型番内の改行を検出する。
+              const name = link.lastChild!;
+              const range = document.createRange();
+              for (const token of name.textContent!.matchAll(/[A-Za-z0-9]{2,}/g)) {
+                range.setStart(name, token.index);
+                range.setEnd(name, token.index + token[0].length);
+                const rects = range.getClientRects();
+                if (rects[0].top !== rects[rects.length - 1].top) issues.push(id + " split " + token[0]);
+              }
               const { shops, keyCount } = records.get(id)!;
               const count = card.querySelector(".guide-card__keys");
               if (count?.firstChild?.textContent !== keyCount?.toString()) {
