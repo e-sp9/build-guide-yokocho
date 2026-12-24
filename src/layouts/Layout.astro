@@ -3,7 +3,8 @@ import "@fontsource-variable/geist";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "../styles/global.css";
 import type { Locale } from "../i18n/ui";
-import { useTranslations, getAlternateLocalePath, getLocalePath } from "../i18n/utils";
+import { useTranslations, getAlternateLocalePath, getLocalePath, siteOgPath } from "../i18n/utils";
+import { ogImageUrl } from "../lib/og-image";
 import { SITE_URL } from "../lib/site";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -12,6 +13,7 @@ type Props = {
   title: string;
   description?: string;
   lang?: Locale;
+  /** OGP 画像のサイト内パス（省略時は表示言語の共通画像） */
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: "website" | "article";
@@ -45,7 +47,7 @@ const {
 
 const pathname = Astro.url.pathname;
 const alternatePath = Astro.props.alternatePath ?? getAlternateLocalePath(lang, pathname);
-const ogImage = ogImageProp ?? `${SITE_URL}/og.png`;
+const ogImage = ogImageUrl(ogImageProp ?? siteOgPath(lang));
 const canonicalURL = canonicalProp ? new URL(canonicalProp, SITE_URL) : new URL(pathname, SITE_URL);
 const jaURL = new URL(lang === "ja" ? pathname : alternatePath, SITE_URL);
 const enURL = new URL(lang === "en" ? pathname : alternatePath, SITE_URL);

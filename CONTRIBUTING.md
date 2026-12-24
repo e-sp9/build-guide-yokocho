@@ -140,4 +140,6 @@ UI、検索、デザイン、SEO などの改善 PR も歓迎します。大き�
 
 - 一覧のカードとページ送りは、サーバーとブラウザの両方で同じ関数（`src/lib/render-card.ts` / `src/lib/render-pager.ts`）から描画しています
 - 検索・絞り込みのロジックは `src/lib/search.ts`、URL との同期は `src/lib/url-state.ts` にあり、ユニットテストで確認しています
+- OGP 画像は `scripts/lib/og.ts` で描きます。見た目を変えたら `scripts/generate-og.ts` の `TEMPLATE_VERSION` を上げて `pnpm build:og` を実行します。画像の URL には中身に応じた `?v=` が付き、SNS には新しい画像として伝わります
+- トップの OGP には件数と一覧の先頭の機種名が入るため、ガイドを追加・更新すると `public/og.png` と `public/en/og.png` も変わります
 - ロゴは SVG の丸い点で組み、本文は Geist、仕様は IBM Plex Mono、和文は各 OS のゴシック体を使います

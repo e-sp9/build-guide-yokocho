@@ -10,7 +10,7 @@ test("ガイド詳細ページ: 見出し・外部リンク・構造化データ
   const json = JSON.parse(ld ?? "[]");
   expect(json.some((x: { "@type": string }) => x["@type"] === "BreadcrumbList")).toBe(true);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://yokocho.build/guides/corne-classic/");
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://yokocho.build/og/corne-classic.png");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/yokocho\.build\/og\/corne-classic\.png\?v=[0-9a-f]{10}$/);
   await expect(page.getByRole("heading", { name: /似ているガイド/ })).toBeVisible();
 });
 
@@ -150,7 +150,8 @@ for (const lang of ["ja", "en"]) {
           }
           const image = doc.querySelector('meta[property="og:image"]')?.getAttribute("content");
           const folder = lang === "ja" ? "/og/" : "/og/en/";
-          if (image !== `https://yokocho.build${folder}${guide.id}.png`) issues.push(guide.id + " og");
+          const [url, version] = image?.split("?v=") ?? [];
+          if (url !== `https://yokocho.build${folder}${guide.id}.png` || !/^[0-9a-f]{10}$/.test(version)) issues.push(guide.id + " og");
           const links = Array.from(doc.querySelectorAll(".detail-guide-link, #shops a"));
           const urls = [guide.native ? "#guide" : guide.url, ...guide.shops.map((s) => s.url)];
           if (links.length !== urls.length || links.some((link, j) => {

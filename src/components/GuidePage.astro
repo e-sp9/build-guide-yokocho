@@ -8,7 +8,6 @@ import { useTranslations, fillTemplate, guidePath, guideOgPath } from "../i18n/u
 import { getGuides } from "../lib/content";
 import type { GuideRecord } from "../lib/guides";
 import { guideJsonLd } from "../lib/seo";
-import { SITE_URL } from "../lib/site";
 
 type Props = { lang: Locale; guide: GuideRecord };
 const { lang, guide } = Astro.props;
@@ -29,7 +28,7 @@ const alternate = guidePath(lang === "ja" ? "en" : "ja", guide.id);
   description={metaDescription}
   lang={lang}
   ogType="article"
-  ogImage={`${SITE_URL}${guideOgPath(lang, guide.id)}`}
+  ogImage={guideOgPath(lang, guide.id)}
   ogImageAlt={`${guide.name} — ${guide.designer}`}
   alternatePath={alternate}
   jsonLd={guideJsonLd(guide, lang)}
