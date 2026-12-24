@@ -26,6 +26,10 @@ export function guidePath(lang: Locale, id: string): string {
   return getLocalePath(lang, `/guides/${id}/`);
 }
 
+export function siteOgPath(lang: Locale): string {
+  return getLocalePath(lang, "/og.png");
+}
+
 export function guideOgPath(lang: Locale, id: string): string {
   return lang === "ja" ? `/og/${id}.png` : `/og/en/${id}.png`;
 }

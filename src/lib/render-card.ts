@@ -42,14 +42,19 @@ const shortNames: Record<string, [string, string]> = {
   "ロータリーエンコーダ": ["エンコーダ", "encoder"],
 };
 
-function specs(guide: ClientGuide, { tagsByKey, lang }: CardContext): string {
+/** 仕様を表す短い語を最大 4 つ。一覧のカードと OGP で同じ語を使う。 */
+export function specLabels(guide: Pick<ClientGuide, "tags">, { tagsByKey, lang }: Pick<CardContext, "tagsByKey" | "lang">): string[] {
   const tags = guide.tags.map((key) => tagsByKey.get(key)).filter((tag): tag is TagInfo => !!tag);
   const selected = ["form", "size", "switch"].flatMap((group) => tags.filter((tag) => tag.group === group));
   const feature = featureOrder.map((ja) => tags.find((tag) => tag.ja === ja)).find(Boolean);
   if (feature) selected.push(feature);
-  const labels = selected.slice(0, 4).map((tag) =>
-    escapeHtml(shortNames[tag.ja]?.[lang === "ja" ? 0 : 1] ?? tag[lang])
-  );
+  return selected.slice(0, 4).map((tag) => shortNames[tag.ja]?.[lang === "ja" ? 0 : 1] ?? tag[lang]);
+}
+
+export const nativeLabel = { ja: "横丁掲載", en: "On Yokocho" };
+
+function specs(guide: ClientGuide, ctx: CardContext): string {
+  const labels = specLabels(guide, ctx).map(escapeHtml);
   const first = labels.slice(0, 2).join(" · ");
   const second = labels.slice(2).join(" · ");
   return second ? `${first} <span>${second}</span>` : first;
@@ -82,7 +87,7 @@ ${thumb ? `<div class="guide-card__thumb">${thumb}</div>` : ""}
 <h${h} class="guide-card__title" id="${titleId}"><a href="${escapeHtml(href)}">${escapeHtml(guide.name)}</a></h${h}>
 ${keys || shop ? `<div class="guide-card__meta">${keys}${shop}</div>` : ""}
 </div>
-<p class="guide-card__designer">${escapeHtml(guide.designer)}${guide.native ? `<span class="guide-card__native">${ctx.lang === "ja" ? "横丁掲載" : "On Yokocho"}</span>` : ""}</p>
+<p class="guide-card__designer">${escapeHtml(guide.designer)}${guide.native ? `<span class="guide-card__native">${nativeLabel[ctx.lang]}</span>` : ""}</p>
 <p class="guide-card__specs">${specs(guide, ctx)}</p>
 </article>`;
 }

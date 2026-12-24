@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import http from "node:http";
 import { relative, resolve } from "node:path";
@@ -111,6 +112,7 @@ describe("workerd での配信", () => {
     ["/og/omnis.png", "og/omnis.png", "image/png"],
     ["/og/en/omnis.png", "og/en/omnis.png", "image/png"],
     ["/og.png", "og.png", "image/png"],
+    ["/en/og.png", "en/og.png", "image/png"],
     ["/og/corne-classic.png", "og/corne-classic.png", "image/png"],
     ["/favicon.svg", "favicon.svg", "image/svg+xml"],
     ["/robots.txt", "robots.txt", "text/plain"],
@@ -123,6 +125,28 @@ describe("workerd での配信", () => {
     expect(res.status).toBe(200);
     expect(res.type).toContain(type);
     expect(res.body.equals(dist(file))).toBe(true);
+  });
+
+  it.each([
+    ["/", "og.png"],
+    ["/en/", "en/og.png"],
+    ["/guides/", "og.png"],
+    ["/en/guides/", "en/og.png"],
+    ["/guides/omnis/", "og/omnis.png"],
+    ["/en/guides/omnis/", "og/en/omnis.png"],
+    ["/share/corne-classic/", "og/corne-classic.png"],
+    ["/en/share/corne-classic/", "og/en/corne-classic.png"],
+  ])("%s の OGP は、中身に応じた ?v= の有無にかかわらず同じ画像を返す", async (page, file) => {
+    const html = (await request(page)).body.toString();
+    const urls = [...html.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]+)"/g)].map((m) => m[1]);
+    const version = createHash("sha256").update(dist(file)).digest("hex").slice(0, 10);
+    expect(urls).toEqual(Array(2).fill(`https://yokocho.build/${file}?v=${version}`));
+    for (const path of [`/${file}?v=${version}`, `/${file}`]) {
+      const res = await request(path);
+      expect(res.status, path).toBe(200);
+      expect(res.type, path).toContain("image/png");
+      expect(res.body.equals(dist(file)), path).toBe(true);
+    }
   });
 
   it("Omnis の全13図を原稿と同じ WebP で配信する", async () => {
