@@ -122,7 +122,7 @@ test("スマホでは絞り込みパネルを開閉できる", async ({ page, is
 test("タップ領域が 44px 以上（主要な操作）", async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/");
-  for (const sel of [".theme-toggle", ".guide-card", ".guide-card__shop", "[data-filters-toggle]", "[data-sort]"]) {
+  for (const sel of [".theme-toggle", ".nav-search", ".guide-card", ".guide-card__shop", "[data-filters-toggle]", "[data-sort]"]) {
     const box = await page.locator(sel).first().boundingBox();
     expect(box?.height ?? 0, sel).toBeGreaterThanOrEqual(44);
   }

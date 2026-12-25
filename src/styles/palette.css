@@ -1,0 +1,48 @@
+/* 横断検索（⌘K）の画面。初めて開いたときに scripts/palette.ts と一緒に読み込む。 */
+html:has(.palette[open]) { overflow: hidden; }
+.palette {
+  position: fixed;
+  inset: 0;
+  margin: min(12dvh, 110px) auto auto;
+  width: min(720px, calc(100% - 32px));
+  max-height: min(76dvh, 680px);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--text-mute);
+  overflow: hidden;
+}
+.palette[open] { display: flex; flex-direction: column; }
+.palette::backdrop { background: rgb(0 0 0 / .52); }
+.palette form { display: flex; border-bottom: 1px solid var(--border); }
+.palette form:focus-within { border-color: currentColor; box-shadow: inset 0 -1px currentColor; }
+.palette input { flex: 1; min-width: 0; min-height: 60px; padding-inline: 20px; font-size: 17px; outline: 0; }
+.palette input::placeholder { color: var(--text-mute); opacity: 1; }
+.palette button { width: 60px; font-size: 24px; }
+.palette [role="listbox"] { overflow-y: auto; overscroll-behavior: contain; }
+.palette [role="option"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 20px;
+  align-items: baseline;
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.palette [role="option"] > :first-child { font-weight: 550; }
+.palette small { font: 12px var(--mono); color: var(--text-mute); text-align: right; }
+.palette [role="option"] > :last-child {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--text-mute);
+}
+.palette [role="option"]:hover { background: color-mix(in srgb, var(--text) 5%, var(--bg)); }
+.palette [role="option"][aria-selected="true"] { background: var(--text); }
+.palette [role="option"][aria-selected="true"] > * { color: var(--bg); }
+.palette [role="status"] { padding: 12px 20px; font-size: 13px; color: var(--text-mute); }
+@media (max-width: 560px) {
+  .palette { margin-top: 12px; width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
+  .palette input { font-size: 16px; padding-inline: 16px; }
+  .palette [role="option"], .palette [role="status"] { padding-inline: 16px; }
+}

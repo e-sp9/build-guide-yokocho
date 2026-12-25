@@ -21,6 +21,7 @@ export const ui = {
 
     // Nav
     "nav.label": "メインメニュー",
+    "nav.search": "検索",
     "nav.toggleTheme": "テーマを切り替え",
 
     // Browser
@@ -114,6 +115,7 @@ export const ui = {
 
     // Nav
     "nav.label": "Main menu",
+    "nav.search": "Search",
     "nav.toggleTheme": "Toggle theme",
 
     "browser.title": "Keyboard build guides",

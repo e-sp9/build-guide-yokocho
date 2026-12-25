@@ -21,6 +21,8 @@ export default defineConfig({
   integrations: [mdx(), assetHeaders()],
   vite: {
     plugins: [nativeGuideWatch()],
+    // 横断検索のスクリプト（SiteHeader.astro）も、ほかのファイルと同じ名前の付け方にして長期キャッシュの対象にする。
+    worker: { rolldownOptions: { output: { entryFileNames: "_astro/[name].[hash].js" } } },
     build: {
       // 指定しないと最新版だけに向けて圧縮され、text-decoration の太さが一括指定にまとめられて、
       // Safari 26.1 以前では本文のリンクの下線が消える。
