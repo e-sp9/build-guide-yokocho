@@ -143,7 +143,7 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
     }
 
     const ownUrl = `${SITE_URL}/guides/${id}/`;
-    if (g.native && g.url !== ownUrl) add("error", file, `サイト内掲載ガイドの url は ${ownUrl} にしてください`, "url");
+    if (g.native && g.url !== ownUrl) add("error", file, `サイト内ガイドの url は ${ownUrl} にしてください`, "url");
     if (!g.native && new URL(g.url).hostname.replace(/^www\./, "") === new URL(SITE_URL).hostname) {
       add("error", file, "このサイトの URL を登録できるのは native: true のガイドだけです", "url");
     }

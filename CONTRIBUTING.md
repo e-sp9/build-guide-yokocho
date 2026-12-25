@@ -79,7 +79,7 @@ VS Code で開くと、JSON の項目名とタグの候補、項目の説明が�
 | `updatedAt` | | URL、説明、タグ、ショップを最後に見直した日（`YYYY-MM-DD`） |
 | `image` | | サムネイル画像。`https://` の URL か、`public/` に置いた画像のパス（例: `/images/guides/corne.webp`） |
 | `imageAlt` | | 画像の代替テキスト。`image` を書いたら必ず書く |
-| `native` | | 本文を横丁に載せるガイドだけ `true` にする |
+| `native` | | 本文を横丁に載せるガイドだけ `true` にする。一覧に「横丁で読める」（英語では「Read on Yokocho」）と表示される。外部ガイドではこの項目を省く |
 
 項目の定義は [`src/lib/guide-schema.ts`](./src/lib/guide-schema.ts) にあります。項目名を打ち間違えると、検査がエラーにします。
 
