@@ -1,0 +1,43 @@
+ビルドガイド横丁（build-guide-yokocho）のライセンスは、対象ごとに次の 3 つに分かれます。
+The license of this repository depends on the part of it, as listed below.
+
+1. 一覧の登録データ / Listing data
+   対象 / Files:   src/content/guides/ の JSON ファイル / the JSON files in src/content/guides/
+   ライセンス / License: CC0 1.0 Universal (CC0-1.0)
+   https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+2. サイト内ガイドの本文と図 / Texts and figures of the guides hosted on this site
+   対象 / Files:   src/content/native-guides/ 以下のすべて / everything under src/content/native-guides/
+   ライセンス / License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+   著作権は各投稿者にあります。 / Copyright remains with each contributor.
+   https://creativecommons.org/licenses/by/4.0/legalcode
+
+3. それ以外（サイトのソースコード、スクリプト、文書） / Everything else (source code, scripts and documents)
+   ライセンス / License: MIT（全文は下にあります / full text below）
+
+一覧からリンクしているビルドガイドや商品ページの権利は、それぞれの作者にあります。
+Linked external build guides and product pages belong to their respective authors.
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Ryota Katada (e-sp9) and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { COMPONENTS } from "../../src/lib/native-guide/expand";
 import { TABLES } from "../../src/lib/native-guide/facts";
@@ -23,7 +24,7 @@ describe("エージェント向けの文書", () => {
 
   it.each(DOCS)("%s に書いた pnpm のコマンドがある", (path) => {
     const { scripts } = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
-    const names = [...read(path).matchAll(/pnpm ([a-z][\w:-]*)/g)].map((m) => m[1]).filter((name) => name !== "install");
+    const names = [...read(path).matchAll(/pnpm ([a-z][\w:-]*)/g)].map((m) => m[1]).filter((name) => !["install", "exec"].includes(name));
     expect(names.filter((name) => !Object.hasOwn(scripts, name))).toEqual([]);
   });
 
@@ -31,6 +32,13 @@ describe("エージェント向けの文書", () => {
     const paths = [...read(path).matchAll(/`((?:src|public|tests|scripts|\.agents|\.claude)\/[\w./-]+)`/g)].map((m) => m[1]);
     expect(paths.length).toBeGreaterThan(0);
     expect(paths.filter((file) => !existsSync(file))).toEqual([]);
+  });
+
+  it.each(DOCS)("%s のリンク先のファイルと見出しがある", (path) => {
+    // GitHub が見出しに付ける ID（記号を除き、空白をハイフンにする）
+    const anchors = (file: string) => [...read(file).matchAll(/^#+ (.+)$/gm)].map((m) => m[1].toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-"));
+    const links = [...read(path).matchAll(/\]\((\.\/[^)#]+|)(?:#([^)]+))?\)/g)].map(([, file, anchor]) => ({ file: file ? join(dirname(path), file) : path, anchor }));
+    expect(links.filter(({ file, anchor }) => !existsSync(file) || (anchor && !anchors(file).includes(anchor)))).toEqual([]);
   });
 
   it("執筆スキルと投稿の手引きは、残りが status/draft だけになってから公開状態に変え、検査し直すよう案内する", () => {
