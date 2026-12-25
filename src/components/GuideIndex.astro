@@ -1,6 +1,7 @@
 ---
 import type { Locale } from "../i18n/ui";
 import { useTranslations, guidePath, getLocalePath } from "../i18n/utils";
+import { nativeLabel } from "../lib/render-card";
 import { getGuides } from "../lib/content";
 
 type Props = { lang: Locale };
@@ -44,6 +45,7 @@ const keys = [...groups.keys()];
               <li>
                 <a href={guidePath(lang, g.id)}>{g.name}</a>
                 <span class="index-designer">{g.designer}</span>
+                {g.native && <span class="native-label">{nativeLabel[lang]}</span>}
               </li>
             ))}
           </ul>

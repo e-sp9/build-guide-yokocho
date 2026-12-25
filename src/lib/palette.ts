@@ -54,23 +54,26 @@ export type PaletteEntry = {
   meta: string;
   text: string;
   section: boolean;
+  native: boolean;
   fields: { title: Field; other: Field; meta: Field; keywords: Field; body: Field };
 };
 
 /** 取得した索引を、検索できる形に整える。 */
 export function openPaletteIndex(index: PaletteIndex, lang: Locale): PaletteEntry[] {
   const base = lang === "en" ? "/en/guides/" : "/guides/";
+  // サイト内ガイドには必ず概要の節がある。索引に同じ情報を二重に持たせない。
+  const native = new Set(index.sections.map(([id]) => id));
   const names = new Map(index.guides.map(([id, name]) => [id, name]));
   return [
     ...index.guides.map(([id, name, designer, description, other, tags, shops]): PaletteEntry => ({
-      href: `${base}${id}/`, title: name, meta: designer, text: description, section: false,
+      href: `${base}${id}/`, title: name, meta: designer, text: description, section: false, native: native.has(id),
       fields: {
         title: field(name), other: field(id), meta: field(designer), body: field(`${description}\n${other}`),
         keywords: field([...tags.map((i) => index.tags[i]), ...shops.map((i) => index.shops[i])].join("\n")),
       },
     })),
     ...index.sections.map(([guide, anchor, heading, other, step, body]): PaletteEntry => ({
-      href: `${base}${guide}/#${anchor}`, title: heading, meta: [names.get(guide), step].filter(Boolean).join(" "), text: body, section: true,
+      href: `${base}${guide}/#${anchor}`, title: heading, meta: [names.get(guide), step].filter(Boolean).join(" "), text: body, section: true, native: true,
       fields: { title: field(heading), other: field(other), meta: field(names.get(guide) ?? ""), keywords: field(""), body: field(body) },
     })),
   ];

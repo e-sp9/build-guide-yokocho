@@ -4,7 +4,7 @@
  */
 import type { BrowserConfig } from "../lib/browser-config";
 import type { TagInfo } from "../lib/guides";
-import { escapeHtml as escape, renderGuideCard } from "../lib/render-card";
+import { escapeHtml as escape, nativeLabel, renderGuideCard } from "../lib/render-card";
 import { renderPager } from "../lib/render-pager";
 import { FACET_KEYS, buildIndex, effectiveSort, emptyState, facetCounts, runQuery } from "../lib/search";
 import type { BrowserState, IndexedGuide, SortKey } from "../lib/search";
@@ -43,6 +43,7 @@ function init(root: HTMLElement) {
     clear: q<HTMLButtonElement>(root, "[data-search-clear]"),
     sort: q<HTMLSelectElement>(root, "[data-sort]"),
     panel: q<HTMLElement>(root, "[data-filter-panel]"),
+    native: q<HTMLButtonElement>(root, "[data-native-filter]"),
     panelToggle: q<HTMLButtonElement>(root, "[data-filters-toggle]"),
     filterCount: q<HTMLElement>(root, "[data-filter-count]"),
     active: q<HTMLElement>(root, "[data-active-filters]"),
@@ -136,6 +137,8 @@ function init(root: HTMLElement) {
       btn.setAttribute("aria-pressed", String(state.shop));
     });
 
+    els.native.setAttribute("aria-pressed", String(state.native));
+
     for (const button of groups) {
       const key = button.dataset.group as (typeof FACET_KEYS)[number] | "tags";
       button.classList.toggle("selected", state[key].length > 0);
@@ -156,6 +159,8 @@ function init(root: HTMLElement) {
     }
     for (const tag of state.tags) items.push(chip(tagLabel.get(tag) ?? tag, `data-remove="tag" data-value="${escape(tag)}"`));
     if (state.shop) items.push(chip(config.text.shop, 'data-remove="shop"'));
+    // 単独のときは常に見えているボタンから解除できる。ほかの条件と併用したときだけ選択一覧にも出す。
+    if (state.native && (items.length || state.q.trim())) items.push(chip(nativeLabel[config.lang], 'data-remove="native"'));
     els.activeList.innerHTML = items.join("");
     els.active.hidden = items.length === 0;
   }
@@ -255,6 +260,7 @@ function init(root: HTMLElement) {
       setCount(btn, counts.tags[btn.dataset.tag ?? ""] ?? 0);
     });
     root.querySelectorAll<HTMLButtonElement>("[data-shop]").forEach((btn) => setCount(btn, counts.shop));
+    setCount(els.native, counts.native);
   }
 
   function setCount(btn: HTMLButtonElement, n: number) {
@@ -381,6 +387,8 @@ function init(root: HTMLElement) {
     patch({ sort: value === auto ? null : value });
   });
 
+  els.native.addEventListener("click", () => patch({ native: !state.native }));
+
   els.panel.addEventListener("click", (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
     if (!btn || btn.disabled) return;
@@ -421,6 +429,7 @@ function init(root: HTMLElement) {
       const kind = remove.dataset.remove;
       const value = remove.dataset.value ?? "";
       if (kind === "shop") patch({ shop: false });
+      else if (kind === "native") patch({ native: false });
       else if (kind === "tag") patch({ tags: state.tags.filter((t) => t !== value) });
       else if (kind && (FACET_KEYS as readonly string[]).includes(kind)) {
         const key = kind as (typeof FACET_KEYS)[number];

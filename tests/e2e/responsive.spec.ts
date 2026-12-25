@@ -122,7 +122,7 @@ test("スマホでは絞り込みパネルを開閉できる", async ({ page, is
 test("タップ領域が 44px 以上（主要な操作）", async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/");
-  for (const sel of [".theme-toggle", ".nav-search", ".guide-card", ".guide-card__shop", "[data-filters-toggle]", "[data-sort]"]) {
+  for (const sel of [".theme-toggle", ".nav-search", ".guide-card", ".guide-card__shop", "[data-filters-toggle]", "[data-native-filter]", "[data-sort]"]) {
     const box = await page.locator(sel).first().boundingBox();
     expect(box?.height ?? 0, sel).toBeGreaterThanOrEqual(44);
   }
@@ -167,3 +167,23 @@ for (const [path, name] of [
     }
   });
 }
+
+test("横丁で読める機種にショップがあっても、ラベルを押してショップに移動しない", async ({ page, isMobile }) => {
+  await page.route("**/data/guides-en.json", async (route) => {
+    const response = await route.fetch();
+    const data: ClientPayload = await response.json();
+    data.guides.find((g) => g.id === "omnis")!.shops = [{ name: "Shop", url: "https://example.com/" }];
+    await route.fulfill({ response, json: data });
+  });
+  await page.goto("/en/?native=1&shop=1");
+  const card = page.locator('[data-guide-id="omnis"]');
+  await expect(card.locator(".guide-card__shop")).toBeVisible();
+  for (const width of isMobile ? [320, 390, 520] : [768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const shop = (await card.locator(".guide-card__shop").boundingBox())!;
+    const label = (await card.locator(".native-label").boundingBox())!;
+    expect(shop.width).toBeGreaterThanOrEqual(44);
+    expect(shop.height).toBeGreaterThanOrEqual(44);
+    expect(shop.y + shop.height).toBeLessThanOrEqual(label.y);
+  }
+});

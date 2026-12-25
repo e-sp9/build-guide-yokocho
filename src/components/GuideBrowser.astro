@@ -4,7 +4,7 @@ import type { Locale } from "../i18n/ui";
 import { useTranslations, fillTemplate, getLocalePath } from "../i18n/utils";
 import { buildBrowserConfig } from "../lib/browser-config";
 import type { ClientPayload } from "../lib/guides";
-import { renderGuideCard } from "../lib/render-card";
+import { nativeLabel, renderGuideCard } from "../lib/render-card";
 import { renderPager } from "../lib/render-pager";
 import { buildIndex, emptyState, facetCounts, runQuery } from "../lib/search";
 import { toQueryString } from "../lib/url-state";
@@ -105,6 +105,11 @@ const sortOptions = [
         <span class="sr-only" data-count>{counts.shop}</span>
       </button>
     </div>
+    <button type="button" data-native-filter title={t("browser.nativeHint")} aria-pressed="false" aria-controls="guide-results" disabled={counts.native === 0}>
+      <span class="native-label">{nativeLabel[lang]}</span>
+      <span data-count>{counts.native}</span>
+      <span class="native-clear" aria-hidden="true">×</span>
+    </button>
     <p class="results-summary" tabindex="-1" data-summary>{summary}</p>
     <label class="sort">
       <span class="sr-only">{t("browser.sort")}</span>

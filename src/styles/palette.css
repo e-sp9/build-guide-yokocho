@@ -21,13 +21,28 @@ html:has(.palette[open]) { overflow: hidden; }
 .palette [role="listbox"] { overflow-y: auto; overscroll-behavior: contain; }
 .palette [role="option"] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) fit-content(40%);
   gap: 2px 20px;
   align-items: baseline;
   padding: 11px 20px;
   border-bottom: 1px solid var(--border);
 }
-.palette [role="option"] > :first-child { font-weight: 550; }
+.palette-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  font-weight: 550;
+}
+.palette-section::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: .9em;
+  vertical-align: -.08em;
+  margin-right: 7px;
+  background: currentColor;
+}
 .palette small { font: 12px var(--mono); color: var(--text-mute); text-align: right; }
 .palette [role="option"] > :last-child {
   grid-column: 1 / -1;

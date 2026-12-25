@@ -156,7 +156,7 @@ for (const lang of ["ja", "en"]) {
           const urls = [guide.native ? "#guide" : guide.url, ...guide.shops.map((s) => s.url)];
           if (links.length !== urls.length || links.some((link, j) => {
             if (link.getAttribute("href") !== urls[j]) return true;
-            // サイト内掲載ガイドの導線は同じページの本文へ移るだけなので、新しいタブで開かない。
+            // サイト内ガイドは同じページの本文へ移るので、新しいタブで開かない。
             if (guide.native && j === 0) return link.hasAttribute("target") || !doc.getElementById("guide");
             return link.getAttribute("target") !== "_blank" || !link.matches('[rel~="noopener"][rel~="noreferrer"]');
           })) issues.push(guide.id + " links");

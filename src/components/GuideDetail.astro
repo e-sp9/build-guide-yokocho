@@ -5,7 +5,7 @@ import { formatDate } from "../lib/dates";
 import { buildTagDictionary, toClientGuide } from "../lib/guides";
 import type { GuideRecord } from "../lib/guides";
 import { FACET_GROUPS } from "../lib/facets";
-import { renderThumb } from "../lib/render-card";
+import { nativeLabel, renderThumb } from "../lib/render-card";
 import { REPO_URL } from "../lib/site";
 
 type Props = { lang: Locale; guide: GuideRecord; guides: GuideRecord[] };
@@ -43,7 +43,10 @@ const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内�
   <div class="detail-grid">
     <div class="detail-main">
       <h1 id="detail-title">{guide.name}</h1>
-      <a class="designer" href={`${home}?q=${encodeURIComponent(guide.designer)}`}>{guide.designer}</a>
+      <div class="detail-byline">
+        <a class="designer" href={`${home}?q=${encodeURIComponent(guide.designer)}`}>{guide.designer}</a>
+        {guide.native && <span class="native-label">{nativeLabel[lang]}</span>}
+      </div>
       <p class="jp-wrap">{view.description}</p>
       {guide.native ? (
         <a class="btn btn--accent detail-guide-link" href="#guide">

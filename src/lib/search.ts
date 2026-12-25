@@ -17,6 +17,8 @@ export type BrowserState = {
   tags: string[];
   /** 購入リンクがあるガイドだけ */
   shop: boolean;
+  /** 横丁で本文を読めるガイドだけ */
+  native: boolean;
   /** null のときは自動（キーワードがあれば関連度順、なければ更新日順） */
   sort: SortKey | null;
   page: number;
@@ -25,7 +27,7 @@ export type BrowserState = {
 export const FACET_KEYS: readonly FacetGroupId[] = ["form", "size", "layout", "switch"];
 
 export function emptyState(): BrowserState {
-  return { q: "", form: [], size: [], layout: [], switch: [], tags: [], shop: false, sort: null, page: 1 };
+  return { q: "", form: [], size: [], layout: [], switch: [], tags: [], shop: false, native: false, sort: null, page: 1 };
 }
 
 // ---------------------------------------------------------------------------
@@ -135,7 +137,7 @@ export function matchesQuery(ix: IndexedGuide, tokens: readonly string[]): boole
 
 type FilterOptions = {
   /** 指定したファセットの条件を無視する（件数集計用） */
-  ignore?: FacetGroupId | "tags" | "shop";
+  ignore?: FacetGroupId | "tags" | "shop" | "native";
 };
 
 export function matchesFilters(ix: IndexedGuide, state: BrowserState, opts: FilterOptions = {}): boolean {
@@ -149,6 +151,7 @@ export function matchesFilters(ix: IndexedGuide, state: BrowserState, opts: Filt
   if (opts.ignore !== "tags" && state.tags.length > 0) {
     if (!state.tags.every((t) => ix.guide.tags.includes(t))) return false;
   }
+  if (opts.ignore !== "native" && state.native && !ix.guide.native) return false;
   if (opts.ignore !== "shop" && state.shop && ix.guide.shops.length === 0) return false;
   return true;
 }
@@ -165,6 +168,7 @@ export type FacetCounts = {
   switch: Record<string, number>;
   tags: Record<string, number>;
   shop: number;
+  native: number;
 };
 
 /**
@@ -174,7 +178,7 @@ export type FacetCounts = {
 export function facetCounts(index: readonly IndexedGuide[], state: BrowserState): FacetCounts {
   const tokens = tokenize(state.q);
   const base = index.filter((ix) => matchesQuery(ix, tokens));
-  const counts: FacetCounts = { form: {}, size: {}, layout: {}, switch: {}, tags: {}, shop: 0 };
+  const counts: FacetCounts = { form: {}, size: {}, layout: {}, switch: {}, tags: {}, shop: 0, native: 0 };
   for (const key of FACET_KEYS) {
     for (const ix of base) {
       if (!matchesFilters(ix, state, { ignore: key })) continue;
@@ -186,7 +190,8 @@ export function facetCounts(index: readonly IndexedGuide[], state: BrowserState)
     for (const t of ix.guide.tags) counts.tags[t] = (counts.tags[t] ?? 0) + 1;
   }
   for (const ix of base) {
-    if (matchesFilters(ix, state, { ignore: "shop" }) && ix.guide.shops.length > 0) counts.shop += 1;
+    if (ix.guide.shops.length > 0 && matchesFilters(ix, state, { ignore: "shop" })) counts.shop += 1;
+    if (ix.guide.native && matchesFilters(ix, state, { ignore: "native" })) counts.native += 1;
   }
   return counts;
 }

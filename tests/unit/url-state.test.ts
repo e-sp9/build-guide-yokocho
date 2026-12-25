@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { emptyState } from "../../src/lib/search";
+import type { BrowserState } from "../../src/lib/search";
 import {
   activeFilterCount,
   isFiltered,
@@ -36,6 +38,7 @@ describe("URL ⇔ 状態", () => {
       switch: [],
       tags: ["wireless", "trackball"],
       shop: true,
+      native: false,
       sort: "name",
       page: 3,
     });
@@ -72,6 +75,30 @@ describe("URL ⇔ 状態", () => {
   it("既定値は URL に含めない", () => {
     const params = serializeState({ ...emptyState(), q: "  ", page: 1 });
     expect(params.toString()).toBe("");
+  });
+
+  it("URL に出力する各キーを初期表示の has-query 判定が拾う", () => {
+    const layout = readFileSync(new URL("../../src/layouts/Layout.astro", import.meta.url), "utf8");
+    const [, pattern] = layout.match(/if \(\/(.+)\/\.test\(location\.search\)\) \{\s*root\.classList\.add\("has-query"\)/) ?? [];
+    expect(pattern).toBeDefined();
+    const hasQuery = new RegExp(pattern);
+    const state: BrowserState = {
+      q: "corne",
+      form: [vocab.facets.form[0]],
+      size: [vocab.facets.size[0]],
+      layout: [vocab.facets.layout[0]],
+      switch: [vocab.facets.switch[0]],
+      tags: [vocab.tags[0]],
+      shop: true,
+      native: true,
+      sort: "name",
+      page: 2,
+    };
+
+    for (const [key, value] of serializeState(state)) {
+      expect(`?${key}=${value}`).toMatch(hasQuery);
+      expect(`?other=1&${key}=${value}`).toMatch(hasQuery);
+    }
   });
 
   it("検索語が長すぎる場合は切り詰める", () => {
@@ -127,4 +154,14 @@ describe("isInitialListing（サーバー描画の初期一覧と同じ内容か
       expect(isInitialListing(parseState(qs, vocab)), qs).toBe(false);
     }
   });
+});
+
+it("横丁で読めるガイドの条件を URL に残し、パネルの選択数からは除く", () => {
+  const state = updateState({ ...emptyState(), page: 4 }, { native: true });
+  expect(toQueryString(state)).toBe("?native=1");
+  expect(parseState("?native=1", vocab)).toEqual(state);
+  expect(isFiltered(state)).toBe(true);
+  expect(isInitialListing(state)).toBe(false);
+  expect(activeFilterCount({ ...state, shop: true })).toBe(1);
+  expect(parseState("?native=0", vocab)).toEqual(emptyState());
 });

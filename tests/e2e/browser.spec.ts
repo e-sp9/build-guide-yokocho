@@ -633,3 +633,71 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
     await expect(page.locator("[data-grid]")).toHaveAttribute("aria-busy", "false");
   });
 });
+
+for (const [base, filteredSummary] of [
+  ["/", (total: number) => `${total} 件`],
+  ["/en/", (total: number) => `${total} found`],
+] as const) {
+  test(`${base}?native=1 は初期化前に未絞り込みの一覧と件数を隠す`, async ({ page }) => {
+    const scripts = Promise.withResolvers<void>();
+    await page.route("**/_astro/*.js", async (route) => {
+      await scripts.promise;
+      await route.continue();
+    });
+
+    try {
+      await page.goto(`${base}?native=1`, { waitUntil: "commit" });
+      const root = page.locator("html");
+      await expect(root).toHaveClass(/\bhas-query\b/);
+      await expect(cards(page)).toHaveCount(PAGE_SIZE);
+      await expect(summary(page)).toBeAttached();
+      await expect(page.locator("[data-grid]")).toBeHidden();
+      await expect(summary(page)).toBeHidden();
+      await expect(root).not.toHaveClass(/\bbrowser-ready\b/);
+    } finally {
+      scripts.resolve();
+    }
+
+    await ready(page);
+    const native = expected({}).filter(({ guide }) => guide.native);
+    const total = native.length;
+    expect(total).toBeGreaterThan(0);
+    await expect(cards(page)).toHaveCount(shown(total));
+    for (const { guide } of native.slice(0, PAGE_SIZE)) {
+      const card = cards(page).and(page.locator(`[data-guide-id="${guide.id}"]`));
+      await expect(card.locator(".guide-card__title")).toBeVisible();
+    }
+    await expect(summary(page)).toBeVisible();
+    await expect(summary(page)).toHaveText(filteredSummary(total));
+  });
+}
+
+for (const [base, label] of [["/", "横丁で読める"], ["/en/", "Read on Yokocho"]]) {
+  test(`${base} 横丁で読める機種に絞り込み、言語切り替えと履歴移動でも条件を保つ`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${base}?page=2`);
+    await ready(page);
+    const native = page.locator("[data-native-filter]");
+    const total = payload.guides.filter((guide) => guide.native).length;
+    await expect(native.locator("[data-count]")).toHaveText(String(total));
+    await expect(native).toBeVisible();
+    await native.press("Space");
+    await expect(page).toHaveURL(`${base}?native=1`);
+    await expect(native).toHaveAttribute("aria-pressed", "true");
+    await expect(cards(page)).toHaveCount(shown(total));
+    await expect(cards(page).locator(".native-label")).toHaveText(Array(shown(total)).fill(label));
+    await expect(page.locator("[data-lang-toggle]")).toHaveAttribute("href", `${base === "/" ? "/en/" : "/"}?native=1`);
+    await expect(page.locator("[data-active-filters]")).toBeHidden();
+    await expect(page.locator("[data-filter-count]")).toBeEmpty();
+    await native.click();
+    await expect(page).toHaveURL(base);
+    await page.goBack();
+    await expect(native).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await ready(page);
+    await expect(cards(page)).toHaveCount(shown(total));
+    await page.locator("[data-search-input]").fill("Omnis");
+    await page.locator("[data-remove=native]").click();
+    await expect(page).toHaveURL(`${base}?q=Omnis`);
+  });
+}

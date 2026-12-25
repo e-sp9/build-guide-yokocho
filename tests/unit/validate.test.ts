@@ -236,7 +236,7 @@ describe("findDuplicates（guide:new の重複判定）", () => {
   });
 });
 
-describe("サイト内掲載", () => {
+describe("サイト内ガイド", () => {
   const native = { ...valid, native: true, url: "https://yokocho.build/guides/x/" };
   const check = (records: GuideFile[], ids = ["x"]) => validateGuides(records, { today: TODAY, nativeIds: new Set(ids), checkFormat: true }).issues;
 

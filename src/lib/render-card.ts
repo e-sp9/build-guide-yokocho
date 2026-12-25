@@ -51,7 +51,7 @@ export function specLabels(guide: Pick<ClientGuide, "tags">, { tagsByKey, lang }
   return selected.slice(0, 4).map((tag) => shortNames[tag.ja]?.[lang === "ja" ? 0 : 1] ?? tag[lang]);
 }
 
-export const nativeLabel = { ja: "横丁掲載", en: "On Yokocho" };
+export const nativeLabel = { ja: "横丁で読める", en: "Read on Yokocho" };
 
 function specs(guide: ClientGuide, ctx: CardContext): string {
   const labels = specLabels(guide, ctx).map(escapeHtml);
@@ -72,7 +72,9 @@ function shopLink(guide: ClientGuide, href: string, labels: CardLabels): string 
 
 export function renderGuideCard(guide: ClientGuide, ctx: CardContext): string {
   const h = ctx.headingLevel ?? 2;
-  const titleId = `guide-${escapeHtml(guide.id)}-title`;
+  const id = escapeHtml(guide.id);
+  const titleId = `guide-${id}-title`;
+  const labelId = `guide-${id}-native`;
   const href = ctx.detailHref(guide.id);
   const thumb = renderThumb(guide, ctx.eager);
   const count = guide.keyCount;
@@ -81,13 +83,16 @@ export function renderGuideCard(guide: ClientGuide, ctx: CardContext): string {
     ? `<span class="guide-card__keys">${count}<span class="sr-only">${unit}</span></span>`
     : "";
   const shop = shopLink(guide, href, ctx.labels);
-  return `<article class="guide-card" data-guide-id="${escapeHtml(guide.id)}" aria-labelledby="${titleId}">
+  return `<article class="guide-card" data-guide-id="${id}" aria-labelledby="${titleId}">
 ${thumb ? `<div class="guide-card__thumb">${thumb}</div>` : ""}
 <div class="guide-card__head">
-<h${h} class="guide-card__title" id="${titleId}"><a href="${escapeHtml(href)}"><span>${escapeHtml(guide.name)}</span></a></h${h}>
+<h${h} class="guide-card__title" id="${titleId}"><a href="${escapeHtml(href)}"${guide.native ? ` aria-describedby="${labelId}"` : ""}><span>${escapeHtml(guide.name)}</span></a></h${h}>
 ${keys || shop ? `<div class="guide-card__meta">${keys}${shop}</div>` : ""}
 </div>
-<p class="guide-card__designer">${escapeHtml(guide.designer)}${guide.native ? `<span class="guide-card__native">${nativeLabel[ctx.lang]}</span>` : ""}</p>
+<div class="guide-card__byline">
+<p class="guide-card__designer">${escapeHtml(guide.designer)}</p>
+${guide.native ? `<span class="native-label" id="${labelId}">${nativeLabel[ctx.lang]}</span>` : ""}
+</div>
 <p class="guide-card__specs">${specs(guide, ctx)}</p>
 </article>`;
 }

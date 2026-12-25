@@ -6,6 +6,7 @@ import type { Locale } from "../i18n/ui";
 import { useTranslations, fillTemplate, guidePath, guideOgPath } from "../i18n/utils";
 import { getGuides } from "../lib/content";
 import type { GuideRecord } from "../lib/guides";
+import { nativeLabel } from "../lib/render-card";
 import { guideJsonLd } from "../lib/seo";
 
 type Props = { lang: Locale; guide: GuideRecord };
@@ -28,7 +29,7 @@ const alternate = guidePath(lang === "ja" ? "en" : "ja", guide.id);
   lang={lang}
   ogType="article"
   ogImage={guideOgPath(lang, guide.id)}
-  ogImageAlt={`${guide.name} — ${guide.designer}`}
+  ogImageAlt={`${guide.name} — ${guide.designer}${guide.native ? ` · ${nativeLabel[lang]}` : ""}`}
   alternatePath={alternate}
   jsonLd={guideJsonLd(guide, lang)}
 >
