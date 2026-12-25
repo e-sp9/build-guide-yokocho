@@ -35,6 +35,7 @@ export function parseState(input: string | URLSearchParams, vocab: StateVocabula
   for (const key of FACET_KEYS) state[key] = readList(params, key, vocab.facets[key]);
   state.tags = readList(params, "tag", vocab.tags);
   state.shop = params.get("shop") === "1";
+  state.native = params.get("native") === "1";
   const sort = params.get("sort");
   state.sort = sort && (SORT_KEYS as readonly string[]).includes(sort) ? (sort as SortKey) : null;
   state.page = parsePage(params.get("page"));
@@ -48,6 +49,7 @@ export function serializeState(state: BrowserState): URLSearchParams {
   for (const key of FACET_KEYS) if (state[key].length) params.set(key, state[key].join(","));
   if (state.tags.length) params.set("tag", state.tags.join(","));
   if (state.shop) params.set("shop", "1");
+  if (state.native) params.set("native", "1");
   if (state.sort) params.set("sort", state.sort);
   if (state.page > 1) params.set("page", String(state.page));
   return params;
@@ -64,7 +66,8 @@ export function isFiltered(state: BrowserState): boolean {
     state.q.trim() !== "" ||
     FACET_KEYS.some((k) => state[k].length > 0) ||
     state.tags.length > 0 ||
-    state.shop
+    state.shop ||
+    state.native
   );
 }
 
@@ -76,6 +79,7 @@ export function isInitialListing(state: BrowserState): boolean {
   return !isFiltered(state) && state.page === 1 && effectiveSort(state) === "updated";
 }
 
+/** 絞り込みパネル内の選択数。検索欄と「横丁で読める」は常にパネル外にある。 */
 export function activeFilterCount(state: BrowserState): number {
   return FACET_KEYS.reduce((n, k) => n + state[k].length, 0) + state.tags.length + (state.shop ? 1 : 0);
 }

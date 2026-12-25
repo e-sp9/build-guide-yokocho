@@ -27,11 +27,12 @@ export const ui = {
     // Browser
     "browser.title": "自作キーボードのビルドガイド",
     "browser.searchLabel": "ガイドを検索",
-    "browser.searchPlaceholder": "キーボード名、設計者、特徴で検索",
+    "browser.searchPlaceholder": "機種名、設計者、特徴で検索",
     "browser.searchHint": "スペースで区切ると、すべての語を含むガイドを検索します。",
     "browser.clearSearch": "検索語を消す",
     "browser.features": "特徴",
     "browser.shop": "ショップあり",
+    "browser.nativeHint": "横丁で本文を読めるガイドだけを表示",
     "browser.sort": "並び替え",
     "browser.sort.relevance": "関連度順",
     "browser.sort.new": "新着順",
@@ -86,7 +87,7 @@ export const ui = {
     "detail.report": "掲載内容の誤りを報告",
     "detail.metaTitle": "{name} のビルドガイド",
     "detail.metaDescription": "{name}（{designer}）のビルドガイドへのリンクと概要。{description}",
-    "detail.metaDescriptionNative": "{name}（{designer}）のビルドガイド。{description}",
+    "detail.metaDescriptionNative": "{name}（{designer}）のビルドガイドを横丁で読めます。{description}",
 
     // Index page
     "index.title": "ガイド一覧（A–Z）",
@@ -120,11 +121,12 @@ export const ui = {
 
     "browser.title": "Keyboard build guides",
     "browser.searchLabel": "Search guides",
-    "browser.searchPlaceholder": "Search by keyboard, designer, or feature",
+    "browser.searchPlaceholder": "Keyboard, designer, or feature",
     "browser.searchHint": "Separate keywords with spaces to match all of them.",
     "browser.clearSearch": "Clear search",
     "browser.features": "Features",
     "browser.shop": "Shop available",
+    "browser.nativeHint": "Show only guides you can read on Yokocho",
     "browser.sort": "Sort",
     "browser.sort.relevance": "Best match",
     "browser.sort.new": "Newest",
@@ -177,7 +179,7 @@ export const ui = {
     "detail.report": "Report a mistake",
     "detail.metaTitle": "{name} build guide",
     "detail.metaDescription": "Build guide link and overview for {name} by {designer}. {description}",
-    "detail.metaDescriptionNative": "Build guide for {name} by {designer}. {description}",
+    "detail.metaDescriptionNative": "Read the build guide for {name} by {designer} on Yokocho. {description}",
 
     "index.title": "All guides (A–Z)",
     "index.lead": "Every build guide on the site, sorted by name.",

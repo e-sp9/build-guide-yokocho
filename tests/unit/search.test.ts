@@ -164,3 +164,15 @@ describe("ページ分割", () => {
     expect(ids(r.pageItems)).toEqual(["mint60", "keyball44"]);
   });
 });
+
+it("横丁で読める機種を、検索語やショップの有無と組み合わせて絞り込む", () => {
+  const sample = buildIndex(payloadJa.guides.map((guide) =>
+    ["corne-classic", "keyball44"].includes(guide.id) ? { ...guide, native: true } : guide
+  ), payloadJa.tags);
+  const both = state({ native: true, shop: true });
+  expect(ids(filterGuides(sample, both))).toEqual(["corne-classic"]);
+  expect(ids(filterGuides(sample, state({ native: true }))).sort()).toEqual(["corne-classic", "keyball44"]);
+  expect(facetCounts(sample, both)).toMatchObject({ shop: 1, native: 1 });
+  expect(facetCounts(sample, state({ q: "分割" })).native).toBe(2);
+  expect(facetCounts(sample, state({ q: "bdn9" })).native).toBe(0);
+});

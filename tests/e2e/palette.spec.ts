@@ -161,3 +161,15 @@ for (const scheme of ["light", "dark"] as const) {
     expect(violations.map((v) => [v.id, v.nodes.map((n) => n.failureSummary)])).toEqual([]);
   });
 }
+
+test("横丁で読める機種だけにラベルを付け、本文の節には繰り返さない", async ({ page }) => {
+  for (const [base, label] of [["/", "横丁で読める"], ["/en/", "Read on Yokocho"]]) {
+    await page.goto(base);
+    await open(page, "Omnis");
+    await expect(options(page).first().locator(".native-label")).toHaveText(label);
+    await expect(options(page).locator(".native-label")).toHaveCount(1);
+    await input(page).fill("Keyball44");
+    await expect(options(page).first()).toContainText("Keyball44");
+    await expect(options(page).first().locator(".native-label")).toHaveCount(0);
+  }
+});

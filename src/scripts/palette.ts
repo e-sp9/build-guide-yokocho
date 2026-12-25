@@ -4,7 +4,7 @@
  */
 import type { Locale } from "../i18n/ui";
 import { excerpt, openPaletteIndex, searchPalette, type PaletteEntry, type PaletteIndex } from "../lib/palette";
-import { escapeHtml } from "../lib/render-card";
+import { escapeHtml, nativeLabel } from "../lib/render-card";
 import css from "../styles/palette.css?inline";
 
 const TEXT = {
@@ -84,7 +84,8 @@ function render() {
   const { hits, tokens } = entries && query ? searchPalette(entries, query, lang, LIMIT) : { hits: [], tokens: [] };
   list.innerHTML = hits.map((hit, i) => `
     <a id="palette-${i}" role="option" aria-selected="false" tabindex="-1" href="${escapeHtml(hit.href)}">
-      <span>${escapeHtml(hit.title)}</span><small>${escapeHtml(hit.meta)}</small>
+      <span class="palette-title">${escapeHtml(hit.title)}${hit.native && !hit.section ? `<span class="native-label">${nativeLabel[lang]}</span>` : ""}</span>
+      <small${hit.section ? ' class="palette-section"' : ""}>${escapeHtml(hit.meta)}</small>
       <span>${escapeHtml(excerpt(hit.text, tokens))}</span>
     </a>`).join("");
   input.setAttribute("aria-expanded", String(hits.length > 0));

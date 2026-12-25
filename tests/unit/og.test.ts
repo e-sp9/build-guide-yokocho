@@ -124,7 +124,7 @@ describe("OGP に載せる内容", () => {
 
   it("横丁に本文があるガイドとショップの有無を区別する", () => {
     const status = (id: string) => cards.filter((c) => c.id === id).map(({ card }) => card.status);
-    expect(status("omnis")).toEqual(["横丁掲載", "On Yokocho"]);
+    expect(status("omnis")).toEqual(["横丁で読める", "Read on Yokocho"]);
     expect(status("corne-cherry")).toEqual(["ショップあり", "Shop available"]);
     expect(status("dactyl")).toEqual([null, null]);
   });
@@ -180,6 +180,14 @@ it("紙色・スミ黒・罫線と、一点だけの赤で描く", async () => {
     expect([width, height]).toEqual([1200, 630]);
     const at = (x: number, y: number) => pixels.readUInt32BE((y * width + x) * 4);
     expect(at(20, 20)).toBe(0xf7f7f5ff);
+    if ("native" in card) {
+      expect(at(924, 48)).toBe(card.native ? 0x111111ff : 0xf7f7f5ff);
+      expect(at(904, 12)).toBe(card.native ? 0xebebeaff : 0xf7f7f5ff);
+    } else {
+      card.guides.forEach(({ native }, i) => {
+        expect(at(24 + i % 4 * 300, 294 + Math.floor(i / 4) * 72)).toBe(native ? 0x111111ff : 0xf7f7f5ff);
+      });
+    }
     // 外周の罫線は、白い画面でも紙の輪郭を残すために四辺とも引く。
     for (const [x, y] of [[600, 0], [600, 629], [0, 300], [1199, 300]]) expect(at(x, y)).toBe(0xc8c8c3ff);
     expect(at(600, 99)).toBe("native" in card && card.native ? 0x111111ff : 0xc8c8c3ff);

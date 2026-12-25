@@ -7,7 +7,7 @@ import { buildClientPayload, type GuideRecord } from "../../src/lib/guides";
 import { guideCard, homeCard, renderOg, type GuideCard, type HomeCard } from "./og";
 
 /** テンプレートかフォントを変えたら上げる。手元に残った画像も、次の build:og で全件を作り直す。 */
-const TEMPLATE_VERSION = "sheet-1";
+const TEMPLATE_VERSION = "sheet-2";
 
 /** 全機種と日英トップの画像を作り、掲載していないガイドの画像を消す。載せる内容が前回と同じ画像は作り直さない。 */
 export async function syncOgFiles(publicDir: string, guides: readonly GuideRecord[], { force = false } = {}) {

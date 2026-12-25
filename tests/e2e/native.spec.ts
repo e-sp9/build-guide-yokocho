@@ -44,7 +44,7 @@ async function checkReading(page: Page, path: string, figures: number) {
   await expect(trigger).toBeFocused();
 }
 
-test("一覧に「横丁掲載」と出る機種と、本文のあるガイドが一致する", async ({ request }) => {
+test("一覧データで native が true の機種と、本文のあるガイドが一致する", async ({ request }) => {
   const { guides }: ClientPayload = await (await request.get("/data/guides-ja.json")).json();
   const native = guides.filter((g) => g.native);
   expect(native.map((g) => g.id).sort()).toEqual([...NATIVE_IDS].sort());

@@ -8,6 +8,7 @@
   color-scheme: light;
   --bg: #f7f7f5;
   --text: #111;
+  --native-bg: color-mix(in srgb, var(--text) 5%, var(--bg));
   --text-mute: #656565;
   --text-soft: #444;
   --border: #e2e2df;
@@ -19,6 +20,7 @@
   color-scheme: dark;
   --bg: #141414;
   --text: #f7f7f5;
+  --native-bg: color-mix(in srgb, var(--text) 7%, var(--bg));
   --text-soft: #d6d6d5;
   --text-mute: #aaa;
   --border: #333;
@@ -162,26 +164,33 @@ ul, ol { list-style: none; }
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }
-.guide-card__designer {
+.guide-card:has(.native-label) { background: var(--native-bg); }
+.guide-card__byline {
   grid-row: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px 12px;
   margin-top: 5px;
+}
+.guide-card__designer {
   font-size: 14px;
   line-height: 1.4;
   color: var(--text-mute);
 }
-.guide-card__native {
+.native-label {
   display: inline-flex;
-  margin-inline-start: 12px;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: .55em;
+  font: 550 12px/1.5 var(--font-sans);
+  white-space: nowrap;
 }
-.guide-card__native::before {
+.native-label::before {
   content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #d71921;
+  width: .32em;
+  height: 1em;
+  background: currentColor;
 }
 .guide-card__specs {
   grid-row: 4;
@@ -198,6 +207,11 @@ ul, ol { list-style: none; }
   place-items: center;
   width: 44px;
   height: 44px;
+}
+/* 袋の位置を保ち、44px のリンク領域を 6px 上げて下のラベルと分ける。 */
+.guide-card:has(.native-label) .guide-card__shop {
+  margin-bottom: 12px;
+  padding-top: 12px;
 }
 .bag {
   position: relative;

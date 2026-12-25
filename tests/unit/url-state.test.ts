@@ -36,6 +36,7 @@ describe("URL ⇔ 状態", () => {
       switch: [],
       tags: ["wireless", "trackball"],
       shop: true,
+      native: false,
       sort: "name",
       page: 3,
     });
@@ -127,4 +128,14 @@ describe("isInitialListing（サーバー描画の初期一覧と同じ内容か
       expect(isInitialListing(parseState(qs, vocab)), qs).toBe(false);
     }
   });
+});
+
+it("横丁で読めるガイドの条件を URL に残し、パネルの選択数からは除く", () => {
+  const state = updateState({ ...emptyState(), page: 4 }, { native: true });
+  expect(toQueryString(state)).toBe("?native=1");
+  expect(parseState("?native=1", vocab)).toEqual(state);
+  expect(isFiltered(state)).toBe(true);
+  expect(isInitialListing(state)).toBe(false);
+  expect(activeFilterCount({ ...state, shop: true })).toBe(1);
+  expect(parseState("?native=0", vocab)).toEqual(emptyState());
 });

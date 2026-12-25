@@ -15,9 +15,18 @@
   grid-template-columns: 25% 2fr 1fr;
   align-items: center;
   padding: 24px 0;
+  background: var(--native-bg);
 }
 .detail[data-native] h1 { font-size: clamp(50px, 5.4vw, 104px); padding-inline: var(--gutter); }
-.detail[data-native] .designer { margin: 0 var(--gutter); grid-row: 2; justify-self: start; font-size: 17px; }
+.detail[data-native] .detail-byline {
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding-inline: var(--gutter);
+}
+.detail[data-native] .designer { margin: 0; font-size: 17px; }
 .detail[data-native] .detail-main p {
   margin: 0;
   grid-area: 1 / 2 / 3 / 3;

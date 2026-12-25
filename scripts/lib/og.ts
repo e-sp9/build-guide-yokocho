@@ -28,7 +28,7 @@ export type HomeCard = {
   siteName: string;
   heading: string;
   total: Count;
-  guides: { name: string; keyCount: number | null }[];
+  guides: { name: string; keyCount: number | null; native: boolean }[];
 };
 
 const COLUMN = 300;
@@ -38,6 +38,7 @@ const CONTENT = 1200 - INSET * 2;
 const HOME_ROWS = 4;
 const FOOTER = 84; // X が左下に重ねるドメイン表示の高さ。左側には何も置かない。
 const INK = "#111111";
+const NATIVE_BG = "#EBEBEA";
 const MUTE = "#656565";
 const SANS = "Geist, BIZ UDPGothic";
 // サイトの罫線（#E2E2DF）は、縮小された白いタイムラインでは紙との境目ごと消えるため少し濃くする。
@@ -163,12 +164,18 @@ async function nameLines(name: string): Promise<{ lines: string[]; size: number 
   return best;
 }
 
-function header(siteName: string, rule: string, status?: string | null): Element {
+function header(siteName: string, rule: string, card?: GuideCard): Element {
+  const status = card?.status;
   return box(
     { height: 100, alignItems: "center", gap: 26, paddingLeft: INSET, borderBottom: rule },
     circles(260, 36, "0 0 260 36", wordmarkDots),
     text(siteName, 32, { fontWeight: 700 }),
-    status ? text(status, 32, { position: "absolute", left: COLUMN * 3 + INSET }) : null
+    status && card.native
+      ? box({ position: "absolute", left: COLUMN * 3, top: 0, width: COLUMN, height: 98, backgroundColor: NATIVE_BG,
+          alignItems: "center", paddingLeft: INSET },
+          box({ position: "absolute", left: 20, width: 9, height: 28, backgroundColor: INK }),
+          text(status, 27, { fontWeight: 700 }))
+      : status ? text(status, 32, { position: "absolute", left: COLUMN * 3 + INSET }) : null
   );
 }
 
@@ -197,7 +204,7 @@ async function guideBody(card: GuideCard): Promise<Element[]> {
     text(spec, await fit(spec, 32, CELL, specStyle), specStyle)
   ));
   return [
-    header(card.siteName, rule, card.status),
+    header(card.siteName, rule, card),
     box(
       { flexGrow: 1, flexDirection: "column", justifyContent: "flex-end", padding: `0 ${INSET}px 34px`, position: "relative", borderBottom: rule },
       ...lines.map((line) => text(line, size, { ...nameStyle(line), lineHeight: 1.04 })),
@@ -212,8 +219,9 @@ async function guideBody(card: GuideCard): Promise<Element[]> {
 
 async function homeBody(card: HomeCard): Promise<Element[]> {
   const headingSize = await fit(card.heading, 84, COLUMN * 3 - INSET - 40, nameStyle(card.heading));
-  const cells = card.guides.map(({ name, keyCount }) =>
+  const cells = card.guides.map(({ name, keyCount, native }) =>
     box({ width: CELL, justifyContent: "space-between", alignItems: "center" },
+      native ? box({ position: "absolute", left: 20 - INSET, width: 9, height: 28, backgroundColor: INK }) : null,
       text(name, 30, cellStyle),
       keyCount === null ? null : dotNumber(keyCount, 3, MUTE))
   );
@@ -246,10 +254,10 @@ export function guideCard(guide: ClientGuide, { lang, tags }: Pick<ClientPayload
 export async function homeCard({ lang, tags, guides }: ClientPayload): Promise<HomeCard> {
   const t = useTranslations(lang);
   const shown: HomeCard["guides"] = [];
-  for (const { guide: { name, keyCount } } of sortGuides(buildIndex(guides, tags), emptyState())) {
+  for (const { guide: { name, keyCount, native } } of sortGuides(buildIndex(guides, tags), emptyState())) {
     const room = CELL - (keyCount === null ? 0 : digitsWidth(keyCount, 3) + 20);
     if (await measure(name, cellStyle) * 0.3 > room) continue;
-    if (shown.push({ name, keyCount }) === HOME_ROWS * 4) break;
+    if (shown.push({ name, keyCount, native: !!native }) === HOME_ROWS * 4) break;
   }
   return {
     siteName: t("meta.siteName"),
