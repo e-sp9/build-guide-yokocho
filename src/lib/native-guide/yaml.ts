@@ -2,21 +2,15 @@
 import { LineCounter, isAlias, isMap, isNode, isScalar, isSeq, parseDocument, visit as visitNodes, type Document } from "yaml";
 import type { z } from "astro/zod";
 import { nearest, type Finding } from "./issue";
+import { digitsIn, type NumberAt } from "./numbers";
 import { isSplit, nativeGuideSchema, totalOf, type NativeGuide } from "./schema";
-import { conflictingScrewCounts } from "./screw-counts";
+import { conflictingScrewCounts, COUNT_FIX, spelledScrewCounts } from "./screw-counts";
 
 type Path = (string | number)[];
 export type LineOf = (path: Path) => number;
 export type ParsedYaml = { data: NativeGuide | null; findings: Finding[]; lineOf: LineOf };
 
 export const APPROXIMATE = /約|およそ|くらい|ぐらい|程度|前後|\b(?:about|around|approximately|roughly|approx)\b|[~〜～]/i;
-
-/**
- * 日本語と英語の対で比べる数。「単3電池」の 3 は電池の種類なので数えない。
- * 1 は「1枚5 g」と「5 g each」のように片方だけに現れるので比べない。
- */
-export const numbersIn = (text: string) =>
-  (text.replace(/単\s*\d/g, "").match(/\d+(?:\.\d+)*/g) ?? []).filter((n) => n !== "1").sort();
 
 const show = (path: Path) => path.reduce<string>((s, k) => s + (typeof k === "number" ? `[${k}]` : s ? `.${k}` : k), "");
 
@@ -200,9 +194,12 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
     if (!value || typeof value !== "object") return;
     const pair = value as { ja?: unknown; en?: unknown };
     if (typeof pair.ja === "string" && typeof pair.en === "string") {
-      const [ja, en] = [numbersIn(pair.ja), numbersIn(pair.en)];
-      if (ja.join() !== en.join() || conflictingScrewCounts(pair.ja, pair.en)) {
-        add("data/parity", path, `${show(path)}: 日英で数が違います`, "一次資料を見て、間違っている方を直します。",
+      const key = (numbers: NumberAt[]) => numbers.map(({ n }) => n).sort().join();
+      const same = key(digitsIn(pair.ja)) === key([...digitsIn(pair.en), ...spelledScrewCounts(pair.en)]);
+      const screws = conflictingScrewCounts(pair.ja, pair.en);
+      if (!same || screws) {
+        const unread = same && screws?.unread;
+        add("data/parity", path, `${show(path)}: 日英で${unread ? "ネジの規格ごとの本数を照合できません" : "数が違います"}`, unread ? COUNT_FIX : "一次資料を見て、間違っている方を直します。",
           { expected: `ja: ${pair.ja}`, actual: `en: ${pair.en}` });
       }
       return;

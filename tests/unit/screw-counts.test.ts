@@ -1,6 +1,6 @@
 /** 日英の文章から、ネジの規格と本数を組で読み取って比べる。 */
 import { describe, expect, it } from "vitest";
-import { conflictingScrewCounts, screwCounts } from "../../src/lib/native-guide/screw-counts";
+import { conflictingScrewCounts, screwCounts, spelledScrewCounts } from "../../src/lib/native-guide/screw-counts";
 
 const SAME: [what: string, ja: string, en: string][] = [
   ["片手あたりを後ろに書く", "基板は M2×5 が左右4本ずつ、上ケースは M2×6 が左右2本ずつです。", "The boards take M2×5, 4 per hand, and the upper shells take M2×6, 2 per hand."],
@@ -21,7 +21,32 @@ const SAME: [what: string, ja: string, en: string][] = [
   ["片方だけが本数を繰り返す", "M2×6 を片手に3本ずつ入れ、3本とも軽く入ってから締めます。", "Insert 3 M2×6 screws per hand and start all of them loosely."],
   ["ネジの本数ではない数", "Phase 4 の図4で、M2×5 のインサートを2種類、10か所で見ます。", "In Phase 4, Figure 4 shows 2 lengths and 10 joints for M2×5."],
   ["1 台あたりは全体の数", "1台につき M2×5 を26本使います。", "Use 26 M2×5 screws per keyboard."],
+  ["12 より大きい数も単語で書く", "M2×5 の26本、M2×6 の13本、M2×12 の20本", "twenty-six M2×5, thirteen M2×6 and twenty M2×12"],
+  ["本数より先に場所を書く", "基板用の4本は M2×5、ケース用の2本は M2×6 です。", "The four screws for the board are M2×5 and the two for the case are M2×6."],
+  ["片手の数と合計を並べる", "片手に M2×5 を4本（左右で8本）、M2×6 を2本（左右で4本）使います。", "Each hand takes 4 M2×5 screws (8 in total) and 2 M2×6 screws (4 in total)."],
+  ["ネジではないものの本数を挟む", "M2×5 で基板を留め、線3本をつなぎ、6本の線をよけて M2×6 を2本締めます。", "Fix the board with M2×5, connect the 3 wires, move the 6 wires and tighten 2 M2×6 screws."],
+  ["1 本だけの規格は、英語で本数を書かない", "M2×5 を1本、M2×6 を4本使います。", "Use an M2×5 screw and 4 M2×6 screws."],
 ];
+
+/** 同じ本数の書き方。{4} と {2} に本数を入れる。 */
+const FORMS: Record<"ja" | "en", string[]> = {
+  ja: [
+    "M2×5 を{4}本、M2×6 を{2}本使います。", "M2×5\nを{4}\n本、M2×6 を{2}本\n使います。", "{4}本の\nM2×5 と{2}本の\nM2×6 を使います。",
+    "{4}x M2×5 と {2}x M2×6 を使います。", "M2×5 ×{4} と M2×6 ×{2} を使います。", "M2×5（UC-0205）x{4}、M2×6（UC-0206）x{2}",
+  ],
+  en: [
+    "Use {4} M2×5 and {2} M2×6 screws.", "Use M2×5, {4} in total, and M2×6, {2} in total.", "Use M2×5,\n{4} in total, and M2×6,\n{2} in total.", "Use {4}\nM2×5 and {2}\nM2×6 screws.",
+    "Use {4}x M2×5 and {2}x M2×6.", "Use {4} x M2×5 and {2} x M2×6.", "Use {4}× M2×5 and {2}× M2×6.", "Use {4} × M2×5 and {2} × M2×6.", "Use {4}X M2×5 and {2}X M2×6.", "Use {4}x\nM2×5 and {2}\nx M2×6.",
+    "Use M2×5 x{4} and M2×6 x{2}.", "Use M2×5 (×{4}) and M2×6 (×{2}).", "Use M2×5 ({4}x) and M2×6 ({2}x).", "Use {4} pcs M2×5 and {2} pieces of M2×6.", "Use {4} black M2×5 screws and {2} of the long M2×6 screws.",
+  ],
+};
+const WORDS: Record<string, string> = { 2: "two", 4: "four" };
+const fill = (form: string, four: string, two: string) => form.replace("{4}", four).replace("{2}", two);
+/** 同じ書き方で、本数の正しい文と、入れ替えた文。英語は単語で書いた文も作る。 */
+const written = (lang: "ja" | "en") => FORMS[lang].flatMap((form) => [
+  { right: fill(form, "4", "2"), wrong: fill(form, "2", "4") },
+  ...(lang === "en" && !/[xX×]\{|\}[xX×]/.test(form) ? [{ right: fill(form, WORDS[4], WORDS[2]), wrong: fill(form, WORDS[2], WORDS[4]) }] : []),
+]);
 
 const DIFFERENT: [what: string, ja: string, en: string, wantJa: string[], wantEn: string[]][] = [
   ["本数の入れ替え", "基板は M2×5 が左右4本ずつ、上ケースは M2×6 が左右2本ずつです。", "The boards take M2×5, 2 per hand, and the upper shells take M2×6, 4 per hand.",
@@ -43,11 +68,43 @@ describe("ネジの規格と本数の組", () => {
   });
 
   it.each(DIFFERENT)("数の並びが同じでも、組が違えば知らせる: %s", (_, ja, en, wantJa, wantEn) => {
-    expect(conflictingScrewCounts(ja, en)).toEqual({ ja: wantJa, en: wantEn });
+    expect(conflictingScrewCounts(ja, en)).toMatchObject({ ja: wantJa, en: wantEn, unread: false });
   });
 
-  it("規格に含まれる数字と、1 本は数えない", () => {
-    expect(screwCounts("M2×5 を1本ずつ、M2×12 の2本と見比べます。", "ja")).toEqual([{ screw: "M2×12", count: 2 }]);
-    expect(screwCounts("Turn 1 M2×5 screw. It is 1 mm longer.", "en")).toEqual([]);
+  it.each(written("en"))("英語の改行・掛け算の印・数詞に関係なく、入れ替えだけを知らせる: $right", ({ right, wrong }) => {
+    for (const ja of written("ja")) {
+      expect(conflictingScrewCounts(ja.right, right), ja.right).toBeUndefined();
+      expect(conflictingScrewCounts(ja.wrong, wrong), ja.wrong).toBeUndefined();
+      expect(conflictingScrewCounts(ja.right, wrong), ja.right).toMatchObject({ ja: ["M2×5 4本", "M2×6 2本"], unread: false });
+      expect(conflictingScrewCounts(ja.wrong, right), ja.wrong).toMatchObject({ ja: ["M2×5 2本", "M2×6 4本"], unread: false });
+    }
+  });
+
+  it.each([
+    ["英語を 2 文に分ける", "M2×5 を4本、M2×6 を2本使います。", "The board takes M2×5. Use 2. The case takes M2×6. Use 4."],
+    ["本数と規格の間に説明を挟む", "M2×5 を4本、M2×6 を2本使います。", "Use 2 low-profile M2×5 screws and 4 countersunk M2×6 screws."],
+    ["日本語を漢数字で書く", "M2×5 を四本、M2×6 を二本使います。", "Use 2 M2×5 and 4 M2×6 screws."],
+  ])("本数の違う規格を並べた文章で、片方を読み取れなければ、見逃さずに知らせる: %s", (_, ja, en) => {
+    expect(conflictingScrewCounts(ja, en)).toMatchObject({ unread: true });
+  });
+
+  it("段落の中で折り返していても、食い違う本数がある行を返す", () => {
+    const ja = "ネジを確かめます。\nM2×5 を4本、\nM2×6 を2本使います。";
+    expect(conflictingScrewCounts(ja, "Check the screws.\nUse M2×5,\n4 in total, and M2×6,\n3 in total.")).toMatchObject({ ja: ["M2×6 2本"], en: ["M2×6 3本"], line: { ja: 3, en: 4 } });
+    expect(conflictingScrewCounts(ja, "Check the screws.\nM2×5 and M2×6 are in the bag.")).toMatchObject({ en: [], line: { ja: 2, en: 2 }, unread: true });
+  });
+
+  it("規格に含まれる数字は、本数と数えない", () => {
+    expect(screwCounts("M2×5 を1本ずつ、M2×12 の2本と見比べます。", "ja")).toMatchObject([{ screw: "M2×5", count: 1 }, { screw: "M2×12", count: 2 }]);
+    expect(screwCounts("Turn 1 M2×5 screw. It is 1 mm longer.", "en")).toMatchObject([{ screw: "M2×5", count: 1 }]);
+    expect(conflictingScrewCounts("M2×5 を1本ずつ締めます。", "Turn each M2×5 screw.")).toBeUndefined();
+  });
+
+  it("英語の単語で書いた数のうち、ネジの本数だけを返す", () => {
+    const numbers = (en: string) => spelledScrewCounts(en).map(({ n }) => n);
+    expect(numbers("Use four M2×5 screws.")).toEqual(["4"]);
+    expect(numbers("The base takes M2×6,\nthree per hand.")).toEqual(["3"]);
+    expect(numbers("Tighten the twenty-six short screws and forty screws.")).toEqual(["26", "40"]);
+    expect(numbers("On the two boards, turn one M2×5 screw through both of the three holes.")).toEqual([]);
   });
 });

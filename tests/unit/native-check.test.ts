@@ -51,6 +51,7 @@ const MUTATIONS: Mutation[] = [
   ["data/unverified", "公開中のガイドに残った unverified", Y, swap(Y, "  right: 18\n  source: *readme", "  right: 18\n  source: unverified")],
   ["data/unverified", "公開中のガイドに残った未確認の一覧", Y, (g) => void (g.texts[Y] += "unverified:\n  - ダイヤルの重さ\n")],
   ["status/draft", "執筆中のままの公開", Y, swap(Y, "status: prototype", "status: draft")],
+  ["data/parity", "表の説明の英語だけに、単語で書いたネジの本数がある", Y, swap(Y, "spec: { ja: Kailh Choc V2, en: Kailh Choc V2 }", 'spec: { ja: "M2×5 で固定", en: "Fixed with four M2×5 screws" }')],
   ["data/parity", "表の説明の日英でネジの本数が入れ替わる", Y, swap(Y, "spec: { ja: Kailh Choc V2, en: Kailh Choc V2 }", 'spec: { ja: "M2×5 が4本、M2×6 が2本", en: "2 M2×5 and 4 M2×6" }')],
   ["listing/keys", "一覧の説明とのキー数の違い", Y, (g) => void (g.listing = { description: "42キーの分割無線キーボード。", descriptionEn: "A 42-key wireless split keyboard." })],
   ["section/unknown", "目次の近道の行き先がない", Y, swap(Y, "troubleshooting: phase-5-7", "troubleshooting: phase-5-8")],
@@ -109,6 +110,9 @@ const MUTATIONS: Mutation[] = [
   ["fact/unsupported-number", "その節で締める本数との違い", JA, swap(JA, "底から M2×6 を片手に3本ずつ入れ", "底から M2×6 を片手に2本ずつ入れ")],
   ["fact/unsupported-number", "表に書いた本数の誤り", JA, swap(JA, "`04L CORNER` の筒状の押さえ | M2×5（UC-0205） | 2 |", "`04L CORNER` の筒状の押さえ | M2×5（UC-0205） | 5 |")],
   ["fact/unsupported-number", "英語の本数の誤り", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all 26 M2×5, 13 M2×6")],
+  ["fact/unsupported-number", "英語の本数の誤り（単語）", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all twenty-six M2×5, thirteen M2×6")],
+  ["fact/unsupported-number", "英語の本数の誤り（13x）", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all 26x M2×5, 13x M2×6")],
+  ["fact/unsupported-number", "行を折り返した本数の誤り", EN, swap(EN, "and 40 screws per keyboard", "and 41\nscrews per keyboard")],
   ["fact/unsupported-number", "キー数の誤り", JA, swap(JA, "左右に分かれた39キーの", "左右に分かれた38キーの")],
   ["fact/unsupported-number", "左右のキー数の誤り", JA, swap(JA, "39キー（左21、右18）", "39キー（左20、右19）")],
   ["fact/unsupported-number", "部品の個数の誤り", JA, swap(JA, "支持球3個が入り", "支持球4個が入り")],
@@ -137,12 +141,21 @@ const MUTATIONS: Mutation[] = [
   ["parity/blocks", "片方だけの段落", EN, swap(EN, "\n\n## Phase 1", "\n\nAn extra paragraph.\n\n## Phase 1")],
   ["parity/screws", "ネジの種類の取り違え", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom", "Never use M2×12 here, because its tip comes close to the bottom")],
   ["parity/screw-count", "ネジの規格ごとの本数の入れ替え", EN, swap(EN, "by M2×5, 4 per hand, and the plates are fixed to the upper shells by M2×6, 2 per hand", "by M2×5, 2 per hand, and the plates are fixed to the upper shells by M2×6, 4 per hand")],
+  ["parity/screw-count", "行を折り返した本数の入れ替え", EN, (g) => edit(g, EN, "by M2×5, 4 per hand, and the plates are fixed to the upper shells by M2×6, 2 per hand", "by M2×5,\n2 per hand, and the plates are fixed to the upper shells by M2×6,\n4 per hand") + 1],
+  ["parity/screw-count", "改行の指定を挟んだ本数の入れ替え", EN, (g) => edit(g, EN, "by M2×5, 4 per hand, and the plates are fixed to the upper shells by M2×6, 2 per hand", "by M2×5\\\n2 per hand, and the plates are fixed to the upper shells by M2×6\\\n4 per hand") + 1],
+  ["parity/screw-count", "規格の前に 2x と書いた本数の入れ替え", EN, swap(EN, "On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws", "On each hand, 2x M2×5 screws hold the main board to the plate and 4x M2×6 screws")],
+  ["parity/screw-count", "規格の前に 2 × と書いた本数の入れ替え", EN, swap(EN, "On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws", "On each hand, 2 × M2×5 screws hold the main board to the plate and 4 × M2×6 screws")],
+  ["parity/screw-count", "単語で書いた本数の入れ替え", EN, swap(EN, "On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws", "On each hand, two M2×5 screws hold the main board to the plate and four M2×6 screws")],
+  ["parity/screw-count", "行を折り返した代替文での本数の入れ替え", EN, (g) => edit(g, EN, "shows four M2×5 screws for the main board, two M2×6 screws", "shows\ntwo M2×5 screws for the main board, four M2×6 screws") + 1],
   ["parity/screw-count", "表のセルの中での本数の入れ替え", EN, swap(EN, "4 for each main board (M2×5), 2 for fixing each plate to the upper shell (M2×6)", "2 for each main board (M2×5), 4 for fixing each plate to the upper shell (M2×6)")],
   ["parity/screw-count", "片手の本数を全体の本数にする", EN, swap(EN, "The base is closed with M2×6, 3 per hand.", "The base is closed with M2×6, 3 in total.")],
   ["parity/number", "表の左右の数の入れ替え", EN, swap(EN, "| Upper shell | 5 | 3 |", "| Upper shell | 3 | 5 |")],
   ["parity/codes", "刻印の訳し漏れ", EN, swap(EN, "keep `05L ENC` level", "keep the encoder board level")],
   ["parity/units", "単位の取り違え", EN, swap(EN, "| Key pitch | 17 mm |", "| Key pitch | 17 cm |")],
   ["parity/number", "数の写し間違い", EN, swap(EN, "in 24 directions", "in 42 directions")],
+  ["parity/number", "英語だけに数字で書いたネジの本数", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom of the hole.\n- The base", "Never use the 4 M2×6 screws here, because the tip comes close to the bottom of the hole.\n- The base")],
+  ["parity/number", "英語だけに単語で書いたネジの本数", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom of the hole.\n- The base", "Never use the four M2×6 screws here, because the tip comes close to the bottom of the hole.\n- The base")],
+  ["parity/number", "折り返した行にある、英語だけのネジの本数", EN, (g) => edit(g, EN, "Never use M2×6 here, because its tip comes close to the bottom of the hole.\n- The base", "Never use the\n  four long screws or M2×6 here, because the tip comes close to the bottom of the hole.\n- The base") + 1],
   ["parity/code-block", "コマンドの違い", EN, (g) => edit(g, EN, "cd omnis-keyboard/firmware", "cd omnis/firmware") - 2],
 
   // ---- ファイル ----
@@ -186,6 +199,32 @@ describe("変異テスト", () => {
     guide.texts[EN] = lines.join("\n");
     const found = checkNativeGuide(guide).filter((i) => i.code === "parity/screw-count");
     expect(found.map((i) => i.line)).toEqual(targets.map(({ at }) => at + 1));
+  });
+
+  it("本文のどこで行を折り返しても、本数を単語や 2x で書いても、読み取る組と検査の結果は変わらない", () => {
+    const words: Record<string, string> = { 2: "two", 3: "three", 4: "four", 6: "six", 12: "twelve", 26: "twenty-six", 40: "forty" };
+    const inWords = (text: string) => text.replace(/(?<![\w.×-])\d+(?= (?:M2×|screws|per hand|in total))/g, (n) => words[n] ?? n);
+    const times = (text: string) => text.replace(/(?<![\w.×-])(\d+) (?=M2×)/g, "$1x ");
+    const read = (text: string, lang: "ja" | "en") => screwCounts(text, lang).map(({ screw, count, each }) => [screw, count, each]);
+    let wrapped = 0;
+    for (const [file, lang] of [[JA, "ja"], [EN, "en"]] as const) {
+      for (const text of omnis.texts[file]!.split("\n").filter((t) => /M2×/.test(t))) {
+        const want = read(text, lang);
+        for (const { index } of text.matchAll(/ |(?<=[、。をはがの本])(?=[^\s、。])/g)) {
+          expect(read(`${text.slice(0, index)}\n${text.slice(index).trimStart()}`, lang), text).toEqual(want);
+          wrapped++;
+        }
+        if (lang === "en") for (const rewritten of [inWords(text), times(text)]) expect(read(rewritten, lang), rewritten).toEqual(want);
+      }
+    }
+    expect(wrapped).toBeGreaterThan(2000);
+
+    for (const change of [inWords, times, (text: string) => text.replace(/(?<=\d) (?=per hand|M2×|screws)|(?<=M2×\d+,?) (?=\(|\d)/g, "\n")]) {
+      const guide = copy();
+      guide.texts[EN] = guide.texts[EN]!.split("\n").map((t) => (/^\||^#|\d\. /.test(t) ? t : change(t))).join("\n");
+      expect(guide.texts[EN]).not.toBe(omnis.texts[EN]);
+      expect(checkNativeGuide(guide)).toEqual([]);
+    }
   });
 
   it("重複した締結箇所は、消す ID と直したあとの書き方を示し、本数を表示する前に止める", () => {

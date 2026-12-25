@@ -84,7 +84,7 @@ export function renderGuideCard(guide: ClientGuide, ctx: CardContext): string {
   return `<article class="guide-card" data-guide-id="${escapeHtml(guide.id)}" aria-labelledby="${titleId}">
 ${thumb ? `<div class="guide-card__thumb">${thumb}</div>` : ""}
 <div class="guide-card__head">
-<h${h} class="guide-card__title" id="${titleId}"><a href="${escapeHtml(href)}">${escapeHtml(guide.name)}</a></h${h}>
+<h${h} class="guide-card__title" id="${titleId}"><a href="${escapeHtml(href)}"><span>${escapeHtml(guide.name)}</span></a></h${h}>
 ${keys || shop ? `<div class="guide-card__meta">${keys}${shop}</div>` : ""}
 </div>
 <p class="guide-card__designer">${escapeHtml(guide.designer)}${guide.native ? `<span class="guide-card__native">${nativeLabel[ctx.lang]}</span>` : ""}</p>

@@ -139,7 +139,13 @@ function setupManual(root: HTMLElement) {
     moveTo(a.hash);
     setTimeout(updatePosition); // 「次の節」のリンク先は、このクリックでの移動が始まるまで書き換えない
   });
-  // 再読み込みと「戻る」では、ブラウザが前のスクロール位置に戻すので、URL の節とは限らない。
+  // ページ内の「戻る」「進む」では、前に移った先を忘れ、URL の節に合わせる。スクロール位置が戻るより先に届く。
+  // URL に節がなければ、ブラウザが戻した位置の節に合わせる。
+  window.addEventListener("popstate", () => {
+    moveTo(window.location.hash);
+    updatePosition();
+  });
+  // 再読み込みと、別のページからの「戻る」では、ブラウザが前のスクロール位置に戻すので、URL の節とは限らない。
   const [opened] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
   if (opened?.type === "navigate") moveTo(window.location.hash);
   updatePosition();

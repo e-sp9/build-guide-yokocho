@@ -11,7 +11,7 @@ import { expandGuide, parseGuideMdx, type Outline } from "./expand";
 import { TABLES } from "./facts";
 import { sha256, webpSize } from "./image";
 import { nearest, type Finding, type GuideIssue } from "./issue";
-import { inline, lineAt, textOf, walk, type MdNode } from "./mdast";
+import { inline, linedText, lineAt, textOf, walk, type MdNode } from "./mdast";
 import { altOf, compareBodies } from "./parity";
 import { totalOf, UNVERIFIED, type NativeGuide } from "./schema";
 import { parseGuideYaml, type ParsedYaml } from "./yaml";
@@ -107,7 +107,7 @@ function readBody(source: string, lang: Locale, guide: NativeGuide | null, facts
       const [header, ...rows] = node.children!.map((r) => r.children!.map(textOf));
       node.children!.forEach((row, i) => check(row.children!.map(textOf).join(" | "), row, i ? { header, cells: rows[i - 1] } : undefined));
     }
-    if (node.type === "paragraph" || node.type === "heading") check(textOf(node), node);
+    if (node.type === "paragraph" || node.type === "heading") check(linedText(node), node);
     if (node.name === "Figure") check(altOf(node), { ...node, children: [] });
     node.children?.forEach(visit);
   };

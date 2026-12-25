@@ -100,8 +100,8 @@ test.describe("ページの遷移", () => {
   test("前の遷移の終了が後から届いても、付け直した機種名を消さない", async ({ page }) => {
     await page.goto("/");
     const names = await page.evaluate(async () => {
-      const title = document.querySelector<HTMLElement>(".guide-card__title")!;
-      const url = title.querySelector("a")!.href;
+      const title = document.querySelector<HTMLElement>(".guide-card__title span")!;
+      const url = title.closest("a")!.href;
       const start = () => {
         const finished = Promise.withResolvers<void>();
         const event = Object.assign(new Event("pageswap"), { viewTransition: { finished: finished.promise }, activation: { entry: { url } } });
@@ -131,6 +131,87 @@ test.describe("ページの遷移", () => {
       await expectCarried(page, () => page.goBack(), () => expect(page).toHaveURL("/"));
     }
     expect(errors).toEqual([]);
+  });
+
+  test.describe("遷移の途中", () => {
+    /** 遅い環境でも遷移中に操作できるように、ページが切り替わった時点で演出を止める */
+    const hold = (page: Page) => page.addInitScript(() => {
+      addEventListener("pagereveal", (event) => {
+        void (event as RevealEvent).viewTransition?.ready.then(() => document.getAnimations().forEach((a) => a.pause()));
+      });
+      addEventListener("pointerdown", () => {
+        sessionStorage.setItem("during", String(document.documentElement.matches(":active-view-transition")));
+      }, true);
+    });
+    /** 要素が押せるようになるのを待たず、いま見えている場所をそのまま押す */
+    const press = async (page: Page, selector: string) => {
+      const { x, y } = await page.evaluate((selector) => {
+        const box = document.querySelector(selector)!.getBoundingClientRect();
+        return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      }, selector);
+      await page.mouse.click(x, y);
+    };
+    const [JA, EN] = ["/guides/omnis/#phase-1-2", "/en/guides/omnis/#phase-1-2"];
+    const toggle = ".reader-bar .manual-lang";
+
+    for (const held of [true, false]) {
+      test(`${held ? "終わらないうちに" : "着いてすぐ"}、待たずに座標を押しても、言語を切り替えられる`, async ({ page }) => {
+        if (held) await hold(page);
+        await page.goto(JA);
+        await page.locator(toggle).click();
+        for (const [here, there] of [[EN, JA], [JA, EN], [EN, JA]]) {
+          await page.waitForURL(here, { waitUntil: "domcontentloaded" });
+          await page.keyboard.press("j");
+          await page.keyboard.press("k");
+          await press(page, toggle);
+          await page.waitForURL(there, { waitUntil: "commit" });
+          if (held) expect(await page.evaluate(() => sessionStorage.getItem("during"))).toBe("true");
+        }
+      });
+    }
+
+    test("一覧のカードも、詳細の戻るリンクも、すぐ押せる", async ({ page }) => {
+      await hold(page);
+      await page.goto("/");
+      const card = ".guide-card:nth-of-type(2) .guide-card__title a";
+      const detail = (await page.locator(card).getAttribute("href"))!;
+      await page.locator(card).click();
+      for (let i = 0; i < 2; i++) {
+        await page.waitForURL(detail, { waitUntil: "domcontentloaded" });
+        await press(page, "[data-back]");
+        await page.waitForURL("/", { waitUntil: "domcontentloaded" });
+        await press(page, card);
+      }
+      await page.waitForURL(detail);
+    });
+
+    test("前のページの画像は、下へスクロールした位置に着いても、新しいページに重なって消えていく", async ({ page }) => {
+      await hold(page);
+      await page.goto(JA);
+      await page.evaluate(() => document.body.insertAdjacentHTML("beforeend",
+        '<div style="position:fixed;inset:auto 0 0;height:100px;background:rgb(255 0 0);pointer-events:none"></div>'));
+      await page.locator(toggle).click();
+      await page.waitForURL(EN);
+      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(10_000);
+      /** 前のページにだけある赤い帯の色が、どれだけ残っているか。一部だけを撮ると、画面に出ない部分まで描かれてしまう */
+      const redness = async () => {
+        const image = (await page.screenshot({ animations: "allow" })).toString("base64");
+        return page.evaluate(async (image) => {
+          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${image}`)).blob());
+          const context = new OffscreenCanvas(1, 1).getContext("2d")!;
+          context.drawImage(bitmap, -1400, -850);
+          const [red, green] = context.getImageData(0, 0, 1, 1).data;
+          return red - green;
+        }, image);
+      };
+      const at = (time: number) => page.evaluate((time) => document.getAnimations().forEach((a) => { a.currentTime = time; }), time);
+      await at(0);
+      expect(await redness()).toBeGreaterThan(200);
+      await at(75);
+      expect(await redness()).toBeLessThan(150);
+      await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
+      await expect.poll(redness).toBeLessThan(10);
+    });
   });
 
   test("動きを減らす設定では、演出なしで移動する", async ({ page }) => {

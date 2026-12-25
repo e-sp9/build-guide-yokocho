@@ -150,6 +150,8 @@ ul, ol { list-style: none; }
   letter-spacing: -.035em;
   text-wrap: balance;
 }
+/* 一覧と詳細の遷移でつなぐのは、この文字だけ。リンクごとつなぐと、遷移が終わるまでカードを押せない（Layout.astro） */
+.guide-card__title span { display: block; }
 .guide-card__title a::after {
   content: "";
   position: absolute;
@@ -258,6 +260,16 @@ ul, ol { list-style: none; }
 }
 /* ページの移動は短いクロスフェードだけ。有効にする宣言と、機種名への名前付けは Layout.astro にある。 */
 ::view-transition-group(*) { animation-duration: .15s; }
+/*
+  遷移の途中でも、新しいページのリンクとボタンをすぐ押せるようにする。ページ全体（:root）を取り込むと、pointer-events を
+  外しても下の要素には届かないため、取り込むのは離れるページだけにする（Layout.astro）。新しいページは最初から表示され、
+  その上で古いページの画像が消えていく。
+*/
+:root { view-transition-name: none; }
+::view-transition {
+  pointer-events: none;
+  perspective: 1px; /* Chromium は、下へスクロールした位置では重ねた画像を描かない。この指定があると、位置によらず描く */
+}
 /* 見出しの箱の縦横比が違っても、文字をゆがませず、箱より大きくしない。 */
 ::view-transition-old(guide-name), ::view-transition-new(guide-name) {
   height: 100%;

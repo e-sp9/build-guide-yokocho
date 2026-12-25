@@ -36,7 +36,7 @@ for (const lang of ["ja", "en"]) {
             for (const card of cards) {
               const probe = document.createElement("i");
               probe.style.display = "inline-block";
-              card.querySelector(".guide-card__title a")!.prepend(probe);
+              card.querySelector(".guide-card__title span")!.prepend(probe);
             }
             for (const card of cards) {
               const id = card.dataset.guideId!;
@@ -47,7 +47,7 @@ for (const lang of ["ja", "en"]) {
               const link = card.querySelector(".guide-card__title a")!;
               if (link.getAttribute("href") !== url) issues.push(id + " detail");
               // REVIUNG39 が REVIUNG3 と 9 に分かれるような、型番内の改行を検出する。
-              const name = link.lastChild!;
+              const name = link.querySelector("span")!.lastChild!;
               const range = document.createRange();
               for (const token of name.textContent!.matchAll(/[A-Za-z0-9]{2,}/g)) {
                 range.setStart(name, token.index);

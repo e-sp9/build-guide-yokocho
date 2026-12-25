@@ -1,13 +1,14 @@
 /** 日本語と英語の本文を、同じ ID の節どうし・同じ順番の段落どうしで比べる。 */
+import type { Locale } from "../../i18n/ui";
 import type { Body } from "./check";
-import { ENGLISH_NUMBER, englishNumber } from "./check-text";
 import type { Finding } from "./issue";
-import { lineAt, textOf, walk, type MdNode } from "./mdast";
-import { conflictingScrewCounts } from "./screw-counts";
-import { numbersIn } from "./yaml";
+import { linedText, lineAt, walk, type MdNode } from "./mdast";
+import { digitsIn, lineOf, wordsIn, type NumberAt } from "./numbers";
+import { conflictingScrewCounts, COUNT_FIX, spelledScrewCounts } from "./screw-counts";
 
+const altAttribute = (figure: MdNode) => figure.attributes?.find((a) => a.name === "alt");
 export const altOf = (figure: MdNode) => {
-  const value = figure.attributes?.find((a) => a.name === "alt")?.value;
+  const value = altAttribute(figure)?.value;
   return typeof value === "string" ? value : "";
 };
 
@@ -26,8 +27,8 @@ function partsOf({ tree, outline }: Body): Map<string, Part> {
   const empty = (line: number): Part => ({ line, blocks: [], steps: [], tables: [], components: [] });
   let part = empty(1);
   const parts = new Map([["", part]]);
-  const add = (kind: Block["kind"], node: MdNode, text = textOf(node)) =>
-    part.blocks.push({ kind, text, line: lineAt(node), codes: [...walk(node)].filter((n) => n.type === "inlineCode").map((n) => n.value!).sort() });
+  const add = (kind: Block["kind"], node: MdNode, text = linedText(node), line = lineAt(node)) =>
+    part.blocks.push({ kind, text, line, codes: [...walk(node)].filter((n) => n.type === "inlineCode").map((n) => n.value!).sort() });
 
   const visit = (node: MdNode) => {
     const attribute = (name: string) => node.attributes?.find((a) => a.name === name);
@@ -61,7 +62,7 @@ function partsOf({ tree, outline }: Body): Map<string, Part> {
         } else if (node.name === "FactsTable") part.components.push({ label: `<FactsTable of="${String(attribute("of")?.value)}">`, line: lineAt(node) });
         else if (node.name === "Figure") {
           part.components.push({ label: `<Figure id="${String(attribute("id")?.value)}">`, line: lineAt(node) });
-          add("図の代替文", { ...node, children: [] }, altOf(node));
+          add("図の代替文", { ...node, children: [] }, altOf(node), lineAt(altAttribute(node) ?? node));
         }
         break;
     }
@@ -71,18 +72,28 @@ function partsOf({ tree, outline }: Body): Map<string, Part> {
   return parts;
 }
 
-/** 日本語にない数が英語にあるか、その逆。英語の two や both は、日本語側に数がなくてもよい。 */
-function differentNumbers(ja: string, en: string): boolean {
-  const spelled = [...(en.match(ENGLISH_NUMBER) ?? []).map(englishNumber), ...(en.match(/\b(?:both|pair|twice|double)\b/gi) ?? []).map(() => "2")];
-  const left = [...numbersIn(en)];
-  const missing = numbersIn(ja).filter((n) => {
-    for (const pool of [left, spelled]) {
-      const at = pool.indexOf(n);
-      if (at >= 0) return void pool.splice(at, 1);
+/**
+ * 片方の言語にしかない数があれば、その行を返す（もう片方の行は、段落の先頭）。なければ undefined。
+ * 英語の two や both は、ネジの本数でなければ、日本語側に数がなくてもよい。
+ */
+function differentNumbers(ja: string, en: string): Record<Locale, number> | undefined {
+  const screws = spelledScrewCounts(en);
+  const required = [...digitsIn(en), ...screws];
+  const optional = [
+    ...wordsIn(en).filter(({ at }) => !screws.some((s) => s.at === at)),
+    ...[...en.matchAll(/\b(?:both|pair|twice|double)\b/gi)].map(({ index }) => ({ n: "2", at: index })),
+  ];
+  const onlyJa = digitsIn(ja).filter(({ n }) => {
+    for (const pool of [required, optional]) {
+      const i = pool.findIndex((other) => other.n === n);
+      if (i >= 0) return void pool.splice(i, 1);
     }
-    return true;
+    return n !== "0";
   });
-  return missing.some((n) => n !== "0") || left.some((n) => n !== "0");
+  const onlyEn = required.filter(({ n }) => n !== "0");
+  if (!onlyJa.length && !onlyEn.length) return undefined;
+  const line = (text: string, numbers: NumberAt[]) => (numbers.length ? lineOf(text, Math.min(...numbers.map(({ at }) => at))) : 1);
+  return { ja: line(ja, onlyJa), en: line(en, onlyEn) };
 }
 
 const UNIT = /(\d+(?:\.\d+)?)\s*(mm|cm|mV|V|mAh|mA|A|kΩ|Ω|kg|g|N|°C|℃|°|%|[GMk]?Hz|KB|MB)(?![A-Za-z])/g;
@@ -139,6 +150,8 @@ export function compareBodies(ja: Body, en: Body): Finding[] {
         add(code, y.line, `${where}: 日英で${noun}が違います（ja.mdx は ${x.line} 行目）`, left.length || right.length ? left : p, left.length || right.length ? right : q, fix);
         return true;
       };
+      /** 段落の中の行番号を、ファイルの行番号にする。 */
+      const lines = (within: Record<Locale, number>) => ({ ja: x.line + within.ja - 1, en: y.line + within.en - 1 });
       if (x.kind === "コード") {
         differs("parity/code-block", "コード", [x.text], [y.text], "コマンドは日英で同じものを載せます。");
         return;
@@ -146,12 +159,18 @@ export function compareBodies(ja: Body, en: Body): Finding[] {
       if (differs("parity/screws", "ネジの種類", screwsIn(x.text), screwsIn(y.text))) return;
       const screws = conflictingScrewCounts(x.text, y.text);
       if (screws) {
-        add("parity/screw-count", y.line, `${where}: 日英でネジの規格ごとの本数が違います（ja.mdx は ${x.line} 行目）`, screws.ja, screws.en);
+        const line = lines(screws.line);
+        add("parity/screw-count", line.en, `${where}: 日英で${screws.unread ? "ネジの規格ごとの本数を照合できません" : "ネジの規格ごとの本数が違います"}（ja.mdx は ${line.ja} 行目）`,
+          screws.ja, screws.en, screws.unread ? COUNT_FIX : FIX);
         return;
       }
       if (differs("parity/codes", "刻印やコマンドの表記", x.codes, y.codes, "基板の写真か図で文字を確かめ、日英で同じ表記にします。")) return;
       if (differs("parity/units", "単位の付いた値", unitsIn(x.text), unitsIn(y.text))) return;
-      if (differentNumbers(x.text, y.text)) add("parity/number", y.line, `${where}: 日英で数が違います（ja.mdx は ${x.line} 行目）`, x.text.trim(), y.text.trim());
+      const numbers = differentNumbers(x.text, y.text);
+      if (numbers) {
+        const line = lines(numbers);
+        add("parity/number", line.en, `${where}: 日英で数が違います（ja.mdx は ${line.ja} 行目）`, x.text.trim(), y.text.trim());
+      }
     });
   }
   return findings;

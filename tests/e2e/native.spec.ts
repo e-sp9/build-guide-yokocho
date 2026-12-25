@@ -233,6 +233,42 @@ test.describe("言語の切り替え先", () => {
     await expect(box).toBeChecked();
   });
 
+  test("節を移った直後に「戻る」「進む」を使っても、URL と同じ節を指す", async ({ page }) => {
+    /** 履歴を移り、その途中と直後に、URL の節と、現在地・言語リンクの節を読む。 */
+    const travel = (delta: number) => page.evaluate(async (delta) => {
+      const read = () => [location.hash, ...new Set([...document.querySelectorAll<HTMLAnchorElement>(".manual-lang, [data-lang-toggle], .location")].map((a) => a.hash))].join(" ");
+      const seen: string[] = [];
+      await new Promise<void>((done) => {
+        addEventListener("popstate", () => seen.push(read()), { once: true });
+        addEventListener("hashchange", () => { seen.push(read()); setTimeout(done, 100); }, { once: true });
+        history.go(delta);
+      });
+      return [...new Set([...seen, read()])];
+    }, delta);
+    await page.goto("/guides/omnis/#phase-1-2");
+    await page.locator(".reader-bar .next").click();
+    await expect(page).toHaveURL("/guides/omnis/#phase-1-3");
+    for (const [delta, hash] of [[-1, "#phase-1-2"], [1, "#phase-1-3"], [-1, "#phase-1-2"]] as const) {
+      await page.waitForTimeout(450); // 移動先を覚えている 1 秒の間に、次の操作をする
+      expect(await travel(delta)).toEqual([`${hash} ${hash}`]);
+    }
+    await page.locator(".reader-bar .manual-lang").click();
+    await expect(page).toHaveURL("/en/guides/omnis/#phase-1-2");
+  });
+
+  test("節のない URL に戻ると、移る前に読んでいた位置の節を指す", async ({ page }) => {
+    await page.goto("/guides/omnis/");
+    await page.mouse.move(800, 500);
+    await page.mouse.wheel(0, 16_000);
+    await expect.poll(async () => (await read(page)).inView).toMatch(/^#phase-1-/);
+    const { inView } = await read(page);
+    await page.locator('.rail a[href="#phase-3"]').click();
+    await expect.poll(async () => (await read(page)).langs).toEqual(["#phase-3"]);
+    await page.goBack();
+    await expect(page).toHaveURL("/guides/omnis/");
+    await expect.poll(() => read(page)).toEqual({ langs: [inView], inView });
+  });
+
   test("移ったあとに読み進めると、画面の節を指す", async ({ page }) => {
     await page.goto("/guides/omnis/#phase-1-2");
     const follows = async () => {

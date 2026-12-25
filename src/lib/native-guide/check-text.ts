@@ -1,6 +1,7 @@
 /** 手で書いた文章の中の本数・個数・版・品番・刻印を、guide.yaml の値と照らし合わせる。 */
 import type { Locale } from "../../i18n/ui";
 import { nearest, type Finding } from "./issue";
+import { readProse } from "./numbers";
 import { screwLabel, totalOf, type Joint, type NativeGuide } from "./schema";
 
 /** 数字で始まる刻印の「L·R」は、左右それぞれに印刷された文字（03L USB・03R USB）でも書ける。 */
@@ -42,10 +43,6 @@ export function textFacts(guide: NativeGuide): TextFacts {
   };
 }
 
-const ENGLISH = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-export const ENGLISH_NUMBER = new RegExp(`\\b(?:${ENGLISH.join("|")})\\b`, "gi");
-export const englishNumber = (word: string) => String(ENGLISH.indexOf(word.toLowerCase()));
-
 const NOUN = "(?:M\\d|screws?|keys?|switch(?:es)?|sockets?|boards?|magnets?|inserts?|nuts?|feet|cells?|batter(?:y|ies)|LEDs?|diodes?|pieces?|wires?)";
 const VAGUE: Record<Locale, RegExp> = {
   ja: /(?:約|およそ|だいたい|ざっと)\s*\d+\s*(?:本|個|枚|組|か所|キー)|\d+\s*(?:本|個|枚|組|か所|キー)\s*(?:くらい|ぐらい|程度|前後|ほど|以上|以下)|\d+\s*[〜～~–-]\s*\d+\s*(?:本|個|枚|組|か所|キー)|(?<![個本枚員点総回])数(?:本|個|枚)(?!数)/,
@@ -62,7 +59,7 @@ const SCREW_COUNT: Record<Locale, { pattern: RegExp; screw?: number; count: numb
     { pattern: /(\d+)\s*本のネジ|ネジ[をはがの]?\s*(\d+)\s*本/g, count: 1 },
   ],
   en: [
-    { pattern: new RegExp(`(?<![\\w.-])(\\d+)\\s+(${SCREW})`, "g"), screw: 2, count: 1 },
+    { pattern: new RegExp(`(?<![\\w.-])(\\d+)(?:\\s+|\\s*[xX×]\\s*)(${SCREW})`, "g"), screw: 2, count: 1 },
     { pattern: new RegExp(`(${SCREW})(?: \\([^)]*\\))?,\\s*(\\d+)\\s+(?:per|in|each|on)\\b`, "g"), screw: 1, count: 2 },
     { pattern: /(?<![\w.×-])(\d+) screws\b/g, count: 1 },
   ],
@@ -91,7 +88,7 @@ function screwCounts(guide: NativeGuide, screw: string | undefined, here: readon
 
 export function checkText(raw: string, { lang, facts, joints = [], figures, codes = [], row }: TextContext): Omit<Finding, "line">[] {
   const found: Omit<Finding, "line">[] = [];
-  const text = lang === "en" ? raw.replace(ENGLISH_NUMBER, englishNumber) : raw;
+  const { text } = readProse(raw, lang);
 
   const placeholder = text.match(/\b(?:TODO|TBD|FIXME|XXX)\b/);
   if (placeholder) found.push({ code: "text/placeholder", message: "書きかけの印が残っています", actual: placeholder[0], fix: "内容を書いて印を消します。" });
