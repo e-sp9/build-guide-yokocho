@@ -1,0 +1,193 @@
+/** 変異テスト。正しいガイドを 1 か所だけ壊し、検査がその場所を、直し方つきで指すことを確かめる。 */
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { checkNativeGuide, type GuideFiles } from "../../src/lib/native-guide/check";
+import { readGuideFiles } from "../../src/lib/native-guide/files";
+import type { GuideIssue } from "../../src/lib/native-guide/issue";
+import { toGithub, toText } from "../../scripts/lib/issue-format";
+
+const omnis = readGuideFiles(join(import.meta.dirname, "../.."), "omnis");
+type Draft = GuideFiles & { images: Map<string, Uint8Array>; others: string[] };
+const copy = (): Draft => ({ ...omnis, texts: { ...omnis.texts }, images: new Map(omnis.images), others: [] });
+
+type TextFile = keyof GuideFiles["texts"];
+/** 最初に見つかった from を to に替え、変わった行の番号を返す。 */
+function edit(guide: Draft, file: TextFile, from: string, to: string): number {
+  const source = guide.texts[file]!;
+  const at = source.indexOf(from);
+  if (at < 0) throw new Error(`${file} に「${from}」がありません`);
+  guide.texts[file] = source.slice(0, at) + to + source.slice(at + from.length);
+  return source.slice(0, at).split("\n").length + (to.match(/^\n+/)?.[0].length ?? 0);
+}
+
+/** 期待するコードと、壊し方。line は指摘されるべき行（省くと行は問わない）。 */
+type Mutation = [code: string, what: string, file: string, change: (g: Draft) => number | void];
+const swap = (file: TextFile, from: string, to: string) => (g: Draft) => edit(g, file, from, to);
+const Y = "guide.yaml";
+const JA = "ja.mdx";
+const EN = "en.mdx";
+
+const MUTATIONS: Mutation[] = [
+  // ---- 構造データ ----
+  ["yaml/syntax", "引用符の閉じ忘れ", Y, swap(Y, 'fit: { ja: ソケット18、LED 1, en: "18 sockets, 1 LED" }', 'fit: { ja: ソケット18、LED 1, en: "18 sockets, 1 LED }')],
+  ["data/unknown-key", "項目名の書き間違い", Y, swap(Y, "screwMaker: WILCO", "screwMakr: WILCO")],
+  ["data/no-source", "根拠の欠落", Y, swap(Y, "    part: UC-0212\n    source: *parts", "    part: UC-0212")],
+  ["data/source", "出典の種類がない", Y, swap(Y, "  right: 18\n  source: *readme", "  right: 18\n  source: README")],
+  ["fact/approximate", "構造データの「約4」", Y, swap(Y, "    left: 4\n    right: 4", "    left: 約4\n    right: 4")],
+  ["data/schema", "負の本数", Y, swap(Y, "    left: 4\n    right: 4", "    left: -4\n    right: 4")],
+  ["data/duplicate", "締結箇所の ID の重複", Y, swap(Y, "  - id: usb-boards\n    screw", "  - id: plates\n    screw")],
+  ["joint/unknown-screw", "登録していない長さのネジ", Y, swap(Y, "    screw: M2x12", "    screw: M2x10")],
+  ["data/mixed-count", "左右に分かれた機種での total", Y, swap(Y, "    left: 3\n    right: 3", "    total: 6")],
+  ["screw/unused", "使う場所のないネジ", Y, swap(Y, "  M2x12:\n    part: UC-0212\n    source: *parts", "  M2x12:\n    part: UC-0212\n    source: *parts\n  M2x8: { source: *parts }")],
+  ["screw/recount", "再確認表の書き漏れ", Y, swap(Y, "recount: [ base, plates, window-clamps ]", "recount: [ base, plates ]")],
+  ["keys/boards", "基板ごとのキー数との食い違い", Y, swap(Y, "  right: 18\n  source", "  right: 17\n  source")],
+  ["figure/spot", "座標が画像の外", Y, swap(Y, "main-boards: [ 173, 326 ]", "main-boards: [ 1730, 326 ]")],
+  ["figure/spot", "座標の締結箇所の書き間違い", Y, swap(Y, "      main-boards: [ 173, 326 ]", "      main-board: [ 173, 326 ]")],
+  ["data/parity", "表の説明の日英で数が違う", Y, swap(Y, "19 × 11.6 × 3.8 mm, 5 g each", "19 × 11.6 × 3.3 mm, 5 g each")],
+  ["data/unverified", "公開中のガイドに残った unverified", Y, swap(Y, "  right: 18\n  source: *readme", "  right: 18\n  source: unverified")],
+  ["data/unverified", "公開中のガイドに残った未確認の一覧", Y, (g) => void (g.texts[Y] += "unverified:\n  - ダイヤルの重さ\n")],
+  ["status/draft", "執筆中のままの公開", Y, swap(Y, "status: prototype", "status: draft")],
+  ["listing/keys", "一覧の説明とのキー数の違い", Y, (g) => void (g.listing = { description: "42キーの分割無線キーボード。", descriptionEn: "A 42-key wireless split keyboard." })],
+  ["section/unknown", "目次の近道の行き先がない", Y, swap(Y, "troubleshooting: phase-5-7", "troubleshooting: phase-5-8")],
+  ["silk/mismatch", "表の説明の刻印の書き間違い", Y, swap(Y, "place: { ja: \"`06R OPT`\"", "place: { ja: \"`06L OPT`\"")],
+
+  // ---- 図と画像 ----
+  ["image/missing", "リンク切れの画像", Y, (g) => void g.images.delete("fig-01-hero.webp")],
+  ["image/changed", "座標を確かめたあとの画像の差し替え", Y, (g) => void g.images.set("fig-03a-screw-map.webp", omnis.images.get("fig-01-hero.webp")!)],
+  ["figure/unused", "使っていない図の登録", Y, (g) => { edit(g, JA, '<Figure id="hero"', '<Figure id="boards"'); edit(g, EN, '<Figure id="hero"', '<Figure id="boards"'); }],
+  ["image/format", "PNG の混入", "images/fig-01-hero.png", (g) => void g.images.set("fig-01-hero.png", new Uint8Array([0x89, 0x50, 0x4e, 0x47]))],
+  ["image/format", "拡張子だけ WebP の画像", "images/fig-01-hero.webp", (g) => void g.images.set("fig-01-hero.webp", new Uint8Array(64))],
+  ["image/heavy", "200 KB を超える画像", "images/fig-01-hero.webp", (g) => void g.images.set("fig-01-hero.webp", Buffer.concat([g.images.get("fig-01-hero.webp")!, Buffer.alloc(200 * 1024)]))],
+  ["image/wide", "幅 2000 px を超える画像", "images/fig-01-hero.webp", (g) => {
+    const wide = Buffer.alloc(30);
+    wide.write("RIFF", 0); wide.write("WEBPVP8X", 8); wide.writeUIntLE(2399, 24, 3); wide.writeUIntLE(1499, 27, 3);
+    g.images.set("fig-01-hero.webp", wide);
+  }],
+  ["image/unused", "使っていない画像の放置", "images/old.webp", (g) => void g.images.set("old.webp", omnis.images.get("fig-01-hero.webp")!)],
+  ["figure/alt", "alt の欠落", JA, (g) => { g.texts[JA] = g.texts[JA]!.replace(/(<Figure id="hero") alt="[^"]*"/, "$1"); return 5; }],
+  ["figure/alt", "空の alt", EN, (g) => { g.texts[EN] = g.texts[EN]!.replace(/(<Figure id="hero") alt="[^"]*"/, '$1 alt=""'); return 5; }],
+  ["figure/unknown", "図の ID の書き間違い", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="screw-mpa"')],
+  ["figure/duplicate", "同じ図の 2 回掲載", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="boards"')],
+  ["figure/markdown", "Markdown で貼った画像", JA, swap(JA, "\n\n## 作業の流れ", "\n\n![完成図](./images/fig-01-hero.webp)\n\n## 作業の流れ")],
+  ["figure/ref", "ない図への参照", JA, swap(JA, "閉じる前に図4と見比べて", "閉じる前に図14と見比べて")],
+
+  // ---- 部品と組版 ----
+  ["component/unknown", "許可していない部品", JA, swap(JA, "\n\n## 作業の流れ", "\n\n<Callout>注意</Callout>\n\n## 作業の流れ")],
+  ["component/unknown", "部品名の書き間違い", EN, swap(EN, "<FactsTable of=\"screws\"", "<FactTable of=\"screws\"")],
+  ["component/props", "定義していない属性", JA, swap(JA, '<Screws joint="main-boards" />', '<Screws joint="main-boards" count="4" />')],
+  ["component/props", "属性名の書き間違い", JA, swap(JA, '<Screws joint="main-boards" />', '<Screws joints="main-boards" />')],
+  ["component/props", "表の名前の書き間違い", JA, swap(JA, '<FactsTable of="screws"', '<FactsTable of="screw"')],
+  ["component/place", "文中に置いた表", JA, swap(JA, "底面を閉じるネジは", '底面を閉じる <FactsTable of="screws" /> ネジは')],
+  ["joint/unknown", "締結箇所の書き間違い", JA, swap(JA, '<Screws joint="main-boards" />', '<Screws joint="main-board" />')],
+  ["screw/mixed", "長さの違うネジの混在", JA, swap(JA, '<Screws joint="main-boards" />', '<Screws joint="main-boards plates" />')],
+  ["ui/raw-html", "装飾の HTML", JA, swap(JA, "\n\n## 作業の流れ", "\n\n<div>囲み</div>\n\n## 作業の流れ")],
+  ["ui/style", "インラインの style", JA, swap(JA, "底面を閉じるネジは", '底面を<span style="color:red">閉じる</span>ネジは')],
+  ["ui/import", "本文の import", JA, swap(JA, "\n\n## 作業の流れ", '\n\nimport Card from "./Card.astro"\n\n## 作業の流れ')],
+  ["ui/expression", "本文の式", JA, swap(JA, "底面を閉じるネジは", "底面を{1 + 1}閉じるネジは")],
+  ["mdx/syntax", "閉じていない部品", JA, swap(JA, '<Screws joint="main-boards" />', '<Screws joint="main-boards">')],
+  ["mdx/frontmatter", "本文に書いた frontmatter", JA, (g) => { g.texts[JA] = `---\ntitle: Omnis\n---\n\n${g.texts[JA]}`; return 1; }],
+
+  // ---- 見出しとリンク ----
+  ["section/no-id", "見出しの ID の欠落", JA, swap(JA, "### 底面のネジ {/* #phase-4-13 */}", "### 底面のネジ")],
+  ["section/duplicate-id", "見出しの ID の重複", JA, swap(JA, "{/* #phase-4-13 */}", "{/* #phase-4-12 */}")],
+  ["section/depth", "深すぎる見出し", JA, swap(JA, "### 底面のネジ {", "#### 底面のネジ {")],
+  ["section/phase", "見出しの Phase 番号の誤り", JA, swap(JA, "## Phase 4", "## Phase 5")],
+  ["link/anchor", "ない節へのリンク", JA, swap(JA, "\n\n## 作業の流れ", "\n\n[底面](#phase-4-31)\n\n## 作業の流れ")],
+  ["link/url", "https ではないリンク", JA, swap(JA, "https://e-sp9.dev/omnis", "http://e-sp9.dev/omnis")],
+
+  // ---- 本文の数値と表記 ----
+  ["fact/approximate", "「約4本」", JA, swap(JA, "内側から M2×5 を4本、対角に", "内側から M2×5 を約4本、対角に")],
+  ["fact/approximate", "about 4 screws", EN, swap(EN, "tighten 4 M2×5 screws a little", "tighten about 4 M2×5 screws a little")],
+  ["fact/unsupported-number", "根拠のないネジの本数", JA, swap(JA, "M2×5 の26本、M2×6 の12本", "M2×5 の26本、M2×6 の13本")],
+  ["fact/unsupported-number", "その節で締める本数との違い", JA, swap(JA, "底から M2×6 を片手に3本ずつ入れ", "底から M2×6 を片手に2本ずつ入れ")],
+  ["fact/unsupported-number", "表に書いた本数の誤り", JA, swap(JA, "`04L CORNER` の筒状の押さえ | M2×5（UC-0205） | 2 |", "`04L CORNER` の筒状の押さえ | M2×5（UC-0205） | 5 |")],
+  ["fact/unsupported-number", "英語の本数の誤り", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all 26 M2×5, 13 M2×6")],
+  ["fact/unsupported-number", "キー数の誤り", JA, swap(JA, "左右に分かれた39キーの", "左右に分かれた38キーの")],
+  ["fact/unsupported-number", "左右のキー数の誤り", JA, swap(JA, "39キー（左21、右18）", "39キー（左20、右19）")],
+  ["fact/unsupported-number", "部品の個数の誤り", JA, swap(JA, "支持球3個が入り", "支持球4個が入り")],
+  ["version/mismatch", "対象と違う版", JA, swap(JA, "| ケース | A-5.12.0-35deg |", "| ケース | A-5.11.0-35deg |")],
+  ["version/mismatch", "基板の版の違い", EN, swap(EN, "REV.0", "REV.1")],
+  ["screw/unknown", "使っていないネジの長さ", JA, swap(JA, "M2×6 は先端が穴の底に近づくので", "M2×8 は先端が穴の底に近づくので")],
+  ["part/mismatch", "品番の書き間違い", JA, swap(JA, "使うネジは M2×5（UC-0205）が4本です", "使うネジは M2×5（UC-0202）が4本です")],
+  ["silk/mismatch", "刻印の書き間違い", JA, swap(JA, "`05L ENC` を水平に保ちます", "`05R ENC` を水平に保ちます")],
+  ["silk/mismatch", "刻印の字抜け", EN, swap(EN, "keep `05L ENC` level", "keep `05L EN` level")],
+  ["text/placeholder", "書きかけの印", JA, swap(JA, "底面を閉じるネジは", "TODO 底面を閉じるネジは")],
+
+  // ---- 手順との対応 ----
+  ["joint/not-in-steps", "締める手順の書き漏れ", Y, (g) => {
+    g.texts[JA] = g.texts[JA]!.replace('使うネジは <Screws joint="base" />です。', "");
+    g.texts[EN] = g.texts[EN]!.replace('Screws: <Screws joint="base" />.', "");
+  }],
+  ["joint/ambiguous", "2 つの節での本締め", Y, (g) => {
+    for (const name of [JA, EN] as const) g.texts[name] = g.texts[name]!.replace('joint="base" trial', 'joint="base"');
+  }],
+
+  // ---- 日英の一致 ----
+  ["parity/sections", "英語の節の抜け", EN, (g) => { const text = g.texts[EN]!; g.texts[EN] = text.slice(0, text.indexOf("### ", text.indexOf("#phase-4-12 "))) + text.slice(text.indexOf("### ", text.indexOf("#phase-4-13 "))); }],
+  ["parity/steps", "英語の手順の抜け", EN, (g) => { g.texts[EN] = g.texts[EN]!.replace(/\n\d+\. From the back of the board, tighten[^\n]*/, ""); }],
+  ["parity/tables", "英語の表の行の抜け", EN, (g) => { edit(g, EN, "| Key pitch | 17 mm |\n", ""); return 9; }],
+  ["parity/components", "片方だけの <Screws>", EN, (g) => { edit(g, EN, 'Screws: <Screws joint="main-boards" />.', "Use the screws from the bag."); return 665; }],
+  ["parity/blocks", "片方だけの段落", EN, swap(EN, "\n\n## Phase 1", "\n\nAn extra paragraph.\n\n## Phase 1")],
+  ["parity/screws", "ネジの種類の取り違え", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom", "Never use M2×12 here, because its tip comes close to the bottom")],
+  ["parity/codes", "刻印の訳し漏れ", EN, swap(EN, "keep `05L ENC` level", "keep the encoder board level")],
+  ["parity/units", "単位の取り違え", EN, swap(EN, "| Key pitch | 17 mm |", "| Key pitch | 17 cm |")],
+  ["parity/number", "数の写し間違い", EN, swap(EN, "in 24 directions", "in 42 directions")],
+  ["parity/code-block", "コマンドの違い", EN, (g) => edit(g, EN, "cd omnis-keyboard/firmware", "cd omnis/firmware") - 2],
+
+  // ---- ファイル ----
+  ["file/missing", "英語の本文がない", EN, (g) => void delete g.texts[EN]],
+  ["file/unexpected", "置けないファイル", "notes.txt", (g) => void g.others.push("notes.txt")],
+];
+
+describe("変異テスト", () => {
+  it("現行の Omnis は指摘 0 件", () => {
+    expect(checkNativeGuide(omnis)).toEqual([]);
+  });
+
+  it.each(MUTATIONS)("%s: %s", (code, _what, file, change) => {
+    const guide = copy();
+    const line = change(guide);
+    const issues = checkNativeGuide(guide);
+    const path = `src/content/native-guides/omnis/${file}`;
+    const found = issues.filter((i) => i.code === code && i.file === path && i.level === "error");
+    expect(found, toText(issues.slice(0, 5))).not.toEqual([]);
+    if (typeof line === "number" && file.endsWith(".mdx")) {
+      expect(found.map((i) => i.line)).toContain(line);
+    }
+    for (const issue of issues) {
+      expect(issue.message).not.toBe("");
+      expect(issue.fix.length, issue.code).toBeGreaterThan(5);
+      expect(issue.line).toBeGreaterThan(0);
+    }
+  });
+
+  it("20 種類以上の誤りを、それぞれ別のコードで知らせる", () => {
+    expect(new Set(MUTATIONS.map(([code]) => code)).size).toBeGreaterThanOrEqual(50);
+  });
+
+  it("執筆中の未確認の項目は警告に留め、公開できない理由を 1 件だけ示す", () => {
+    const guide = copy();
+    edit(guide, Y, "status: prototype", "status: draft");
+    edit(guide, Y, "  right: 18\n  source: *readme", "  right: 18\n  source: unverified");
+    const issues = checkNativeGuide(guide);
+    expect(issues.map((i) => [i.code, i.level])).toEqual([["status/draft", "error"], ["data/unverified", "warning"]]);
+  });
+});
+
+describe("検査結果の書式", () => {
+  const issue: GuideIssue = {
+    code: "parity/number", level: "error", file: "src/a,b:c/en.mdx", line: 7, message: "日英で数が違います\n::set-output name=x::y", expected: ["4"], actual: "100%", fix: "数を直します。",
+  };
+
+  it("画面用は、場所・コード・期待する値・いまの値・直し方を並べる", () => {
+    expect(toText([issue])).toBe([
+      "✖ src/a,b:c/en.mdx:7  parity/number", "  日英で数が違います\n::set-output name=x::y", '  期待する値: ["4"]', "  いまの値: 100%", "  直し方: 数を直します。",
+    ].join("\n"));
+  });
+
+  it("GitHub の注釈は 1 行に収め、値の中の改行と記号を命令として読ませない", () => {
+    expect(toGithub([issue])).toBe(
+      "::error file=src/a%2Cb%3Ac/en.mdx,line=7,title=parity/number::日英で数が違います%0A::set-output name=x::y%0A期待する値: [\"4\"]%0Aいまの値: 100%25%0A直し方: 数を直します。",
+    );
+  });
+});

@@ -1,6 +1,6 @@
 /**
  * ガイド JSON の書式（キーの順序・インデント）を揃える。
- * scripts/new-guide.ts の出力と `pnpm validate --fix` で使う。
+ * scripts/new-guide.ts の出力と `pnpm guide:validate --fix` で使う。
  */
 
 export const GUIDE_KEY_ORDER = [

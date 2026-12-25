@@ -77,7 +77,7 @@ export const guideSchema = z
     description: z.string().trim().min(1).max(280),
     descriptionEn: z.string().trim().min(1).max(280).optional(),
     url: webUrl,
-    /** 本文をこのサイトに載せているガイド。本文は src/content/native-guides/<id>/{ja,en}.md。 */
+    /** 本文をこのサイトに載せているガイド。本文は src/content/native-guides/<id>/。 */
     native: z.literal(true).optional(),
     tags: z.array(tagText).min(1),
     tagsEn: z.array(tagText).min(1).optional(),
@@ -116,16 +116,6 @@ export const guideSchema = z
       });
     }
   });
-
-/** サイト内掲載ガイドの本文（Markdown）の frontmatter。 */
-export const nativeGuideSchema = z
-  .object({
-    title: z.string().trim().min(1).max(80),
-    /** 対象にした設計データの版。 */
-    hardware: z.string().trim().min(1).max(60),
-    status: z.enum(["prototype", "released"]),
-  })
-  .strict();
 
 export type GuideInput = z.input<typeof guideSchema>;
 export type GuideData = z.output<typeof guideSchema>;

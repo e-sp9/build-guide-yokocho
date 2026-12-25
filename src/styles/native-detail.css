@@ -1,0 +1,54 @@
+/*
+ * サイト内に本文があるガイドの詳細。見出しを低くし、すぐ下の本文へ進めるようにする。
+ * 外部ガイドの詳細はこの指定を使わないので、GuideDetail.astro とはファイルを分ける。
+ */
+.detail[data-native] .detail-nav { min-height: 48px; font-size: 13px; }
+.detail[data-native] :is(.detail-nav button, .designer, .detail-side a) {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.detail[data-native] .detail-grid { display: block; }
+.detail[data-native] .detail-main {
+  display: grid;
+  grid-template-columns: 25% 2fr 1fr;
+  align-items: center;
+  padding: 24px 0;
+}
+.detail[data-native] h1 { font-size: clamp(50px, 5.4vw, 104px); padding-inline: var(--gutter); }
+.detail[data-native] .designer { margin: 0 var(--gutter); grid-row: 2; justify-self: start; font-size: 17px; }
+.detail[data-native] .detail-main p {
+  margin: 0;
+  grid-area: 1 / 2 / 3 / 3;
+  max-width: 52em;
+  padding-inline: var(--gutter);
+  font-size: 15px;
+}
+.detail[data-native] .detail-main p:lang(ja) { word-break: auto-phrase; }
+.detail[data-native] .detail-guide-link { grid-area: 1 / 3 / 3 / 4; margin-right: var(--gutter); justify-self: end; }
+@media (min-width: 961px) and (max-width: 1050px) {
+  .detail[data-native] .detail-guide-link { gap: 10px; padding-inline: 14px; }
+}
+.detail[data-native] .detail-side { border: none; border-top: 1px solid var(--border); padding: 0 var(--gutter); }
+.detail[data-native] summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  font-size: 13px;
+  cursor: pointer;
+  gap: 16px;
+}
+.detail[data-native] summary::-webkit-details-marker { display: none; }
+.detail[data-native] summary span:last-child { margin-left: auto; }
+.detail[data-native] summary::after { content: "+"; font: 20px var(--mono); }
+.detail[data-native] [open] summary::after { content: "−"; }
+.detail[data-native] .summary-specs { color: var(--text-mute); }
+.detail[data-native] .detail-info { margin-block: 8px; align-items: center; }
+.detail[data-native] dl > div { padding-block: 0; }
+@media (max-width: 960px) {
+  .detail[data-native] .detail-main { display: block; }
+  .detail[data-native] .detail-guide-link { margin-left: var(--gutter); }
+  .detail[data-native] .detail-main p { margin: 6px 0 24px; }
+  .detail[data-native] .summary-specs { display: none; }
+}

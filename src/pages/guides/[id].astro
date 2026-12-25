@@ -5,9 +5,10 @@ import { getGuides } from "../../lib/content";
 
 export const prerender = true;
 
+/** 外部にあるガイドの詳細。サイト内に本文があるガイドは [native].astro が受け持つ。 */
 export const getStaticPaths = (async () => {
   const guides = await getGuides();
-  return guides.map((guide) => ({ params: { id: guide.id }, props: { guide } }));
+  return guides.filter((guide) => !guide.native).map((guide) => ({ params: { id: guide.id }, props: { guide } }));
 }) satisfies GetStaticPaths;
 
 const { guide } = Astro.props;

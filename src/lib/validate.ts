@@ -1,5 +1,5 @@
 /**
- * ガイドデータの検証ロジック（CLI `pnpm validate` とテストで共用）。
+ * 一覧データの検証ロジック（CLI `pnpm guide:validate` とテストで共用）。
  * スキーマ（必須項目・型・文字数・日付形式）に加えて、データ全体での重複や表記揺れを検出する。
  */
 import { SITE_URL } from "./site";
@@ -15,6 +15,8 @@ export type Issue = {
   file: string;
   message: string;
   field?: string;
+  /** 直し方。省いたときは、項目ごとの説明（scripts/lib/issue-format.ts）を使う。 */
+  fix?: string;
 };
 
 export type GuideFile = {
@@ -28,8 +30,8 @@ export type ValidateOptions = {
   today: string;
   /** /images/... のようなサイト内パスが public/ に存在するか */
   publicFileExists?: (path: string) => boolean;
-  /** src/content/native-guides 配下の本文の相対パス。登録と本文を双方向に照合する。 */
-  nativeFiles?: ReadonlySet<string>;
+  /** src/content/native-guides にあるフォルダ名。一覧への登録と、本文のフォルダを双方向に照合する。 */
+  nativeIds?: ReadonlySet<string>;
   /** 書式（キー順・インデント）の揺れも警告する */
   checkFormat?: boolean;
 };
@@ -76,29 +78,29 @@ export function normalizeName(input: string): string {
 export function validateGuides(files: readonly GuideFile[], options: ValidateOptions): ValidateResult {
   const issues: Issue[] = [];
   const guides: ValidatedGuide[] = [];
-  const add = (level: IssueLevel, file: string, message: string, field?: string) =>
-    issues.push({ level, file, message, field });
+  const add = (level: IssueLevel, file: string, message: string, field?: string, fix?: string) =>
+    issues.push({ level, file, message, field, fix });
 
   // ---- 1 ファイルごとの検証 -------------------------------------------
   const seenIds = new Map<string, string>();
   for (const { file, raw } of files) {
     const id = file.replace(/\.json$/, "");
     if (!file.endsWith(".json")) {
-      add("error", file, "拡張子は .json にしてください");
+      add("error", file, "拡張子は .json にしてください", undefined, "ファイル名を <ID>.json に変えます。");
       continue;
     }
     if (!GUIDE_ID_PATTERN.test(id)) {
-      add("error", file, "ファイル名（ID）は小文字の英数字とハイフンだけにしてください（例: corne-v4.json）");
+      add("error", file, "ファイル名（ID）は小文字の英数字とハイフンだけにしてください（例: corne-v4.json）", undefined, "ファイル名を変えます。公開後の ID は URL になるので変えません。");
     }
     const lower = id.toLowerCase();
-    if (seenIds.has(lower)) add("error", file, `ID が ${seenIds.get(lower)} と重複しています`);
+    if (seenIds.has(lower)) add("error", file, `ID が ${seenIds.get(lower)} と重複しています`, undefined, "別の機種なら ID を変え、同じ機種なら片方を消します。");
     seenIds.set(lower, file);
 
     let json: unknown;
     try {
       json = JSON.parse(raw);
     } catch (e) {
-      add("error", file, `JSON として読み込めません: ${(e as Error).message}`);
+      add("error", file, `JSON として読み込めません: ${(e as Error).message}`, undefined, "カンマの過不足と引用符を直します。");
       continue;
     }
 
@@ -117,12 +119,13 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
     if (g.addedAt > options.today) add("error", file, `addedAt（${g.addedAt}）が未来の日付です`, "addedAt");
     if (g.updatedAt && g.updatedAt > options.today) add("error", file, `updatedAt（${g.updatedAt}）が未来の日付です`, "updatedAt");
     if (/\bTODO\b|TBD|ここに/.test(`${g.description} ${g.descriptionEn ?? ""}`)) {
-      add("error", file, "説明文に未記入のプレースホルダ（TODO など）が残っています", "description");
+      add("error", file, "説明文に未記入のプレースホルダ（TODO など）が残っています", "description", "一次資料で確かめた内容を書き、TODO を消します。");
     }
-    if (/https?:\/\//.test(g.description)) add("warning", file, "説明文に URL が含まれています", "description");
+    if (/https?:\/\//.test(g.description)) add("warning", file, "説明文に URL が含まれています", "description", "URL は url か shopLinks に書き、説明文から消します。");
     for (const hint of TAG_HINTS) {
       if (hint.pattern.test(g.description) && !g.tags.includes(hint.tag)) {
-        add("warning", file, `説明文に「${hint.tag}」に当たる特徴がありますが、タグにありません（絞り込みで見つからなくなります）`, "tags");
+        add("warning", file, `説明文に「${hint.tag}」に当たる特徴がありますが、タグにありません（絞り込みで見つからなくなります）`, "tags",
+          `tags に「${hint.tag}」、tagsEn の同じ位置に「${hint.en}」を足します。その機能がないという説明なら、そのままで構いません。`);
       }
     }
     if (!g.tags.some((t) => FORM_TAGS.includes(t))) {
@@ -134,18 +137,14 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
     if (!g.native && new URL(g.url).hostname.replace(/^www\./, "") === new URL(SITE_URL).hostname) {
       add("error", file, "このサイトの URL を登録できるのは native: true のガイドだけです", "url");
     }
-    if (g.native && options.nativeFiles) {
-      for (const lang of ["ja", "en"]) {
-        if (!options.nativeFiles.has(`${id}/${lang}.md`)) {
-          add("error", file, `本文 src/content/native-guides/${id}/${lang}.md がありません`, "native");
-        }
-      }
+    if (g.native && options.nativeIds && !options.nativeIds.has(id)) {
+      add("error", file, `本文のフォルダ src/content/native-guides/${id}/ がありません`, "native");
     }
 
     const urls = [g.url, ...g.shopLinks.map((s) => s.url)];
     for (const url of urls) {
-      if (url.startsWith("http://")) add("warning", file, `https ではない URL です: ${url}`, "url");
-      if (/[?&](utm_[a-z]+|fbclid|gclid)=/i.test(url)) add("warning", file, `トラッキング用パラメータが付いています: ${url}`, "url");
+      if (url.startsWith("http://")) add("warning", file, `https ではない URL です: ${url}`, "url", "https:// でも開ければ書き換えます。開けなければ、そのままで構いません。");
+      if (/[?&](utm_[a-z]+|fbclid|gclid)=/i.test(url)) add("warning", file, `トラッキング用パラメータが付いています: ${url}`, "url", "? のあとの utm_ などを消し、同じページが開くか確かめます。");
     }
     const shopUrls = g.shopLinks.map((s) => normalizeUrl(s.url));
     if (new Set(shopUrls).size !== shopUrls.length) add("warning", file, "shopLinks に同じ URL が重複しています", "shopLinks");
@@ -156,19 +155,16 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
     if (g.image && !g.imageAlt) add("warning", file, "画像の代替テキスト（imageAlt）を入れてください", "imageAlt");
 
     if (options.checkFormat && formatGuideJson(json as Record<string, unknown>) !== raw) {
-      add("warning", file, "書式（キーの順序・インデント）が揃っていません。`pnpm validate --fix` で整えられます");
+      add("warning", file, "書式（キーの順序・インデント）が揃っていません。`pnpm guide:validate --fix` で整えられます", undefined, "`pnpm guide:validate --fix` を実行します。");
     }
 
     guides.push({ ...g, id, file });
   }
 
   // ---- データ全体での検証 ---------------------------------------------
-  const nativeIds = new Set(guides.filter((g) => g.native).map((g) => g.id));
-  for (const path of options.nativeFiles ?? []) {
-    const [id] = path.split("/");
-    if (!nativeIds.has(id)) {
-      add("error", `${id}.json`, `本文 src/content/native-guides/${path} に対応する native: true の登録がありません`, "native");
-    }
+  const registered = new Set(guides.filter((g) => g.native).map((g) => g.id));
+  for (const id of options.nativeIds ?? []) {
+    if (!registered.has(id)) add("error", `${id}.json`, `本文 src/content/native-guides/${id}/ に対応する native: true の登録がありません`, "native");
   }
 
   const byUrl = new Map<string, ValidatedGuide[]>();
@@ -187,7 +183,8 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
       if (sameUrl.length > 0) {
         add("error", g.file, `同じ名前・同じ URL のガイドが既にあります: ${sameUrl.map((o) => o.file).join(", ")}`, "name");
       } else {
-        add("warning", g.file, `同じ名前のガイドがあります（別物なら問題ありません）: ${others.map((o) => o.file).join(", ")}`, "name");
+        add("warning", g.file, `同じ名前のガイドがあります（別物なら問題ありません）: ${others.map((o) => o.file).join(", ")}`, "name",
+          "別の機種なら、そのままで構いません。同じ機種なら片方を消します。");
       }
     }
   }
@@ -200,7 +197,8 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
           "warning",
           g.file,
           `同じビルドガイド URL を共有しています（バリエーション違いなら問題ありません）: ${others.map((o) => o.file).join(", ")}`,
-          "url"
+          "url",
+          "同じガイドで作る別の機種なら、そのままで構いません。同じ機種なら片方を消します。",
         );
       }
     }
@@ -234,7 +232,8 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
   for (const g of guides) {
     for (const t of g.tags) {
       if (tagCount.get(t) === 1 && guides.length > 20 && !FACET_TAGS.has(t)) {
-        add("warning", g.file, `タグ「${t}」は他のガイドで使われていません。既存タグで表せないか確認してください`, "tags");
+        add("warning", g.file, `タグ「${t}」は他のガイドで使われていません。既存タグで表せないか確認してください`, "tags",
+          "近い意味の既存タグがあれば置き換えます。なければ、そのままで構いません。");
       }
     }
   }
@@ -242,7 +241,7 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
   return { issues, guides };
 }
 
-export function summarize(issues: readonly Issue[]) {
+export function summarize(issues: readonly Pick<Issue, "level">[]) {
   return {
     errors: issues.filter((i) => i.level === "error").length,
     warnings: issues.filter((i) => i.level === "warning").length,
@@ -250,7 +249,7 @@ export function summarize(issues: readonly Issue[]) {
 }
 
 // ---------------------------------------------------------------------------
-// 書式の自動修正（pnpm validate --fix）
+// 書式の自動修正（pnpm guide:validate --fix）
 // ---------------------------------------------------------------------------
 
 export type FormatPlan = {

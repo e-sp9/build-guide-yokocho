@@ -16,22 +16,30 @@
     "test": "vitest run",
     "test:deploy": "vitest run --config vitest.deploy.config.ts",
     "test:e2e": "pnpm test:deploy && playwright test",
-    "validate": "tsx scripts/validate-guides.ts",
+    "validate": "pnpm guide:validate",
     "check-links": "tsx scripts/check-links.ts",
     "guide:new": "tsx scripts/new-guide.ts",
+    "guide:facts": "tsx scripts/guide-facts.ts",
+    "guide:validate": "tsx scripts/validate-guides.ts",
     "guide:candidates": "tsx scripts/find-candidates.ts",
-    "verify": "pnpm validate && pnpm lint && pnpm check && pnpm test && pnpm build"
+    "verify": "pnpm guide:validate && pnpm lint && pnpm check && pnpm test && pnpm build"
   },
   "license": "ISC",
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.1",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.5.3",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
     "satori": "^0.26.0",
-    "wrangler": "^4.81.1"
+    "unified": "^11.0.5",
+    "wrangler": "^4.81.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

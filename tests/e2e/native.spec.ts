@@ -1,9 +1,9 @@
-import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { ClientPayload } from "../../src/lib/guides";
+import { totalOf } from "../../src/lib/native-guide/schema";
+import { expected, NATIVE_IDS } from "./native-guides";
 
-const FIGURES: Record<string, number> = { omnis: 13 };
 const WIDTHS = [320, 360, 390, 430, 520, 626, 768, 1440];
 
 async function checkTargets(page: Page) {
@@ -22,13 +22,14 @@ async function checkAxe(page: Page) {
   expect(failures.map((v) => [v.id, v.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary])])).toEqual([]);
 }
 
-test("サイト内掲載ガイドの一覧と本文の期待値がそろっている", async ({ request }) => {
+test("一覧に「横丁掲載」と出る機種と、本文のあるガイドが一致する", async ({ request }) => {
   const { guides }: ClientPayload = await (await request.get("/data/guides-ja.json")).json();
-  expect(guides.filter((g) => g.native).map((g) => g.id).sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(guides.find((g) => g.id === "omnis")?.keyCount).toBe(39);
+  const native = guides.filter((g) => g.native);
+  expect(native.map((g) => g.id).sort()).toEqual([...NATIVE_IDS].sort());
+  for (const { id, keyCount } of native) expect([null, totalOf(expected(id, "ja").guide.keys)]).toContain(keyCount ?? null);
 });
 
-for (const [id, figures] of Object.entries(FIGURES)) {
+for (const id of NATIVE_IDS) {
   test(`${id}: 日英の節・表の行列・図・手順の構造が同じ`, async ({ page }) => {
     const shape = async (path: string) => {
       await page.goto(path);
@@ -44,31 +45,26 @@ for (const [id, figures] of Object.entries(FIGURES)) {
 
   for (const base of ["", "/en"]) {
     const path = `${base}/guides/${id}/`;
-    test(`${path}: 原稿の図・代替文と目次・表示幅・操作領域`, async ({ page }) => {
+    const want = expected(id, base ? "en" : "ja");
+
+    test(`${path}: 図・表・早見表が原稿どおりで、目次・表示幅・操作領域に問題がない`, async ({ page }) => {
       await page.goto(path);
       const guide = page.locator("#guide");
-      const md = readFileSync(`src/content/native-guides/${id}/${base ? "en" : "ja"}.md`, "utf8");
-      const expected = Array.from(md.matchAll(/^!\[(.+?)\]\(\.\/images\/(.+?)\.webp\)/gm), (m) => [m[1], m[2]]);
-      expect(expected).toHaveLength(figures);
-      const actual = await guide.locator("figure img").evaluateAll(async (els) =>
+      const figures = await guide.locator("figure img").evaluateAll(async (els) =>
         Promise.all((els as HTMLImageElement[]).map(async (img) => {
           img.loading = "eager";
           await img.decode();
-          if (!img.alt || img.naturalWidth !== Number(img.getAttribute("width")) ||
-              img.naturalHeight !== Number(img.getAttribute("height"))) return img.src;
-          return [img.alt, img.src.split("/").pop()!.split(".")[0]];
+          return [img.alt, `${img.src.split("/").pop()!.split(".")[0]}.webp`, img.naturalWidth, img.naturalHeight];
         })));
-      expect(actual).toEqual(expected);
-      await expect(guide.locator("figcaption")).toHaveCount(figures);
-      if (id === "omnis") {
-        await expect(guide.locator("table")).toHaveCount(31);
-        await expect(guide.locator(".fasteners b")).toHaveText(["26", "12", "2", "40"]);
-        await expect(guide.locator(".fasteners")).toHaveAttribute("href", "#chapter-3-4");
-        const rows = md.split("\n").filter((line) => line.startsWith("|") && !line.includes("---"));
-        const cells = rows.map((row) => row.slice(1, -1).split("|").map((cell) => cell.trim().replace(/`([^`]+)`/g, "$1")));
-        expect(await guide.locator("tr").evaluateAll((trs) =>
-          (trs as HTMLTableRowElement[]).map((tr) => [...tr.cells].map((c) => c.textContent?.trim())))).toEqual(cells);
-      }
+      expect(figures).toEqual(want.figures.map((f) => [f.alt, f.file, f.width, f.height]));
+      await expect(guide.locator("figcaption")).toHaveCount(want.figures.length);
+      expect(await guide.locator("table").evaluateAll((tables) => (tables as HTMLTableElement[]).map((t) =>
+        [...t.rows].map((r) => [...r.cells].map((c) => c.textContent!.replace(/\s+/g, " ").trim()))))).toEqual(want.tables);
+      const { fasteners } = want.contents;
+      if (fasteners) {
+        await expect(guide.locator(".fasteners b")).toHaveText([...fasteners.rows.map((s) => s.total), fasteners.total].map(String));
+        for (const link of await guide.locator(".fasteners a").all()) await expect(link).toHaveAttribute("href", `#${fasteners.slug}`);
+      } else await expect(guide.locator(".fasteners")).toHaveCount(0);
       const dead = await guide.locator("a[href^='#']").evaluateAll((els) =>
         els.filter((a) => !document.getElementById(a.getAttribute("href")!.slice(1))).map((a) => a.outerHTML));
       expect(dead).toEqual([]);
@@ -102,6 +98,18 @@ for (const [id, figures] of Object.entries(FIGURES)) {
     });
   }
 }
+
+test("Omnis: 31表・13図・53の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
+  for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
+    await page.goto(path);
+    await expect(page.locator("#guide table")).toHaveCount(31);
+    await expect(page.locator("#guide figure")).toHaveCount(13);
+    await expect(page.locator("#guide h3[data-step]")).toHaveCount(53);
+    await expect(page.locator(".fasteners b")).toHaveText(["26", "12", "2", "40"]);
+    await expect(page.locator(".fasteners a").first()).toHaveAttribute("href", "#chapter-3-4");
+    await expect(page.locator("#guide tr").filter({ hasText: /^\s*(合計|Total)\s*23\s*17\s*40\s*$/ })).toHaveCount(1);
+  }
+});
 
 test("部品表・停止条件・各工程に直接移動でき、日英で作業位置を復元できる", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
@@ -147,10 +155,10 @@ test("図を先頭から末尾まで送り、表示番号と画像・代替文�
   const next = viewer.getByRole("button", { name: "次の図" });
   const prev = viewer.getByRole("button", { name: "前の図" });
   await expect(prev).toBeDisabled();
-  for (let i = 0; i < FIGURES.omnis; i++) {
+  for (let i = 0; i < 13; i++) {
     if (i) await next.click();
     const source = figures.nth(i).locator("img");
-    await expect(viewer.locator(".counter span")).toHaveText(`${String(i + 1).padStart(2, "0")} / ${FIGURES.omnis}`);
+    await expect(viewer.locator(".counter span")).toHaveText(`${String(i + 1).padStart(2, "0")} / ${13}`);
     await expect(viewer.locator("img")).toHaveAttribute("src", await source.evaluate((img: HTMLImageElement) => img.src));
     await expect(viewer.locator("img")).toHaveAttribute("alt", (await source.getAttribute("alt"))!);
     await expect(viewer.locator("#view-caption")).toHaveText((await figures.nth(i).locator("figcaption").textContent())!);
@@ -158,6 +166,147 @@ test("図を先頭から末尾まで送り、表示番号と画像・代替文�
   await expect(next).toBeDisabled();
   await prev.click();
   await expect(viewer.locator(".counter span")).toHaveText("12 / 13");
+});
+
+test.describe("組み立て中の操作", () => {
+  const hot = (page: Page) => page.locator("#guide [data-hot]");
+
+  test("早見表・締結箇所の表・工程のネジが、同じ種類どうしで光る", async ({ page }) => {
+    await page.goto("/guides/omnis/#chapter-3-4");
+    await page.locator('.fasteners a[data-screw="M2x12"]').hover();
+    await expect(hot(page)).toHaveCount(await page.locator('#guide [data-screw="M2x12"]').count());
+    await expect(page.locator('.manual-body tr[data-joint="enc-retainer"]')).toHaveAttribute("data-hot");
+    await expect(page.locator('.manual-body .screws[data-joint="enc-retainer"]')).toHaveAttribute("data-hot");
+    await page.locator("#manual-title").hover();
+    await expect(hot(page)).toHaveCount(0);
+
+    // 押すと、別の節へ移っても残る。もう一度押すと消える
+    const row = page.locator('.fasteners a[data-screw="M2x6"]');
+    await row.click();
+    await page.locator("#manual-title").hover();
+    await expect(page.locator('.manual-body tr[data-joint="base"]')).toHaveAttribute("data-hot");
+    await expect(page.locator('.manual-body tr[data-joint="cradles"]')).not.toHaveAttribute("data-hot");
+    await row.click();
+    await page.locator("#manual-title").hover();
+    await expect(hot(page)).toHaveCount(0);
+  });
+
+  test("締結箇所から、図の同じ場所を 200% で画面の中央に開き、閉じると元の行に戻る", async ({ page }) => {
+    const { guide } = expected("omnis", "ja");
+    const map = guide.figures["screw-map"];
+    await page.goto("/guides/omnis/#chapter-3-4");
+    const viewer = page.locator("#viewer");
+    for (const joint of ["cradles", "optical-board", "window-clamps"]) {
+      const link = page.locator(`.manual-body tr[data-joint="${joint}"] .spot`);
+      await link.click();
+      await expect(viewer.locator('[data-zoom="2"]')).toHaveAttribute("aria-pressed", "true");
+      await expect(viewer.locator(".counter span")).toHaveText("04 / 13");
+      const centre = () => viewer.locator(".viewport").evaluate((box) => {
+        const [v, i] = [box.getBoundingClientRect(), box.querySelector("img")!.getBoundingClientRect()];
+        return { zoom: i.width, x: ((v.x + v.width / 2 - i.x) / i.width), y: ((v.y + v.height / 2 - i.y) / i.height) };
+      });
+      const [x, y] = map.spots![joint];
+      await expect.poll(async () => (await centre()).zoom).toBe(map.width * 2);
+      // 図の端に近い場所は、端まで送ったところで止まる
+      const at = await centre();
+      const half = await viewer.locator(".viewport").evaluate((v) => [v.clientWidth / 2, v.clientHeight / 2]);
+      const clamp = (value: number, size: number, margin: number) => Math.min(Math.max(value, margin / (size * 2)), 1 - margin / (size * 2));
+      expect(at.x).toBeCloseTo(clamp(x / map.width, map.width, half[0]), 1);
+      expect(at.y).toBeCloseTo(clamp(y / map.height, map.height, half[1]), 1);
+      await page.keyboard.press("Escape");
+      await expect(viewer).not.toBeVisible();
+      await expect(link).toBeFocused();
+    }
+    await expect(page.locator('.manual-body tr[data-joint="cradles"] td').first()).toHaveText("電池受け");
+    await expect(page.getByRole("link", { name: "電池受け（図4で位置を見る）" }).first()).toBeVisible();
+  });
+
+  test("組立済みの節は、読み込み直しても、日英を切り替えても残る", async ({ page }) => {
+    await page.goto("/guides/omnis/#phase-1-2");
+    const box = (id: string) => page.locator(`.done input[value="${id}"]`);
+    await expect(page.locator(".done input")).toHaveCount(53);
+    await box("phase-1-1").check();
+    await box("phase-1-2").check();
+    await box("phase-1-1").uncheck();
+    expect(await page.evaluate(() => localStorage.getItem("guide:omnis:A-5.12.0-35deg:done"))).toBe('["phase-1-2"]');
+    await page.reload();
+    await expect(box("phase-1-2")).toBeChecked();
+    await expect(page.locator('.rail .phase-link[href="#phase-1"]')).toHaveAttribute("title", "組立済み 1/9");
+    await page.goto("/en/guides/omnis/#phase-1-2");
+    await expect(box("phase-1-2")).toBeChecked();
+    await expect(box("phase-1-1")).not.toBeChecked();
+    await expect(page.getByRole("checkbox", { name: "Done: Checking the installed inserts" })).toBeChecked();
+    await checkAxe(page);
+  });
+
+  test("保存した記録が壊れていても、保存できない設定でも、本文は使える", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("guide:omnis:A-5.12.0-35deg:done", "{broken"));
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/guides/omnis/#phase-1-2");
+    await expect(page.locator(".done input:checked")).toHaveCount(0);
+    await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
+    for (const id of ["phase-1-2", "phase-1-3"]) await page.locator(`.done input[value="${id}"]`).check();
+    await expect(page.locator(".done input:checked")).toHaveCount(2);
+    expect(errors).toEqual([]);
+  });
+
+  test("j と k で前後の節へ移り、文字の入力中や図を開いている間は何もしない", async ({ page }) => {
+    await page.goto("/guides/omnis/#phase-1-2");
+    const here = page.locator(".location");
+    await expect(here).toHaveAttribute("href", "#phase-1-2");
+    const entries = await page.evaluate(() => history.length);
+    await page.keyboard.press("j");
+    await expect(here).toHaveAttribute("href", "#phase-1-3");
+    await page.keyboard.press("k");
+    await page.keyboard.press("k");
+    await expect(here).toHaveAttribute("href", "#phase-1-1");
+    expect(await page.evaluate(() => history.length)).toBe(entries);
+    for (const key of ["Control+j", "Meta+j", "Alt+j", "Shift+j"]) await page.keyboard.press(key);
+    await expect(here).toHaveAttribute("href", "#phase-1-1");
+
+    await page.evaluate(() => document.querySelector(".manual-body")!.insertAdjacentHTML("afterbegin", '<input id="memo">'));
+    await page.locator("#memo").focus();
+    await page.keyboard.type("jk");
+    await expect(page.locator("#memo")).toHaveValue("jk");
+    await page.locator("#memo").evaluate((el: HTMLElement) => el.blur());
+    await page.locator("body").dispatchEvent("keydown", { key: "j", isComposing: true, bubbles: true });
+    await page.locator("#phase-1-1 ~ figure button").first().click();
+    await page.keyboard.press("j");
+    await expect(page.locator("#viewer")).toBeVisible();
+    expect(new URL(page.url()).hash).toBe("#phase-1-1");
+  });
+});
+
+test.describe("JavaScript が使えないとき", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("ネジの早見表・すべての表・図への案内を読め、動かない操作は出さない", async ({ page }) => {
+    await page.goto("/guides/omnis/");
+    await expect(page.locator(".fasteners b")).toHaveText(["26", "12", "2", "40"]);
+    await expect(page.locator(".fasteners")).toBeVisible();
+    await expect(page.locator("#guide table:visible")).toHaveCount(31);
+    await expect(page.locator(".done:visible, .reader-bar:visible, .nav-search:visible")).toHaveCount(0);
+    await page.locator('.manual-body tr[data-joint="cradles"] .spot').click();
+    await expect(page.locator("#figure-screw-map")).toBeInViewport();
+  });
+});
+
+test("外部ガイドの詳細は、サイト内ガイド専用の CSS とスクリプトを読み込まない", async ({ page }) => {
+  const files = async (path: string) => {
+    const seen: string[] = [];
+    const watch = (r: { url(): string }) => seen.push(new URL(r.url()).pathname);
+    page.on("request", watch);
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    page.off("request", watch);
+    return seen.filter((f) => /\.(css|js|json)$/.test(f));
+  };
+  const outside = await files("/guides/corne-classic/");
+  const inside = await files("/guides/omnis/");
+  expect(outside).toEqual([expect.stringMatching(/^\/_astro\/Layout\.[\w-]+\.css$/)]);
+  expect(inside).toEqual(expect.arrayContaining(outside));
+  expect(inside.length).toBeGreaterThan(outside.length);
 });
 
 test("ダークモードと手はんだ図の操作、背景・ボタンで閉じる", async ({ page }) => {

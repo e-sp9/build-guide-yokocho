@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatGuideJson } from "../../src/lib/guide-format";
-import { isImageRef, isSafeSitePath, nativeGuideSchema } from "../../src/lib/guide-schema";
+import { isImageRef, isSafeSitePath } from "../../src/lib/guide-schema";
 import { findDuplicates, normalizeUrl, planFormatFixes, validateGuides } from "../../src/lib/validate";
 import type { GuideFile } from "../../src/lib/validate";
 
@@ -224,10 +224,9 @@ describe("findDuplicates（guide:new の重複判定）", () => {
 
 describe("サイト内掲載", () => {
   const native = { ...valid, native: true, url: "https://yokocho.build/guides/x/" };
-  const check = (records: GuideFile[], paths = ["x/ja.md", "x/en.md"]) =>
-    validateGuides(records, { today: TODAY, nativeFiles: new Set(paths), checkFormat: true }).issues;
+  const check = (records: GuideFile[], ids = ["x"]) => validateGuides(records, { today: TODAY, nativeIds: new Set(ids), checkFormat: true }).issues;
 
-  it("日英原稿がそろい、native が url の次にあれば書式も含めて合格する", () => {
+  it("本文のフォルダがあり、native が url の次にあれば書式も含めて合格する", () => {
     const record = file("x.json", native);
     expect(record.raw).toContain('"url": "https://yokocho.build/guides/x/",\n  "native": true,\n  "tags":');
     expect(check([record])).toEqual([]);
@@ -247,21 +246,10 @@ describe("サイト内掲載", () => {
     ]) expect(errors([file("x.json", record)])).toContainEqual(expect.objectContaining({ field: "url" }));
   });
 
-  it.each(["ja", "en"])("%s のみの掲載を拒否する", (lang) => {
-    expect(check([file("x.json", native)], [`x/${lang}.md`])).toEqual([expect.objectContaining({ level: "error", field: "native" })]);
-  });
-
-  it("未登録または外部ガイドの本文を検出する", () => {
+  it("本文のない登録と、登録のない本文を検出する", () => {
+    expect(check([file("x.json", native)], [])).toEqual([expect.objectContaining({ level: "error", field: "native", file: "x.json" })]);
     for (const entries of [[], [file("x.json", valid)]]) {
-      expect(check(entries, ["x/ja.md"])).toEqual([expect.objectContaining({ level: "error", field: "native", file: "x.json" })]);
-    }
-  });
-
-  it("本文の版と公開状態を検証する", () => {
-    const meta = { title: "Guide", hardware: "R1", status: "prototype" };
-    for (const status of ["prototype", "released"]) expect(nativeGuideSchema.safeParse({ ...meta, status }).success).toBe(true);
-    for (const change of [{ title: " " }, { hardware: "" }, { status: "draft" }, { updatedAt: TODAY }]) {
-      expect(nativeGuideSchema.safeParse({ ...meta, ...change }).success).toBe(false);
+      expect(check(entries)).toEqual([expect.objectContaining({ level: "error", field: "native", file: "x.json" })]);
     }
   });
 });

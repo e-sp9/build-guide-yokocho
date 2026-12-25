@@ -1,3 +1,8 @@
+import { setupProgress } from "./build-progress";
+import { setupViewer } from "./figure-viewer";
+import { sectionStep } from "./section-keys";
+import { setupScrews } from "./screw-links";
+
 const guide = document.querySelector<HTMLElement>("#guide");
 if (guide) setupManual(guide);
 
@@ -7,25 +12,6 @@ function setupManual(root: HTMLElement) {
   const outline = find<HTMLDialogElement>(".outline");
   const links = [...outline.querySelectorAll<HTMLAnchorElement>("nav a")];
   const headings = links.map((a) => document.getElementById(a.hash.slice(1))!);
-  const fasteners = root.querySelector<HTMLAnchorElement>(".fasteners");
-  if (fasteners) {
-    // 早見表には部品表の合計列から、長さ別の本数と総計を表示する。
-    const tables = root.querySelectorAll<HTMLTableElement>(".manual-body table");
-    const table = [...tables].find(({ rows }) =>
-      /^(ネジ|Screw)$/.test(rows[0]?.cells[0]?.textContent ?? "") &&
-      /^(合計|Total)$/.test(rows[0]?.cells[4]?.textContent ?? ""));
-    const rows = table?.tBodies[0]?.rows;
-    if (rows?.length && rows.length <= 4) {
-      for (const row of rows) {
-        const pair = document.createElement("span");
-        const count = document.createElement("b");
-        count.textContent = row.cells[4].textContent;
-        pair.append(row.cells[0].textContent!, count);
-        fasteners.append(pair);
-      }
-      fasteners.hidden = false;
-    }
-  }
   const location = find<HTMLAnchorElement>(".location");
   const chapter = find("[data-chapter]");
   const title = chapter.textContent!;
@@ -34,7 +20,7 @@ function setupManual(root: HTMLElement) {
   const saved = find<HTMLAnchorElement>(".saved");
   const key = root.dataset.key!;
   const langs = document.querySelectorAll<HTMLAnchorElement>(".manual-lang, [data-lang-toggle]");
-  const shortcuts = [...root.querySelectorAll<HTMLAnchorElement>(".quick a, .rail a:not(.fasteners), .parts-link")];
+  const shortcuts = [...root.querySelectorAll<HTMLAnchorElement>(".quick a, .rail > a, .parts-link")];
   let current = -1;
   let bookmark: HTMLAnchorElement | undefined;
 
@@ -96,8 +82,8 @@ function setupManual(root: HTMLElement) {
         a.setAttribute("aria-current", "location");
       } else a.removeAttribute("aria-current");
     }
-    const phase = group.textContent!.match(/^Phase \d+/)?.[0];
-    chapter.textContent = phase ?? (parent === i ? title : group.textContent);
+    const phase = group.hash.match(/^#phase-(\d+)$/)?.[1];
+    chapter.textContent = phase ? `Phase ${phase}` : (parent === i ? title : group.textContent);
     section.textContent = phase && parent === i ? link.textContent!.replace(/^Phase \d+:?\s*/, "") : link.textContent;
     location.href = link.hash;
     for (const a of langs) a.hash = i === 0 && a.hasAttribute("data-lang-toggle") ? "" : link.hash;
@@ -124,6 +110,19 @@ function setupManual(root: HTMLElement) {
   observer.observe(root);
   document.addEventListener("scroll", updatePosition, { passive: true });
   updatePosition();
+
+  // j / k で節を送る。押した回数だけ履歴が増えないよう、いまの履歴を置き換える。
+  document.addEventListener("keydown", (e) => {
+    const step = sectionStep(e, document);
+    const link = step && links[current + step];
+    if (!link) return;
+    e.preventDefault();
+    window.location.replace(link.hash);
+    updatePosition();
+  });
+
+  setupProgress(root, links);
+  setupScrews(root, setupViewer(find<HTMLDialogElement>("#viewer"), [...root.querySelectorAll<HTMLButtonElement>(".manual-body figure button")]));
 
   const tables = root.querySelectorAll<HTMLElement>(".table-scroll");
   function updateTable(table: HTMLElement) {

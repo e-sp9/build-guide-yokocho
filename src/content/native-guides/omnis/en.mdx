@@ -1,16 +1,10 @@
----
-title: "Omnis Build Guide"
-hardware: "A-5.12.0-35deg"
-status: prototype
----
-
 Omnis is a 39-key wireless split keyboard. The left hand has a horizontal dial and 3 keys at the corner, and the right hand has a 55 mm trackball at the corner. Each hand runs on 1 AA cell.
 
 This guide covers the full build in order: preparing the 3D-printed case, soldering the boards, powering them for the first time and installing them in the case. It assumes that the M2 insert nuts are already pressed into the case parts. Everything you can do before the boards arrive is in Phase 1.
 
-![Front view from above of the 50° split pair in solid black. A horizontal dial and three keys face the matching dark 55 mm trackball in its octagonal bezel.](./images/fig-01-hero.webp)
-
-Figure 1. The finished Omnis. Both hands are tilted 50°, with the dial and the trackball at the inner corners. All 39 caps, including the voice input cap, are the same color.
+<Figure id="hero" alt="Front view from above of the 50° split pair in solid black. A horizontal dial and three keys face the matching dark 55 mm trackball in its octagonal bezel.">
+The finished Omnis. Both hands are tilted 50°, with the dial and the trackball at the inner corners. All 39 caps, including the voice input cap, are the same color.
+</Figure>
 
 | Item | Details |
 | --- | --- |
@@ -27,7 +21,7 @@ The case and boards are prototypes that have passed the design checks. The wirel
 
 The product page is at [e-sp9.dev/omnis](https://e-sp9.dev/omnis). The case files and firmware are in [omnis-keyboard on GitHub](https://github.com/e-sp9/omnis-keyboard).
 
-## Build overview
+## Build overview {/* #chapter-1 */}
 
 | Phase | Work | State when finished |
 | --- | --- | --- |
@@ -37,7 +31,7 @@ The product page is at [e-sp9.dev/omnis](https://e-sp9.dev/omnis). The case file
 | Phase 4 | Installing everything in the case | The base screws are tightened |
 | Phase 5 | Finishing and first use | Caps, ball and cells are fitted and the keyboard works |
 
-### Where to stop before the boards arrive
+### Where to stop before the boards arrive {/* #chapter-1-1 */}
 
 Parts marked "Test fit only" or "Stop" have to be removed or realigned when the boards and wiring go in. Tightening them early means doing the work again, and it can damage the plastic holes and clips.
 
@@ -55,7 +49,7 @@ Parts marked "Test fit only" or "Stop" have to be removed or realigned when the 
 | 39 switches | Stop | They plug into the sockets on the boards |
 | Weights and rubber feet | Stop | The weights go in after the wiring, and the feet go on after the base screws are tightened |
 
-## Safety rules
+## Safety rules {/* #chapter-2 */}
 
 1. While a real cell is connected, the only work allowed on a board is closing the battery leads and jumpers. Cut copper and solder test leads before you connect the cell. During a test, switch connections at the far ends of the leads, away from the board.
 2. If you see smoke or fire, move away and call the fire department immediately (119 in Japan). Never touch the cell or the boards.
@@ -73,61 +67,25 @@ Fuse F1 protects only the wiring from F1 to the main board. A short between the 
 
 The optical sensor in the right hand uses a laser. Do not power the board that carries the sensor until the lens, ball and cup are all installed in the case. Do not power it with the ball removed, and do not look into the opening.
 
-## Parts list
+## Parts list {/* #chapter-3 */}
 
-### 3D-printed parts
+### 3D-printed parts {/* #chapter-3-1 */}
 
 The [3MF folder in omnis-keyboard](https://github.com/e-sp9/omnis-keyboard/tree/main/case/a/3mf) holds files for 27 build plates. To make a complete new case, print each of the 13 files marked "Main" 1 time. In Bambu Studio, choose "Open as project" to keep the saved orientation, part count and wall settings. If you import only the geometry, these settings are lost.
 
 Some file names contain silver or copper, but you can print the whole case and every cap, including the voice input cap, in plain black or plain white. The figures show everything in black.
 
-| File | Parts | Count | Type |
-| --- | --- | ---: | --- |
-| 01a_silver_left_base.3mf | Left upper shell | 1 | Main |
-| 01b_silver_right_base.3mf | Right upper shell | 1 | Main |
-| 02a_black_left_plate.3mf | Left plate | 1 | Main |
-| 02b_black_right_plate.3mf | Right plate | 1 | Main |
-| 02c_black_left_foot.3mf | Left lower base | 1 | Main |
-| 02d_black_right_foot.3mf | Right lower base | 1 | Main |
-| 02e_black_battery_parts.3mf | Battery lids, battery cradles and leaf springs for both hands | 6 | Main |
-| 03_black_corner.3mf | Left control module, left encoder retainer | 2 | Main |
-| 03b_black_control_frame.3mf | Left octagonal frame | 1 | Main |
-| 04_black_small.3mf | 6 stepped keys, 4 power sliders, 2 window-frame clamps, 2 left board retainers, 1 dial | 15 | Main |
-| 05_black_cap_delta.3mf | 2 1.25u caps, 2 1u caps (only when reusing A-5.5.2 caps) | 4 | Upgrade |
-| 06a_black_caps.3mf | 34 1u caps, 2 1.75u caps, 2 1.25u caps | 38 | Main |
-| 06b_copper_voice.3mf | Voice input cap | 1 | Main |
-| 06c_black_ball_cup.3mf | Right cup, right octagonal bezel | 2 | Main |
-| 07a_black_insert_fit.3mf | Insert fit (not used in this guide) | 1 | Test piece |
-| 07b_black_rear_fit.3mf | Rear openings and power slider | 1 | Test piece |
-| 07c_black_dial_fit.3mf | Dial fit | 1 | Test piece |
-| 07d_black_fit.3mf | Switch holes | 1 | Test piece |
-| 07e_black_cap_fit.3mf | Cap stems | 1 | Test piece |
-| 07f_silver_roof_fit.3mf | Left upper shell roof | 1 | Test piece |
-| 07g_silver_web_fit.3mf | Left upper shell rib | 1 | Test piece |
-| 07h_black_battery_fit.3mf | Battery bay test stand, left battery lid, battery cradle, leaf spring | 4 | Test piece |
-| 07i_black_ball_bezel_fit.3mf | Test cup, right octagonal bezel | 2 | Test piece |
-| 07j_black_corner_fit.3mf | Octagonal frame clips and catches, reflective face, top | 4 | Test piece |
-| 07k_silver_seam_fit.3mf | Seam between upper shell and lower base | 2 | Test piece |
-| 08a_black_left_mock.3mf | Mock-ups of the left main board, left corner board and encoder | 3 | Mock-up |
-| 08b_black_right_mock.3mf | Mock-ups of the right main board, optical board, sensor, 2 rear boards and 2 AA cells | 7 | Mock-up |
+<FactsTable of="prints" />
 
-![Exploded view in solid black. Plates sit outside the upper shells, with the control module, frame, bezel and cup between them and the lower bases below. A detail shows a brass insert level with its seat.](./images/fig-02-case-exploded.webp)
+<Figure id="case-exploded" alt="Exploded view in solid black. Plates sit outside the upper shells, with the control module, frame, bezel and cup between them and the lower bases below. A detail shows a brass insert level with its seat.">
+The parts of the left and right cases. The numbers match the start of the 3MF file names, and the M2 insert nuts are already installed. The left control module and the right cup go in from inside the upper shells, and the octagonal frame and bezel attach from the outside.
+</Figure>
 
-Figure 2. The parts of the left and right cases. The numbers match the start of the 3MF file names, and the M2 insert nuts are already installed. The left control module and the right cup go in from inside the upper shells, and the octagonal frame and bezel attach from the outside.
-
-### Boards
+### Boards {/* #chapter-3-2 */}
 
 There are 7 types of board, and a keyboard uses 9 of them. Every board carries a white marking with a number and a name, such as `01L MAIN`. After the number, `L` means left hand, `R` means right hand and `L·R` means the board fits either hand. This guide gives the marking next to the name of each board. "Pre-assembled" is the number of parts already fitted when the boards are ordered with assembly.
 
-| Board | Marking | Marked side | Per keyboard | Pre-assembled (per board) | You fit (per board) | Role |
-| --- | --- | --- | ---: | ---: | --- | --- |
-| Left main board | `01L MAIN` | Front and back | 1 | 107 | 18 sockets, 1 LED | 18 left keys, wireless, sending to the computer |
-| Right main board | `02R MAIN` | Front and back | 1 | 129 | 18 sockets, 1 LED | 18 right keys, wireless, trackball power and data |
-| Rear USB board | `03L·R USB` | Back | 2 | 20 | None | USB-C, input protection, power switch |
-| Left corner board | `04L CORNER` | Front and back | 1 | 4 | 3 sockets | 3 corner keys and the encoder connection |
-| Left encoder board | `05L ENC` | Back | 1 | 1 | None | Encoder for the horizontal dial |
-| Right optical board | `06R OPT` | Front and back | 1 | 10 | 1 optical sensor | Trackball tracking |
-| Battery lug board | `07L·R LUG` | Back | 2 | 0 | 1 fuse | Fuse on the positive side |
+<FactsTable of="boards" />
 
 Tell the front from the back as follows.
 
@@ -139,54 +97,33 @@ The back of every board also carries the `OMNIS` logo, `e-sp9.dev` and `REV.0`, 
 
 The 1 pre-assembled part on `05L ENC` is the encoder itself, EC12E2420301. If it arrives unfitted, install it as described in Phase 2. On `03L·R USB`, the shell tabs of the USB-C connector may arrive unsoldered.
 
-![Backs of the seven board types. 01L MAIN and 02R MAIN are at the top with enlarged markings between them. Below are 03L·R USB, 04L CORNER, 05L ENC, 06R OPT and 07L·R LUG, each with its quantity.](./images/fig-05-pcb-overview-7boards.webp)
+<Figure id="boards" alt="Backs of the seven board types. 01L MAIN and 02R MAIN are at the top with enlarged markings between them. Below are 03L·R USB, 04L CORNER, 05L ENC, 06R OPT and 07L·R LUG, each with its quantity.">
+The backs of the 7 types and 9 boards for a keyboard. The number and name in white tell you the type and the hand. `03L·R USB` and `07L·R LUG` fit either hand, and you use 2 of each. The boards are shown at different scales so that you can read the markings.
+</Figure>
 
-Figure 3. The backs of the 7 types and 9 boards for a keyboard. The number and name in white tell you the type and the hand. `03L·R USB` and `07L·R LUG` fit either hand, and you use 2 of each. The boards are shown at different scales so that you can read the markings.
-
-### Parts to solder by hand
+### Parts to solder by hand {/* #chapter-3-3 */}
 
 There are 44 parts to solder by hand on each keyboard. On the main boards, the front (F side) is where the switches plug in, and the back (B side) faces the lower base.
 
-| Part | Part number | Per keyboard | Location | Side the part sits on |
-| --- | --- | ---: | --- | --- |
-| Choc socket | CPG135001S30 | 39 | 18 on `01L MAIN`, 18 on `02R MAIN`, 3 on `04L CORNER` | Back |
-| Status light LED (D23) | XL-1608WWC-06 | 2 | 1 each on `01L MAIN` and `02R MAIN` | Front |
-| Fuse (F1, 0.75 A) | 0466.750NRHF | 2 | 1 on each of the 2 `07L·R LUG` boards | Front |
-| Optical sensor (U1) | PMW3610DM-SUDU | 1 | `06R OPT` | Front |
+<FactsTable of="handsolder" />
 
 You also solder 6 battery wires, 3 encoder wires and 6 optical wires.
 
-### Screws and inserts
+### Screws and inserts {/* #chapter-3-4 */}
 
 All screws are M2 hex socket cap screws from the WILCO UC-02 series. There are 3 lengths and 40 screws per keyboard. All 3 lengths have a 3.8 mm head diameter, a 2 mm head height and a 1.5 mm hex socket. No washers are used.
 
-| Screw | WILCO part number | Left | Right | Total |
-| --- | --- | ---: | ---: | ---: |
-| M2×5 | UC-0205 | 14 | 12 | 26 |
-| M2×6 | UC-0206 | 7 | 5 | 12 |
-| M2×12 | UC-0212 | 2 | 0 | 2 |
-| Total | | 23 | 17 | 40 |
+<FactsTable of="screws" />
 
 M2×5 and M2×6 differ by only 1 mm in length, measured from under the head. Sort them with calipers before you start, and write the length on each bag.
 
-![Three screws at the same scale above ten views that show the holes, quantity and mating part for each joint. Badges in three colors separate M2×5, M2×6 and M2×12.](./images/fig-03a-screw-map.webp)
-
-Figure 4. Where the 40 screws go. The badges are dark gray for M2×5, yellow for M2×6 and red for M2×12. The insert nuts are already installed.
+<Figure id="screw-map" alt="Three screws at the same scale above ten views that show the holes, quantity and mating part for each joint. Badges in three colors separate M2×5, M2×6 and M2×12.">
+Where the 40 screws go. The badges are dark gray for M2×5, yellow for M2×6 and red for M2×12. The insert nuts are already installed.
+</Figure>
 
 There are 10 joints. The next table lists them in the order you work.
 
-| Joint | Screw | Left | Right | Threads into | Phase and section |
-| --- | --- | ---: | ---: | --- | --- |
-| Left encoder board `05L ENC` ears | M2×5 | 2 | 0 | Installed inserts in the left encoder retainer | Phase 2, "Left encoder board" |
-| Main boards `01L MAIN` and `02R MAIN` to plate | M2×5 | 4 | 4 | Installed inserts in the plate | Phase 4, "Main boards and plates" |
-| Left corner board `04L CORNER` retainers | M2×5 | 2 | 0 | Installed inserts in the left control module | Phase 4, "Left encoder and control module" |
-| Left encoder retainer | M2×12 | 2 | 0 | Installed inserts in the left control module | Phase 4, "Left encoder and control module" |
-| Left window-frame clamps | M2×6 | 2 | 0 | Installed inserts in the upper shell | Phase 4, "Left window-frame clamps and octagonal frame" |
-| Plate to upper shell | M2×6 | 2 | 2 | Installed inserts in the plate | Phase 4, "Fitting the plates" |
-| Rear USB board `03L·R USB` | M2×5 | 2 | 2 | Installed inserts in the lower base | Phase 4, "Rear USB boards and right optical board" |
-| Right optical board `06R OPT` | M2×5 | 0 | 2 | Installed inserts in the lower base | Phase 4, "Rear USB boards and right optical board" |
-| Battery cradle | M2×5 | 4 | 4 | Plastic pilot holes in the lower base (no inserts) | Phase 4, "Battery bay and battery wires" |
-| Lower base to upper shell | M2×6 | 3 | 3 | Installed inserts in the upper shell | Phase 4, "Base screws" |
+<FactsTable of="joints" />
 
 Screws are easy to mix up in 4 places.
 
@@ -197,26 +134,15 @@ Screws are easy to mix up in 4 places.
 
 The inserts are the heat-set type, with an outer diameter of 3.2–3.5 mm and a length of 4 mm. All 32 are assumed to be in the case parts already. The table under "Checking the installed inserts" in Phase 1 gives the number in each part.
 
-### Other parts
+### Other parts {/* #chapter-3-5 */}
 
-| Part | Per keyboard | Specification |
-| --- | ---: | --- |
-| Switches | 39 | Kailh Choc V2 |
-| Trackball | 1 | 55 mm diameter |
-| Support balls | 3 | Ceramic balls, 3.000 mm diameter, G5 or G10 |
-| Lens | 1 | LM18-LSI |
-| Positive contacts | 2 | Takachi IT-3SP |
-| Negative contacts | 2 | Takachi IT-3SM |
-| AA cells | 2 | Alkaline or NiMH |
-| Weights | 55 | 19 × 11.6 × 3.8 mm, 5 g each |
-| Rubber feet | 12 | 3M SJ-5302, 7.9 mm diameter |
-| JST SH harnesses | 5 | 2 with 4 pins, 2 with 7 pins, 1 with 8 pins |
+<FactsTable of="parts" />
 
 For the 6 wires to the right optical board `06R OPT`, use 1 set with a 6-pin plug on one end only. Choose JST SH wire with an insulation diameter of 0.40–0.45 mm. The battery wire is 1.20 mm in diameter on the contact side and 1.70 mm on the main board side. The main board side is designed for silicone-insulated, finely stranded wire (AWG 24 is a candidate) that can bend to a 2.50 mm radius. No specific wire has been chosen yet, so check both the specifications and the actual wire.
 
 You also need 0.20 mm insulating double-sided tape, heat-shrink tubing, polyimide tape and neutral-cure silicone adhesive made for electronics. Do not use silicone that gives off acetic acid. Do not use cyanoacrylate glue near the lens.
 
-## Tools
+## Tools {/* #chapter-4 */}
 
 Tools for Phase 1:
 
@@ -241,13 +167,13 @@ Tools added from Phase 2 to Phase 4:
 
 A multimeter and a 1 kΩ resistor take you only as far as "Battery-side polarity and shorts" in Phase 3. Checking voltages and flashing need a current-limited supply. Using the trackball in the right hand also requires the protection test with an oscilloscope.
 
-## Phase 1: Work before the boards arrive
+## Phase 1: Work before the boards arrive {/* #phase-1 */}
 
 This guide assumes that the M2 insert nuts are already pressed into 5 types of case part: the upper shells, plates, lower bases, left control module and left encoder retainer, 32 places in total. You do not need a soldering iron in this phase.
 
 The screws used here are 6 M2×6 for the test fit and 4 M2×5 for the battery bay trial. Take them out after checking, and use them again in Phase 4.
 
-### Part version and finish
+### Part version and finish {/* #phase-1-1 */}
 
 1. Check the case version. If the inside of the right cup has 3 pockets with clips for the support balls, it is A-5.12.0. Do not combine a cup that lacks the pockets with the new bezel.
 2. If the supports and brim are still on, cut the brim with flush cutters outside both ends of the rear support. Peel off the brim everywhere except the rear first.
@@ -255,7 +181,7 @@ The screws used here are 6 M2×6 for the test fit and 4 M2×5 for the battery ba
 4. Cut away the brim left at the rear, then remove the rear support while holding the case. Do not pry against the top edge of the window. Keep blades off the 45° slope behind the right window as well.
 5. Look for chips and sagging on the roof and window frame. Remove burrs from the screw holes, tongues and clip roots before fitting any parts together.
 
-### Checking the installed inserts
+### Checking the installed inserts {/* #phase-1-2 */}
 
 Check the number of nuts and the threads in each part. In the next table, the text in parentheses is the screw that goes into those holes in Phase 2 and Phase 4.
 
@@ -276,7 +202,7 @@ Check the number of nuts and the threads in each part. In the next table, the te
 
 Test piece 07a is for choosing a pilot hole size when you press the nuts in yourself. This guide does not use it.
 
-### Support balls
+### Support balls {/* #phase-1-3 */}
 
 The support balls are not glued. Work over a tray with a rim so you can find any ball that rolls away.
 
@@ -287,11 +213,11 @@ The support balls are not glued. Work over a tray with a rim so you can find any
 5. From the side, check that all 3 balls sit on the floor and are held by the clips on both sides.
 6. Turn the cup over gently above the tray. If any ball falls out or rattles, do not use that cup.
 
-![Black right cup with three white support balls in their clips. A section of the center clip has an arrow pointing from the cup center outward, and an enlarged view shows a ball held on both sides.](./images/fig-03b-ceramic-bearings.webp)
+<Figure id="support-balls" alt="Black right cup with three white support balls in their clips. A section of the center clip has an arrow pointing from the cup center outward, and an enlarged view shows a ball held on both sides.">
+The positions of the 3 support balls and the direction they go in. Push each ball horizontally along the floor of its pocket, from the center of the cup outward. A ball is in place when the clips hold it on both sides, as shown at the bottom right.
+</Figure>
 
-Figure 5. The positions of the 3 support balls and the direction they go in. Push each ball horizontally along the floor of its pocket, from the center of the cup outward. A ball is in place when the clips hold it on both sides, as shown at the bottom right.
-
-### Right octagonal bezel and ball
+### Right octagonal bezel and ball {/* #phase-1-4 */}
 
 Before the cup goes into the case, check the lock and the ball's rotation on the bench. All turning directions are as seen facing the front of the ball.
 
@@ -303,9 +229,9 @@ Before the cup goes into the case, check the lock and the ball's rotation on the
 6. Press down lightly with a finger and roll the ball in 24 directions, 15° apart. Check that the rolling force is the same before and after locking, and that nothing catches.
 7. Remove the bezel and ball. Check that no support ball has lifted or moved and that the edge of the bezel has no rub marks from the ball.
 
-### Test-fitting the upper shells and lower bases
+### Test-fitting the upper shells and lower bases {/* #phase-1-5 */}
 
-Screws: M2×6 (UC-0206), 3 per hand, 6 in total.
+Screws: <Screws joint="base" trial />.
 
 1. Align the outer rib of the left lower base with the bottom opening of the left upper shell. Check that the seam has no gap and that the edge of the lower base sits about 0.15 mm inside the upper shell.
 2. Lightly tighten 3 M2×6 screws from the bottom. Check that the seams at the bottom and rear line up.
@@ -314,7 +240,7 @@ Screws: M2×6 (UC-0206), 3 per hand, 6 in total.
 5. Fit the bezel through the right window and check that the octagon's sides line up with the window when locked. Repeat the check with the ball in place.
 6. After checking, remove the right bezel and ball first, then take out the base screws while holding the cup. Store both hands disassembled.
 
-### Left octagonal frame
+### Left octagonal frame {/* #phase-1-6 */}
 
 The left octagonal frame is held by 4 rear clips, and it has no twist release. Once it locks onto the control module, removing it means opening each clip by about 0.56 mm from inside the upper shell.
 
@@ -323,7 +249,7 @@ The left octagonal frame is held by 4 rear clips, and it has no twist release. O
 
 If you have the 08a mock-ups, you can assemble as far as the left control module and check how far the dial sticks out. The mock-ups occupy the same space as the real parts, so remove them all before the final build.
 
-### Battery bay trial assembly
+### Battery bay trial assembly {/* #phase-1-7 */}
 
 Screws: M2×5 (UC-0205), 4 in total. They go into plastic holes, not inserts, so do not use M2×6, which is 1 mm longer. Its tip comes close to the bottom of the hole.
 
@@ -339,13 +265,13 @@ Test piece 07h contains a stand cut from the battery bay of the left lower base,
 8. Press near the negative end and check that the positive end lifts so you can take the cell out.
 9. Hook the 2 clips on the dimple side of the lid at an angle, then press the opposite edge closed. Check that the lid is level with the bottom.
 
-![Cutaway of the left lower base. From the top: four M2×5 screws, cradle, both contacts, base and lid. Details show the contacts and leaf spring, the back of 07L·R LUG and the dimple in the lid.](./images/fig-04-battery-door-assembly.webp)
-
-Figure 6. The left battery bay. The hump of the leaf spring faces the cell, and the taller end of the cradle goes on the negative side. The cradle is held from the inside by 4 M2×5 screws. The wires and `07L·R LUG` in the top right view go in during Phase 4, so leave them out of this trial. The red circle at the bottom right marks the dimple you press to open the lid.
+<Figure id="battery-bay" alt="Cutaway of the left lower base. From the top: four M2×5 screws, cradle, both contacts, base and lid. Details show the contacts and leaf spring, the back of 07L·R LUG and the dimple in the lid.">
+The left battery bay. The hump of the leaf spring faces the cell, and the taller end of the cradle goes on the negative side. The cradle is held from the inside by 4 M2×5 screws. The wires and `07L·R LUG` in the top right view go in during Phase 4, so leave them out of this trial. The red circle at the bottom right marks the dimple you press to open the lid.
+</Figure>
 
 Do not solder wires to the contacts until the battery lug boards `07L·R LUG` arrive and you have settled the wire lengths. Heating a contact after it is in the lower base deforms the plastic slot. Finish the soldering and insulation on the bench before the contacts go into their slots. Do not close up the final lower base until then.
 
-### Parts to measure now
+### Parts to measure now {/* #phase-1-8 */}
 
 The following parts affect the dimensions of the boards and case. Measure and record them before the boards are made, or before they arrive.
 
@@ -354,15 +280,15 @@ The following parts affect the dimensions of the boards and case. Measure and re
 
 Once you have measured the EC12E2420301 shaft, choose the dial fit with test piece 07c. Do not force it, and do not use a hole whose estimated press force is 40 N or more.
 
-### Storage until the boards arrive
+### Storage until the boards arrive {/* #phase-1-9 */}
 
 Stop here. If you have checked the threads of the 32 inserts, the 3 support balls are in, and the test fits and the battery bay trial are done, you have finished everything possible before the boards arrive. Keep the left and right parts apart, and put the screws back in their M2×5, M2×6 and M2×12 bags. Store the cup with its support balls so that nothing presses on the clips.
 
-## Phase 2: Inspecting and soldering the boards
+## Phase 2: Inspecting and soldering the boards {/* #phase-2 */}
 
 Work with every cell, USB cable and SWD probe disconnected. Nothing is powered at any point in this phase.
 
-### Inspection
+### Inspection {/* #phase-2-1 */}
 
 1. Sort the boards by their markings. You should have 1 each of `01L MAIN`, `02R MAIN`, `04L CORNER`, `05L ENC` and `06R OPT`, and 2 each of `03L·R USB` and `07L·R LUG`, which fit either hand. That makes 9 boards of 7 types.
 2. Check that you can read the name and `REV.0` on the back of every board, and that no white print covers a pad.
@@ -371,11 +297,11 @@ Work with every cell, USB cable and SWD probe disconnected. Nothing is powered a
 5. With a magnifier, look for damaged parts, solder bridges and tilted parts. Check each main board, 1 at a time, for missing small parts on the back.
 6. Before soldering, measure the points listed under "Resistance checks before power-up" below and write the values down. If a value changes later, you can suspect the soldering done in between.
 
-### Where to solder
+### Where to solder {/* #phase-2-2 */}
 
-![Yellow marks 39 sockets on the backs of 01L MAIN, 02R MAIN and 04L CORNER. The center details show D23 on the front, and the lower row shows the optical sensor and fuse. Wire pads are red.](./images/fig-06-pcb-handsolder-map.webp)
-
-Figure 7. Where to solder by hand. Yellow marks the 44 parts you solder and red marks the pads for wires. Red does not indicate polarity. B is the back and F is the front. Compare the markings on the board with the figure and check the side before you start. The encoder and white connectors are pre-assembled.
+<Figure id="handsolder-map" alt="Yellow marks 39 sockets on the backs of 01L MAIN, 02R MAIN and 04L CORNER. The center details show D23 on the front, and the lower row shows the optical sensor and fuse. Wire pads are red.">
+Where to solder by hand. Yellow marks the 44 parts you solder and red marks the pads for wires. Red does not indicate polarity. B is the back and F is the front. Compare the markings on the board with the figure and check the side before you start. The encoder and white connectors are pre-assembled.
+</Figure>
 
 Different parts need different temperatures. If the instructions for your solder give a temperature, follow those first.
 
@@ -387,7 +313,7 @@ Different parts need different temperatures. If the instructions for your solder
 | USB-C connector shell tabs | 350–380 °C | Use a tip with high thermal mass |
 | Optical sensor | Cover the body and work quickly | Use no-clean flux and do not wash |
 
-### Main board sockets
+### Main board sockets {/* #phase-2-3 */}
 
 On both `01L MAIN` and `02R MAIN`, the sockets go on the back and the LED goes on the front. If you fit the LED first, it presses against the bench while you work on the back. Fit all 18 sockets before moving on to the LED.
 
@@ -404,7 +330,7 @@ The following 12 sockets are turned 180°. Match this orientation when you inser
 | Right main board `02R MAIN` | SK1 (/), SK4 (M), SK8 (K), SK12 (O), SK13 (I), SK18 (Option) | SK16 (Nav) 5.5°, SK17 (Enter) 11° |
 | Left corner board `04L CORNER` | SK3 (voice input) | SK1 (left click) 270°, SK2 (right click) 270° |
 
-### Status light LED
+### Status light LED {/* #phase-2-4 */}
 
 D23 is a warm white LED under Space on the left and Enter on the right. It cannot be fitted after the switches are in.
 
@@ -414,14 +340,14 @@ D23 is a warm white LED under Space on the left and Enter on the right. It canno
 4. Set the multimeter to diode mode, with the red probe on pin 2 and the black probe on pin 1. Then swap the probes and check that the reading depends on direction. A resistor is wired in parallel, so if the result is unclear, lift one side and measure again. Do not apply power until you are sure of the orientation.
 5. Try 1 switch in place and check that it does not touch the LED even when fully seated. Remove it after checking.
 
-### Left corner board
+### Left corner board {/* #phase-2-5 */}
 
 1. Fit 3 sockets on the back of `04L CORNER`, the side marked `B`. SK1 is the upper click key, SK2 is the lower click key and SK3 is voice input.
 2. Remove burrs from the outline and notches. These catch when the board goes into the module.
 
-### Left encoder board
+### Left encoder board {/* #phase-2-6 */}
 
-This section uses the `05L ENC` board and 2 M2×5 (UC-0205) screws. Do not use M2×6 or M2×12 for the 2 ears. The M2×12 screws fix this retainer to the control module in Phase 4.
+This section uses the `05L ENC` board. Screws: <Screws joint="enc-ears" />. Do not use M2×6 or M2×12 for the 2 ears. The M2×12 screws fix this retainer to the control module in Phase 4.
 
 If the encoder is already fitted, check the solder on its legs and that the body sits flat, then go to step 4.
 
@@ -436,7 +362,7 @@ If the encoder is already fitted, check the solder on its legs and that the body
 
 If you attach the wires first, `05L ENC` cannot be lowered straight onto the retainer. Always tighten the ear screws before attaching the wires. Do not press the dial on until the bench test is finished. Figure 8 shows where the ear screws go.
 
-### Rear USB boards
+### Rear USB boards {/* #phase-2-7 */}
 
 The 2 `03L·R USB` boards are identical, and each fits either hand.
 
@@ -444,7 +370,7 @@ The 2 `03L·R USB` boards are identical, and each fits either hand.
 2. Measure the height of the solder and tabs on the back. If it is more than 0.60 mm, reduce it.
 3. Check that the 4 tabs have continuity to GND and that the connector does not rattle when moved back and forth.
 
-### Right optical board
+### Right optical board {/* #phase-2-8 */}
 
 Hand-soldering the optical sensor is not among the mounting methods approved by the manufacturer. This applies to the right optical board `06R OPT`. Its laser safety rating (Class 1) depends on the board circuit, the factory output setting, the LM18-LSI lens and proper fixing of the lens all being in place.
 
@@ -457,7 +383,7 @@ Hand-soldering the optical sensor is not among the mounting methods approved by 
 7. Measure the resistance between pin 15 of the sensor and GND. Expect 1 MΩ or more, and do not apply power if it is near 75 kΩ. Do not use an insulation tester that applies high voltage.
 8. Remove the protective tape and check with a magnifier that the opening is clean. Also check that the lens is marked LM18-LSI.
 
-### Battery lug boards and contacts
+### Battery lug boards and contacts {/* #phase-2-9 */}
 
 Solder the battery wires on the bench, before the contacts go into the slots in the lower base. Never connect a real cell to a battery lug board `07L·R LUG` that is not yet fixed in the case.
 
@@ -480,7 +406,7 @@ Solder the battery wires on the bench, before the contacts go into the slots in 
 
 The table gives the path length with the case closed. It does not include any allowance for soldering or installation. Before cutting, add what your actual parts need.
 
-### Harnesses
+### Harnesses {/* #phase-2-10 */}
 
 | Harness | Main board end | Other end | Pins | Length |
 | --- | --- | --- | ---: | ---: |
@@ -509,7 +435,7 @@ Pre-crimped harnesses with 4, 7 and 8 pins have not yet been found at shops in J
 
 For each harness, check continuity between matching pins and isolation between different pins. Label the harnesses so you do not swap left and right.
 
-### Resistance checks before power-up
+### Resistance checks before power-up {/* #phase-2-11 */}
 
 Discharge the boards, then measure the resistance to GND with a multimeter that uses a low test voltage. Note whether the reading moves as parts charge or stays low. If you find a low resistance you cannot explain, do not apply power.
 
@@ -522,11 +448,11 @@ Discharge the boards, then measure the resistance to GND with a multimeter that 
 
 The test points are on the back of every board. The text in parentheses is what is printed on the board. On `02R MAIN`, TP9 (CK) and TP10 (RST) sit close together, so compare the part number and position with Figure 7.
 
-## Phase 3: First power-up and flashing
+## Phase 3: First power-up and flashing {/* #phase-3 */}
 
 Before anything goes into the case, check each hand separately on the bench. Use a real cell only in "Battery-side polarity and shorts", and keep the harnesses, right optical board `06R OPT` and battery lug boards `07L·R LUG` disconnected until the step that calls for them.
 
-### Test leads
+### Test leads {/* #phase-3-1 */}
 
 Solder the following leads before connecting any cell or supply. Make them long enough to change connections away from the board, and insulate the leads 1 at a time so that their ends cannot touch.
 
@@ -536,7 +462,7 @@ Solder the following leads before connecting any cell or supply. Make them long 
 4. On `02R MAIN`, also attach leads to TP12 (1V9) and pin 1 of R33. Pin 1 of R33 is the signal that switches the optical supply on and off.
 5. Check with a multimeter that no leads are shorted to each other.
 
-### Power switch direction
+### Power switch direction {/* #phase-3-2 */}
 
 The outside of the case has no on or off marks. On both hands, the switch is on when the slider is on the side away from the USB-C connector. From the user's point of view, on is to the right for both the left and right hands.
 
@@ -551,7 +477,7 @@ With `03L·R USB` on its own, measure between pin 1 of J3 and TP2 (GND).
 
 Check that both positions match the table, then leave the switch off.
 
-### Testing the rear USB boards alone
+### Testing the rear USB boards alone {/* #phase-3-3 */}
 
 Disconnect the main board, harnesses, cells and computer, and test only `03L·R USB`. This needs a current-limited bench supply.
 
@@ -564,7 +490,7 @@ Disconnect the main board, harnesses, cells and computer, and test only `03L·R 
 
 Never apply 7.0 V with a main board or computer connected.
 
-### Battery-side polarity and shorts
+### Battery-side polarity and shorts {/* #phase-3-4 */}
 
 Before soldering the battery wires, check that the battery side of the main board has no short and that the reverse-polarity protection works. The 1 kΩ resistor limits the current to about 1.5 mA.
 
@@ -590,7 +516,7 @@ If you use a bench supply, connect it in place of the cell holder at 1.50 V and 
 
 This test checks the board with the switch off. Current through 1 kΩ is too low to start the board, even with the switch on. If you do not have a bench supply, stop here.
 
-### Voltage checks at 5 V
+### Voltage checks at 5 V {/* #phase-3-5 */}
 
 Before you start, make sure no real cell is connected. Do not use a computer's USB port or a USB charger.
 
@@ -608,7 +534,7 @@ Before you start, make sure no real cell is connected. Do not use a computer's U
 | TP7 (SYS) | 1.50 V applied to the battery side | 2.818–3.113 V |
 | TP12 (1V9, right only) | Optical supply on | 1.842–1.958 V, always below 2.2 V |
 
-### Flashing the test firmware
+### Flashing the test firmware {/* #phase-3-6 */}
 
 Omnis has no bootloader, so you cannot flash it by copying a file over USB. Each main board gets its own file, written over SWD. Read the marking on the board, and choose the left file for `01L MAIN` and the right file for `02R MAIN`.
 
@@ -644,7 +570,7 @@ arm-none-eabi-nm "$out"/omnis-bringup-right | grep OMNIS_BENCH
 
 Detailed specifications are in the [firmware README](https://github.com/e-sp9/omnis-keyboard/blob/main/firmware/README.md). Use the README from the same version as the files you flash.
 
-### Voltage calibration
+### Voltage calibration {/* #phase-3-7 */}
 
 The test firmware does not communicate over USB. Read and write 24 words of 32 bits over SWD, starting at the address of `OMNIS_BENCH` that you found with `arm-none-eabi-nm`. Word numbers start at 0. Do not halt the CPU at a breakpoint while the board is powered.
 
@@ -654,7 +580,7 @@ The test firmware does not communicate over USB. Read and write 24 words of 32 b
 
 For the left hand, skip the next section, "Protection test for the right hand", and go on to "Battery-side power and saving the calibration".
 
-### Protection test for the right hand
+### Protection test for the right hand {/* #phase-3-8 */}
 
 This test checks that the optical supply shuts off, and it needs an oscilloscope. Leave `06R OPT` disconnected. If you do not have an oscilloscope, do not go on to this test or the right-hand calibration. An uncalibrated right hand can use its keys and wireless link, but the trackball will not work.
 
@@ -673,7 +599,7 @@ Next, measure TP12 for calibration. Use a multimeter with an error within ±4 mV
 4. If the multimeter reading is outside 1.838–1.962 V, switch the power off and find the cause.
 5. Check that the supply has discharged, then write `0x53455256` to word 0 to clear the record.
 
-### Battery-side power and saving the calibration
+### Battery-side power and saving the calibration {/* #phase-3-9 */}
 
 1. Switch off and disconnect the 5 V supply. Connect the bench supply, set to 1.50 V and 300 mA, to the leads from J1 on the main board with the correct polarity.
 2. Turn the power switch off for at least 1 second, then on. Check that TP2 and TP7 are within the ranges in the table.
@@ -692,7 +618,7 @@ Next, measure TP12 for calibration. Use a multimeter with an error within ±4 mV
 
 If the measured value divided by the nominal value is outside 0.94–1.06, find the cause before saving. Calibration values differ from board to board, so do not copy them between hands.
 
-### Flashing the normal firmware
+### Flashing the normal firmware {/* #phase-3-10 */}
 
 1. Switch the power off and check that TP1, TP2, TP6 and TP7 have fallen below 0.3 V. On the right hand, check TP12 too.
 2. Using the same steps as for the test firmware, write omnis-left to `01L MAIN` and omnis-right to `02R MAIN`.
@@ -702,7 +628,7 @@ The optical unit in the right hand starts when you press a right-hand key while 
 
 The default build of the normal firmware does not turn on the status light. No light at start-up is not a fault.
 
-### Bench test
+### Bench test {/* #phase-3-11 */}
 
 To run both hands at the same time, each hand needs its own 5 V supply limited to 100 mA. Do not connect any cells.
 
@@ -723,29 +649,29 @@ To run both hands at the same time, each hand needs its own 5 V supply limited t
 
 On a board that has not been calibrated, computer pairings made while on USB power are not saved and are lost when the power is switched off.
 
-### Discharging and removing the test leads
+### Discharging and removing the test leads {/* #phase-3-12 */}
 
 1. Switch the power off and disconnect USB and the bench supply.
 2. With TP3 as the reference, measure TP1, TP2, TP6 and TP7 and check that all are below 0.3 V. On the right hand, also measure TP12. On `03L·R USB`, measure TP1 with TP2 as the reference.
 3. Apply a 100 Ω resistor for 1 second to any point at 0.3 V or more, then measure again.
 4. Remove the test leads from J1 and level the pads. Remove the other test leads too, but keep those on TP2, TP3 and TP7, which you will use for "Power check before closing" in Phase 4.
 
-## Phase 4: Installing everything in the case
+## Phase 4: Installing everything in the case {/* #phase-4 */}
 
 Before you begin, remove all mock-ups and test parts. Do not insert the cells until the very end.
 
 Each section that uses screws starts with their length and quantity. Take only the number needed for that section out of the bag for each length. Figure 4 shows where all 40 screws go.
 
-### Main boards and plates
+### Main boards and plates {/* #phase-4-1 */}
 
-This section uses `01L MAIN`, `02R MAIN` and M2×5 (UC-0205) screws, 4 per hand, 8 in total. Each plate also has 2 inserts for M2×6, but leave those empty in this section.
+This section uses `01L MAIN` and `02R MAIN`. Screws: <Screws joint="main-boards" />. Each plate also has 2 inserts for M2×6, but leave those empty in this section.
 
 1. Turn the plate upside down and insert 2 stepped keys per hand into the recesses on the back, thick end first. They are seated when the step sits 0.20 mm below the back of the plate.
 2. `01L MAIN` goes on the left plate and `02R MAIN` on the right plate. Pass the thin ends of the keys through the locating holes in the board and lay the board on the back of the plate. If it does not sit flat, do not pull it down with the screws. Remove the burrs at the edges of the recesses.
 3. From the back of the board, tighten 4 M2×5 screws per hand in a diagonal pattern.
 4. From the front, check that all 18 holes line up with the sockets.
 
-### Left encoder and control module
+### Left encoder and control module {/* #phase-4-2 */}
 
 All 3 screw lengths come together around the left control module. Only the encoder retainer takes M2×12, and it takes 2.
 
@@ -760,40 +686,40 @@ All 3 screw lengths come together around the left control module. Only the encod
 2. Make sure the 8-pin harness is unplugged from `04L CORNER` and out of the way.
 3. Support the retainer from below, line up the D-flat of the shaft with the dial, and press the dial on. Do not push while holding the encoder body. If it is so stiff that the force reaches 40 N before it goes on, stop.
 4. Hold the retainer, `05L ENC`, dial, 3 wires and `04L CORNER` together, and insert them 32 mm from the back of the control module, perpendicular to the window face. Move both ends of the wires at the same time.
-5. Place 2 tubular retainers over the large holes in `04L CORNER` and tighten 2 M2×5 screws.
-6. Fix the encoder retainer with 2 M2×12 screws. Before tightening, check that the screws in your hand are longer than the others.
+5. Place 2 tubular retainers over the large holes in `04L CORNER` and tighten <Screws joint="corner-retainers" short />.
+6. Fix the encoder retainer with <Screws joint="enc-retainer" short />. Before tightening, check that the screws in your hand are longer than the others.
 7. Check that no terminal and none of the 3 wires is pinched, then turn the dial through a full circle and check that it does not rub.
 8. Support the board from behind and insert the 3 corner switches. The 2 click keys sit sideways.
 
-![Four views with two screws each: 05L ENC ears with M2×5, encoder retainer with M2×12, 04L CORNER retainers with M2×5 and window-frame clamps with M2×6. The octagonal frame is at the bottom right.](./images/fig-07-left-encoder-mount.webp)
+<Figure id="left-module" alt="Four views with two screws each: 05L ENC ears with M2×5, encoder retainer with M2×12, 04L CORNER retainers with M2×5 and window-frame clamps with M2×6. The octagonal frame is at the bottom right.">
+Screws around the left control module. The `05L ENC` ears and the `04L CORNER` retainers take 2 M2×5 each, the encoder retainer takes 2 M2×12 and the window-frame clamps take 2 M2×6. The octagonal frame goes in last, from the front.
+</Figure>
 
-Figure 8. Screws around the left control module. The `05L ENC` ears and the `04L CORNER` retainers take 2 M2×5 each, the encoder retainer takes 2 M2×12 and the window-frame clamps take 2 M2×6. The octagonal frame goes in last, from the front.
+### Left window-frame clamps and octagonal frame {/* #phase-4-3 */}
 
-### Left window-frame clamps and octagonal frame
-
-Screws: M2×6 (UC-0206), 2 in total. They go into the installed inserts in the left upper shell.
+Screws: <Screws joint="window-clamps" />. They go into the installed inserts in the left upper shell.
 
 1. With the corner caps off, fit the module into the window from inside the left upper shell.
 2. Hook the 2 window-frame clamps over the flange and tighten 1 M2×6 screw in each through the bottom opening.
 3. Point the dial window of the octagonal frame up and insert the frame from the front, perpendicular to the window. It is fixed when its 4 rear clips catch the shoulders of the module and the frame rests on the edge of the window. Do not use tape or glue.
 4. Fit the 3 corner caps. Check that they do not touch the frame when fully pressed and that the dial turns. Use the 2 1.75u caps for the click keys and the 1 voice input cap, 14 mm square, for voice input.
 
-### Placing the right cup
+### Placing the right cup {/* #phase-4-4 */}
 
 1. Bring the cup in at an angle from the bottom of the right upper shell, with its bezel and ball removed.
 2. When it reaches the back of the window, move it the last 8 mm straight toward the window.
 3. Support it where its flange meets the slope behind the window. The posts of the lower base hold the cup, so keep it in place by hand or with tape until the case is closed.
 
-### Fitting the plates
+### Fitting the plates {/* #phase-4-5 */}
 
-Screws: M2×6 (UC-0206), 2 per hand, 4 in total. They are 1 mm longer than the M2×5 screws that hold the main boards, so do not mix them.
+Screws: <Screws joint="plates" />. They are 1 mm longer than the M2×5 screws that hold the main boards, so do not mix them.
 
 1. On the left only, connect the 8-pin harness first. Through the top opening, plug it into J1 on `04L CORNER`, then plug the other end into J4 on `01L MAIN`. Insert both perpendicular to the board.
 2. Raise the low side of the plate by about 6° and slide the 2 tongues on the high side into the slots in the upper shell.
 3. Lower the low side while pushing the plate toward the high side. On the left, look from below to check that the harness is not pinched.
 4. Through the bottom opening, hold the driver perpendicular to the plate and tighten 1 M2×6 screw each into the front and rear inserts on the low side. That makes 4 for both hands.
 
-### Inserting the switches
+### Inserting the switches {/* #phase-4-6 */}
 
 Insert the switches before closing the lower base. Once it is closed, you cannot support the boards from behind.
 
@@ -801,13 +727,13 @@ Insert the switches before closing the lower base. Once it is closed, you cannot
 2. Put a finger behind the board to support the socket and push the switches straight in, 1 at a time. Match the orientation in the Phase 2 table.
 3. After inserting 18 on each side, check from the back that no terminal has folded and missed its hole.
 
-![The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. Below, the 18 left, 3 corner and 18 right caps are all the same black.](./images/fig-11-switches-and-thumb.webp)
+<Figure id="plates-and-switches" alt="The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. Below, the 18 left, 3 corner and 18 right caps are all the same black.">
+Fitting the main boards, plates and switches. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. In the thumb rows, Space on the left is turned 349° and Enter on the right is turned 11°.
+</Figure>
 
-Figure 9. Fitting the main boards, plates and switches. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. In the thumb rows, Space on the left is turned 349° and Enter on the right is turned 11°.
+### Rear USB boards and right optical board {/* #phase-4-7 */}
 
-### Rear USB boards and right optical board
-
-Screws: M2×5 (UC-0205), 6 in total. The rear USB boards `03L·R USB` take 2 per hand and the right optical board `06R OPT` takes 2. All of them go into the installed inserts in the lower bases.
+Screws: <Screws joint="usb-boards optical-board" />. The rear USB boards `03L·R USB` take 2 per hand and the right optical board `06R OPT` takes 2. All of them go into the installed inserts in the lower bases.
 
 1. From inside the lower base, pass the knob of the power slider through the rear slot. Keep the forked arm up.
 2. Turn `03L·R USB` with its back, the side with the name, facing down. Align the switch lever with the groove in the fork, and slide the board in horizontally while pressing lightly on the USB-C side. Once it clears the pins, lower it onto its seat. The board is 1.60 mm thick, with an upper limit of 1.70 mm.
@@ -816,13 +742,13 @@ Screws: M2×5 (UC-0205), 6 in total. The rear USB boards `03L·R USB` take 2 per
 5. Rest the edges of the LM18-LSI lens on the left and right steps of the right optical mount, with its lower end against the stop.
 6. Turn `06R OPT` with its back, the side marked `B`, toward the lens. Press the sensor flat against the lens, fit the board holes over the locating pins and tighten 2 M2×5 screws. If the lens moves, or if the parts only meet when the screws pull them together, stop tightening and check the seats for burrs and the height of the solder.
 
-![Exploded view of the lens, right optical board and two screws in front of the optical mount. At right, the rear USB board drops onto its seat, and the cup sits over the mount. Both board backs are shown.](./images/fig-08-right-sensor-and-cup.webp)
+<Figure id="rear-and-optical" alt="Exploded view of the lens, right optical board and two screws in front of the optical mount. At right, the rear USB board drops onto its seat, and the cup sits over the mount. Both board backs are shown.">
+Fitting the rear USB board `03L·R USB` and the right optical board `06R OPT`. Each board takes 2 M2×5 screws. In the left view, the lens is light blue and the sensor is orange. The back of `06R OPT` faces the lens.
+</Figure>
 
-Figure 10. Fitting the rear USB board `03L·R USB` and the right optical board `06R OPT`. Each board takes 2 M2×5 screws. In the left view, the lens is light blue and the sensor is orange. The back of `06R OPT` faces the lens.
+### Battery bay and battery wires {/* #phase-4-8 */}
 
-### Battery bay and battery wires
-
-Screws: M2×5 (UC-0205), 4 per hand, 8 in total. They go into plastic pilot holes in the lower bases, not into inserts. Never use M2×6 here, because its tip comes close to the bottom of the hole.
+Screws: <Screws joint="cradles" />. They go into plastic pilot holes in the lower bases, not into inserts. Never use M2×6 here, because its tip comes close to the bottom of the hole.
 
 Use the battery lug boards `07L·R LUG` and contacts that you soldered and insulated in Phase 2. Place the lower base with its inside up and its rear away from you.
 
@@ -836,7 +762,7 @@ Use the battery lug boards `07L·R LUG` and contacts that you soldered and insul
 8. Run the negative wire along the cell side of the front guide wall and onto the roof of the cradle.
 9. With a multimeter, check continuity from the IT-3SP to the end of the positive wire and from the IT-3SM to the end of the negative wire, and check that the two poles are isolated from each other.
 
-### Weights
+### Weights {/* #phase-4-9 */}
 
 After routing the wires, stack the 5 g weights in the compartments of the lower base. Positions are compartment centers, with x positive toward the inner side and y positive toward the rear.
 
@@ -850,11 +776,11 @@ After routing the wires, stack the 5 g weights in the compartments of the lower 
 
 The weights are metal, so check that they do not touch the battery wires or screws.
 
-### Connecting the harnesses
+### Connecting the harnesses {/* #phase-4-10 */}
 
-![Upper shells lifted off the lower bases to show the inside. Labels mark four upward-facing connectors on the left and three on the right, and colors separate the harnesses.](./images/fig-09-internal-wiring-harness.webp)
-
-Figure 11. Harness routing. Yellow is the 7-pin USB harness, blue is the 4-pin power switch harness, red marks the harnesses to `04L CORNER` and `06R OPT`, and green marks the 3 encoder wires. The battery wires are not shown.
+<Figure id="harnesses" alt="Upper shells lifted off the lower bases to show the inside. Labels mark four upward-facing connectors on the left and three on the right, and colors separate the harnesses.">
+Harness routing. Yellow is the 7-pin USB harness, blue is the 4-pin power switch harness, red marks the harnesses to `04L CORNER` and `06R OPT`, and green marks the 3 encoder wires. The battery wires are not shown.
+</Figure>
 
 1. Before the battery wires are connected, hold the upper shell and lower base parallel, 48 mm apart. On the right, support the cup as well.
 2. Insert the plugs on the main board side. These are J2 and J3 on `01L MAIN`, and J2, J3 and J5 on `02R MAIN`. Together with J4 on the left, which you connected earlier, this fills all the upward-facing connectors: 6 on the main boards and 1 on `04L CORNER`, 7 in total.
@@ -864,7 +790,7 @@ Figure 11. Harness routing. Yellow is the 7-pin USB harness, blue is the 4-pin p
 
 Plugs go straight down on the main boards and `04L CORNER`, but horizontally on `03L·R USB`. Pushing at an angle bends the terminals.
 
-### Soldering the battery wires
+### Soldering the battery wires {/* #phase-4-11 */}
 
 1. Disconnect all power and check that TP1, TP2, TP6 and TP7 are below 0.3 V.
 2. Solder the positive wire to pin 1 (BAT+) and the negative wire to pin 2 (BAT-) of J1 on the main board. Never connect pin 2 directly to GND.
@@ -874,7 +800,7 @@ Plugs go straight down on the main boards and `04L CORNER`, but horizontally on 
 
 After soldering the battery wires, do not open the case wide. If you need to open it by 48 mm for maintenance, first take the cell out through the bottom lid and detach the 2 wires from J1.
 
-### Power check before closing
+### Power check before closing {/* #phase-4-12 */}
 
 With the battery wires in the case, check that the board starts from the battery contacts. Support the upper shell slightly above the lower base so that the test leads are not pinched.
 
@@ -887,34 +813,30 @@ With the battery wires in the case, check that the board starts from the battery
 
 Do not repeat this measurement with a real AA cell until you have met "Conditions for inserting AA cells" in Phase 5. Even then, attach the test leads before inserting the cell and measure at their far ends.
 
-### Base screws
+### Base screws {/* #phase-4-13 */}
 
-Screws: M2×6 (UC-0206), 3 per hand, 6 in total. If both hands are assembled up to this point, these 6 are the only screws left. If any M2×5 or M2×12 remain, compare with Figure 4 and find the missing screw before closing the case.
+Screws: <Screws joint="base" />. If both hands are assembled up to this point, these 6 are the only screws left. If any M2×5 or M2×12 remain, compare with Figure 4 and find the missing screw before closing the case.
 
 1. On the right, remove the ball and bezel and support the cup. Move the harnesses clear of the screw holes and weights, and align the outer rib of the lower base with the opening of the upper shell. On the right, make sure the posts end up behind the cup.
 2. Check without screws that the case closes with no gap. If it does not, a wire is pinched. Do not force it. Open the case and fix the wire.
 3. Insert 3 M2×6 screws per hand from the bottom. Start all 3 loosely, then tighten them in turn. Do not use washers.
 4. Check all 39 keys and the dial again. Power the hands through USB at 5 V and 100 mA.
 
-![Both cases seen from below. On the left, the base is separated to show three M2×6 screws and six circled recesses. On the right, the closed case has its three screws and six rubber feet in place.](./images/fig-10-base-closure-screws.webp)
+<Figure id="base-screws" alt="Both cases seen from below. On the left, the base is separated to show three M2×6 screws and six circled recesses. On the right, the closed case has its three screws and six rubber feet in place.">
+Base screws and rubber feet. The base takes 3 M2×6 screws per hand. The rubber feet go in the center of the 6 recesses on each hand.
+</Figure>
 
-Figure 12. Base screws and rubber feet. The base takes 3 M2×6 screws per hand. The rubber feet go in the center of the 6 recesses on each hand.
-
-### Screw length summary
+### Screw length summary {/* #phase-4-14 */}
 
 After tightening the base, count the screws you have left. If you have used all 26 M2×5, 12 M2×6 and 2 M2×12, none has been missed.
 
-| Length | Used for | Quantity |
-| --- | --- | ---: |
-| M2×5 | 8 on `01L MAIN` and `02R MAIN`, 4 on `03L·R USB`, 8 on the battery cradles, 2 on the `04L CORNER` retainers, 2 on the `05L ENC` ears, 2 on `06R OPT` | 26 |
-| M2×6 | 6 on the base, 4 between the plates and upper shells, 2 on the left window-frame clamps | 12 |
-| M2×12 | 2 on the left encoder retainer | 2 |
+<FactsTable of="recount" />
 
 If an M2×6 screw is used where an M2×5 belongs, its tip comes close to the bottom of the hole. Always use M2×5 screws for the battery cradles.
 
-## Phase 5: Finishing and first use
+## Phase 5: Finishing and first use {/* #phase-5 */}
 
-### Keycaps and rubber feet
+### Keycaps and rubber feet {/* #phase-5-1 */}
 
 | Cap | Quantity | Location |
 | --- | ---: | --- |
@@ -927,7 +849,7 @@ If an M2×6 screw is used where an M2×5 belongs, its tip comes close to the bot
 2. Clean any stringing and dirt from the recesses on the bottom, and check the fit before sticking the feet on.
 3. Stick 6 rubber feet per hand in the center of the recesses. Check that all 6 touch the desk and that the keyboard does not rock when you type.
 
-### Ball and bezel
+### Ball and bezel {/* #phase-5-2 */}
 
 Switch the power off and unplug the USB cable first. Turning directions are as seen facing the front of the ball.
 
@@ -936,9 +858,9 @@ Switch the power off and unplug the USB cable first. Turning directions are as s
 3. Turn the bezel 18° clockwise and insert its 3 clips into the slots. Turn it 18° counterclockwise until its sides line up with the window.
 4. With a hand ready to catch the ball, check that it turns easily and does not fall out when tilted.
 
-![Bezel, dark 55 mm ball and right cup in a column, with an arrow for the 18° counterclockwise turn. At right, a circle marks where to press the lid, and an AA cell goes in negative end first.](./images/fig-12-ball-bezel-and-aa-install.webp)
-
-Figure 13. Fitting the ball and AA cells. Insert the bezel turned 18° clockwise, then turn it 18° in the direction of the arrow to lock it. The red circle at the top right marks the dimple you press to open the lid. Push the negative end of the cell against the spring first, then lower the positive end.
+<Figure id="bezel-and-battery" alt="Bezel, dark 55 mm ball and right cup in a column, with an arrow for the 18° counterclockwise turn. At right, a circle marks where to press the lid, and an AA cell goes in negative end first.">
+Fitting the ball and AA cells. Insert the bezel turned 18° clockwise, then turn it 18° in the direction of the arrow to lock it. The red circle at the top right marks the dimple you press to open the lid. Push the negative end of the cell against the spring first, then lower the positive end.
+</Figure>
 
 Test the trackball after the case is closed and the ball and bezel are fitted.
 
@@ -947,7 +869,7 @@ Test the trackball after the case is closed and the ball and bezel are fitted.
 3. Roll the ball up, down, left and right and check that the pointer moves the same way.
 4. Turn the power switch off, then disconnect the bench supply.
 
-### Conditions for inserting AA cells
+### Conditions for inserting AA cells {/* #phase-5-3 */}
 
 On your first build, do not insert real cells until you have confirmed the following items. These tests use dedicated fixtures, an oscilloscope and a current-limited supply. Do not reproduce a short circuit with a real cell or computer.
 
@@ -962,7 +884,7 @@ On your first build, do not insert real cells until you have confirmed the follo
 
 If you have no fixtures and cannot run these tests, use the keyboard without cells, powered through USB at 5 V and 100 mA. The trackball in the right hand will not work in this state. Do not connect the left hand to a computer with a USB cable for typing until the USB path resistance has passed. Until then, connect to the computer over BLE.
 
-### Inserting the AA cells
+### Inserting the AA cells {/* #phase-5-4 */}
 
 1. Disconnect the USB cable and bench supply and turn the power switch off.
 2. Work on a single hand at a time. Press the round dimple in the lid and lift the lid off by its opposite edge.
@@ -973,7 +895,7 @@ If you have no fixtures and cannot run these tests, use the keyboard without cel
 
 Use these steps to replace the cells too. Leave the base screws and rubber feet in place. The circuit is designed to protect the boards if a cell is inserted backward, but check the polarity every time. If you will not use the keyboard for a long time, turn the power switch off and remove the cells. A small current flows from the cells even when the switch is off.
 
-### Connecting to a computer and basic controls
+### Connecting to a computer and basic controls {/* #phase-5-5 */}
 
 Choose "Omnis 39" in the computer's Bluetooth settings. You can switch between up to 3 connections. Set the keyboard layout to US.
 
@@ -996,11 +918,11 @@ Choose "Omnis 39" in the computer's Bluetooth settings. You can switch between u
 
 On battery power, each hand switches off after 30 minutes without input. Press a key to wake it. You can also switch the right hand off by holding Y, P and Enter for 5 seconds and then releasing them. After the power source changes, wait at least 2 seconds and press a right-hand key 1 time to start the trackball.
 
-### Cleaning
+### Cleaning {/* #phase-5-6 */}
 
 Switch the power off, remove the ball and wipe the ball and optical window with a soft cloth. Leave the support balls in place and wipe them lightly without catching the cloth on the clips. After refitting, check the bezel lock and the ball's rotation.
 
-### Troubleshooting
+### Troubleshooting {/* #phase-5-7 */}
 
 | Symptom | What to check |
 | --- | --- |
@@ -1021,7 +943,7 @@ Switch the power off, remove the ball and wipe the ball and optical window with 
 | Pairings disappear when the power is switched off | Whether you saved the calibration values |
 | A voltage is outside the range in the table | Stop the power. Check for solder bridges, part orientation and harness pin numbers. Do not raise the current limit |
 
-## Links
+## Links {/* #chapter-10 */}
 
 - [Omnis product page](https://e-sp9.dev/omnis)
 - [Case and firmware repository](https://github.com/e-sp9/omnis-keyboard)
