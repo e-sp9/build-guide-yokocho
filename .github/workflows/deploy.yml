@@ -24,6 +24,8 @@ jobs:
       - name: データ検証とユニットテスト
         run: pnpm validate && pnpm test
 
+      # OGP 画像は Git に入れず、毎回ここですべて作る。キャッシュを使うと、見た目を変えて
+      # TEMPLATE_VERSION を上げ忘れたときに古い画像が公開されるので使わない
       - run: pnpm build
 
       - name: 公開する dist の配信テスト（Worker なし・404・キャッシュ・OGP）

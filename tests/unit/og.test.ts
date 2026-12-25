@@ -1,9 +1,11 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { guideCard, homeCard, ogSvg, renderOg, type GuideCard, type HomeCard } from "../../scripts/lib/og";
+import { syncOgFiles } from "../../scripts/lib/og-files";
 import { guideOgPath, siteOgPath } from "../../src/i18n/utils";
 import { guideSchema } from "../../src/lib/guide-schema";
 import { buildClientPayload } from "../../src/lib/guides";
@@ -59,11 +61,57 @@ describe("OGP の URL", () => {
     expect(guideOgPath("ja", "keyball44")).toBe("/og/keyball44.png");
     expect(guideOgPath("en", "keyball44")).toBe("/og/en/keyball44.png");
   });
+});
+
+/** 画像は Git に入れないので、public/ にあるものには頼らず、一時フォルダで確かめる。全件の出力は配信テストで確かめる。 */
+describe("OGP のファイル", () => {
+  let publicDir: string;
+  beforeEach(() => { publicDir = mkdtempSync(join(tmpdir(), "yokocho-og-")); });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    rmSync(publicDir, { recursive: true });
+  });
+  const pick = (...ids: string[]) => records.filter((record) => ids.includes(record.id));
+  const files = () => readdirSync(publicDir, { recursive: true, encoding: "utf8" }).filter((file) => /\.\w+$/.test(file)).sort();
 
   it("画像の中身から作った値を ?v= に付ける", () => {
-    const png = readFileSync(join(import.meta.dirname, "../../public/og/omnis.png"));
-    const version = createHash("sha256").update(png).digest("hex").slice(0, 10);
-    expect(ogImageUrl("/og/omnis.png")).toBe(`https://yokocho.build/og/omnis.png?v=${version}`);
+    writeFileSync(join(publicDir, "og.png"), "a");
+    const version = createHash("sha256").update("a").digest("hex").slice(0, 10);
+    expect(ogImageUrl("/og.png", publicDir)).toBe(`https://yokocho.build/og.png?v=${version}`);
+  });
+
+  it("画像がなければ、開発サーバーでは ?v= を省き、ビルドでは止める", () => {
+    expect(ogImageUrl("/og/omnis.png", publicDir)).toBe("https://yokocho.build/og/omnis.png");
+    vi.stubEnv("DEV", false);
+    expect(() => ogImageUrl("/og/omnis.png", publicDir)).toThrow("pnpm build:og");
+  });
+
+  it("何もない状態から全件を作り、内容が変わったものだけを作り直し、掲載を終えた機種の画像を消す", async () => {
+    const first = await syncOgFiles(publicDir, pick("omnis", "corne-classic"));
+    expect(first).toMatchObject({ generated: 6, removed: 0 });
+    const expected = ["en/og.png", "og.png", "og/corne-classic.png", "og/en/corne-classic.png", "og/en/omnis.png", "og/omnis.png"];
+    expect(first.paths).toEqual(expected.map((file) => `/${file}`));
+    expect(files()).toEqual([...expected, "og/manifest.json"].sort());
+    expect(await syncOgFiles(publicDir, pick("omnis", "corne-classic"))).toMatchObject({ generated: 0, removed: 0 });
+
+    // トップの 2 枚は件数と機種名が変わる。
+    expect(await syncOgFiles(publicDir, pick("omnis"))).toMatchObject({ generated: 2, removed: 2 });
+    expect(files()).toEqual(["en/og.png", "og.png", "og/en/omnis.png", "og/manifest.json", "og/omnis.png"]);
+  });
+
+  it("途中で止まった次の実行では、残った画像を使わずに作り直す", async () => {
+    await syncOgFiles(publicDir, pick("omnis"));
+    const whole = readFileSync(join(publicDir, "og/omnis.png"));
+    // 書き出しに失敗させる: 英語の画像の置き場所を、同じ名前のフォルダでふさぐ。
+    rmSync(join(publicDir, "og/en/omnis.png"));
+    mkdirSync(join(publicDir, "og/en/omnis.png/blocked"), { recursive: true });
+    await expect(syncOgFiles(publicDir, pick("omnis"), { force: true })).rejects.toThrow();
+    expect(existsSync(join(publicDir, "og/manifest.json"))).toBe(false);
+
+    rmSync(join(publicDir, "og/en/omnis.png"), { recursive: true });
+    writeFileSync(join(publicDir, "og/omnis.png"), "書きかけ");
+    expect(await syncOgFiles(publicDir, pick("omnis"))).toMatchObject({ generated: 4 });
+    expect(readFileSync(join(publicDir, "og/omnis.png")).equals(whole)).toBe(true);
   });
 });
 

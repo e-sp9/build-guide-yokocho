@@ -41,6 +41,8 @@ jobs:
       - name: ユニットテスト
         run: pnpm test
 
+      # OGP 画像は Git に入れず、毎回ここですべて作る。キャッシュを使うと、見た目を変えて
+      # TEMPLATE_VERSION を上げ忘れたときに古い画像が公開されるので使わない
       - name: 本番ビルド
         run: pnpm build
 
