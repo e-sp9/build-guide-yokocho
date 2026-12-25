@@ -1,13 +1,15 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import http from "node:http";
 import { relative, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { unstable_readConfig, unstable_startWorker } from "wrangler";
+import { LONG_CACHE, MAX_HEADER_RULES } from "../../src/lib/asset-headers";
 
 const root = resolve(import.meta.dirname, "../..");
 const dist = (file: string) => readFileSync(resolve(root, "dist", file));
+const assets = readdirSync(resolve(root, "dist/_astro"), { recursive: true, encoding: "utf8" });
 
 describe("ビルド後のデプロイ設定", () => {
   it("wrangler deploy が wrangler.jsonc を使い、Worker を含まない", () => {
@@ -23,6 +25,18 @@ describe("ビルド後のデプロイ設定", () => {
     const output = execFileSync("pnpm", ["exec", "wrangler", "deploy", "--dry-run"], { cwd: root, encoding: "utf8" });
     expect(output).toContain("No bindings found.");
     expect(output).not.toContain("redirected");
+  });
+
+  it("_headers は実在するハッシュ付きファイルだけを、上限の範囲で 1 件ずつ指定する", () => {
+    const rules = dist("_headers").toString().match(/^\S.*$/gm)!;
+    expect(rules.sort()).toEqual(assets.map((file) => `/_astro/${file}`).sort());
+    expect(rules.length).toBeLessThanOrEqual(MAX_HEADER_RULES);
+  });
+
+  it("本文のリンクの下線を、Safari 26.1 以前が読めない一括指定にまとめない", () => {
+    const css = assets.filter((file) => file.endsWith(".css")).map((file) => dist(`_astro/${file}`).toString()).join("");
+    expect(css).toContain("text-decoration-thickness:1px");
+    expect(css).not.toMatch(/[;{]text-decoration:[^;}]*\d/);
   });
 });
 
@@ -40,7 +54,7 @@ describe("workerd での配信", () => {
 
   // fetch や new URL は送信前にパスを正規化するため、http.request でそのまま送る
   const request = (path: string, method = "GET") =>
-    new Promise<{ status: number; location?: string; type?: string; body: Buffer }>((done, fail) => {
+    new Promise<{ status: number; location?: string; type?: string; cache?: string; body: Buffer }>((done, fail) => {
       http
         .request({ host: "127.0.0.1", port, path, method }, (res) => {
           const chunks: Buffer[] = [];
@@ -50,6 +64,7 @@ describe("workerd での配信", () => {
               status: res.statusCode!,
               location: res.headers.location,
               type: res.headers["content-type"],
+              cache: res.headers["cache-control"],
               body: Buffer.concat(chunks),
             })
           );
@@ -161,6 +176,32 @@ describe("workerd での配信", () => {
       expect(res.body.equals(original), path).toBe(true);
     }
   });
+
+  it("実在するハッシュ付きファイルは、すべて 1 年間保存させる", async () => {
+    expect(assets.map((file) => file.split(".").pop())).toEqual(expect.arrayContaining(["css", "js", "webp", "woff2"]));
+    for (const file of assets) {
+      const res = await request(`/_astro/${file}`);
+      expect(res.status, file).toBe(200);
+      expect(res.cache, file).toBe(LONG_CACHE);
+      expect(res.body.equals(dist(`_astro/${file}`)), file).toBe(true);
+    }
+  });
+
+  it.each(["/_astro/nonexistent-asset.css", "/_astro/Layout.00000000.css", "/_astro/nonexistent.00000000.js", "/_astro/", "/_headers"])(
+    "存在しない %s は 404 を返し、長期キャッシュを付けない",
+    async (path) => {
+      const res = await request(path);
+      expect(res.status).toBe(404);
+      expect(res.cache ?? "").not.toMatch(/immutable|max-age=[1-9]/);
+    }
+  );
+
+  it.each(["/", "/guides/omnis/", "/en/guides/omnis/", "/data/guides-ja.json", "/og/omnis.png", "/favicon.svg"])(
+    "名前にハッシュのない %s は、毎回更新を確かめさせる",
+    async (path) => {
+      expect(await request(path)).toMatchObject({ status: 200, cache: "public, max-age=0, must-revalidate" });
+    }
+  );
 
   it.each(["/en", "/guides", "/guides/corne-classic", "/en/guides/corne-classic", "/share/corne-classic"])(
     "%s は末尾スラッシュ付きへ転送する",
