@@ -3,6 +3,7 @@ import type { Locale } from "../../i18n/ui";
 import { nearest, type Finding } from "./issue";
 import { readProse } from "./numbers";
 import { screwLabel, totalOf, type Joint, type NativeGuide } from "./schema";
+import { MODIFIERS } from "./screw-counts";
 
 /** 数字で始まる刻印の「L·R」は、左右それぞれに印刷された文字（03L USB・03R USB）でも書ける。 */
 const silkForms = (silk: string) => {
@@ -59,7 +60,7 @@ const SCREW_COUNT: Record<Locale, { pattern: RegExp; screw?: number; count: numb
     { pattern: /(\d+)\s*本のネジ|ネジ[をはがの]?\s*(\d+)\s*本/g, count: 1 },
   ],
   en: [
-    { pattern: new RegExp(`(?<![\\w.-])(\\d+)(?:\\s+|\\s*[xX×]\\s*)(${SCREW})`, "g"), screw: 2, count: 1 },
+    { pattern: new RegExp(`(?<![\\w.-])(\\d+)(?:\\s+${MODIFIERS}|\\s*[xX×]\\s*)(${SCREW})`, "g"), screw: 2, count: 1 },
     { pattern: new RegExp(`(${SCREW})(?: \\([^)]*\\))?,\\s*(\\d+)\\s+(?:per|in|each|on)\\b`, "g"), screw: 1, count: 2 },
     { pattern: /(?<![\w.×-])(\d+) screws\b/g, count: 1 },
   ],

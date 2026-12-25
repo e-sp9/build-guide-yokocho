@@ -111,6 +111,7 @@ const MUTATIONS: Mutation[] = [
   ["fact/unsupported-number", "表に書いた本数の誤り", JA, swap(JA, "`04L CORNER` の筒状の押さえ | M2×5（UC-0205） | 2 |", "`04L CORNER` の筒状の押さえ | M2×5（UC-0205） | 5 |")],
   ["fact/unsupported-number", "英語の本数の誤り", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all 26 M2×5, 13 M2×6")],
   ["fact/unsupported-number", "英語の本数の誤り（単語）", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all twenty-six M2×5, thirteen M2×6")],
+  ["fact/unsupported-number", "修飾語を挟んだ英語の本数の誤り", EN, swap(EN, "The M2×12 screws fix this retainer to the control module", "The four supplied M2×12 screws fix this retainer to the control module")],
   ["fact/unsupported-number", "英語の本数の誤り（13x）", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all 26x M2×5, 13x M2×6")],
   ["fact/unsupported-number", "行を折り返した本数の誤り", EN, swap(EN, "and 40 screws per keyboard", "and 41\nscrews per keyboard")],
   ["fact/unsupported-number", "キー数の誤り", JA, swap(JA, "左右に分かれた39キーの", "左右に分かれた38キーの")],
@@ -155,6 +156,8 @@ const MUTATIONS: Mutation[] = [
   ["parity/number", "数の写し間違い", EN, swap(EN, "in 24 directions", "in 42 directions")],
   ["parity/number", "英語だけに数字で書いたネジの本数", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom of the hole.\n- The base", "Never use the 4 M2×6 screws here, because the tip comes close to the bottom of the hole.\n- The base")],
   ["parity/number", "英語だけに単語で書いたネジの本数", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom of the hole.\n- The base", "Never use the four M2×6 screws here, because the tip comes close to the bottom of the hole.\n- The base")],
+  ["parity/number", "英語だけに、修飾語を挟んで単語で書いたネジの本数", EN, swap(EN, "The M2×12 screws fix this retainer to the control module", "The four supplied M2×12 screws fix this retainer to the control module")],
+  ["parity/number", "英語だけに、修飾語を挟んで数字で書いたネジの本数", EN, swap(EN, "The M2×12 screws fix this retainer to the control module", "The 4 supplied M2×12 screws fix this retainer to the control module")],
   ["parity/number", "折り返した行にある、英語だけのネジの本数", EN, (g) => edit(g, EN, "Never use M2×6 here, because its tip comes close to the bottom of the hole.\n- The base", "Never use the\n  four long screws or M2×6 here, because the tip comes close to the bottom of the hole.\n- The base") + 1],
   ["parity/code-block", "コマンドの違い", EN, (g) => edit(g, EN, "cd omnis-keyboard/firmware", "cd omnis/firmware") - 2],
 

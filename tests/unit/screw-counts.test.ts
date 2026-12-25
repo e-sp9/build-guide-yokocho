@@ -25,6 +25,8 @@ const SAME: [what: string, ja: string, en: string][] = [
   ["本数より先に場所を書く", "基板用の4本は M2×5、ケース用の2本は M2×6 です。", "The four screws for the board are M2×5 and the two for the case are M2×6."],
   ["片手の数と合計を並べる", "片手に M2×5 を4本（左右で8本）、M2×6 を2本（左右で4本）使います。", "Each hand takes 4 M2×5 screws (8 in total) and 2 M2×6 screws (4 in total)."],
   ["ネジではないものの本数を挟む", "M2×5 で基板を留め、線3本をつなぎ、6本の線をよけて M2×6 を2本締めます。", "Fix the board with M2×5, connect the 3 wires, move the 6 wires and tighten 2 M2×6 screws."],
+  ["本数と規格の間に修飾語を挟む", "付属の M2×5 を4本、M2×12 を2本使います。", "Use the four supplied M2×5 screws and two of these long black M2×12 screws."],
+  ["修飾語を挟んだ数字と単語", "M2×5 を4本、M2×12 を2本使います。", "Use 4 low-profile stainless steel M2×5 and two countersunk M2×12 screws."],
   ["1 本だけの規格は、英語で本数を書かない", "M2×5 を1本、M2×6 を4本使います。", "Use an M2×5 screw and 4 M2×6 screws."],
 ];
 
@@ -59,6 +61,8 @@ const DIFFERENT: [what: string, ja: string, en: string, wantJa: string[], wantEn
   ["片手の数の書き漏れ", "底面は M2×6 を片手に3本です。", "The base takes 3 M2×6 screws.", ["M2×6 3本（片手・1か所あたり）"], ["M2×6 3本"]],
   ["使わない規格との取り違え", "M2×5 を4本使います。M2×6 は使いません。", "Use 4 M2×6 screws. Do not use M2×5.", ["M2×5 4本"], ["M2×6 4本"]],
   ["片手の数と全体の数の混在", "M2×5 は左右4本ずつ、M2×6 は左右2本ずつです。", "Use M2×5, 4 per hand, and M2×6, 2 in total.", ["M2×6 2本（片手・1か所あたり）"], ["M2×6 2本"]],
+  ["修飾語を挟んだ本数の入れ替え", "M2×5 を4本、M2×12 を2本使います。", "Use the two supplied M2×5 screws and the four supplied M2×12 screws.", ["M2×5 4本", "M2×12 2本"], ["M2×5 2本", "M2×12 4本"]],
+  ["知らない修飾語を挟んだ本数の違い", "M2×12 を2本使います。", "Use four zinc-plated countersunk M2×12 screws.", ["M2×12 2本"], ["M2×12 4本"]],
   ["1 本との入れ替え", "M2×5 を4本、M2×6 を1本使います。", "Use 1 M2×5 and 4 M2×6 screws.", ["M2×5 4本"], ["M2×6 4本"]],
 ];
 
@@ -82,7 +86,7 @@ describe("ネジの規格と本数の組", () => {
 
   it.each([
     ["英語を 2 文に分ける", "M2×5 を4本、M2×6 を2本使います。", "The board takes M2×5. Use 2. The case takes M2×6. Use 4."],
-    ["本数と規格の間に説明を挟む", "M2×5 を4本、M2×6 を2本使います。", "Use 2 low-profile M2×5 screws and 4 countersunk M2×6 screws."],
+    ["英語ではネジではなく、留める相手を数える", "M2×5 を4本、M2×6 を2本使います。", "Two boards take M2×5 screws and four plates take M2×6 screws."],
     ["日本語を漢数字で書く", "M2×5 を四本、M2×6 を二本使います。", "Use 2 M2×5 and 4 M2×6 screws."],
   ])("本数の違う規格を並べた文章で、片方を読み取れなければ、見逃さずに知らせる: %s", (_, ja, en) => {
     expect(conflictingScrewCounts(ja, en)).toMatchObject({ unread: true });
@@ -106,5 +110,24 @@ describe("ネジの規格と本数の組", () => {
     expect(numbers("The base takes M2×6,\nthree per hand.")).toEqual(["3"]);
     expect(numbers("Tighten the twenty-six short screws and forty screws.")).toEqual(["26", "40"]);
     expect(numbers("On the two boards, turn one M2×5 screw through both of the three holes.")).toEqual([]);
+  });
+
+  it("修飾語を挟んでも、数字で書いたときと同じ本数を読む", () => {
+    for (const words of ["supplied", "included black", "remaining", "small brass", "of the supplied", "encoder", "2 mm hex"]) {
+      const inDigits = screwCounts(`Fix it with the 4 ${words} M2×12 screws.`, "en");
+      expect(screwCounts(`Fix it with the four ${words} M2×12 screws.`, "en"), words).toMatchObject(inDigits.map(({ screw, count }) => ({ screw, count })));
+      if (!/\d/.test(words)) {
+        expect(inDigits, words).toMatchObject([{ screw: "M2×12", count: 4 }]);
+        for (const noun of ["M2×12 screws", "screws"]) expect(spelledScrewCounts(`The four ${words} ${noun} fix it.`), `${words} ${noun}`).toMatchObject([{ n: "4", at: 4 }]);
+      }
+    }
+  });
+
+  it.each([
+    "On the two boards M2×5 screws hold the plate.", "The two ears take M2×5.", "Fix the two using M2×5 screws.", "Close the two with M2×5 screws.",
+    "Rest it on the two feet M2×5 screws hold.", "Drill the two before M2×5 goes in.",
+  ])("ネジではない物の数を、後ろの規格の本数と読み違えない: %s", (en) => {
+    expect(spelledScrewCounts(en)).toEqual([]);
+    expect(screwCounts(en.replace(/\btwo\b/, "2"), "en")).toEqual([]);
   });
 });
