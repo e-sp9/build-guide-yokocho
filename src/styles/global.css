@@ -256,3 +256,11 @@ ul, ol { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+/* ページの移動は短いクロスフェードだけ。有効にする宣言と、機種名への名前付けは Layout.astro にある。 */
+::view-transition-group(*) { animation-duration: .15s; }
+/* 見出しの箱の縦横比が違っても、文字をゆがませず、箱より大きくしない。 */
+::view-transition-old(guide-name), ::view-transition-new(guide-name) {
+  height: 100%;
+  object-fit: contain;
+  object-position: 0 0;
+}

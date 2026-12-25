@@ -99,7 +99,7 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 | `pnpm guide:candidates` | GitHub から未掲載のビルドガイド候補を探してレポート（データは変更しない）。`GITHUB_TOKEN` を設定すると多く調べられます。API の制限（429 など。待ち時間の指定がない二次制限は 60 秒から倍々）は待って再試行し、検索の `incomplete_results` やファイル一覧の `truncated` も取り直し・補完します。それでも取得できない・不完全な呼び出しがあれば、レポートを書き出さずに失敗します |
 | `pnpm test` | ユニットテスト（検索・絞り込み・並び替え・ページ送り・URL 同期・バリデーション・実データ） |
 | `pnpm build` | OG 画像の生成（差分のみ）＋本番ビルド |
-| `pnpm test:deploy` | デプロイ設定（`wrangler deploy --dry-run`）と、不正な URL・404・各ページの配信を workerd で確認（要 `pnpm build`） |
+| `pnpm test:deploy` | デプロイ設定（`wrangler deploy --dry-run`）と、不正な URL・404・各ページの配信・キャッシュの指定を workerd で確認（要 `pnpm build`） |
 | `pnpm test:e2e` | `test:deploy` の後、ビルド結果を配信して E2E テスト（要 `pnpm build`。ポートは `E2E_PORT`、既定 4399） |
 | `pnpm verify` | validate → lint → 型チェック → ユニットテスト → ビルドをまとめて実行 |
 
@@ -108,7 +108,7 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 | ワークフロー | タイミング | 内容 |
 | --- | --- | --- |
 | `ci.yml` | PR・main への push | validate / lint / 型チェック / ユニットテスト / ビルド / E2E。PR では追加・変更したガイドの URL にも実際にアクセス |
-| `deploy.yml` | main への push | validate・テスト・ビルドの後に Cloudflare Workers へデプロイ |
+| `deploy.yml` | main への push | validate・テスト・ビルドの後、同じ `dist` で `pnpm test:deploy` を通してから Cloudflare Workers へデプロイ |
 | `link-check.yml` | 毎週月曜 9:00 | 全 URL のリンク切れを確認し、要対応（リンク切れ・エラー・移動）があれば `link-check` ラベルの Issue を作成・更新。アクセスを拒否されて確認できない URL（要目視確認）が残っている間は Issue を閉じない |
 | `guide-candidates.yml` | 毎週木曜 9:00 | 未掲載のビルドガイド候補を探し、`guide-candidates` ラベルの追跡用 Issue（1 件）を最新の内容に更新。手動実行と重ならないよう 1 本ずつ実行し、取得が不完全なときは Issue を更新しない |
 
@@ -140,6 +140,8 @@ UI、検索、デザイン、SEO などの改善 PR も歓迎します。大き�
 
 - 一覧のカードとページ送りは、サーバーとブラウザの両方で同じ関数（`src/lib/render-card.ts` / `src/lib/render-pager.ts`）から描画しています
 - 検索・絞り込みのロジックは `src/lib/search.ts`、URL との同期は `src/lib/url-state.ts` にあり、ユニットテストで確認しています
+- ハッシュ付きのファイル（`/_astro/`）には、ビルドのたびに作る `dist/_headers` で 1 年のキャッシュを付けます。Cloudflare の上限は 100 件で、超えるとビルドが止まります（[`src/lib/asset-headers.ts`](./src/lib/asset-headers.ts)）
+- ページの遷移と詳細ページの先読みは [`src/layouts/Layout.astro`](./src/layouts/Layout.astro) にまとめてあり、`tests/e2e/navigation.spec.ts` で確認しています
 - OGP 画像は `scripts/lib/og.ts` で描きます。見た目を変えたら `scripts/generate-og.ts` の `TEMPLATE_VERSION` を上げて `pnpm build:og` を実行します。画像の URL には中身に応じた `?v=` が付き、SNS には新しい画像として伝わります
 - トップの OGP には件数と一覧の先頭の機種名が入るため、ガイドを追加・更新すると `public/og.png` と `public/en/og.png` も変わります
 - ロゴは SVG の丸い点で組み、本文は Geist、仕様は IBM Plex Mono、和文は各 OS のゴシック体を使います

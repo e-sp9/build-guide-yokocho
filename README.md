@@ -19,13 +19,16 @@
 
 ## Tech Stack
 
-- [Astro](https://astro.build/) v6 — 静的サイト生成（Fontsource でフォントをセルフホスト）
+- [Astro](https://astro.build/) v7 — 静的サイト生成（Fontsource でフォントをセルフホスト）
 - TypeScript + Zod — 型安全なコンテンツ管理（サイトと CLI でスキーマを共有）
-- [Cloudflare Workers](https://workers.cloudflare.com/) — ホスティング（静的ファイルの配信のみ。Worker コードはなし）
+- [Cloudflare Workers](https://workers.cloudflare.com/) — ホスティング（静的ファイルの配信のみ。Worker コードはなし。ハッシュ付きファイルは長期キャッシュ）
+- CSS の View Transitions と Speculation Rules — ページの移動をつなぎ、詳細ページを先読み（画面の部品は素の TypeScript で書き、フレームワークは不使用）
 - [Satori](https://github.com/vercel/satori) + Resvg — OG 画像の自動生成（差分のみ）
 - Vitest / Playwright / axe-core — ユニット・E2E・アクセシビリティのテスト
 
 ## Getting Started
+
+Node.js 22.23.4 以上が必要です。
 
 ```bash
 pnpm install
