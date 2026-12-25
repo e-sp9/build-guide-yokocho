@@ -5,6 +5,9 @@
  * 決まらない値は候補を並べて unverified とし、1 つに絞らない。
  */
 
+/** 読み取れるファイルの種類。設計ソフトによって拡張子が BOM.CSV のような大文字になる。 */
+export const factsKind = (path: string) => (/\.kicad_pcb$/i.test(path) ? "board" : /\.csv$/i.test(path) ? "parts" : undefined);
+
 type Sexp = string | Sexp[];
 
 /** KiCad の S 式。引用符の有無は区別しない。 */
@@ -172,8 +175,8 @@ export function bomFacts(text: string, file: string): PartFacts[] {
 }
 
 export function collectFacts(files: readonly { path: string; text: string }[]): GuideFacts {
-  const boards = files.filter((f) => f.path.endsWith(".kicad_pcb")).map((f) => boardFacts(f.text, f.path));
-  const parts = files.filter((f) => f.path.endsWith(".csv")).flatMap((f) => bomFacts(f.text, f.path));
+  const boards = files.filter((f) => factsKind(f.path) === "board").map((f) => boardFacts(f.text, f.path));
+  const parts = files.filter((f) => factsKind(f.path) === "parts").flatMap((f) => bomFacts(f.text, f.path));
   const screws = parts.filter((p) => SCREW.test(p.name));
   const unverified = [
     "キー数（基板のスイッチの位置は上限。左右の枚数と、同時に使わない位置を設計者の資料で確かめる）",

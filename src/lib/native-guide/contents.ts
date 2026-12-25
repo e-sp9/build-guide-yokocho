@@ -14,12 +14,15 @@ export const sectionRoles = ({ sections, tables }: Outline): SectionRoles => ({
   screwsSection: tables.find((t) => t.of === "screws")?.section?.id,
 });
 
+/** 最初の見出しより前の部分。ページでは #guide に当たる。 */
+export const OVERVIEW: Record<Locale, string> = { ja: "概要", en: "Overview" };
+
 export type Entry = { depth: number; slug: string; text: string; phase?: string; step?: string };
 
 export function guideContents(guide: NativeGuide, headings: readonly { depth: number; slug: string; text: string }[], roles: SectionRoles, lang: Locale) {
   const ja = lang === "ja";
   const index: Entry[] = [
-    { depth: 2, slug: "guide", text: ja ? "概要" : "Overview" },
+    { depth: 2, slug: "guide", text: OVERVIEW[lang] },
     ...headings.map((h) => ({ ...h, ...roles.sections.find((s) => s.id === h.slug) })),
   ];
   const at = (slug: string | undefined) => index.find((h) => h.slug === slug);

@@ -3,6 +3,7 @@ import type { Body } from "./check";
 import { ENGLISH_NUMBER, englishNumber } from "./check-text";
 import type { Finding } from "./issue";
 import { lineAt, textOf, walk, type MdNode } from "./mdast";
+import { conflictingScrewCounts } from "./screw-counts";
 import { numbersIn } from "./yaml";
 
 export const altOf = (figure: MdNode) => {
@@ -10,7 +11,7 @@ export const altOf = (figure: MdNode) => {
   return typeof value === "string" ? value : "";
 };
 
-type Block = { kind: "見出し" | "段落" | "表の行" | "コード" | "図の代替文"; text: string; codes: string[]; line: number };
+type Block = { kind: "見出し" | "段落" | "表のセル" | "コード" | "図の代替文"; text: string; codes: string[]; line: number };
 type Part = {
   line: number;
   blocks: Block[];
@@ -46,8 +47,8 @@ function partsOf({ tree, outline }: Body): Map<string, Part> {
       case "table":
         part.tables.push({ size: `${node.children!.length} 行 × ${node.children![0].children!.length} 列`, line: lineAt(node) });
         break;
-      case "tableRow":
-        add("表の行", node, node.children!.map(textOf).join(" | "));
+      case "tableCell":
+        add("表のセル", node);
         break;
       case "list":
         if (node.ordered) part.steps.push({ count: node.children!.length, line: lineAt(node) });
@@ -143,6 +144,11 @@ export function compareBodies(ja: Body, en: Body): Finding[] {
         return;
       }
       if (differs("parity/screws", "ネジの種類", screwsIn(x.text), screwsIn(y.text))) return;
+      const screws = conflictingScrewCounts(x.text, y.text);
+      if (screws) {
+        add("parity/screw-count", y.line, `${where}: 日英でネジの規格ごとの本数が違います（ja.mdx は ${x.line} 行目）`, screws.ja, screws.en);
+        return;
+      }
       if (differs("parity/codes", "刻印やコマンドの表記", x.codes, y.codes, "基板の写真か図で文字を確かめ、日英で同じ表記にします。")) return;
       if (differs("parity/units", "単位の付いた値", unitsIn(x.text), unitsIn(y.text))) return;
       if (differentNumbers(x.text, y.text)) add("parity/number", y.line, `${where}: 日英で数が違います（ja.mdx は ${x.line} 行目）`, x.text.trim(), y.text.trim());

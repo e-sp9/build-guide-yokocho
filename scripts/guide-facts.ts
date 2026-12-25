@@ -10,7 +10,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 import { stringify } from "yaml";
-import { collectFacts } from "./lib/guide-facts";
+import { collectFacts, factsKind } from "./lib/guide-facts";
 
 const args = process.argv.slice(2);
 const json = args.includes("--json");
@@ -30,7 +30,10 @@ function* find(dir: string): Generator<string> {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) {
       if (!SKIP.test(entry.name)) yield* find(path);
-    } else if (entry.isFile() && (/\.kicad_pcb$/.test(entry.name) || /bom.*\.csv$/i.test(entry.name))) yield path;
+    } else if (entry.isFile()) {
+      const kind = factsKind(entry.name);
+      if (kind === "board" || (kind === "parts" && /bom/i.test(entry.name))) yield path;
+    }
   }
 }
 
@@ -38,7 +41,7 @@ const files: { path: string; text: string }[] = [];
 for (const target of targets) {
   const root = resolve(target);
   const isDirectory = statSync(root, { throwIfNoEntry: false })?.isDirectory() ?? fail(`${target} がありません`);
-  if (!isDirectory && !/\.(?:kicad_pcb|csv)$/.test(root)) fail(`${target} は読めません。使えるのは .kicad_pcb と .csv です`);
+  if (!isDirectory && !factsKind(root)) fail(`${target} は読めません。使えるのは .kicad_pcb と .csv です`);
   for (const path of isDirectory ? [...find(root)].sort() : [root]) {
     files.push({ path: isDirectory ? relative(root, path).replaceAll("\\", "/") : basename(path), text: readFileSync(path, "utf8") });
   }

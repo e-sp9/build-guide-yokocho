@@ -10,13 +10,14 @@
  *
  * pnpm validate は同じコマンドの短い名前。CI とデプロイはこちらを使う。
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { todayInJst } from "../src/lib/dates";
 import { checkNativeGuide } from "../src/lib/native-guide/check";
 import { readGuideFiles } from "../src/lib/native-guide/files";
 import { planFormatFixes, summarize, validateGuides } from "../src/lib/validate";
 import { fromListing, toGithub, toText } from "./lib/issue-format";
+import { readListingFiles } from "./lib/listing-files";
 import { publicFileExists } from "./lib/public-file";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -33,13 +34,11 @@ if (unknown.length) {
 const idOf = (path: string) => path.match(/native-guides\/([^/]+)/)?.[1] ?? basename(path, ".json");
 const only = args.filter((a) => !a.startsWith("--")).map(idOf);
 
-const files = readdirSync(GUIDES_DIR)
-  .filter((f) => !f.startsWith("."))
-  .sort()
-  .map((file) => ({ file, raw: readFileSync(join(GUIDES_DIR, file), "utf8") }));
+const { files, issues: unreadable } = readListingFiles(GUIDES_DIR);
 const nativeIds = readdirSync(NATIVE_DIR, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 
-const missing = only.filter((id) => !nativeIds.includes(id) && !files.some((f) => f.file === `${id}.json`));
+const known = new Set([...nativeIds, ...files.map((f) => idOf(f.file)), ...unreadable.map((i) => idOf(i.file))]);
+const missing = only.filter((id) => !known.has(id));
 if (missing.length) {
   console.error(`✖ ガイド ${missing.join(", ")} はありません。src/content/guides/ のファイル名から .json を除いた ID を指定してください`);
   process.exit(2);
@@ -63,6 +62,7 @@ const listing = validateGuides(files, {
 });
 const raws = new Map(files.map((f) => [f.file, f.raw]));
 const issues = [
+  ...unreadable,
   ...listing.issues.map((i) => fromListing(i, raws.get(i.file))),
   ...nativeIds.flatMap((id) => checkNativeGuide(readGuideFiles(ROOT, id))),
 ].filter((i) => !only.length || only.includes(idOf(i.file)));

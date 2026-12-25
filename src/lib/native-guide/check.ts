@@ -25,8 +25,8 @@ export type GuideFiles = {
   images: ReadonlyMap<string, Uint8Array>;
   /** それ以外に見つかったファイルの相対パス。 */
   others?: readonly string[];
-  /** 一覧用の説明（src/content/guides/<id>.json）。キー数を照合する。 */
-  listing?: { description: string; descriptionEn?: string };
+  /** 一覧用の登録（src/content/guides/<id>.json）を読んだまま渡す。説明のキー数を照合する。 */
+  listing?: unknown;
 };
 
 const IMAGE_BYTES = 200 * 1024;
@@ -47,7 +47,7 @@ export function checkNativeGuide(files: GuideFiles): GuideIssue[] {
     }
   }
   for (const path of files.others ?? []) {
-    report(path)({ code: "file/unexpected", line: 1, message: "ガイドのフォルダに置けないファイルです", expected: [...GUIDE_FILES, "images/*.webp"], actual: path, fix: "使わないファイルは消します。図は images/ に WebP で置きます。" });
+    report(path)({ code: "file/unexpected", line: 1, message: "ガイドのフォルダに置けないファイルです", expected: [...GUIDE_FILES, "images/*.webp"], actual: path, fix: "使わないファイルは消します。図は images/ に WebP で置きます。シンボリックリンクは使えないので、ファイルの実体を置きます。" });
   }
 
   const yaml = files.texts["guide.yaml"] === undefined ? undefined : parseGuideYaml(files.texts["guide.yaml"]);
@@ -118,7 +118,12 @@ function readBody(source: string, lang: Locale, guide: NativeGuide | null, facts
 function checkLink(node: MdNode, anchors: Set<string>, report: Report) {
   const url = node.url ?? "";
   if (url.startsWith("#")) {
-    const id = decodeURIComponent(url.slice(1));
+    let id = url.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // 「#100%」のように読み取れない % は、書かれたままの ID として扱う
+    }
     if (!anchors.has(id)) {
       report({
         code: "link/anchor", line: lineAt(node), message: `リンク先の節 ${url} がありません`,
@@ -162,7 +167,9 @@ function checkFacts(guide: NativeGuide, { lineOf }: ParsedYaml, bodies: Body[], 
   };
   visit(guide, []);
 
-  const listed = files.listing && extractKeyCount(files.listing);
+  // 項目の抜けと型の誤りは、一覧データの検査が知らせる。
+  const { description, descriptionEn } = (files.listing ?? {}) as Record<string, unknown>;
+  const listed = typeof description === "string" && typeof descriptionEn === "string" ? extractKeyCount({ description, descriptionEn }) : null;
   if (listed && listed !== totalOf(guide.keys)) {
     report({
       code: "listing/keys", line: lineOf(["keys"]), message: `キー数が src/content/guides/${files.id}.json の説明と違います`,

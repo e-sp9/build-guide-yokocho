@@ -60,10 +60,30 @@ describe("探す範囲", () => {
     expect(hrefs("困ったとき", "en")).toContain("/en/guides/omnis/#phase-5-7");
   });
 
-  it("本文の節は、日英とも見出しの数だけあり、同じ ID を指す", () => {
+  it("最初の見出しより前の概要も、ガイドの先頭を指す節として探せる", () => {
+    for (const [lang, base, words] of [["ja", "/guides/", "外寸 82.45"], ["en", "/en/guides/", "Outer size 82.45"]] as const) {
+      for (const query of ["82.45", "RMK 0.9.0", words]) expect(hrefs(query, lang), `${lang} ${query}`).toContain(`${base}omnis/#guide`);
+    }
+    expect(searchPalette(entries.ja, "82.45", "ja").hits[0]).toMatchObject({ title: "概要", meta: "Omnis" });
+    expect(searchPalette(entries.en, "82.45", "en").hits[0]).toMatchObject({ title: "Overview", meta: "Omnis" });
+  });
+
+  it("本文の節は、日英とも概要と見出しの数だけあり、同じ ID を指す", () => {
     const anchors = (lang: "ja" | "en") => index(lang).sections.map((s) => s[1]);
     expect(anchors("ja")).toEqual(anchors("en"));
-    expect(anchors("ja")).toHaveLength(69);
+    expect(anchors("ja")).toHaveLength(1 + 69);
+    expect(anchors("ja")[0]).toBe("guide");
+  });
+
+  it("本文は表示中の言語の言葉だけで、見出しは日英どちらの言葉でも探せる", () => {
+    const sections = (query: string, lang: "ja" | "en") => hrefs(query, lang, 1000).filter((href) => href.includes("#"));
+    for (const [word, own, other] of [["ノギス", "ja", "en"], ["calipers", "en", "ja"]] as const) {
+      expect(sections(word, own), word).not.toEqual([]);
+      expect(sections(word, other), word).toEqual([]);
+    }
+    for (const word of ["ネジとインサート", "Screws and inserts"]) {
+      for (const lang of ["ja", "en"] as const) expect(sections(word, lang)[0], `${lang} ${word}`).toMatch(/#chapter-3-4$/);
+    }
   });
 });
 

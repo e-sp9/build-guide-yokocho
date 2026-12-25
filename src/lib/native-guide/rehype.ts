@@ -1,4 +1,5 @@
 /** 展開済みの本文に、組版と、図・表・組立記録を操作するための構造を付ける。文章は変更しない。 */
+import { OVERVIEW } from "./contents";
 import { isNativeGuidePath } from "./remark";
 
 type Node = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: Node[] };
@@ -53,7 +54,7 @@ export function rehypeNativeGuide() {
     const ja = file.path.endsWith("/ja.mdx");
     const nodes = (tree.children ?? []).filter((n) => n.type !== "text" || n.value?.trim());
     const out: Node[] = [];
-    let heading = ja ? "概要" : "Overview";
+    let heading = OVERVIEW[ja ? "ja" : "en"];
     let figures = 0;
     /** 組立の工程にあたる節。最後に「組立済み」の欄を置く。 */
     let step: Node | undefined;

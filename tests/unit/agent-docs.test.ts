@@ -33,6 +33,12 @@ describe("エージェント向けの文書", () => {
     expect(paths.filter((file) => !existsSync(file))).toEqual([]);
   });
 
+  it("執筆スキルと投稿の手引きは、残りが status/draft だけになってから公開状態に変え、検査し直すよう案内する", () => {
+    for (const path of [AUTHOR, "CONTRIBUTING.md"]) {
+      expect(read(path)).toMatch(/`status\/draft` だけになったら[^\n]*`status` を `prototype`（試作版）か `released`（正式版）に変え[\s\S]{0,40}もう一度検査し/);
+    }
+  });
+
   it("執筆スキルに、使える部品・表・出典の種類がすべて書いてある", () => {
     const skill = read(AUTHOR);
     const words = [...Object.keys(COMPONENTS).map((c) => `<${c} `), ...TABLES.map((t) => `\`${t}\``), ...SOURCE_KINDS.map((k) => `\`${k}:\``)];

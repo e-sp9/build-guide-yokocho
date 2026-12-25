@@ -22,6 +22,9 @@ function setupManual(root: HTMLElement) {
   const langs = document.querySelectorAll<HTMLAnchorElement>(".manual-lang, [data-lang-toggle]");
   const shortcuts = [...root.querySelectorAll<HTMLAnchorElement>(".quick a, .rail > a, .parts-link")];
   let current = -1;
+  /** 目次・j / k・#… 付きの URL から移る先の節。なければ -1。 */
+  let target = -1;
+  let settledAt = 0;
   let bookmark: HTMLAnchorElement | undefined;
 
   function updateBookmark() {
@@ -56,7 +59,14 @@ function setupManual(root: HTMLElement) {
     }
   }
 
-  function updatePosition() {
+  /** 移る先が決まったら、着くまでに通る節や、上端まで届かないページ末尾の節を、現在地と取り違えない。 */
+  function moveTo(hash: string) {
+    target = links.findIndex((link) => link.hash === hash);
+    settledAt = performance.now() + 1000;
+  }
+
+  /** スクロール位置から求めた、いま読んでいる節。 */
+  function sectionInView() {
     const offset = bar.offsetHeight + 28;
     let i = 0;
     let end = headings.length;
@@ -68,6 +78,11 @@ function setupManual(root: HTMLElement) {
     // 最後の見出しがバー直下まで上がらない画面でも、言語切替としおりを最終節に合わせる。
     // 高さの端数は丸められるため、末尾まで来てもスクロール位置が 1px 足りないことがある。
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) i = headings.length - 1;
+    return i;
+  }
+
+  function updatePosition() {
+    const i = target < 0 ? sectionInView() : target;
     if (current === i) return;
     links[current]?.removeAttribute("aria-current");
     current = i;
@@ -108,7 +123,25 @@ function setupManual(root: HTMLElement) {
   });
   observer.observe(bar);
   observer.observe(root);
-  document.addEventListener("scroll", updatePosition, { passive: true });
+  // 読者がスクロールを始めたら、移る先ではなく画面の位置に合わせる。
+  for (const type of ["wheel", "touchmove", "keydown"]) {
+    document.addEventListener(type, () => { target = -1; }, { capture: true, passive: true });
+  }
+  document.addEventListener("scroll", () => {
+    // ページ内検索や読み上げのように、入力が届かないスクロールもある。移動が済んだあとなら追いかける。
+    if (performance.now() > settledAt) target = -1;
+    updatePosition();
+  }, { passive: true });
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+    if (!a?.hash || a.origin + a.pathname !== window.location.origin + window.location.pathname) return;
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    moveTo(a.hash);
+    setTimeout(updatePosition); // 「次の節」のリンク先は、このクリックでの移動が始まるまで書き換えない
+  });
+  // 再読み込みと「戻る」では、ブラウザが前のスクロール位置に戻すので、URL の節とは限らない。
+  const [opened] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  if (opened?.type === "navigate") moveTo(window.location.hash);
   updatePosition();
 
   // j / k で節を送る。押した回数だけ履歴が増えないよう、いまの履歴を置き換える。
@@ -117,6 +150,7 @@ function setupManual(root: HTMLElement) {
     const link = step && links[current + step];
     if (!link) return;
     e.preventDefault();
+    moveTo(link.hash);
     window.location.replace(link.hash);
     updatePosition();
   });

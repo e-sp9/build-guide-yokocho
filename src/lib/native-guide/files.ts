@@ -1,5 +1,5 @@
 /** サイト内ガイドのフォルダを、検査に渡す形で読む。 */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { GUIDE_FILES, type GuideFiles } from "./check";
 
@@ -12,14 +12,16 @@ export function readGuideFiles(root: string, id: string): GuideFiles {
   for (const file of names) {
     const path = join(file.parentPath, file.name).slice(dir.length + 1).replaceAll("\\", "/");
     const known = GUIDE_FILES.find((name) => name === path);
-    if (known) files.texts[known] = readFileSync(join(dir, path), "utf8");
+    // シンボリックリンクの先は、リポジトリの外かもしれないので読まない
+    if (!file.isFile()) others.push(path);
+    else if (known) files.texts[known] = readFileSync(join(dir, path), "utf8");
     else if (/^images\/[^/]+$/.test(path)) images.set(file.name, readFileSync(join(dir, path)));
     else others.push(path);
   }
   const listing = join(root, "src/content/guides", `${id}.json`);
-  if (existsSync(listing)) {
+  if (lstatSync(listing, { throwIfNoEntry: false })?.isFile()) {
     try {
-      files.listing = JSON.parse(readFileSync(listing, "utf8")) as GuideFiles["listing"];
+      files.listing = JSON.parse(readFileSync(listing, "utf8"));
     } catch {
       // JSON の誤りは一覧データの検査が知らせる
     }

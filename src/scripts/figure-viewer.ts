@@ -14,14 +14,26 @@ export function setupViewer(dialog: HTMLDialogElement, figures: HTMLButtonElemen
   let index = 0;
   let scale = 0;
   let fullWidth = 0;
+  /** 拡大中に表示枠の中央へ置く位置。画像の幅と高さに対する比率。 */
+  let centre = { x: .5, y: .5 };
+  let frame = { width: 0, height: 0 };
+  /** place() が決めたスクロール位置。読者が動かしたら undefined。 */
+  let placed: { left: number; top: number } | undefined;
+
+  function place() {
+    viewport.scrollLeft = image.clientWidth * centre.x - viewport.clientWidth / 2;
+    viewport.scrollTop = image.clientHeight * centre.y - viewport.clientHeight / 2;
+    frame = { width: viewport.clientWidth, height: viewport.clientHeight };
+    placed = { left: viewport.scrollLeft, top: viewport.scrollTop };
+  }
 
   function resize(value: number, x = .5, y = .5) {
     scale = value;
     image.style.width = value ? `${fullWidth * value}px` : "";
     dialog.classList.toggle("zoomed", !!scale);
     for (const b of scales) b.setAttribute("aria-pressed", String(Number(b.dataset.zoom) === scale));
-    viewport.scrollLeft = image.clientWidth * x - viewport.clientWidth / 2;
-    viewport.scrollTop = image.clientHeight * y - viewport.clientHeight / 2;
+    centre = value ? { x, y } : { x: .5, y: .5 };
+    place();
   }
 
   /** spot があれば、確認済みの位置を中心に 200% で開く。 */
@@ -48,11 +60,19 @@ export function setupViewer(dialog: HTMLDialogElement, figures: HTMLButtonElemen
 
   figures.forEach((button, i) => button.addEventListener("click", () => show(i)));
   for (const b of arrows) b.addEventListener("click", () => show(index + Number(b.dataset.dir)));
-  for (const b of scales) b.addEventListener("click", () => {
-    const x = image.clientWidth > viewport.clientWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / image.clientWidth : .5;
-    const y = image.clientHeight > viewport.clientHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / image.clientHeight : .5;
-    resize(Number(b.dataset.zoom), x, y);
-  });
+  for (const b of scales) b.addEventListener("click", () => resize(Number(b.dataset.zoom), centre.x, centre.y));
+  viewport.addEventListener("scroll", () => {
+    // 枠の大きさが変わるとスクロール位置も詰められる。それは読者が見ていた位置ではないので、覚えない。
+    if (!scale || viewport.clientWidth !== frame.width || viewport.clientHeight !== frame.height) return;
+    if (viewport.scrollLeft === placed?.left && viewport.scrollTop === placed.top) return;
+    placed = undefined;
+    centre = {
+      x: image.clientWidth > viewport.clientWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / image.clientWidth : .5,
+      y: image.clientHeight > viewport.clientHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / image.clientHeight : .5,
+    };
+  }, { passive: true });
+  // 画面を回転しても、ウィンドウの幅を変えても、見ていた場所を枠の中央に保つ。
+  new ResizeObserver(() => { if (scale && dialog.open) place(); }).observe(viewport);
   dialog.querySelector(".close")!.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog || e.target === viewport) dialog.close();

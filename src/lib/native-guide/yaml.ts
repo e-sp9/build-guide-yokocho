@@ -1,8 +1,9 @@
 /** guide.yaml を読み、型の誤りと項目どうしの食い違いを、行番号と直し方つきで返す。 */
-import { LineCounter, isMap, isNode, isScalar, isSeq, parseDocument } from "yaml";
+import { LineCounter, isAlias, isMap, isNode, isScalar, isSeq, parseDocument, visit as visitNodes, type Document } from "yaml";
 import type { z } from "astro/zod";
 import { nearest, type Finding } from "./issue";
 import { isSplit, nativeGuideSchema, totalOf, type NativeGuide } from "./schema";
+import { conflictingScrewCounts } from "./screw-counts";
 
 type Path = (string | number)[];
 export type LineOf = (path: Path) => number;
@@ -53,10 +54,43 @@ export function parseGuideYaml(text: string): ParsedYaml {
       })),
     };
   }
-  const raw: unknown = doc.toJS() ?? {};
+  const aliases = brokenAliases(doc, lines);
+  if (aliases.length) return { data: null, lineOf, findings: aliases };
+  let raw: unknown;
+  try {
+    raw = doc.toJS() ?? {};
+  } catch (e) {
+    return {
+      data: null, lineOf,
+      findings: [{
+        code: "yaml/syntax", line: 1, message: `YAML の値を読み取れません: ${(e as Error).message}`,
+        fix: "& と * を使った参照を減らし、値をその場所に直接書きます。",
+      }],
+    };
+  }
   const result = nativeGuideSchema.safeParse(raw);
   if (!result.success) return { data: null, lineOf, findings: result.error.issues.flatMap((i) => describe(i, raw, lineOf)) };
   return { data: result.data, lineOf, findings: crossCheck(result.data, lineOf) };
+}
+
+/** 値に直せないエイリアス（参照先がない、自分を含む項目を指す）を、例外になる前に見つける。 */
+function brokenAliases(doc: Document, lines: LineCounter): Finding[] {
+  const findings: Finding[] = [];
+  const anchors: string[] = [];
+  visitNodes(doc, {
+    Node: (_, node) => { if (!isAlias(node) && node.anchor) anchors.push(node.anchor); },
+    Alias(_, node, ancestors) {
+      const target = node.resolve(doc);
+      if (target && !(ancestors as readonly unknown[]).includes(target)) return;
+      const close = nearest(node.source, anchors);
+      findings.push({
+        code: "yaml/alias", line: lines.linePos(node.range?.[0] ?? 0).line, expected: anchors.map((name) => `*${name}`), actual: `*${node.source}`,
+        message: target ? `エイリアス *${node.source} が、自分を含む項目を指しています` : `エイリアス *${node.source} の参照先（&${node.source}）が、この行より前にありません`,
+        fix: !target && close && close.distance <= 2 ? `*${close.value} の書き間違いを直すか、値をそのまま書きます。` : "値をそのまま書きます。同じ値を使い回すときは、先に書いた方に & で名前を付けます。",
+      });
+    },
+  });
+  return findings;
 }
 
 function describe(issue: z.core.$ZodIssue, raw: unknown, lineOf: LineOf): Finding[] {
@@ -167,7 +201,7 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
     const pair = value as { ja?: unknown; en?: unknown };
     if (typeof pair.ja === "string" && typeof pair.en === "string") {
       const [ja, en] = [numbersIn(pair.ja), numbersIn(pair.en)];
-      if (ja.join() !== en.join()) {
+      if (ja.join() !== en.join() || conflictingScrewCounts(pair.ja, pair.en)) {
         add("data/parity", path, `${show(path)}: 日英で数が違います`, "一次資料を見て、間違っている方を直します。",
           { expected: `ja: ${pair.ja}`, actual: `en: ${pair.en}` });
       }

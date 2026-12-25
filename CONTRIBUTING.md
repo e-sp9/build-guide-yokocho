@@ -85,7 +85,7 @@ src/content/native-guides/<id>/
 3. 基板データと部品表があれば、`pnpm guide:facts <フォルダ>` で刻印や個数の候補を出典つきで読み取れます。別の資料でも確かめた値だけを `guide.yaml` に写します。
 4. 値ごとに `source` を書きます。`bom:`（部品表）、`pcb:`（基板）、`cad:`（ケース）、`measured:`（実測）、`doc:`（公式の文書）のどれかで始め、続けて資料の場所を書きます。確かめられない値は `unverified` にします。残っている間は公開できません。
 5. 日英で章、節、表、手順をそろえて本文を書きます。書き方は次の表のとおりです。
-6. `pnpm guide:validate <id>` の指摘をすべて直し、`status` を `prototype`（試作版）か `released`（正式版）に変えます。
+6. `pnpm guide:validate <id>` の指摘を直します。残りが `status/draft` だけになったら、`status` を `prototype`（試作版）か `released`（正式版）に変え、もう一度検査してエラーが 0 件になったことを確かめます。
 7. `pnpm verify` と `pnpm test:e2e` を実行します。テストは `guide.yaml` と本文から期待値を作るので、書き足す必要はありません。生成した日英の OGP 画像とマニフェストもコミットに含めます。
 
 | 書くもの | 書き方 |
@@ -123,10 +123,10 @@ src/content/native-guides/<id>/
 | コマンド | 内容 |
 | --- | --- |
 | `pnpm guide:new ...` | 新しいエントリを作る（英語タグの補完・重複チェック付き）。`--dry-run` で書き込まずに表示。`--native` で本文のひな形も作る（既にあるガイドは上書きしない） |
-| `pnpm guide:facts <ファイルかフォルダ ...>` | KiCad の基板（`.kicad_pcb`）と部品表（`.csv`）から、刻印・個数・上限のキー数などの候補を出典つきで読み取る（ファイルは変更しない）。キー数とネジの本数は必ず `unverified` で出す。`--json` で JSON を出力 |
+| `pnpm guide:facts <ファイルかフォルダ ...>` | KiCad の基板（`.kicad_pcb`）と部品表（`.csv`）から、刻印・個数・上限のキー数などの候補を出典つきで読み取る（ファイルは変更しない）。拡張子の大文字と小文字は区別しない。キー数とネジの本数は必ず `unverified` で出す。`--json` で JSON を出力 |
 | `pnpm guide:validate [id ...]` | 一覧データのスキーマ・ID 形式・日付（形式・実在・未来日・順序）・URL 形式・重複（ID / 名前 / URL）・タグの揺れと、サイト内ガイドの出典・日英の食い違い・根拠のない数値・使えない部品や HTML・画像を検証。エラーがあれば失敗。`pnpm validate` でも同じ |
 | `pnpm guide:validate --json` / `--github` | 指摘を JSON（行番号・期待する値・実際の値・直し方）または GitHub Actions の注釈で出力。Actions の中では、指定しなくても注釈を付ける |
-| `pnpm guide:validate --fix [file.json ...]` | JSON の書式（キー順・インデント）を整える。ファイル名を指定するとそのファイルだけ。JSON として読めない・スキーマに合わないファイルは書き換えない |
+| `pnpm guide:validate --fix [file.json ...]` | JSON の書式（キー順・インデント）を整える。ファイル名を指定するとそのファイルだけ。JSON として読めない・スキーマに合わないファイルと、シンボリックリンクは書き換えない |
 | `pnpm guide:validate --strict` | 警告も失敗扱いにする |
 | `pnpm check-links` | 全ガイド・ショップの URL に実際にアクセスしてリンク切れを確認（`--only <id,...>` / `--changed` / `--no-shops` / `--markdown <file>` / `--json <file>`） |
 | `pnpm guide:candidates` | GitHub から未掲載のビルドガイド候補を探してレポート（データは変更しない）。`GITHUB_TOKEN` を設定すると多く調べられます。API の制限（429 など。待ち時間の指定がない二次制限は 60 秒から倍々）は待って再試行し、検索の `incomplete_results` やファイル一覧の `truncated` も取り直し・補完します。それでも取得できない・不完全な呼び出しがあれば、レポートを書き出さずに失敗します |

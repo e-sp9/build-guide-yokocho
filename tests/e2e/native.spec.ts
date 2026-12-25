@@ -22,6 +22,28 @@ async function checkAxe(page: Page) {
   expect(failures.map((v) => [v.id, v.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary])])).toEqual([]);
 }
 
+/** 本文の検査は必ず行い、拡大表示は図のあるガイドでだけ確かめる。 */
+async function checkReading(page: Page, path: string, figures: number) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(path);
+  await expect(page.locator(".manual-body figure")).toHaveCount(figures);
+  await expect(page.locator(".manual-body :is(h2,h3,p):visible").first()).toBeVisible();
+  await checkTargets(page);
+  await checkAxe(page);
+  if (!figures) return;
+  const trigger = page.locator("figure button").first();
+  await trigger.click();
+  const viewer = page.locator("#viewer");
+  await expect(viewer.locator(".close")).toBeFocused();
+  await viewer.locator("[data-zoom='1']").click();
+  await expect.poll(() => viewer.locator("img").evaluate((el: HTMLImageElement) => el.clientWidth === el.naturalWidth)).toBe(true);
+  await checkTargets(page);
+  await checkAxe(page);
+  await page.keyboard.press("Escape");
+  await expect(viewer).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+}
+
 test("一覧に「横丁掲載」と出る機種と、本文のあるガイドが一致する", async ({ request }) => {
   const { guides }: ClientPayload = await (await request.get("/data/guides-ja.json")).json();
   const native = guides.filter((g) => g.native);
@@ -80,23 +102,23 @@ for (const id of NATIVE_IDS) {
       }
     });
 
-    test(`${path}: スマホの本文と図の拡大表示が WCAG AA に準拠`, async ({ page }) => {
-      await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(path);
-      await checkAxe(page);
-      const trigger = page.locator("figure button").first();
-      await trigger.click();
-      const viewer = page.locator("#viewer");
-      await expect(viewer.locator(".close")).toBeFocused();
-      await viewer.locator("[data-zoom='1']").click();
-      await expect.poll(() => viewer.locator("img").evaluate((el: HTMLImageElement) => el.clientWidth === el.naturalWidth)).toBe(true);
-      await checkTargets(page);
-      await checkAxe(page);
-      await page.keyboard.press("Escape");
-      await expect(viewer).not.toBeVisible();
-      await expect(trigger).toBeFocused();
-    });
+    test(`${path}: スマホの本文と図の拡大表示が WCAG AA に準拠`, ({ page }) => checkReading(page, path, want.figures.length));
   }
+}
+
+for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
+  test(`${path}: 図が 1 枚もないガイドでも、本文の検査と節の移動ができる`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.route(`**${path}`, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replace(/<figure[ >][\s\S]*?<\/figure>/g, "") });
+    });
+    await checkReading(page, path, 0);
+    await page.keyboard.press("j");
+    await expect(page.locator(".location")).toHaveAttribute("href", "#chapter-1");
+    expect(errors).toEqual([]);
+  });
 }
 
 test("Omnis: 31表・13図・53の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
@@ -137,6 +159,120 @@ test("部品表・停止条件・各工程に直接移動でき、日英で作�
   await expect(page.locator(".pin")).toHaveAttribute("aria-pressed", "true");
 });
 
+test.describe("言語の切り替え先", () => {
+  const PASSED = 1500;
+  /** 本文・目次・ヘッダーの言語リンクが指す節と、画面の上端にある節。 */
+  const read = (page: Page) => page.evaluate(() => {
+    const top = document.querySelector<HTMLElement>(".reader-bar")!.offsetHeight + 28;
+    const passed = [...document.querySelectorAll(".manual-body :is(h2,h3)[data-step], .manual-body h2[id]")].filter((h) => h.getBoundingClientRect().top <= top);
+    return {
+      langs: [...new Set([...document.querySelectorAll<HTMLAnchorElement>(".manual-lang, [data-lang-toggle]")].map((a) => a.hash))],
+      inView: `#${passed.at(-1)?.id}`,
+    };
+  });
+
+  test("#… 付きの URL を開いた直後から、その節を指す", async ({ page }) => {
+    await page.addInitScript((distance) => {
+      const seen: string[][] = [];
+      const read = () => seen.push([...document.querySelectorAll<HTMLAnchorElement>(".manual-lang, [data-lang-toggle]")].map((a) => a.hash));
+      Object.assign(window, { seen });
+      document.addEventListener("DOMContentLoaded", () => {
+        read();
+        document.addEventListener("scroll", () => setTimeout(read), { passive: true });
+        requestAnimationFrame(() => window.scrollBy(0, -distance)); // 着く途中で別の節を通るスクロール
+      });
+    }, PASSED);
+    await page.goto("/guides/omnis/#phase-1-2");
+    await expect.poll(async () => (await read(page)).inView).not.toBe("#phase-1-2");
+    const seen = await page.evaluate(() => (window as unknown as { seen: string[][] }).seen);
+    expect(seen.length).toBeGreaterThan(1);
+    expect(new Set(seen.flat())).toEqual(new Set(["#phase-1-2"]));
+  });
+
+  test("j / k・前後の節・目次で移った直後から、途中で通る節ではなく移る先を指す", async ({ page }) => {
+    await page.goto("/guides/omnis/#phase-1-2");
+    const moves = [
+      ["j", "#phase-1-3"], ["j", "#phase-1-4"], ["k", "#phase-1-3"], [".next", "#phase-1-4"], [".next", "#phase-1-5"], [".prev", "#phase-1-4"],
+      ['.rail a[href="#phase-3"]', "#phase-3"], ['.outline a[href="#phase-1-2"]', "#phase-1-2"], ["k", "#phase-1-1"],
+    ] as const;
+    const seen = await page.evaluate(async ([steps, distance]) => {
+      const read = () => [...new Set([...document.querySelectorAll<HTMLAnchorElement>(".manual-lang, [data-lang-toggle], .location")].map((a) => a.hash))].join();
+      const frames = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const seen: string[][] = [];
+      for (const [step] of steps) {
+        if (step.length === 1) document.body.dispatchEvent(new KeyboardEvent("keydown", { key: step, bubbles: true, cancelable: true }));
+        else document.querySelector<HTMLElement>(`#guide ${step}`)!.click();
+        await new Promise((done) => setTimeout(done));
+        const now = read();
+        window.scrollBy(0, -distance);
+        await frames();
+        seen.push([now, read(), location.hash]);
+      }
+      return seen;
+    }, [moves, PASSED] as const);
+    expect(seen).toEqual(moves.map(([, hash]) => [hash, hash, hash]));
+  });
+
+  test("日英を続けて切り替えても、j / k の直後に切り替えても、同じ節に着く", async ({ page }) => {
+    const toggle = page.locator(".reader-bar .manual-lang");
+    const box = page.locator('.done input[value="phase-1-2"]');
+    await page.goto("/guides/omnis/#phase-1-2");
+    await box.check();
+    for (let i = 0; i < 2; i++) {
+      await toggle.click();
+      await expect(page).toHaveURL("/en/guides/omnis/#phase-1-2");
+      await toggle.click();
+      await expect(page).toHaveURL("/guides/omnis/#phase-1-2");
+    }
+    await toggle.click();
+    await expect(page).toHaveURL("/en/guides/omnis/#phase-1-2");
+    await page.keyboard.press("j");
+    await page.keyboard.press("k");
+    await toggle.click();
+    await expect(page).toHaveURL("/guides/omnis/#phase-1-2");
+    await expect(box).toBeChecked();
+  });
+
+  test("移ったあとに読み進めると、画面の節を指す", async ({ page }) => {
+    await page.goto("/guides/omnis/#phase-1-2");
+    const follows = async () => {
+      await expect.poll(async () => {
+        const { langs, inView } = await read(page);
+        return langs.length === 1 && langs[0] === inView && inView !== "#phase-1-2";
+      }).toBe(true);
+    };
+    await page.mouse.move(800, 500);
+    await page.mouse.wheel(0, 4000);
+    await follows();
+    // 読み上げやページ内検索のように、入力が届かないスクロール
+    await page.keyboard.press("k");
+    await page.waitForTimeout(1100);
+    await page.evaluate(() => window.scrollBy(0, 6000));
+    await follows();
+  });
+
+  test("再読み込みでは、URL の節ではなく、ブラウザが戻した位置の節を指す", async ({ page }) => {
+    await page.goto("/guides/omnis/#phase-1-2");
+    await page.mouse.move(800, 500);
+    await page.mouse.wheel(0, 6000);
+    await expect.poll(async () => (await read(page)).inView).not.toBe("#phase-1-2");
+    const { inView } = await read(page);
+    await expect.poll(async () => (await read(page)).langs).toEqual([inView]);
+    await page.reload();
+    await expect.poll(() => read(page)).toEqual({ langs: [inView], inView });
+  });
+
+  test("上端まで届かないページ末尾の節も、選んだ節を指し、k で 1 つずつ戻れる", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 4000 });
+    await page.goto("/guides/omnis/#chapter-10");
+    const sections = await page.locator(".outline nav a").evaluateAll((links) => (links as HTMLAnchorElement[]).map((a) => a.hash));
+    for (const hash of sections.slice(-4).reverse()) {
+      await expect.poll(async () => (await read(page)).langs).toEqual([hash]);
+      await page.keyboard.press("k");
+    }
+  });
+});
+
 test("最終節までスクロールすると、画面の下端でも同じ節に言語を切り替えられる", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto("/guides/omnis/#guide");
@@ -166,6 +302,12 @@ test("図を先頭から末尾まで送り、表示番号と画像・代替文�
   await expect(next).toBeDisabled();
   await prev.click();
   await expect(viewer.locator(".counter span")).toHaveText("12 / 13");
+});
+
+/** 拡大表示の中央が、画像のどこに当たるか（幅と高さに対する比率）。 */
+const centre = (page: Page) => page.locator("#viewer .viewport").evaluate((box) => {
+  const [v, i] = [box.getBoundingClientRect(), box.querySelector("img")!.getBoundingClientRect()];
+  return { zoom: i.width, x: (v.x + v.width / 2 - i.x) / i.width, y: (v.y + v.height / 2 - i.y) / i.height };
 });
 
 test.describe("組み立て中の操作", () => {
@@ -201,14 +343,10 @@ test.describe("組み立て中の操作", () => {
       await link.click();
       await expect(viewer.locator('[data-zoom="2"]')).toHaveAttribute("aria-pressed", "true");
       await expect(viewer.locator(".counter span")).toHaveText("04 / 13");
-      const centre = () => viewer.locator(".viewport").evaluate((box) => {
-        const [v, i] = [box.getBoundingClientRect(), box.querySelector("img")!.getBoundingClientRect()];
-        return { zoom: i.width, x: ((v.x + v.width / 2 - i.x) / i.width), y: ((v.y + v.height / 2 - i.y) / i.height) };
-      });
       const [x, y] = map.spots![joint];
-      await expect.poll(async () => (await centre()).zoom).toBe(map.width * 2);
+      await expect.poll(async () => (await centre(page)).zoom).toBe(map.width * 2);
       // 図の端に近い場所は、端まで送ったところで止まる
-      const at = await centre();
+      const at = await centre(page);
       const half = await viewer.locator(".viewport").evaluate((v) => [v.clientWidth / 2, v.clientHeight / 2]);
       const clamp = (value: number, size: number, margin: number) => Math.min(Math.max(value, margin / (size * 2)), 1 - margin / (size * 2));
       expect(at.x).toBeCloseTo(clamp(x / map.width, map.width, half[0]), 1);
@@ -219,6 +357,44 @@ test.describe("組み立て中の操作", () => {
     }
     await expect(page.locator('.manual-body tr[data-joint="cradles"] td').first()).toHaveText("電池受け");
     await expect(page.getByRole("link", { name: "電池受け（図4で位置を見る）" }).first()).toBeVisible();
+  });
+
+  test("拡大中に画面を回転しても、指定した場所と、動かして見ていた場所を保つ", async ({ page }) => {
+    const { guide } = expected("omnis", "ja");
+    const map = guide.figures["screw-map"];
+    const [portrait, landscape] = [{ width: 375, height: 812 }, { width: 812, height: 375 }];
+    const viewport = page.locator("#viewer .viewport");
+    /** 画像の中の場所が、表示枠の中央からどれだけ離れているか（枠の半分を 1 とする） */
+    const offset = (x: number, y: number) => viewport.evaluate((box, [x, y]) => {
+      const [v, i] = [box.getBoundingClientRect(), box.querySelector("img")!.getBoundingClientRect()];
+      return Math.max(Math.abs(i.x + i.width * x - v.x - v.width / 2) / (v.width / 2), Math.abs(i.y + i.height * y - v.y - v.height / 2) / (v.height / 2));
+    }, [x, y]);
+    await page.setViewportSize(portrait);
+    await page.goto("/guides/omnis/#chapter-3-4");
+    for (const [joint, [px, py]] of Object.entries(map.spots!)) {
+      const [x, y] = [px / map.width, py / map.height];
+      await page.locator(`.manual-body tr[data-joint="${joint}"] .spot`).click();
+      for (const size of [landscape, portrait, landscape]) {
+        await page.setViewportSize(size);
+        await expect.poll(() => viewport.evaluate((box) => box.clientWidth)).toBeLessThanOrEqual(size.width);
+        await expect.poll(() => offset(x, y), { message: `${joint} ${size.width}×${size.height}` }).toBeLessThan(1);
+      }
+      await page.keyboard.press("Escape");
+      await page.setViewportSize(portrait);
+    }
+
+    // 指で送ったあとは、送った先を保つ
+    await page.locator('.manual-body tr[data-joint="cradles"] .spot').click();
+    for (const zoom of [2, 1]) {
+      await page.locator(`#viewer [data-zoom="${zoom}"]`).click();
+      await viewport.evaluate((box) => box.scrollBy(-90, 130));
+      await expect.poll(() => viewport.evaluate((box) => new Promise((done) => requestAnimationFrame(() => done(box.scrollTop))))).toBeGreaterThan(0);
+      const before = await centre(page);
+      for (const size of [landscape, portrait]) {
+        await page.setViewportSize(size);
+        await expect.poll(async () => { const at = await centre(page); return Math.hypot(at.x - before.x, at.y - before.y); }, { message: `${zoom * 100}% ${size.width}` }).toBeLessThan(.02);
+      }
+    }
   });
 
   test("組立済みの節は、読み込み直しても、日英を切り替えても残る", async ({ page }) => {

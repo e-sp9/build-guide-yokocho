@@ -175,8 +175,15 @@ export function expandGuide(tree: MdNode, guide: NativeGuide | null, lang: Local
   const later: (() => void)[] = [];
 
   function screws(node: MdNode, props: Record<string, string | true>): MdNode[] {
-    const ids = String(props.joint).trim().split(/\s+/);
+    const listed = String(props.joint).trim().split(/\s+/);
+    const ids = [...new Set(listed)];
     outline.screws.push({ joints: ids, trial: props.trial === true, line: lineAt(node), section });
+    if (ids.length < listed.length) {
+      const repeated = ids.filter((id) => listed.indexOf(id) !== listed.lastIndexOf(id));
+      report("joint/duplicate", node, `1 つの <Screws> に、締結箇所 ${repeated.join("、")} を 2 回以上書いています`,
+        `本数が二重に数えられます。余分な ${repeated.join("、")} を消し、joint="${ids.join(" ")}" にします。`, { expected: ids, actual: listed });
+      return [];
+    }
     if (!guide) return [];
     const joints = ids.flatMap((id) => {
       const joint = guide.joints.find((j) => j.id === id);

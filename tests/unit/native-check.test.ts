@@ -2,8 +2,10 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkNativeGuide, type GuideFiles } from "../../src/lib/native-guide/check";
+import { expandGuide, parseGuideMdx } from "../../src/lib/native-guide/expand";
 import { readGuideFiles } from "../../src/lib/native-guide/files";
 import type { GuideIssue } from "../../src/lib/native-guide/issue";
+import { screwCounts } from "../../src/lib/native-guide/screw-counts";
 import { toGithub, toText } from "../../scripts/lib/issue-format";
 
 const omnis = readGuideFiles(join(import.meta.dirname, "../.."), "omnis");
@@ -30,6 +32,8 @@ const EN = "en.mdx";
 const MUTATIONS: Mutation[] = [
   // ---- 構造データ ----
   ["yaml/syntax", "引用符の閉じ忘れ", Y, swap(Y, 'fit: { ja: ソケット18、LED 1, en: "18 sockets, 1 LED" }', 'fit: { ja: ソケット18、LED 1, en: "18 sockets, 1 LED }')],
+  ["yaml/alias", "エイリアスの書き間違い", Y, swap(Y, "    part: UC-0212\n    source: *parts", "    part: UC-0212\n    source: *part")],
+  ["yaml/alias", "自分自身を含むエイリアス", Y, swap(Y, "status: prototype", "status: &loop [ *loop ]")],
   ["data/unknown-key", "項目名の書き間違い", Y, swap(Y, "screwMaker: WILCO", "screwMakr: WILCO")],
   ["data/no-source", "根拠の欠落", Y, swap(Y, "    part: UC-0212\n    source: *parts", "    part: UC-0212")],
   ["data/source", "出典の種類がない", Y, swap(Y, "  right: 18\n  source: *readme", "  right: 18\n  source: README")],
@@ -47,6 +51,7 @@ const MUTATIONS: Mutation[] = [
   ["data/unverified", "公開中のガイドに残った unverified", Y, swap(Y, "  right: 18\n  source: *readme", "  right: 18\n  source: unverified")],
   ["data/unverified", "公開中のガイドに残った未確認の一覧", Y, (g) => void (g.texts[Y] += "unverified:\n  - ダイヤルの重さ\n")],
   ["status/draft", "執筆中のままの公開", Y, swap(Y, "status: prototype", "status: draft")],
+  ["data/parity", "表の説明の日英でネジの本数が入れ替わる", Y, swap(Y, "spec: { ja: Kailh Choc V2, en: Kailh Choc V2 }", 'spec: { ja: "M2×5 が4本、M2×6 が2本", en: "2 M2×5 and 4 M2×6" }')],
   ["listing/keys", "一覧の説明とのキー数の違い", Y, (g) => void (g.listing = { description: "42キーの分割無線キーボード。", descriptionEn: "A 42-key wireless split keyboard." })],
   ["section/unknown", "目次の近道の行き先がない", Y, swap(Y, "troubleshooting: phase-5-7", "troubleshooting: phase-5-8")],
   ["silk/mismatch", "表の説明の刻印の書き間違い", Y, swap(Y, "place: { ja: \"`06R OPT`\"", "place: { ja: \"`06L OPT`\"")],
@@ -79,6 +84,7 @@ const MUTATIONS: Mutation[] = [
   ["component/props", "表の名前の書き間違い", JA, swap(JA, '<FactsTable of="screws"', '<FactsTable of="screw"')],
   ["component/place", "文中に置いた表", JA, swap(JA, "底面を閉じるネジは", '底面を閉じる <FactsTable of="screws" /> ネジは')],
   ["joint/unknown", "締結箇所の書き間違い", JA, swap(JA, '<Screws joint="main-boards" />', '<Screws joint="main-board" />')],
+  ["joint/duplicate", "同じ締結箇所を 2 回数える <Screws>", JA, swap(JA, '<Screws joint="main-boards" />', '<Screws joint="main-boards main-boards" />')],
   ["screw/mixed", "長さの違うネジの混在", JA, swap(JA, '<Screws joint="main-boards" />', '<Screws joint="main-boards plates" />')],
   ["ui/raw-html", "装飾の HTML", JA, swap(JA, "\n\n## 作業の流れ", "\n\n<div>囲み</div>\n\n## 作業の流れ")],
   ["ui/style", "インラインの style", JA, swap(JA, "底面を閉じるネジは", '底面を<span style="color:red">閉じる</span>ネジは')],
@@ -93,6 +99,7 @@ const MUTATIONS: Mutation[] = [
   ["section/depth", "深すぎる見出し", JA, swap(JA, "### 底面のネジ {", "#### 底面のネジ {")],
   ["section/phase", "見出しの Phase 番号の誤り", JA, swap(JA, "## Phase 4", "## Phase 5")],
   ["link/anchor", "ない節へのリンク", JA, swap(JA, "\n\n## 作業の流れ", "\n\n[底面](#phase-4-31)\n\n## 作業の流れ")],
+  ["link/anchor", "読み取れない % を含むリンク", JA, swap(JA, "\n\n## 作業の流れ", "\n\n[底面](#100%)\n\n## 作業の流れ")],
   ["link/url", "https ではないリンク", JA, swap(JA, "https://e-sp9.dev/omnis", "http://e-sp9.dev/omnis")],
 
   // ---- 本文の数値と表記 ----
@@ -129,6 +136,10 @@ const MUTATIONS: Mutation[] = [
   ["parity/components", "片方だけの <Screws>", EN, (g) => { edit(g, EN, 'Screws: <Screws joint="main-boards" />.', "Use the screws from the bag."); return 665; }],
   ["parity/blocks", "片方だけの段落", EN, swap(EN, "\n\n## Phase 1", "\n\nAn extra paragraph.\n\n## Phase 1")],
   ["parity/screws", "ネジの種類の取り違え", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom", "Never use M2×12 here, because its tip comes close to the bottom")],
+  ["parity/screw-count", "ネジの規格ごとの本数の入れ替え", EN, swap(EN, "by M2×5, 4 per hand, and the plates are fixed to the upper shells by M2×6, 2 per hand", "by M2×5, 2 per hand, and the plates are fixed to the upper shells by M2×6, 4 per hand")],
+  ["parity/screw-count", "表のセルの中での本数の入れ替え", EN, swap(EN, "4 for each main board (M2×5), 2 for fixing each plate to the upper shell (M2×6)", "2 for each main board (M2×5), 4 for fixing each plate to the upper shell (M2×6)")],
+  ["parity/screw-count", "片手の本数を全体の本数にする", EN, swap(EN, "The base is closed with M2×6, 3 per hand.", "The base is closed with M2×6, 3 in total.")],
+  ["parity/number", "表の左右の数の入れ替え", EN, swap(EN, "| Upper shell | 5 | 3 |", "| Upper shell | 3 | 5 |")],
   ["parity/codes", "刻印の訳し漏れ", EN, swap(EN, "keep `05L ENC` level", "keep the encoder board level")],
   ["parity/units", "単位の取り違え", EN, swap(EN, "| Key pitch | 17 mm |", "| Key pitch | 17 cm |")],
   ["parity/number", "数の写し間違い", EN, swap(EN, "in 24 directions", "in 42 directions")],
@@ -161,6 +172,53 @@ describe("変異テスト", () => {
     }
   });
 
+  it("2 種類以上のネジの本数を書いた行は、どこで規格を入れ替えても、その行を知らせる", () => {
+    const lines = omnis.texts[EN]!.split("\n");
+    const targets = lines.flatMap((text, i) => {
+      if (text.startsWith("<")) return [];
+      const [a, b] = screwCounts(text, "en").filter((c, k, all) => c.screw && all.findIndex((d) => d.screw === c.screw) === k);
+      return b && a.count !== b.count ? [{ at: i, a: a.screw!, b: b.screw! }] : [];
+    });
+    expect(targets.length).toBeGreaterThanOrEqual(5);
+    // 段落ごとに比べるので、すべての行をまとめて入れ替えても、行ごとの結果は変わらない
+    const guide = copy();
+    for (const { at, a, b } of targets) lines[at] = lines[at].replace(/M\d+×\d+/g, (s) => (s === a ? b : s === b ? a : s));
+    guide.texts[EN] = lines.join("\n");
+    const found = checkNativeGuide(guide).filter((i) => i.code === "parity/screw-count");
+    expect(found.map((i) => i.line)).toEqual(targets.map(({ at }) => at + 1));
+  });
+
+  it("重複した締結箇所は、消す ID と直したあとの書き方を示し、本数を表示する前に止める", () => {
+    const guide = copy();
+    const line = edit(guide, EN, '<Screws joint="cradles" />', '<Screws joint="cradles main-boards cradles" />');
+    const found = checkNativeGuide(guide).filter((i) => i.file.endsWith(EN) && i.code === "joint/duplicate");
+    expect(found).toMatchObject([{
+      level: "error", line, expected: ["cradles", "main-boards"], actual: ["cradles", "main-boards", "cradles"],
+      fix: expect.stringContaining('余分な cradles を消し、joint="cradles main-boards" にします'),
+    }]);
+    const { outline, findings } = expandGuide(parseGuideMdx('<Screws joint="base base" />'), null, "ja");
+    expect(findings.map((f) => f.code)).toEqual(["joint/duplicate"]);
+    expect(outline.screws).toMatchObject([{ joints: ["base"] }]);
+  });
+
+  it("参照先のないエイリアスは、すべての行と近い名前を示す", () => {
+    const guide = copy();
+    const source = guide.texts[Y]!;
+    guide.texts[Y] = source.replaceAll("source: *parts", "source: *part");
+    const wrong = source.split("\n").flatMap((text, i) => (text.includes("source: *parts") ? [i + 1] : []));
+    const found = checkNativeGuide(guide).filter((i) => i.code === "yaml/alias");
+    expect(found.map((i) => i.line)).toEqual(wrong);
+    expect(found[0]).toMatchObject({ actual: "*part", expected: expect.arrayContaining(["*parts"]), fix: expect.stringContaining("*parts の書き間違い") });
+  });
+
+  it.each([
+    ["日本語の説明がない", { descriptionEn: "A 39-key wireless split keyboard." }],
+    ["説明が文字列ではない", { description: 39, descriptionEn: ["39 keys"] }],
+    ["オブジェクトではない", "39キー"], ["null", null], ["配列", []],
+  ])("一覧データの形が崩れていても、本文の検査は最後まで終わる: %s", (_, listing) => {
+    expect(checkNativeGuide({ ...copy(), listing })).toEqual([]);
+  });
+
   it("20 種類以上の誤りを、それぞれ別のコードで知らせる", () => {
     expect(new Set(MUTATIONS.map(([code]) => code)).size).toBeGreaterThanOrEqual(50);
   });
@@ -171,6 +229,12 @@ describe("変異テスト", () => {
     edit(guide, Y, "  right: 18\n  source: *readme", "  right: 18\n  source: unverified");
     const issues = checkNativeGuide(guide);
     expect(issues.map((i) => [i.code, i.level])).toEqual([["status/draft", "error"], ["data/unverified", "warning"]]);
+
+    // 執筆スキルの手順: 未確認を解消すると status/draft だけが残り、公開状態に変えると 0 件になる
+    edit(guide, Y, "  right: 18\n  source: unverified", "  right: 18\n  source: *readme");
+    expect(checkNativeGuide(guide).map((i) => i.code)).toEqual(["status/draft"]);
+    edit(guide, Y, "status: draft", "status: released");
+    expect(checkNativeGuide(guide)).toEqual([]);
   });
 });
 
