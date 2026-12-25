@@ -1,6 +1,6 @@
 /**
  * 検索状態 ⇔ URL クエリの変換。
- * 例: /?q=corne&form=split&size=40&tag=wireless,hotswap&shop=1&sort=name&page=2
+ * 例: /?q=corne&form=split&size=40&tag=wireless,hotswap&shop=1&native=1&sort=name&page=2
  * 既定値はクエリに含めないので、条件なしのトップページは常に「/」になる。
  */
 import { FACET_KEYS, SORT_KEYS, effectiveSort, emptyState } from "./search";

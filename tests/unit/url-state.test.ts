@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { emptyState } from "../../src/lib/search";
+import type { BrowserState } from "../../src/lib/search";
 import {
   activeFilterCount,
   isFiltered,
@@ -73,6 +75,30 @@ describe("URL ⇔ 状態", () => {
   it("既定値は URL に含めない", () => {
     const params = serializeState({ ...emptyState(), q: "  ", page: 1 });
     expect(params.toString()).toBe("");
+  });
+
+  it("URL に出力する各キーを初期表示の has-query 判定が拾う", () => {
+    const layout = readFileSync(new URL("../../src/layouts/Layout.astro", import.meta.url), "utf8");
+    const [, pattern] = layout.match(/if \(\/(.+)\/\.test\(location\.search\)\) \{\s*root\.classList\.add\("has-query"\)/) ?? [];
+    expect(pattern).toBeDefined();
+    const hasQuery = new RegExp(pattern);
+    const state: BrowserState = {
+      q: "corne",
+      form: [vocab.facets.form[0]],
+      size: [vocab.facets.size[0]],
+      layout: [vocab.facets.layout[0]],
+      switch: [vocab.facets.switch[0]],
+      tags: [vocab.tags[0]],
+      shop: true,
+      native: true,
+      sort: "name",
+      page: 2,
+    };
+
+    for (const [key, value] of serializeState(state)) {
+      expect(`?${key}=${value}`).toMatch(hasQuery);
+      expect(`?other=1&${key}=${value}`).toMatch(hasQuery);
+    }
   });
 
   it("検索語が長すぎる場合は切り詰める", () => {

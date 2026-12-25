@@ -634,6 +634,35 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
   });
 });
 
+for (const [base, filteredSummary] of [["/", "1 件"], ["/en/", "1 found"]]) {
+  test(`${base}?native=1 は初期化前に未絞り込みの一覧と件数を隠す`, async ({ page }) => {
+    const scripts = Promise.withResolvers<void>();
+    await page.route("**/_astro/*.js", async (route) => {
+      await scripts.promise;
+      await route.continue();
+    });
+
+    try {
+      await page.goto(`${base}?native=1`, { waitUntil: "commit" });
+      const root = page.locator("html");
+      await expect(root).toHaveClass(/\bhas-query\b/);
+      await expect(cards(page)).toHaveCount(PAGE_SIZE);
+      await expect(summary(page)).toBeAttached();
+      await expect(page.locator("[data-grid]")).toBeHidden();
+      await expect(summary(page)).toBeHidden();
+      await expect(root).not.toHaveClass(/\bbrowser-ready\b/);
+    } finally {
+      scripts.resolve();
+    }
+
+    await ready(page);
+    await expect(cards(page)).toHaveCount(1);
+    await expect(cards(page).getByText("Omnis", { exact: true })).toBeVisible();
+    await expect(summary(page)).toBeVisible();
+    await expect(summary(page)).toHaveText(filteredSummary);
+  });
+}
+
 for (const [base, label] of [["/", "横丁で読める"], ["/en/", "Read on Yokocho"]]) {
   test(`${base} 横丁で読める機種に絞り込み、言語切り替えと履歴移動でも条件を保つ`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
