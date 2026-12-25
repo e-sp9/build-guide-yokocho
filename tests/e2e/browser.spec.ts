@@ -198,7 +198,7 @@ test("全種類の条件と並び順を組み合わせて日英を切り替え�
 // 回帰テスト: デバウンスの競合・IME・Enter と履歴・URL の正規化・読み込み失敗
 // ---------------------------------------------------------------------------
 
-/** 入力イベントを発生させてから、同じタスク内で（＝150ms 以内に）別の操作をする */
+/** 入力イベントを発生させてから、同じタスク内で（＝検索が反映される前に）別の操作をする */
 async function typeThen(page: Page, value: string, then: string) {
   await page.evaluate(
     ([v, selector]) => {
@@ -260,6 +260,124 @@ test.describe("回帰: 入力直後の操作", () => {
     await page.goForward();
     await expect(page).toHaveURL(/\?form=split$/);
     await expect(page.locator('[data-facet="form"][data-value="split"]')).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("入力直後にページ送りを押すと、検索語を確定して 1 ページ目から見せる", async ({ page }) => {
+    await page.goto("/?form=split&page=2");
+    await ready(page);
+    await typeThen(page, "corne", '[data-pager] a[data-page="3"]');
+    await expect(page).toHaveURL(/\?q=corne&form=split$/);
+    await page.waitForTimeout(500);
+    await expect(page).toHaveURL(/\?q=corne&form=split$/);
+    await expect(summary(page)).toContainText(`${expected({ q: "corne", form: ["split"] }).length} 件`);
+    await page.goBack();
+    await expect(page).toHaveURL(/\?form=split&page=2$/);
+    await expect(search(page)).toHaveValue("");
+  });
+});
+
+test.describe("入力の反映（最後の入力から 50 ミリ秒）", () => {
+  const DELAY = 50;
+
+  /** ページの時計を止め、以降は runFor で進めた分だけ時間がたつようにする */
+  async function readyWithClock(page: Page, path = "/") {
+    await page.clock.install();
+    await page.goto(path);
+    await ready(page);
+    await page.clock.pauseAt(Date.now() + 60_000);
+    await search(page).focus();
+  }
+
+  test("待っている間は何もせず、50 ミリ秒で件数・一覧・URL をまとめて更新する", async ({ page }) => {
+    await readyWithClock(page);
+    await page.keyboard.type("keyball");
+    await page.clock.runFor(DELAY - 1);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(summary(page)).toHaveText(`${payload.guides.length} 件`);
+    await page.clock.runFor(1);
+    await expect(page).toHaveURL(/\?q=keyball$/);
+    const found = expected({ q: "keyball" });
+    await expect(summary(page)).toContainText(`${found.length} 件`);
+    await expect(cards(page).first()).toHaveAttribute("data-guide-id", found[0].guide.id);
+  });
+
+  test("1 文字ごとに反映される速さで打っても、履歴は 1 件だけ増え、戻ると入力前、進むと最後の語になる", async ({ page }) => {
+    await readyWithClock(page, "/?form=split");
+    const before = await page.evaluate(() => history.length);
+    let typed = "";
+    for (const key of "keyball") {
+      await page.keyboard.press(key);
+      await page.clock.runFor(DELAY + 10);
+      typed += key;
+      await expect(page).toHaveURL(new RegExp(`\\?q=${typed}&form=split$`));
+    }
+    for (let i = 0; i < 4; i++) {
+      await page.keyboard.press("Backspace");
+      await page.clock.runFor(DELAY + 10);
+    }
+    await expect(page).toHaveURL(/\?q=key&form=split$/);
+    expect(await page.evaluate(() => history.length)).toBe(before + 1);
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\?form=split$/);
+    await expect(search(page)).toHaveValue("");
+    await expect(summary(page)).toContainText(`${expected({ form: ["split"] }).length} 件`);
+    await page.goForward();
+    await expect(page).toHaveURL(/\?q=key&form=split$/);
+    await expect(search(page)).toHaveValue("key");
+  });
+
+  test("変換が長引いても、文節を続けて確定しても、変換中の文字では検索しない", async ({ page }) => {
+    await readyWithClock(page);
+    const before = await page.evaluate(() => history.length);
+    const cdp = await page.context().newCDPSession(page);
+    const compose = (text: string) =>
+      cdp.send("Input.imeSetComposition", { text, selectionStart: text.length, selectionEnd: text.length });
+    for (const text of ["m", "む", "むs", "むせ", "むせん", "無線"]) {
+      await compose(text);
+      await page.clock.runFor(DELAY * 4);
+      await expect(page).toHaveURL(/\/$/);
+      await expect(summary(page)).toHaveText(`${payload.guides.length} 件`);
+    }
+    // 確定してから待ち時間の内に次の変換を始めたら、確定した語だけでは検索しない
+    await cdp.send("Input.insertText", { text: "無線" });
+    await page.clock.runFor(DELAY - 1);
+    await compose("ぶ");
+    await page.clock.runFor(DELAY * 4);
+    await expect(page).toHaveURL(/\/$/);
+
+    await compose("");
+    await cdp.send("Input.insertText", { text: " 分割" });
+    await page.clock.runFor(DELAY);
+    await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBe("無線 分割");
+    await expect(summary(page)).toContainText(`${expected({ q: "無線 分割" }).length} 件`);
+    expect(await page.evaluate(() => history.length)).toBe(before + 1);
+  });
+
+  test("履歴の更新をブラウザに断られても、検索結果は表示する", async ({ page }) => {
+    const errors: Error[] = [];
+    page.on("pageerror", (error) => errors.push(error));
+    await page.goto("/");
+    await ready(page);
+    await page.evaluate(() => {
+      history.pushState = history.replaceState = () => {
+        throw new DOMException("too many calls", "SecurityError");
+      };
+    });
+    await search(page).fill("keyball");
+    await expect(summary(page)).toContainText(`${expected({ q: "keyball" }).length} 件`);
+    expect(errors).toEqual([]);
+  });
+
+  test("/ で検索欄に移り、欄の中では文字として入力できる", async ({ page }) => {
+    await page.goto("/?q=corne");
+    await ready(page);
+    await page.keyboard.press("/");
+    await expect(search(page)).toBeFocused();
+    await expect(search(page)).toHaveValue("corne");
+    await page.keyboard.type("a/b"); // 選択済みの語を置き換える
+    await expect(search(page)).toHaveValue("a/b");
+    await expect(page).toHaveURL(/\?q=a%2Fb$/);
   });
 });
 
