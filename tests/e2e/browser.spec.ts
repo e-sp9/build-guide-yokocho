@@ -634,7 +634,10 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
   });
 });
 
-for (const [base, filteredSummary] of [["/", "1 件"], ["/en/", "1 found"]]) {
+for (const [base, filteredSummary] of [
+  ["/", (total: number) => `${total} 件`],
+  ["/en/", (total: number) => `${total} found`],
+] as const) {
   test(`${base}?native=1 は初期化前に未絞り込みの一覧と件数を隠す`, async ({ page }) => {
     const scripts = Promise.withResolvers<void>();
     await page.route("**/_astro/*.js", async (route) => {
@@ -656,10 +659,16 @@ for (const [base, filteredSummary] of [["/", "1 件"], ["/en/", "1 found"]]) {
     }
 
     await ready(page);
-    await expect(cards(page)).toHaveCount(1);
-    await expect(cards(page).getByText("Omnis", { exact: true })).toBeVisible();
+    const native = expected({}).filter(({ guide }) => guide.native);
+    const total = native.length;
+    expect(total).toBeGreaterThan(0);
+    await expect(cards(page)).toHaveCount(shown(total));
+    for (const { guide } of native.slice(0, PAGE_SIZE)) {
+      const card = cards(page).and(page.locator(`[data-guide-id="${guide.id}"]`));
+      await expect(card.locator(".guide-card__title")).toBeVisible();
+    }
     await expect(summary(page)).toBeVisible();
-    await expect(summary(page)).toHaveText(filteredSummary);
+    await expect(summary(page)).toHaveText(filteredSummary(total));
   });
 }
 
