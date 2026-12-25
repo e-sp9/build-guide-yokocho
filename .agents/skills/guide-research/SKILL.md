@@ -168,4 +168,4 @@ Phase 2 の結果を突合し、**不一致・未確認の情報を検証する*
 ### エントリ作成とビルド確認
 - エントリは `pnpm guide:new --name ... --designer ... --url ... --tags ... --description ... --description-en ...` で作成する（英語タグの補完・ID/名前/URL の重複チェック・書式の統一を自動で行う）。
 - 既存エントリを更新したら `updatedAt` を作業日（YYYY-MM-DD）にする。
-- 全エントリ作成後に `pnpm validate`（スキーマ・重複・日付・URL 形式・タグの揺れ）と `pnpm check-links --only <追加したID,...>`（実 URL のリンク切れ）を実行し、続けて `pnpm test` と `pnpm build` が通ることを確認する。
+- 全エントリ作成後に `pnpm guide:validate`（スキーマ・重複・日付・URL 形式・タグの揺れ）と `pnpm check-links --only <追加したID,...>`（実 URL のリンク切れ）を実行し、続けて `pnpm test` と `pnpm build` が通ることを確認する。
