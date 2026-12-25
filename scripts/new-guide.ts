@@ -1,6 +1,6 @@
 /**
  * 新しいガイドのエントリ（src/content/guides/<id>.json）を作る。
- * 英語タグは既存データの対応表から自動で補完し、作成前に重複（ID・名前・URL）をチェックする。
+ * 作成前に重複（ID・名前・URL）をチェックする。英語のタグは自動で付くので、日本語のタグだけを渡す。
  *
  *   pnpm guide:new --id corne-v4 --name "Corne V4" --designer foostan \
  *     --url https://github.com/foostan/crkbd/... \
@@ -19,8 +19,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { todayInJst } from "../src/lib/dates";
 import { formatGuideJson } from "../src/lib/guide-format";
-import { GUIDE_ID_PATTERN, guideSchema } from "../src/lib/guide-schema";
+import { GUIDE_ID_PATTERN, guideIdFrom, guideSchema } from "../src/lib/guide-schema";
 import { SITE_URL } from "../src/lib/site";
+import { TAG_EN } from "../src/lib/tags";
 import { findDuplicates } from "../src/lib/validate";
 import { nativeTemplate } from "./lib/native-template";
 
@@ -45,16 +46,9 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-const slugify = (s: string) =>
-  s
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-
 const name = get("name") ?? fail("--name（キーボード名）を指定してください");
 const designer = get("designer") ?? fail("--designer（設計者）を指定してください");
-const id = get("id") ?? slugify(name);
+const id = get("id") ?? guideIdFrom(name);
 if (!GUIDE_ID_PATTERN.test(id)) fail(`ID「${id}」は小文字英数字とハイフンだけにしてください（--id で指定できます）`);
 const ownUrl = `${SITE_URL}/guides/${id}/`;
 const url = get("url") ?? (native ? ownUrl : fail("--url（ビルドガイドの URL）を指定してください"));
@@ -68,7 +62,7 @@ const tags = (get("tags") ?? "")
 if (tags.length === 0) fail("--tags（カンマ区切りの日本語タグ）を指定してください。例: 分割,40%,カラムスタッガード,MX互換");
 
 // ---- 既存データ ----------------------------------------------------------
-type Existing = { file: string; name: string; url: string; tags: string[]; tagsEn?: string[] };
+type Existing = { file: string; name: string; url: string };
 const existing: Existing[] = readdirSync(GUIDES_DIR)
   .filter((f) => f.endsWith(".json"))
   .map((file) => ({ file, ...JSON.parse(readFileSync(join(GUIDES_DIR, file), "utf8")) }));
@@ -87,27 +81,16 @@ for (const d of duplicates) {
   if (d.reasons.includes("name")) console.warn(`⚠ ${d.file} と同じ名前です（別のキーボードなら問題ありません）`);
 }
 
-// 日本語タグ → 英語タグ（既存データで最も多い表記）
-const votes = new Map<string, Map<string, number>>();
-for (const g of existing) {
-  g.tags.forEach((t, i) => {
-    const en = g.tagsEn?.[i];
-    if (!en) return;
-    const m = votes.get(t) ?? new Map<string, number>();
-    m.set(en, (m.get(en) ?? 0) + 1);
-    votes.set(t, m);
-  });
-}
-const tagsEnArg = get("tags-en")
-  ?.split(",")
-  .map((t) => t.trim())
-  .filter(Boolean);
-const tagsEn = tags.map((t, i) => {
-  if (tagsEnArg?.[i]) return tagsEnArg[i];
-  const m = votes.get(t);
-  if (m) return [...m.entries()].sort((a, b) => b[1] - a[1])[0][0];
-  console.warn(`⚠ タグ「${t}」は新規タグです。英語表記を --tags-en で指定してください（仮に同じ文字列を入れます）`);
-  return t;
+// 英語のタグは対応表（src/lib/tags.ts）から付くので、対応表にないタグがあるときだけ tagsEn を書く
+const tagsEnArg = (get("tags-en") ?? "").split(",").map((t) => t.trim());
+const tagsEn = tags.map((tag, i) => {
+  const en = TAG_EN.get(tag);
+  if (en === undefined) {
+    console.warn(`⚠ タグ「${tag}」は対応表（src/lib/tags.ts）にありません。既存のタグで表せなければ、対応表に日英の 1 行を足してください${tagsEnArg[i] ? "" : "（仮に、英語にも同じ文字列を入れます）"}`);
+  } else if (tagsEnArg[i] && tagsEnArg[i] !== en) {
+    console.warn(`⚠ タグ「${tag}」の英語表記は、対応表の「${en}」を使います（--tags-en の「${tagsEnArg[i]}」は使いません）`);
+  }
+  return en ?? (tagsEnArg[i] || tag);
 });
 
 const shopLinks = getAll("shop").map((s) => {
@@ -124,7 +107,7 @@ const entry: Record<string, unknown> = {
   url,
   ...(native && { native: true }),
   tags,
-  tagsEn,
+  ...(!tags.every((tag) => TAG_EN.has(tag)) && { tagsEn }),
   shopLinks,
   addedAt: get("date") ?? todayInJst(),
 };

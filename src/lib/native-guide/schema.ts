@@ -3,6 +3,7 @@
  *
  * 本数・枚数・刻印・図の座標は guide.yaml だけに書き、本文の表・早見表・検索索引・検査が
  * すべてここから値を取る。合計は書かせず、必ず内訳から計算する。
+ * describe はエディタに出す説明（schemas/native-guide.schema.json）。変えたら pnpm schema:generate で書き出し直す。
  */
 import { z } from "astro/zod";
 import type { Locale } from "../../i18n/ui";
@@ -13,16 +14,18 @@ const bilingual = z.strictObject({ ja: line, en: line });
 const count = z.number("0 以上の整数で書いてください").int("整数で書いてください").nonnegative("0 以上にしてください").max(9999);
 const pixels = z.number("整数で書いてください").int().positive().max(20_000);
 
-/** 値を確かめた一次資料。確かめられない値は `unverified` とし、公開前にすべて解消する。 */
 export const SOURCE_KINDS = ["bom", "pcb", "cad", "measured", "doc"] as const;
 export const UNVERIFIED = "unverified";
 const source = z.string().trim().regex(
   new RegExp(`^(?:${UNVERIFIED}|(?:${SOURCE_KINDS.join("|")}):\\S.*)$`),
   `${SOURCE_KINDS.map((k) => `${k}:`).join(" / ")} のどれかで始め、続けて資料の場所を書いてください`,
-);
+).describe("値を確かめた一次資料。bom:（部品表）、pcb:（基板）、cad:（ケース）、measured:（実測）、doc:（公式の文書）のどれかと、資料の場所。確かめられない値は unverified とし、公開前にすべて解消する");
 
-/** 左右に分かれた機種は left / right、一体型は total で数える。 */
-const quantity = { left: count.optional(), right: count.optional(), total: count.optional() };
+const quantity = {
+  left: count.optional().describe("左手側の数。left と right は、左右に分かれた機種だけに書く"),
+  right: count.optional().describe("右手側の数"),
+  total: count.optional().describe("一体型の数。左右に分かれた機種では、合計を書かない"),
+};
 type Quantity = { left?: number; right?: number; total?: number };
 const oneWay = ({ left, right, total }: Quantity) =>
   total === undefined ? left !== undefined && right !== undefined : left === undefined && right === undefined;
@@ -32,80 +35,67 @@ const screwId = z.string().regex(/^M\d+(?:\.\d+)?x\d+(?:\.\d+)?$/, "M2x5 のよ�
 const point = z.tuple([z.number().nonnegative(), z.number().nonnegative()], "[横, 縦] を元画像のピクセルで書いてください");
 
 export const nativeGuideSchema = z.strictObject({
-  /** 本文・しおり・組立記録が対象にするハードウェアの版。 */
-  hardware: line.max(60),
-  /** draft は執筆中で公開できない。prototype は試作版、released は正式版のガイド。 */
-  status: z.enum(["draft", "prototype", "released"]),
-  title: bilingual,
-  /** 本文に出てよい、対象とは別の版（流用元の部品、ファームウェアなど）。 */
-  versions: z.array(z.strictObject({ value: line, source })).default([]),
-  keys: z.strictObject({ ...quantity, source }).refine(oneWay, ONE_WAY),
-  screwMaker: line.optional(),
+  hardware: line.max(60).describe("このガイドが対象にするハードウェアの版（rev1.2 など）。しおりと組立記録も版ごとに分ける"),
+  status: z.enum(["draft", "prototype", "released"]).describe("draft は執筆中で公開できない。prototype は試作版、released は正式版のガイド"),
+  title: bilingual.describe("ガイドの題名"),
+  versions: z.array(z.strictObject({ value: line, source })).default([]).describe("本文に出てよい、対象とは別の版（流用元の部品、ファームウェアなど）"),
+  keys: z.strictObject({ ...quantity, source }).refine(oneWay, ONE_WAY).describe("キー数"),
+  screwMaker: line.optional().describe("ネジのメーカー"),
   screws: z.record(screwId, z.strictObject({
-    part: line.optional(),
+    part: line.optional().describe("品番"),
     source,
-    /** 再確認表に並べる締結箇所の順。省くと joints の順になる。 */
-    recount: z.array(slug).optional(),
-  })).default({}),
-  /** ネジで固定する場所。組み立てる順に書く。 */
+    recount: z.array(slug).optional().describe("再確認表に並べる締結箇所の順。省くと joints の順になる"),
+  })).default({}).describe("使うネジ。M2x5 のような規格ごとに書く。本数は joints から計算する"),
   joints: z.array(z.strictObject({
-    id: slug,
-    screw: screwId,
+    id: slug.describe("本文の <Screws joint=\"…\" /> で指す名前"),
+    screw: screwId.describe("screws に書いた規格"),
     ...quantity,
-    name: bilingual,
-    /** ねじ込む相手。 */
-    into: bilingual,
-    /** 再確認表での短い呼び名。英語は前置詞から書く（on the base）。 */
-    recount: bilingual,
+    name: bilingual.describe("締結箇所の名前"),
+    into: bilingual.describe("ねじ込む相手"),
+    recount: bilingual.describe("再確認表での短い呼び名。英語は前置詞から書く（on the base）"),
     source,
-  }).refine(oneWay, ONE_WAY)).default([]),
+  }).refine(oneWay, ONE_WAY)).default([]).describe("ネジで固定する場所。組み立てる順に書く"),
   boards: z.array(z.strictObject({
-    /** 基板に印刷された文字そのまま。 */
-    silk: line,
+    silk: line.describe("基板に印刷された文字を、そのまま写す"),
     name: bilingual,
-    faces: z.enum(["front", "back", "both"]),
-    qty: count,
-    /** 基板 1 枚あたりのキー数。書いた場合は keys と照合する。 */
-    keys: count.optional(),
-    /** 部品実装を頼んだときに最初から付いている部品の数。 */
-    populated: count.optional(),
-    fit: bilingual.optional(),
-    role: bilingual,
+    faces: z.enum(["front", "back", "both"]).describe("刻印のある面"),
+    qty: count.describe("1 台の枚数"),
+    keys: count.optional().describe("基板 1 枚あたりのキー数。書いた場合は、機種全体の keys と照合する"),
+    populated: count.optional().describe("部品実装を頼んだときに、基板 1 枚に最初から付いている部品の数"),
+    fit: bilingual.optional().describe("自分で付ける部品（基板 1 枚あたり）"),
+    role: bilingual.describe("基板の役割"),
     source,
-  })).default([]),
+  })).default([]).describe("基板"),
   prints: z.array(z.strictObject({
     file: line,
     name: bilingual,
     qty: count,
     kind: z.enum(["main", "upgrade", "test", "mockup"]).default("main"),
     source,
-  })).default([]),
+  })).default([]).describe("3D プリントする部品"),
   handsolder: z.array(z.strictObject({
     name: bilingual,
     part: line,
     qty: count,
     place: bilingual,
-    side: z.enum(["front", "back"]),
+    side: z.enum(["front", "back"]).describe("部品を置く面"),
     source,
-  })).default([]),
-  parts: z.array(z.strictObject({ name: bilingual, qty: count, spec: bilingual, source })).default([]),
+  })).default([]).describe("手ではんだ付けする部品"),
+  parts: z.array(z.strictObject({ name: bilingual, qty: count, spec: bilingual.describe("仕様"), source })).default([]).describe("そのほかの部品"),
   figures: z.record(slug, z.strictObject({
-    file: z.string().regex(/^[\w.-]+\.webp$/, "images/ に置いた WebP のファイル名を書いてください"),
+    file: z.string().regex(/^[\w.-]+\.webp$/, "images/ に置いた WebP のファイル名を書いてください").describe("images/ に置いた WebP のファイル名"),
     width: pixels,
     height: pixels,
-    sha256: z.string().regex(/^[0-9a-f]{64}$/, "sha256sum の値を小文字 64 桁で書いてください"),
-    /** 目で確かめた締結箇所の位置。画像が変わると、確かめ直すまで使われない。 */
-    spots: z.record(slug, point).optional(),
-  })).default({}),
-  /** 目次の近道と強調に使う節。値は本文の見出しに付けた ID。 */
+    sha256: z.string().regex(/^[0-9a-f]{64}$/, "sha256sum の値を小文字 64 桁で書いてください").describe("画像の SHA-256（shasum -a 256）"),
+    spots: z.record(slug, point).optional().describe("目で確かめた締結箇所の位置。元画像のピクセルで [横, 縦]。画像が変わると、確かめ直すまで使われない"),
+  })).default({}).describe("図。本文の <Figure id=\"…\"> で指す名前ごとに書く"),
   sections: z.strictObject({
     stop: slug.optional(),
     safety: slug.optional(),
     parts: slug.optional(),
     troubleshooting: slug.optional(),
-  }).default({}),
-  /** 一次資料で確かめられなかった項目。推測で埋めず、ここに名前を残す。 */
-  unverified: z.array(line).default([]),
+  }).default({}).describe("目次の近道と強調に使う節。値は本文の見出しに付けた ID"),
+  unverified: z.array(line).default([]).describe("一次資料で確かめられなかった項目。推測で埋めず、ここに名前を残す"),
 });
 
 export type NativeGuide = z.output<typeof nativeGuideSchema>;

@@ -6,7 +6,8 @@ import { SITE_URL } from "./site";
 import { GUIDE_ID_PATTERN, guideSchema } from "./guide-schema";
 import type { GuideData } from "./guide-schema";
 import { formatGuideJson } from "./guide-format";
-import { FACET_TAGS } from "./facets";
+import { nearest } from "./native-guide/issue";
+import { TAG_EN } from "./tags";
 
 export type IssueLevel = "error" | "warning";
 
@@ -46,12 +47,12 @@ export type ValidateResult = {
 const FORM_TAGS = ["分割", "一体型", "マクロパッド"];
 
 /** 説明文に書かれているのにタグが無いと、絞り込みで見つからなくなる特徴 */
-export const TAG_HINTS: { tag: string; en: string; pattern: RegExp }[] = [
-  { tag: "トラックボール", en: "trackball", pattern: /トラックボール|trackball/i },
-  { tag: "無線", en: "wireless", pattern: /無線|ワイヤレス|Bluetooth|BLE\b/i },
-  { tag: "ホットスワップ", en: "hotswap", pattern: /ホットスワップ/ },
-  { tag: "ロータリーエンコーダ", en: "rotary encoder", pattern: /エンコーダ/ },
-  { tag: "OLED", en: "OLED", pattern: /OLED/ },
+const TAG_HINTS: { tag: string; pattern: RegExp }[] = [
+  { tag: "トラックボール", pattern: /トラックボール|trackball/i },
+  { tag: "無線", pattern: /無線|ワイヤレス|Bluetooth|BLE\b/i },
+  { tag: "ホットスワップ", pattern: /ホットスワップ/ },
+  { tag: "ロータリーエンコーダ", pattern: /エンコーダ/ },
+  { tag: "OLED", pattern: /OLED/ },
 ];
 
 /** 重複判定用に URL を正規化する（https/http・www・末尾スラッシュ・#・utm_* を無視） */
@@ -115,7 +116,6 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
     const g = parsed.data;
 
     if (!g.descriptionEn) add("error", file, "英語版の説明（descriptionEn）が必要です", "descriptionEn");
-    if (!g.tagsEn) add("error", file, "英語版のタグ（tagsEn）が必要です", "tagsEn");
     if (g.addedAt > options.today) add("error", file, `addedAt（${g.addedAt}）が未来の日付です`, "addedAt");
     if (g.updatedAt && g.updatedAt > options.today) add("error", file, `updatedAt（${g.updatedAt}）が未来の日付です`, "updatedAt");
     if (/\bTODO\b|TBD|ここに/.test(`${g.description} ${g.descriptionEn ?? ""}`)) {
@@ -125,9 +125,19 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
     for (const hint of TAG_HINTS) {
       if (hint.pattern.test(g.description) && !g.tags.includes(hint.tag)) {
         add("warning", file, `説明文に「${hint.tag}」に当たる特徴がありますが、タグにありません（絞り込みで見つからなくなります）`, "tags",
-          `tags に「${hint.tag}」、tagsEn の同じ位置に「${hint.en}」を足します。その機能がないという説明なら、そのままで構いません。`);
+          `tags に「${hint.tag}」を足し、tagsEn があれば行ごと消します。その機能がないという説明なら、そのままで構いません。`);
       }
     }
+    g.tags.forEach((tag, i) => {
+      const en = TAG_EN.get(tag);
+      if (en === undefined) {
+        const close = nearest(tag, TAG_EN.keys());
+        add("warning", file, `タグ「${tag}」は対応表（src/lib/tags.ts）にありません`, "tags",
+          `${close && close.distance <= 2 ? `「${close.value}」の書き間違いなら直します。` : "近い意味の既存タグがあれば置き換えます。"}新しいタグが必要なら、対応表に日英の 1 行を足します。`);
+      } else if (g.tagsEn[i] !== en) {
+        add("error", file, `タグ「${tag}」の英語表記は「${en}」です（現在: 「${g.tagsEn[i]}」）`, "tagsEn");
+      }
+    });
     if (!g.tags.some((t) => FORM_TAGS.includes(t))) {
       add("warning", file, `形状タグ（${FORM_TAGS.join(" / ")}）のいずれかを入れると絞り込みに出ます`, "tags");
     }
@@ -200,40 +210,6 @@ export function validateGuides(files: readonly GuideFile[], options: ValidateOpt
           "url",
           "同じガイドで作る別の機種なら、そのままで構いません。同じ機種なら片方を消します。",
         );
-      }
-    }
-  }
-
-  // タグの日英対応の揺れ（同じ日本語タグに別の英語タグ）
-  const enByJa = new Map<string, Map<string, string[]>>();
-  for (const g of guides) {
-    g.tags.forEach((ja, i) => {
-      const en = g.tagsEn?.[i];
-      if (!en) return;
-      const m = enByJa.get(ja) ?? new Map<string, string[]>();
-      m.set(en, [...(m.get(en) ?? []), g.file]);
-      enByJa.set(ja, m);
-    });
-  }
-  for (const [ja, m] of enByJa) {
-    if (m.size < 2) continue;
-    const sorted = [...m.entries()].sort((a, b) => b[1].length - a[1].length);
-    const [major] = sorted[0];
-    for (const [en, filesWithEn] of sorted.slice(1)) {
-      for (const f of filesWithEn) {
-        add("warning", f, `タグ「${ja}」の英語表記は「${major}」に揃えてください（現在: 「${en}」）`, "tagsEn");
-      }
-    }
-  }
-
-  // 1 件しか使われていないタグ（新規タグ）
-  const tagCount = new Map<string, number>();
-  for (const g of guides) for (const t of g.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
-  for (const g of guides) {
-    for (const t of g.tags) {
-      if (tagCount.get(t) === 1 && guides.length > 20 && !FACET_TAGS.has(t)) {
-        add("warning", g.file, `タグ「${t}」は他のガイドで使われていません。既存タグで表せないか確認してください`, "tags",
-          "近い意味の既存タグがあれば置き換えます。なければ、そのままで構いません。");
       }
     }
   }

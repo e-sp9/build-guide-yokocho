@@ -18,12 +18,12 @@ const view = toClientGuide(guide, lang, dictByJa);
 const home = getLocalePath(lang);
 
 const specs = [...FACET_GROUPS, { id: "tags", label: { [lang]: t("detail.features") }, options: [] }].map((group) => {
-  const links = guide.tags.flatMap((ja, i) => {
+  const links = guide.tags.flatMap((ja) => {
     const tag = dictByJa.get(ja);
     if (!tag || (tag.group ?? "tags") !== group.id) return [];
     const option = group.options.find((o) => o.tags.includes(ja));
     const query = option ? `${group.id}=${option.value}` : `tag=${encodeURIComponent(tag.key)}`;
-    const label = lang === "en" ? guide.tagsEn?.[i] ?? tag.en : ja;
+    const label = lang === "en" ? tag.en : ja;
     return [{ label, href: `${home}?${query}` }];
   });
   return { label: group.label[lang], links };

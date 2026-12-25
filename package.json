@@ -21,10 +21,12 @@
     "guide:new": "tsx scripts/new-guide.ts",
     "guide:facts": "tsx scripts/guide-facts.ts",
     "guide:validate": "tsx scripts/validate-guides.ts",
+    "guide:from-issue": "tsx scripts/guide-from-issue.ts",
     "guide:candidates": "tsx scripts/find-candidates.ts",
+    "schema:generate": "tsx scripts/generate-schemas.ts",
     "verify": "pnpm guide:validate && pnpm lint && pnpm check && pnpm test && pnpm build"
   },
-  "license": "ISC",
+  "license": "MIT AND CC0-1.0 AND CC-BY-4.0",
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",

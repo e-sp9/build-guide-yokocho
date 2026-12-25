@@ -1,0 +1,160 @@
+{
+  "title": "ビルドガイドの登録（src/content/guides/<id>.json）",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "キーボードの名称"
+    },
+    "designer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "設計者かブランドの名前"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280,
+      "description": "日本語の説明。形状、キー数、配列などの特徴を 280 文字以内で書く"
+    },
+    "descriptionEn": {
+      "description": "英語の説明。日本語と同じ内容を 280 文字以内で書く",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://",
+      "description": "ビルドガイドの URL。日本語のガイドがあれば優先する"
+    },
+    "native": {
+      "description": "本文を src/content/native-guides/<id>/ に置いて、横丁に載せるガイドだけ true",
+      "type": "boolean",
+      "const": true
+    },
+    "tags": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "enum": [
+          "分割",
+          "一体型",
+          "マクロパッド",
+          "30%",
+          "40%",
+          "45%",
+          "50%",
+          "60%",
+          "65%",
+          "70%",
+          "75%",
+          "80%",
+          "TKL",
+          "1800",
+          "173%",
+          "カラムスタッガード",
+          "ロウスタッガード",
+          "オーソリニア",
+          "Alice配列",
+          "MX互換",
+          "Choc互換",
+          "Alps互換",
+          "磁気式",
+          "無線",
+          "ホットスワップ",
+          "ロープロファイル",
+          "トラックボール",
+          "ポインティングデバイス",
+          "ロータリーエンコーダ",
+          "OLED",
+          "RGB LED",
+          "ガスケットマウント",
+          "スルーホール",
+          "3Dプリント",
+          "手配線",
+          "テンキー",
+          "USB-C",
+          "RP2040",
+          "ソレノイド",
+          "アルミケース",
+          "磁気ポゴピン",
+          "フィンガークラスタ"
+        ]
+      },
+      "description": "日本語のタグ。英語のタグは自動で付く。形状（分割・一体型・マクロパッド）を必ず 1 つ入れる"
+    },
+    "tagsEn": {
+      "description": "ふだんは書かない。src/lib/tags.ts にないタグを使うときだけ、tags と同じ数・同じ順で書く",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "shopLinks": {
+      "default": [],
+      "description": "いま購入できるショップ。終売品と在庫切れは入れない",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "ショップ名"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "商品ページの URL"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "addedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "横丁に載せた日（YYYY-MM-DD）。新着順の並び替えに使う"
+    },
+    "updatedAt": {
+      "description": "URL、説明、タグ、ショップなどを最後に見直した日（YYYY-MM-DD）",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "image": {
+      "description": "サムネイル画像。https:// の URL か、public/ に置いた画像のパス（/images/…）",
+      "type": "string"
+    },
+    "imageAlt": {
+      "description": "画像の代替テキスト。image を書いたら必ず書く",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    }
+  },
+  "required": [
+    "name",
+    "designer",
+    "description",
+    "url",
+    "tags",
+    "addedAt",
+    "descriptionEn"
+  ],
+  "additionalProperties": false
+}

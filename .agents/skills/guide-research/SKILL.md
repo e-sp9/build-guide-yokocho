@@ -21,7 +21,7 @@ allowed-tools: Bash, Read, Edit, Write, Glob, Grep, Agent
 - 各判断には根拠 URL、確認日、または「未確認」を添える。検索結果の要約だけで確定扱いにしない。
 - 設計者本人、ブランド、ショップ、共同設計、派生/再設計の帰属が曖昧な作品は即時追加せず「要承認」に分類する。`designer` 値を推測で決めない。
 - ユーザー入力がブランド名やショップ名の場合も、ブランド製品を一律に同一設計者扱いしない。公式表記、原設計者、販売元の関係を提示表で分ける。
-- `descriptionEn` と `tagsEn` はスキーマ上 optional でも運用上は必須。新規作成・既存更新・日本語説明やタグの更新では必ず同時に追加・更新する。
+- `descriptionEn` は必須。新規作成・既存更新・日本語説明の更新では必ず同時に追加・更新する。英語のタグは `src/lib/tags.ts` の対応表から自動で付くので、`tagsEn` は書かない。
 - 実行者自身が既に subagent で、さらに Agent / Task / `spawn_agent` を起動できない場合は、3観点を逐次調査に切り替えてよい。その場合も「裁量補完」に環境制約と代替手順を書く。
 
 ## Phase 1: 現状確認（並列実行）
@@ -34,7 +34,7 @@ allowed-tools: Bash, Read, Edit, Write, Glob, Grep, Agent
 ### 1b. JSONスキーマの確認
 `src/content.config.ts` または既存JSONからフィールド定義を把握する。必須フィールド:
 - `name`, `designer`, `description`(280文字以内), `url`, `tags`(配列), `addedAt`(YYYY-MM-DD)
-- 英語ページ用フィールド: `descriptionEn`(280文字以内), `tagsEn`(配列)
+- 英語ページ用フィールド: `descriptionEn`(280文字以内)
 - オプション: `shopLinks`(配列 `{name, url}`)
 
 ## Phase 2: 網羅的調査（並列エージェント3本）
@@ -142,17 +142,7 @@ Phase 2 の結果を突合し、**不一致・未確認の情報を検証する*
   - 配列: `カラムスタッガード`, `オーソリニア`, `ロウスタッガード`
   - スイッチ: `MX互換`, `Choc互換`
   - 特徴: `ロープロファイル`, `ガスケットマウント`
-- `tagsEn`: `tags` と同じ順序で英語タグを入れる。既存の英語タグ表記に合わせる。主要タグ対応:
-  - `分割` → `split`
-  - `一体型` → `unibody`
-  - `マクロパッド` → `macropad`
-  - `カラムスタッガード` → `column-staggered`
-  - `オーソリニア` → `ortholinear`
-  - `ロウスタッガード` → `row-staggered`
-  - `MX互換` → `MX-compatible`
-  - `Choc互換` → `Choc-compatible`
-  - `ロープロファイル` → `low-profile`
-  - `ガスケットマウント` → `gasket mount`
+  - 新しいタグが必要なら、対応表（`src/lib/tags.ts`）に日英の 1 行を足し、`pnpm schema:generate` を実行する
 - `shopLinks`: 現在購入可能なリンクのみ。終売品、在庫切れ、アクセサリ単体、PCB/ケース単体は省略
   - kit と prebuilt が両方購入可能な場合は、組み立て対象である kit を優先する
   - 複数ショップで同一 kit が購入可能な場合は、公式ショップまたは国内ユーザーに有用なショップを優先する
@@ -166,6 +156,6 @@ Phase 2 の結果を突合し、**不一致・未確認の情報を検証する*
 既存エントリが見つかった作品は新規JSONを作らない。URL更新、description改善、tags調整、shopLinks追加が必要そうな場合は「既存更新候補」としてユーザー提示表に分ける。ユーザー承認なしに既存エントリを更新しない。
 
 ### エントリ作成とビルド確認
-- エントリは `pnpm guide:new --name ... --designer ... --url ... --tags ... --description ... --description-en ...` で作成する（英語タグの補完・ID/名前/URL の重複チェック・書式の統一を自動で行う）。
+- エントリは `pnpm guide:new --name ... --designer ... --url ... --tags ... --description ... --description-en ...` で作成する（ID/名前/URL の重複チェックと書式の統一を自動で行う）。
 - 既存エントリを更新したら `updatedAt` を作業日（YYYY-MM-DD）にする。
 - 全エントリ作成後に `pnpm guide:validate`（スキーマ・重複・日付・URL 形式・タグの揺れ）と `pnpm check-links --only <追加したID,...>`（実 URL のリンク切れ）を実行し、続けて `pnpm test` と `pnpm build` が通ることを確認する。

@@ -44,6 +44,37 @@ describe("ビルド後のデプロイ設定", () => {
   });
 });
 
+describe("dist の OGP 画像", () => {
+  const files = readdirSync(resolve(root, "dist"), { recursive: true, encoding: "utf8" }).sort();
+  const ids = readdirSync(resolve(root, "src/content/guides")).map((file) => file.replace(/\.json$/, ""));
+  const images = ["og.png", "en/og.png", ...ids.flatMap((id) => [`og/${id}.png`, `og/en/${id}.png`])].sort();
+  /** ページ（dist 内のパス）に載せる画像。機種ごとのページのほかは、その言語のトップと同じ。 */
+  const imageOf = (page: string) => {
+    const [, en = "", id] = page.match(/^(en\/)?(?:(?:guides|share)\/([^/]+)\/)?/)!;
+    return id ? `og/${en}${id}.png` : `${en}og.png`;
+  };
+
+  it("日英のトップと全機種の画像が 1 枚ずつあり、掲載していない機種の画像はない", () => {
+    expect(files.filter((file) => file.endsWith(".png"))).toEqual(images);
+    expect(Object.keys(JSON.parse(dist("og/manifest.json").toString())).sort()).toEqual(images.map((file) => `/${file}`).sort());
+    for (const file of images) {
+      const png = dist(file);
+      expect([png.toString("latin1", 1, 4), png.readUInt32BE(16), png.readUInt32BE(20)], file).toEqual(["PNG", 1200, 630]);
+    }
+  });
+
+  it("全ページの og:image と twitter:image が、そのページの画像と中身のハッシュを指す", () => {
+    const urls = new Map(images.map((file) => [file, `https://yokocho.build/${file}?v=${createHash("sha256").update(dist(file)).digest("hex").slice(0, 10)}`]));
+    const pages = files.filter((file) => file.endsWith(".html"));
+    expect(pages.length).toBeGreaterThan(images.length);
+    const wrong = pages.filter((page) => {
+      const found = [...dist(page).toString().matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]+)"/g)].map((m) => m[1]);
+      return found.join() !== [urls.get(imageOf(page)), urls.get(imageOf(page))].join();
+    });
+    expect(wrong).toEqual([]);
+  });
+});
+
 describe("workerd での配信", () => {
   let worker: Awaited<ReturnType<typeof unstable_startWorker>>;
   let port: string;

@@ -1,0 +1,665 @@
+{
+  "title": "サイト内ガイドの構造データ（guide.yaml）",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "hardware": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "このガイドが対象にするハードウェアの版（rev1.2 など）。しおりと組立記録も版ごとに分ける"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "prototype",
+        "released"
+      ],
+      "description": "draft は執筆中で公開できない。prototype は試作版、released は正式版のガイド"
+    },
+    "title": {
+      "type": "object",
+      "properties": {
+        "ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ja",
+        "en"
+      ],
+      "additionalProperties": false,
+      "description": "ガイドの題名"
+    },
+    "versions": {
+      "default": [],
+      "description": "本文に出てよい、対象とは別の版（流用元の部品、ファームウェアなど）",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:unverified|(?:bom|pcb|cad|measured|doc):\\S.*)$",
+            "description": "値を確かめた一次資料。bom:（部品表）、pcb:（基板）、cad:（ケース）、measured:（実測）、doc:（公式の文書）のどれかと、資料の場所。確かめられない値は unverified とし、公開前にすべて解消する"
+          }
+        },
+        "required": [
+          "value",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "keys": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "description": "左手側の数。left と right は、左右に分かれた機種だけに書く",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "right": {
+          "description": "右手側の数",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "total": {
+          "description": "一体型の数。左右に分かれた機種では、合計を書かない",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^(?:unverified|(?:bom|pcb|cad|measured|doc):\\S.*)$",
+          "description": "値を確かめた一次資料。bom:（部品表）、pcb:（基板）、cad:（ケース）、measured:（実測）、doc:（公式の文書）のどれかと、資料の場所。確かめられない値は unverified とし、公開前にすべて解消する"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false,
+      "description": "キー数"
+    },
+    "screwMaker": {
+      "description": "ネジのメーカー",
+      "type": "string",
+      "minLength": 1
+    },
+    "screws": {
+      "default": {},
+      "description": "使うネジ。M2x5 のような規格ごとに書く。本数は joints から計算する",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^M\\d+(?:\\.\\d+)?x\\d+(?:\\.\\d+)?$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "description": "品番",
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:unverified|(?:bom|pcb|cad|measured|doc):\\S.*)$",
+            "description": "値を確かめた一次資料。bom:（部品表）、pcb:（基板）、cad:（ケース）、measured:（実測）、doc:（公式の文書）のどれかと、資料の場所。確かめられない値は unverified とし、公開前にすべて解消する"
+          },
+          "recount": {
+            "description": "再確認表に並べる締結箇所の順。省くと joints の順になる",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "joints": {
+      "default": [],
+      "description": "ネジで固定する場所。組み立てる順に書く",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "本文の <Screws joint=\"…\" /> で指す名前"
+          },
+          "screw": {
+            "type": "string",
+            "pattern": "^M\\d+(?:\\.\\d+)?x\\d+(?:\\.\\d+)?$",
+            "description": "screws に書いた規格"
+          },
+          "left": {
+            "description": "左手側の数。left と right は、左右に分かれた機種だけに書く",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "right": {
+            "description": "右手側の数",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "total": {
+            "description": "一体型の数。左右に分かれた機種では、合計を書かない",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false,
+            "description": "締結箇所の名前"
+          },
+          "into": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false,
+            "description": "ねじ込む相手"
+          },
+          "recount": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false,
+            "description": "再確認表での短い呼び名。英語は前置詞から書く（on the base）"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:unverified|(?:bom|pcb|cad|measured|doc):\\S.*)$",
+            "description": "値を確かめた一次資料。bom:（部品表）、pcb:（基板）、cad:（ケース）、measured:（実測）、doc:（公式の文書）のどれかと、資料の場所。確かめられない値は unverified とし、公開前にすべて解消する"
+          }
+        },
+        "required": [
+          "id",
+          "screw",
+          "name",
+          "into",
+          "recount",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "boards": {
+      "default": [],
+      "description": "基板",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "silk": {
+            "type": "string",
+            "minLength": 1,
+            "description": "基板に印刷された文字を、そのまま写す"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "faces": {
+            "type": "string",
+            "enum": [
+              "front",
+              "back",
+              "both"
+            ],
+            "description": "刻印のある面"
+          },
+          "qty": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999,
+            "description": "1 台の枚数"
+          },
+          "keys": {
+            "description": "基板 1 枚あたりのキー数。書いた場合は、機種全体の keys と照合する",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "populated": {
+            "description": "部品実装を頼んだときに、基板 1 枚に最初から付いている部品の数",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "fit": {
+            "description": "自分で付ける部品（基板 1 枚あたり）",
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "role": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false,
+            "description": "基板の役割"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:unverified|(?:bom|pcb|cad|measured|doc):\\S.*)$",
+            "description": "値を確かめた一次資料。bom:（部品表）、pcb:（基板）、cad:（ケース）、measured:（実測）、doc:（公式の文書）のどれかと、資料の場所。確かめられない値は unverified とし、公開前にすべて解消する"
+          }
+        },
+        "required": [
+          "silk",
+          "name",
+          "faces",
+          "qty",
+          "role",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "prints": {
+      "default": [],
+      "description": "3D プリントする部品",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "qty": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "kind": {
+            "default": "main",
+            "type": "string",
+            "enum": [
+              "main",
+              "upgrade",
+              "test",
+              "mockup"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:unverified|(?:bom|pcb|cad|measured|doc):\\S.*)$",
+            "description": "値を確かめた一次資料。bom:（部品表）、pcb:（基板）、cad:（ケース）、measured:（実測）、doc:（公式の文書）のどれかと、資料の場所。確かめられない値は unverified とし、公開前にすべて解消する"
+          }
+        },
+        "required": [
+          "file",
+          "name",
+          "qty",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "handsolder": {
+      "default": [],
+      "description": "手ではんだ付けする部品",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "part": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qty": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "place": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "front",
+              "back"
+            ],
+            "description": "部品を置く面"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:unverified|(?:bom|pcb|cad|measured|doc):\\S.*)$",
+            "description": "値を確かめた一次資料。bom:（部品表）、pcb:（基板）、cad:（ケース）、measured:（実測）、doc:（公式の文書）のどれかと、資料の場所。確かめられない値は unverified とし、公開前にすべて解消する"
+          }
+        },
+        "required": [
+          "name",
+          "part",
+          "qty",
+          "place",
+          "side",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "parts": {
+      "default": [],
+      "description": "そのほかの部品",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "qty": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "spec": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false,
+            "description": "仕様"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:unverified|(?:bom|pcb|cad|measured|doc):\\S.*)$",
+            "description": "値を確かめた一次資料。bom:（部品表）、pcb:（基板）、cad:（ケース）、measured:（実測）、doc:（公式の文書）のどれかと、資料の場所。確かめられない値は unverified とし、公開前にすべて解消する"
+          }
+        },
+        "required": [
+          "name",
+          "qty",
+          "spec",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "figures": {
+      "default": {},
+      "description": "図。本文の <Figure id=\"…\"> で指す名前ごとに書く",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^[\\w.-]+\\.webp$",
+            "description": "images/ に置いた WebP のファイル名"
+          },
+          "width": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 20000
+          },
+          "height": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 20000
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "画像の SHA-256（shasum -a 256）"
+          },
+          "spots": {
+            "description": "目で確かめた締結箇所の位置。元画像のピクセルで [横, 縦]。画像が変わると、確かめ直すまで使われない",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                }
+              ],
+              "additionalItems": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "required": [
+          "file",
+          "width",
+          "height",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sections": {
+      "default": {},
+      "description": "目次の近道と強調に使う節。値は本文の見出しに付けた ID",
+      "type": "object",
+      "properties": {
+        "stop": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "safety": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "parts": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "troubleshooting": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "unverified": {
+      "default": [],
+      "description": "一次資料で確かめられなかった項目。推測で埋めず、ここに名前を残す",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "hardware",
+    "status",
+    "title",
+    "keys"
+  ],
+  "additionalProperties": false
+}

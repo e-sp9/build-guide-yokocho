@@ -1,13 +1,15 @@
 name: 掲載リクエスト
-description: ビルドガイド横丁に載せてほしいキーボードを教えてください
+description: 公開されているビルドガイドを一覧に載せる。Git や GitHub の操作に慣れていなくても使えます
 title: "掲載リクエスト: "
 labels: ["guide-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        ありがとうございます！ 掲載にはビルドガイド（組み立て手順書）が公開されている必要があります。
-        ご自身で PR を送る場合は [CONTRIBUTING.md](https://github.com/e-sp9/build-guide-yokocho/blob/main/CONTRIBUTING.md) をご覧ください。
+        ありがとうございます！ 掲載には、組み立て手順を説明したビルドガイドが公開されている必要があります。
+        送信すると内容を自動で検査し、結果をこの Issue にコメントします。説明まで書いてあれば、入力済みのファイルから PR を作れるリンクも付きます。
+        書けない項目は空欄で構いません。運営者が確かめて補います。
+  # label は scripts/lib/guide-request.ts の FIELDS、選択肢は src/lib/tags.ts のタグと同じにする
   - type: input
     id: name
     attributes:
@@ -20,19 +22,97 @@ body:
     attributes:
       label: 設計者・ブランド
       placeholder: foostan
+    validations:
+      required: true
   - type: input
     id: url
     attributes:
       label: ビルドガイドの URL
+      description: 日本語のガイドがあれば、その URL を書いてください
       placeholder: https://github.com/...
     validations:
       required: true
-  - type: input
-    id: shop
+  - type: dropdown
+    id: form
     attributes:
-      label: 購入できるショップの URL（あれば）
+      label: 形状
+      multiple: true
+      options: ["分割", "一体型", "マクロパッド"]
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: サイズ
+      multiple: true
+      options: ["30%", "40%", "45%", "50%", "60%", "65%", "70%", "75%", "80%", "TKL", "1800"]
+  - type: dropdown
+    id: layout
+    attributes:
+      label: 配列
+      multiple: true
+      options: ["カラムスタッガード", "ロウスタッガード", "オーソリニア", "Alice配列"]
+  - type: dropdown
+    id: switch
+    attributes:
+      label: スイッチ
+      multiple: true
+      options: ["MX互換", "Choc互換", "Alps互換", "磁気式"]
+  - type: dropdown
+    id: features
+    attributes:
+      label: 特徴
+      description: 当てはまるものを、いくつでも選んでください
+      multiple: true
+      options:
+        - "無線"
+        - "ホットスワップ"
+        - "ロープロファイル"
+        - "トラックボール"
+        - "ポインティングデバイス"
+        - "ロータリーエンコーダ"
+        - "OLED"
+        - "RGB LED"
+        - "ガスケットマウント"
+        - "スルーホール"
+        - "3Dプリント"
+        - "手配線"
+        - "テンキー"
+        - "USB-C"
+        - "RP2040"
+  - type: textarea
+    id: description
+    attributes:
+      label: 日本語の説明
+      description: キー数、配列、特徴などを 280 文字以内で書いてください
+      placeholder: 3x6カラムスタッガード+3キーの分割キーボード。ホットスワップに対応。
+  - type: textarea
+    id: description-en
+    attributes:
+      label: 英語の説明
+      description: 日本語と同じ内容を英語の 280 文字以内で書いてください
+      placeholder: A split keyboard with a 3x6 column-staggered layout, three thumb keys and hotswap sockets.
+  - type: textarea
+    id: shops
+    attributes:
+      label: 購入できるショップ
+      description: いま購入できるキットか完成品があれば、1 行に 1 つずつ、ショップ名と商品ページの URL を書いてください
+      placeholder: 遊舎工房 https://shop.yushakobo.jp/products/...
+  - type: dropdown
+    id: relation
+    attributes:
+      label: 設計者との関係
+      options:
+        - 設計者本人
+        - 設計者から掲載の許可を得ている
+        - どちらでもない（公開されている情報だけで紹介したい）
+    validations:
+      required: true
   - type: textarea
     id: note
     attributes:
       label: 補足
-      description: 特徴（分割・キー数・無線対応など）や、ご自身が設計者かどうかなど
+  - type: markdown
+    attributes:
+      value: |
+        一覧に載せるデータ（名前、説明、タグ、URL など）は [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja) で公開し、誰でも自由に使えるようにします。リンク先のビルドガイドの権利は作者に残ります。

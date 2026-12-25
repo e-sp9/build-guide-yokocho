@@ -1,9 +1,36 @@
-# Contributing — 自作キーボード ビルドガイド横丁
+# ビルドガイド横丁への投稿と改修
 
-ビルドガイド横丁は **PR ドリブン** で運営されています。
-キーボードの掲載、誤りの修正、サイト本体の改善、どれも歓迎します。
+キーボードの掲載、情報の修正、サイトの改善を歓迎します。したいことに近い入口から始めてください。
 
-## TL;DR — キーボードを掲載したい
+| したいこと | 入口 | 必要なもの |
+| --- | --- | --- |
+| 公開されているビルドガイドを一覧に載せたい | [外部のガイドを一覧に載せる](#外部のガイドを一覧に載せる) | GitHub のアカウント。ブラウザだけでできます |
+| ビルドガイドの本文を横丁の中に書きたい | [サイト内にガイドの本文を書く](#サイト内にガイドの本文を書く) | 設計者本人であること、または設計者の許諾。Node.js と pnpm |
+| サイトの見た目や機能を直したい | [サイトのコードを直す](#サイトのコードを直す) | Node.js と pnpm |
+
+掲載済みの情報を直すときは、`src/content/guides/<id>.json` を編集して PR を送るか、[Issue](https://github.com/e-sp9/build-guide-yokocho/issues/new/choose) で知らせてください。
+
+投稿したものは[対象ごとに決めたライセンス](#ライセンス)で公開します。
+
+## 外部のガイドを一覧に載せる
+
+載せられるのは、組み立て手順を説明したビルドガイドが公開されているキーボードです。設計者への敬意を最優先するため、次のどれかを満たしてください。
+
+- あなたが設計者本人である
+- 設計者から掲載の許可を得ている（PR の本文に連絡した日などを書く）
+- 設計者と連絡がつかず、公開されている情報だけでリンクを紹介する
+
+掲載したあとに設計者から取り下げの希望があれば、速やかに対応します。
+
+### ブラウザだけで載せる
+
+1. [掲載リクエスト](https://github.com/e-sp9/build-guide-yokocho/issues/new?template=guide-request.yml)のフォームに書いて送ります。
+2. 自動の検査が終わると、結果が Issue にコメントされます。直すところがあれば、Issue の本文を編集すると検査し直します。
+3. 直すところがなければ、コメントに入力済みのファイルを開くリンクが付きます。開いて「Commit changes...」、「Propose changes」、「Create pull request」の順に押すと、自分の名前でコミットした PR になります。
+
+書けない項目が残っていても構いません。運営者が確かめて補います。
+
+### 手元で載せる
 
 ```bash
 pnpm install
@@ -11,19 +38,17 @@ pnpm guide:new --name "Corne V4" --designer foostan \
   --url https://github.com/foostan/crkbd/blob/main/corne-v4/buildguide.md \
   --tags 分割,40%,カラムスタッガード,MX互換,ホットスワップ \
   --description "日本語の説明" --description-en "English description"
-pnpm guide:validate      # スキーマ・重複・日付・URL 形式を確認
-pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
+pnpm guide:validate corne-v4         # 項目、重複、日付、URL の形式を検査する
+pnpm check-links --only corne-v4     # URL を実際に開いて確かめる
 ```
 
-できた `src/content/guides/<id>.json` をコミットして PR を送ってください。
-自分で PR を作るのが難しい場合は [掲載リクエスト](https://github.com/e-sp9/build-guide-yokocho/issues/new?template=guide-request.yml) からでも大丈夫です。
+できた `src/content/guides/<id>.json` だけをコミットして、PR を送ります。OGP 画像はビルドのたびに作り、Git には入れません。ほかの人の PR と同じファイルを変えることがないので、並行して追加しても競合しません。
 
----
+VS Code で開くと、JSON の項目名とタグの候補、項目の説明が表示されます。
 
-## ガイド JSON のスキーマ
+### 登録データの項目
 
-`src/content/guides/<id>.json` に 1 ファイル 1 ガイドで置きます。
-ファイル名（`<id>`）は URL（`/guides/<id>/`）にも使われるため、**小文字の英数字とハイフンだけ**にしてください。
+1 つのガイドを 1 つのファイルに書きます。ファイル名の `<id>` はページの URL（`/guides/<id>/`）になるので、小文字の英数字とハイフンだけを使い、公開後は変えません。
 
 ```json
 {
@@ -33,7 +58,6 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
   "descriptionEn": "The original Corne keyboard: a 3x6 column-staggered split layout with three thumb keys.",
   "url": "https://github.com/foostan/crkbd/blob/main/docs/corne-classic/buildguide_jp.md",
   "tags": ["分割", "40%", "カラムスタッガード", "MX互換"],
-  "tagsEn": ["split", "40%", "column-staggered", "MX-compatible"],
   "shopLinks": [
     { "name": "遊舎工房", "url": "https://shop.yushakobo.jp/products/corne-cherry" }
   ],
@@ -42,51 +66,67 @@ pnpm check-links --only corne-v4   # URL に実際にアクセスして確認
 }
 ```
 
-| フィールド      | 必須 | 内容                                                                                       |
-| --------------- | ---- | ------------------------------------------------------------------------------------------ |
-| `name`          | ✓    | キーボードの名称（80 文字以内）                                                            |
-| `designer`      | ✓    | 設計者・ブランド名（80 文字以内）                                                          |
-| `description`   | ✓    | 日本語の説明（280 文字以内）。特徴が伝わる短い文章                                         |
-| `descriptionEn` | ✓\*  | 英語の説明（280 文字以内）。英語ページで使う                                               |
-| `url`           | ✓    | ビルドガイドの URL（https 推奨）。日本語ガイドがあれば優先                                 |
-| `native`        | -    | 横丁に本文を掲載する場合だけ `true` を指定 |
-| `tags`          | ✓    | 日本語タグの配列（重複不可・カンマ不可）。既存タグを優先                                   |
-| `tagsEn`        | ✓\*  | `tags` と**同じ数・同じ順序**の英語タグ                                                    |
-| `shopLinks`     | -    | `{ "name", "url" }` の配列。**現在購入できる**キット・完成品のみ                            |
-| `addedAt`       | ✓    | 掲載日（`YYYY-MM-DD`）。新着順と詳細表示に使う                                |
-| `updatedAt`     | -    | URL・説明・タグ・ショップを見直した日（`YYYY-MM-DD`）。`addedAt` 以降。更新日順と詳細表示に使う |
-| `image`         | -    | サムネイル画像。ホスト付きの `https://` URL か、`public/` 配下に実在する画像ファイルのパス（例: `/images/guides/corne.webp`。`..` などで `public/` の外は指せない）。未設定なら画像の枠は表示しない |
-| `imageAlt`      | -    | 画像の代替テキスト（`image` を設定したら必須）                                             |
+| 項目 | 必須 | 内容 |
+| --- | --- | --- |
+| `name` | ✓ | キーボードの名称（80 文字以内） |
+| `designer` | ✓ | 設計者かブランドの名前（80 文字以内） |
+| `description` | ✓ | 日本語の説明（280 文字以内） |
+| `descriptionEn` | ✓ | 英語の説明（280 文字以内）。日本語と同じ内容にする |
+| `url` | ✓ | ビルドガイドの URL。日本語のガイドがあれば優先する |
+| `tags` | ✓ | 日本語のタグ。英語のタグは自動で付く |
+| `shopLinks` | | いま購入できるキットか完成品の販売ページ |
+| `addedAt` | ✓ | 横丁に載せた日（`YYYY-MM-DD`）。新着順の並び替えに使う |
+| `updatedAt` | | URL、説明、タグ、ショップを最後に見直した日（`YYYY-MM-DD`） |
+| `image` | | サムネイル画像。`https://` の URL か、`public/` に置いた画像のパス（例: `/images/guides/corne.webp`） |
+| `imageAlt` | | 画像の代替テキスト。`image` を書いたら必ず書く |
+| `native` | | 本文を横丁に載せるガイドだけ `true` にする |
 
-\* スキーマ上は任意ですが、`pnpm guide:validate` では必須として扱います（日英ページの両方で使うため）。
+項目の定義は [`src/lib/guide-schema.ts`](./src/lib/guide-schema.ts) にあります。項目名を打ち間違えると、検査がエラーにします。
 
-スキーマは [`src/lib/guide-schema.ts`](./src/lib/guide-schema.ts) に定義され、サイトのビルドと `pnpm guide:validate` の両方で使われます。
-未知のキー（`shoplinks` などの打ち間違い）もエラーになります。
+### タグの方針
 
-### ガイドの本文を横丁に掲載する場合
+絞り込みには次のタグを使います。当てはまるものはすべて付けてください。形状は必ず 1 つ以上選びます。
 
-本文と図の掲載許諾を得たガイドは、サイト内に日英で載せられます。本数、個数、刻印、版は `guide.yaml` だけに書き、本文の表、目次のネジ早見表、検索の索引はすべてそこから作ります。
+| 絞り込み | タグ |
+| --- | --- |
+| 形状 | `分割` `一体型` `マクロパッド` |
+| サイズ | `30%` `40%` `45%` `50%` `60%` `65%` `70%` `75%` `80%` `TKL` `1800` |
+| 配列 | `カラムスタッガード` `ロウスタッガード` `オーソリニア` `Alice配列` |
+| スイッチ | `MX互換` `Choc互換` `Alps互換` `磁気式` |
+| 特徴 | `無線` `ホットスワップ` `ロープロファイル` `トラックボール` `ポインティングデバイス` `ロータリーエンコーダ` `OLED` `RGB LED` `ガスケットマウント` `スルーホール` `3Dプリント` `テンキー` |
+
+- 英語のタグは対応表の [`src/lib/tags.ts`](./src/lib/tags.ts) から付きます。以前からある JSON の `tagsEn` は残して構いませんが、対応表と違うとエラーになります。
+- 新しいタグは既存のタグで表せない特徴があるときだけ作ります。対応表に日本語と英語を 1 行足し、`pnpm schema:generate` を実行します。
+- ほぼすべてに当てはまるタグ（`自作キーボード`）や、主観によるタグ（`かっこいい`）は作りません。
+
+## サイト内にガイドの本文を書く
+
+本文と図を横丁の中に日英で載せます。受け付けるのは、設計者本人の投稿か、設計者から本文と図の掲載の許諾を得たことを確認できる投稿です。許諾を確かめられないときは、外部のガイドへのリンクだけを載せます。本文と図は [CC BY 4.0](#ライセンス) で公開するので、許諾を得るときにそのことも伝えてください。
+
+本数、個数、寸法、刻印、版は推測で書かず、資料で確かめます。値は `guide.yaml` だけに出典つきで書き、本文の表、目次のネジ早見表、検索の索引はすべてそこから作ります。
 
 ```
 src/content/native-guides/<id>/
-├── guide.yaml   # 版・公開状態・キー数・ネジと締結箇所・基板・部品・図の寸法と座標・値の出典
+├── guide.yaml   # 版、公開状態、キー数、ネジと締結箇所、基板、部品、図の寸法と座標、値の出典
 ├── ja.mdx       # 日本語の本文
 ├── en.mdx       # 英語の本文
 └── images/      # 図（WebP）
 ```
 
-1. 本文と図の掲載許諾を確かめます。
-2. `pnpm guide:new --native` でひな形を作ります。登録 JSON の `url`（`https://yokocho.build/guides/<id>/`）と `"native": true` も入ります。
+AI エージェントで書くときは、`yokocho-guide-author` スキルを使うと次の手順に沿って進みます。
+
+1. 本文と図の掲載の許諾を確かめます。
+2. ひな形を作ります。一覧の登録データも一緒にできます。
 
    ```bash
    pnpm guide:new --native --id slate60 --name Slate60 --designer foostan --hardware rev1.2 --tags 一体型,60%,MX互換
    ```
 
 3. 基板データと部品表があれば、`pnpm guide:facts <フォルダ>` で刻印や個数の候補を出典つきで読み取れます。別の資料でも確かめた値だけを `guide.yaml` に写します。
-4. 値ごとに `source` を書きます。`bom:`（部品表）、`pcb:`（基板）、`cad:`（ケース）、`measured:`（実測）、`doc:`（公式の文書）のどれかで始め、続けて資料の場所を書きます。確かめられない値は `unverified` にします。残っている間は公開できません。
+4. 値ごとに出典の `source` を書きます。`bom:`（部品表）、`pcb:`（基板）、`cad:`（ケース）、`measured:`（実測）、`doc:`（公式の文書）のどれかで始め、続けて資料の場所を書きます。確かめられない値は `unverified` にします。残っている間は公開できません。
 5. 日英で章、節、表、手順をそろえて本文を書きます。書き方は次の表のとおりです。
 6. `pnpm guide:validate <id>` の指摘を直します。残りが `status/draft` だけになったら、`status` を `prototype`（試作版）か `released`（正式版）に変え、もう一度検査してエラーが 0 件になったことを確かめます。
-7. `pnpm verify` と `pnpm test:e2e` を実行します。テストは `guide.yaml` と本文から期待値を作るので、書き足す必要はありません。生成した日英の OGP 画像とマニフェストもコミットに含めます。
+7. `pnpm verify` と `pnpm test:e2e` を実行して PR を送ります。テストは `guide.yaml` と本文から期待値を作るので、書き足す必要はありません。
 
 | 書くもの | 書き方 |
 | --- | --- |
@@ -100,83 +140,87 @@ src/content/native-guides/<id>/
 
 `figures` の `spots` に締結箇所の座標を書くと、ネジの表と本文から図のその位置を拡大して開けます。座標は画像の寸法と SHA-256 に結び付いています。画像を差し替えると、座標を確かめ直して `guide.yaml` を更新するまで検査がエラーになり、図の位置へのリンクも付きません。
 
-書き上がった例は [`src/content/native-guides/omnis/`](./src/content/native-guides/omnis/)、項目の意味は [`src/lib/native-guide/schema.ts`](./src/lib/native-guide/schema.ts) にあります。公開前の自サイト URL は外部リンク検査から外し、ビルド結果で検査します。
+書き上がった例は [`src/content/native-guides/omnis/`](./src/content/native-guides/omnis/)、項目の意味は [`src/lib/native-guide/schema.ts`](./src/lib/native-guide/schema.ts) にあります。VS Code に推奨の YAML 拡張機能を入れると、`guide.yaml` でも項目の候補と説明が表示されます。
 
-### タグの方針
+## サイトのコードを直す
 
-絞り込みは次のタグを見ています。該当するものは必ず入れてください（[`src/lib/facets.ts`](./src/lib/facets.ts)）。
+大きめの変更は先に Issue で相談してもらえると進めやすいです。Node.js 22.23.4 以上と pnpm を使います。
 
-| 絞り込み | 日本語タグ（英語タグ）                                                                                                   |
-| -------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 形状     | `分割` (split) / `一体型` (unibody) / `マクロパッド` (macropad)                                                           |
-| サイズ   | `30%` / `40%` / `45%` / `50%` / `60%` / `65%` / `70%` / `75%` / `80%` / `TKL` / `1800`                                  |
-| 配列     | `カラムスタッガード` (column-staggered) / `ロウスタッガード` (row-staggered) / `オーソリニア` (ortholinear) / `Alice配列` (Alice layout) |
-| スイッチ | `MX互換` (MX-compatible) / `Choc互換` (Choc-compatible) / `Alps互換` (Alps-compatible) / `磁気式` (magnetic)             |
-| 特徴     | `無線` (wireless) / `ホットスワップ` (hotswap) / `ロープロファイル` (low-profile) / `トラックボール` (trackball) / `ポインティングデバイス` (pointing device) / `ロータリーエンコーダ` (rotary encoder) / `OLED` / `RGB LED` / `ガスケットマウント` (gasket mount) / `スルーホール` (through-hole) / `3Dプリント` (3D-printed) / `テンキー` (numpad) |
+```bash
+pnpm install
+pnpm dev                              # 開発サーバー（http://localhost:4321/。使用中なら --port で変える）
+pnpm verify                           # 検査、lint、型、単体テスト、ビルドを順に実行する
+pnpm exec playwright install chromium # E2E テストの準備（初回だけ）
+pnpm test:e2e                         # 配信と画面のテスト。先に pnpm verify か pnpm build が要る
+```
 
-- 英語タグは既存データの表記に揃えます（`pnpm guide:new` が自動で補完し、`pnpm guide:validate` が揺れを警告します）
-- 説明文に「トラックボール」「無線」「ホットスワップ」「エンコーダ」「OLED」があるのにタグが無い場合も警告します
-- 新しいタグは必要最小限に。`自作キーボード`（全部該当）や `かっこいい`（主観）のようなタグは避けます
+### 守ること
+
+見た目は足すより減らして整えます。
+
+- 色は `src/styles/global.css` の変数だけを使います。強調の色は赤 `#D71921` の 1 色で、小さな目印にとどめます。
+- 区切りは 1px の罫線と余白で示します。囲み箱、影、装飾のアイコン、目を引くためのアニメーションは加えません。
+- 明るい表示と暗い表示、幅 320px から 1280px 以上、キーボードだけの操作で確かめます。
+
+配信は静的なファイルだけで行います。
+
+- Astro で全ページを書き出し、Cloudflare Workers の Static Assets で配ります。Worker のコード、SSR、サーバーの API は加えません。
+- ブラウザの処理は素の TypeScript と標準の Web API で書きます。UI のフレームワークは使いません。
+- 検索やサイト内ガイドの CSS と JavaScript は、使うページや操作のときだけ読み込みます。
+
+### コードの場所
+
+- 一覧のカードとページ送りは、サーバーとブラウザの両方で同じ関数（`src/lib/render-card.ts`、`src/lib/render-pager.ts`）から描きます。
+- 検索と絞り込みは `src/lib/search.ts`、URL との同期は `src/lib/url-state.ts` にあります。
+- `⌘K` の検索は [`src/scripts/palette.ts`](./src/scripts/palette.ts)、索引と並び順は [`src/lib/palette.ts`](./src/lib/palette.ts) にあります。スクリプト、CSS、索引（`/data/search-ja.json`、`/data/search-en.json`）は、検索を開くまで読み込みません。
+- サイト内ガイドの `guide.yaml` と本文は [`src/lib/native-guide/`](./src/lib/native-guide/) で読み取り、展開し、検査します。サイトのビルド、`pnpm guide:validate`、検索の索引、テストが同じ処理を使います。
+- ページの遷移と詳細ページの先読みは [`src/layouts/Layout.astro`](./src/layouts/Layout.astro) にまとめてあり、`tests/e2e/navigation.spec.ts` で確認しています。
+- 登録データや `guide.yaml` の項目を変えたら、`pnpm schema:generate` で `schemas/` を書き出し直します。エディタの候補と説明に使います。
+- OGP 画像は `scripts/lib/og.ts` で描きます。`pnpm build` が `public/og/` などに作り、`dist/` に入ります。見た目を変えたら `scripts/lib/og-files.ts` の `TEMPLATE_VERSION` を上げてください。画像の URL には中身に応じた `?v=` が付くので、SNS には新しい画像として伝わります。
+- ハッシュ付きのファイル（`/_astro/`）には、ビルドのたびに作る `dist/_headers` で 1 年のキャッシュを付けます。Cloudflare の上限は 100 件です。CSS、JavaScript、フォントに先に割り当て、残りを画像に使います。入りきらない画像では、再訪のたびに変更の有無を確かめる通信が起きます（[`src/lib/asset-headers.ts`](./src/lib/asset-headers.ts)）。
+- ロゴは SVG の丸い点で組みます。本文は Geist、仕様は IBM Plex Mono、和文は各 OS のゴシック体を使います。
 
 ## コマンド
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm guide:new ...` | 新しいエントリを作る（英語タグの補完・重複チェック付き）。`--dry-run` で書き込まずに表示。`--native` で本文のひな形も作る（既にあるガイドは上書きしない） |
-| `pnpm guide:facts <ファイルかフォルダ ...>` | KiCad の基板（`.kicad_pcb`）と部品表（`.csv`）から、刻印・個数・上限のキー数などの候補を出典つきで読み取る（ファイルは変更しない）。拡張子の大文字と小文字は区別しない。キー数とネジの本数は必ず `unverified` で出す。`--json` で JSON を出力 |
-| `pnpm guide:validate [id ...]` | 一覧データのスキーマ・ID 形式・日付（形式・実在・未来日・順序）・URL 形式・重複（ID / 名前 / URL）・タグの揺れと、サイト内ガイドの出典・日英の食い違い・根拠のない数値・使えない部品や HTML・画像を検証。エラーがあれば失敗。`pnpm validate` でも同じ |
-| `pnpm guide:validate --json` / `--github` | 指摘を JSON（行番号・期待する値・実際の値・直し方）または GitHub Actions の注釈で出力。Actions の中では、指定しなくても注釈を付ける |
-| `pnpm guide:validate --fix [file.json ...]` | JSON の書式（キー順・インデント）を整える。ファイル名を指定するとそのファイルだけ。JSON として読めない・スキーマに合わないファイルと、シンボリックリンクは書き換えない |
-| `pnpm guide:validate --strict` | 警告も失敗扱いにする |
-| `pnpm check-links` | 全ガイド・ショップの URL に実際にアクセスしてリンク切れを確認（`--only <id,...>` / `--changed` / `--no-shops` / `--markdown <file>` / `--json <file>`） |
-| `pnpm guide:candidates` | GitHub から未掲載のビルドガイド候補を探してレポート（データは変更しない）。`GITHUB_TOKEN` を設定すると多く調べられます。API の制限（429 など。待ち時間の指定がない二次制限は 60 秒から倍々）は待って再試行し、検索の `incomplete_results` やファイル一覧の `truncated` も取り直し・補完します。それでも取得できない・不完全な呼び出しがあれば、レポートを書き出さずに失敗します |
-| `pnpm test` | ユニットテスト（検索・絞り込み・並び替え・ページ送り・URL 同期・バリデーション・実データ） |
-| `pnpm build` | OG 画像の生成（差分のみ）＋本番ビルド |
-| `pnpm test:deploy` | デプロイ設定（`wrangler deploy --dry-run`）と、不正な URL・404・各ページの配信・キャッシュの指定を workerd で確認（要 `pnpm build`） |
-| `pnpm test:e2e` | `test:deploy` の後、ビルド結果を配信して E2E テスト（要 `pnpm build`。ポートは `E2E_PORT`、既定 4399） |
-| `pnpm verify` | guide:validate → lint → 型チェック → ユニットテスト → ビルドをまとめて実行 |
+| `pnpm guide:new ...` | 登録データを作る。ID、名前、URL の重複も調べる。`--dry-run` で書き込まずに表示し、`--native` で本文のひな形も作る。既にあるガイドは上書きしない |
+| `pnpm guide:from-issue [file]` | 掲載リクエストの Issue から登録データを組み立てて検査し、返信のコメントを表示する。例: `gh issue view 123 --json number,body \| pnpm -s guide:from-issue` |
+| `pnpm guide:facts <ファイルかフォルダ ...>` | KiCad の基板（`.kicad_pcb`）と部品表（`.csv`）から、刻印、個数、上限のキー数などの候補を出典つきで読み取る。キー数とネジの本数は必ず `unverified` で出す。`--json` で JSON を出力 |
+| `pnpm guide:validate [id ...]` | 登録データの項目、ID、日付、URL の形式、重複、タグと、サイト内ガイドの出典、日英の食い違い、根拠のない数値、使えない部品や HTML、画像を検査する。`pnpm validate` でも同じ |
+| `pnpm guide:validate --json` / `--github` | 指摘を JSON（行番号、期待する値、実際の値、直し方）か GitHub Actions の注釈で出力する。Actions の中では、指定しなくても注釈を付ける |
+| `pnpm guide:validate --fix [id ...]` | 登録データの書式（項目の順、インデント）を整える。JSON として読めないファイル、項目に誤りのあるファイル、シンボリックリンクは書き換えない |
+| `pnpm guide:validate --strict` | 警告も失敗として扱う |
+| `pnpm check-links` | 全ガイドとショップの URL を実際に開いて、リンク切れを調べる（`--only <id,...>`、`--changed`、`--no-shops`、`--markdown <file>`、`--json <file>`） |
+| `pnpm guide:candidates` | GitHub から未掲載のビルドガイドの候補を探す。データは変えない。`GITHUB_TOKEN` を設定すると多く調べられる。取得が不完全なときは、レポートを書かずに失敗する |
+| `pnpm schema:generate` | エディタの補完に使う `schemas/` を書き出す |
+| `pnpm build:og` | OGP 画像のうち、載せる内容が変わったものを作る。`--force` で全件を作り直す |
+| `pnpm build` | OGP 画像を作り、サイトを `dist/` に書き出す |
+| `pnpm test` | 単体テスト |
+| `pnpm test:deploy` | `dist/` の配信テスト。Cloudflare の設定、404、キャッシュ、全ページの OGP 画像を確かめる |
+| `pnpm test:e2e` | `pnpm test:deploy` のあと、`dist/` をブラウザで開いて確かめる。ポートは環境変数 `E2E_PORT`（既定は 4399） |
+| `pnpm verify` | `guide:validate`、lint、型チェック、単体テスト、ビルドを順に実行する |
 
-## 自動化（GitHub Actions）
+## 自動で動くもの
 
-| ワークフロー | タイミング | 内容 |
+| ワークフロー | 動くとき | 内容 |
 | --- | --- | --- |
-| `ci.yml` | PR・main への push | guide:validate / lint / 型チェック / ユニットテスト / ビルド / E2E。PR では追加・変更したガイドの URL にも実際にアクセス |
-| `deploy.yml` | main への push | guide:validate・テスト・ビルドの後、同じ `dist` で `pnpm test:deploy` を通してから Cloudflare Workers へデプロイ |
-| `link-check.yml` | 毎週月曜 9:00 | 全 URL のリンク切れを確認し、要対応（リンク切れ・エラー・移動）があれば `link-check` ラベルの Issue を作成・更新。アクセスを拒否されて確認できない URL（要目視確認）が残っている間は Issue を閉じない |
-| `guide-candidates.yml` | 毎週木曜 9:00 | 未掲載のビルドガイド候補を探し、`guide-candidates` ラベルの追跡用 Issue（1 件）を最新の内容に更新。手動実行と重ならないよう 1 本ずつ実行し、取得が不完全なときは Issue を更新しない |
+| `ci.yml` | PR と `main` への push | 検査、lint、型チェック、単体テスト、ビルド、E2E テスト。PR では、追加か変更をしたガイドの URL も実際に開く |
+| `guide-request.yml` | 掲載リクエストの Issue の作成と編集 | 内容を検査し、結果と PR を作るリンクを Issue にコメントする |
+| `deploy.yml` | `main` への push | 検査、テスト、ビルドのあと、同じ `dist/` で配信テストを通してから Cloudflare Workers に公開する |
+| `link-check.yml` | 毎週月曜 9:00 | 全 URL のリンク切れを調べ、対応が必要なものを `link-check` ラベルの Issue にまとめる |
+| `guide-candidates.yml` | 毎週木曜 9:00 | 未掲載のビルドガイドの候補を探し、`guide-candidates` ラベルの Issue にまとめる |
 
-定期ワークフローは **レポートを作るだけ** で、データを書き換えたり自動でマージしたりはしません。
-候補やリンク切れは人が確認し、通常の PR として反映します。
+どのワークフローも、データの書き換えとマージは行いません。人が確かめて、PR で反映します。
 
-## 掲載許可について
+## ライセンス
 
-ビルドガイド横丁はリンク集の性格を持つため、URL の紹介自体は問題ないと考えています。
-ただし、設計者への敬意を最優先するため、以下のいずれかを満たしてください。
+PR か掲載リクエストを送ると、その内容を次のライセンスで公開することに同意したことになります。適用範囲の詳細は [LICENSE](./LICENSE) にあります。
 
-- あなたが設計者本人である
-- 設計者から掲載許可を得ている（PR 本文に連絡日などを記載）
-- 設計者と連絡がつかない場合、公開情報のみに基づくリンク紹介として掲載
+| 対象 | ライセンス |
+| --- | --- |
+| サイトのコード、スクリプト、文書 | [MIT](./LICENSE) |
+| 一覧に載せる登録データ（`src/content/guides/`） | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja)。誰でも自由に使えます |
+| サイト内ガイドの本文と図（`src/content/native-guides/`） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)。著作権は投稿者に残り、作者名を示せば誰でも使えます |
 
-掲載後に設計者から取り下げの希望があれば、速やかに対応します。
-
-## ローカルでの動作確認
-
-```bash
-pnpm install
-pnpm dev        # 開発サーバー（http://localhost:4321/。使用中なら --port で変更）
-pnpm verify     # まとめて確認
-```
-
-## サイト本体の改修
-
-UI、検索、デザイン、SEO などの改善 PR も歓迎します。大きめの変更は事前に Issue で相談してもらえると進めやすいです。
-
-- 一覧のカードとページ送りは、サーバーとブラウザの両方で同じ関数（`src/lib/render-card.ts` / `src/lib/render-pager.ts`）から描画しています
-- 検索・絞り込みのロジックは `src/lib/search.ts`、URL との同期は `src/lib/url-state.ts` にあり、ユニットテストで確認しています
-- ハッシュ付きのファイル（`/_astro/`）には、ビルドのたびに作る `dist/_headers` で 1 年のキャッシュを付けます。Cloudflare の上限は 100 件です。CSS・JavaScript・フォントに先に割り当て、残りを画像に使います。入りきらない画像は長期キャッシュの対象外になり、再訪のたびに変更の有無を確かめる通信が起きます（[`src/lib/asset-headers.ts`](./src/lib/asset-headers.ts)）
-- `⌘K` の検索は [`src/scripts/palette.ts`](./src/scripts/palette.ts)、索引と並び順は [`src/lib/palette.ts`](./src/lib/palette.ts) にあります。スクリプト、CSS、索引（`/data/search-ja.json`、`/data/search-en.json`）は、検索を開くまで読み込みません
-- サイト内ガイドの `guide.yaml` と本文は [`src/lib/native-guide/`](./src/lib/native-guide/) で読み取り、展開し、検査します。サイトのビルド、`pnpm guide:validate`、検索の索引、テストが同じ処理を使います。CSS と JavaScript もサイト内ガイドのページだけで読み込みます
-- ページの遷移と詳細ページの先読みは [`src/layouts/Layout.astro`](./src/layouts/Layout.astro) にまとめてあり、`tests/e2e/navigation.spec.ts` で確認しています
-- OGP 画像は `scripts/lib/og.ts` で描きます。見た目を変えたら `scripts/generate-og.ts` の `TEMPLATE_VERSION` を上げて `pnpm build:og` を実行します。画像の URL には中身に応じた `?v=` が付き、SNS には新しい画像として伝わります
-- トップの OGP には件数と一覧の先頭の機種名が入るため、ガイドを追加・更新すると `public/og.png` と `public/en/og.png` も変わります
-- ロゴは SVG の丸い点で組み、本文は Geist、仕様は IBM Plex Mono、和文は各 OS のゴシック体を使います
+リンク先のビルドガイドや商品ページの権利は、それぞれの作者にあります。

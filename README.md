@@ -17,7 +17,7 @@
 - 罫線で区切った一覧から詳細へ移動。バッグのアイコンからショップへ（販売元が複数ならショップ一覧へ）
 - サイト内に本文を載せたガイドでは、ネジの表から締める工程と図の位置へ移動でき、節ごとに「組立済み」を記録できる（ブラウザに保存。日英共通）
 - 日英の説明で本体のキー数が一意に確認できた場合だけ、一覧右上にドット数字、詳細の仕様表にキー数を表示
-- PR ベースのコミュニティ運営と、リンク切れ・新規候補の定期レポート
+- Issue フォームか PR で掲載でき、リンク切れと新しい候補は定期的に自動で調べる
 
 ## Tech Stack
 
@@ -26,7 +26,7 @@
 - MDX + YAML — サイト内ガイドの本文と構造データ。本数や刻印は `guide.yaml` だけに書き、表と早見表はビルド時に生成
 - [Cloudflare Workers](https://workers.cloudflare.com/) — ホスティング（静的ファイルの配信のみ。Worker コードはなし。ハッシュ付きファイルは長期キャッシュ）
 - CSS の View Transitions と Speculation Rules — ページの移動をつなぎ、詳細ページを先読み（画面の部品は素の TypeScript で書き、フレームワークは不使用）
-- [Satori](https://github.com/vercel/satori) + Resvg — OG 画像の自動生成（差分のみ）
+- [Satori](https://github.com/vercel/satori) + Resvg — OGP 画像。Git には入れず、ビルドのたびに作る
 - Vitest / Playwright / axe-core — ユニット・E2E・アクセシビリティのテスト
 
 ## Getting Started
@@ -40,14 +40,12 @@ pnpm verify       # guide:validate → lint → 型チェック → ユニット
 pnpm test:e2e     # ビルド結果に対する E2E テスト
 ```
 
-## キーボードを掲載する
+## 投稿と改修
 
-```bash
-pnpm guide:new --name "Corne V4" --designer foostan --url https://... --tags 分割,40%,カラムスタッガード,MX互換
-pnpm guide:validate
-```
+- 公開されているビルドガイドを一覧に載せる: [掲載リクエスト](https://github.com/e-sp9/build-guide-yokocho/issues/new?template=guide-request.yml)のフォームに書けば、ブラウザだけで載せられます
+- ビルドガイドの本文を横丁の中に書く、サイトの見た目や機能を直す: 手順は [CONTRIBUTING.md](./CONTRIBUTING.md) にあります
 
-データ形式・タグの方針・運用コマンドは [CONTRIBUTING.md](./CONTRIBUTING.md) にまとめています。AI エージェントで作業するときは、先に [AGENTS.md](./AGENTS.md) を読ませてください。
+データの形式、タグの方針、コマンドの一覧も [CONTRIBUTING.md](./CONTRIBUTING.md) にまとめています。AI エージェントで作業するときは、先に [AGENTS.md](./AGENTS.md) を読ませてください。
 
 ## プロジェクト構成
 
@@ -62,12 +60,21 @@ src/
 ├── layouts/Layout.astro   # 共通レイアウト（メタタグ・OGP・JSON-LD・フォント）
 ├── styles/                # グローバルスタイル（配色トークン・カード・検索 UI）
 └── pages/                 # トップ、/guides/<id>/、/guides/（A–Z）、フィード、サイトマップ、検索用 JSON
-scripts/                   # guide:new / guide:facts / guide:validate / check-links / guide:candidates / OG 画像生成
+scripts/                   # guide:new / guide:from-issue / guide:facts / guide:validate / check-links / guide:candidates / OGP 画像の生成
+schemas/                   # エディタの補完に使う JSON Schema（pnpm schema:generate で書き出す）
 tests/                     # unit（Vitest）と e2e（Playwright）
 .agents/skills/            # AI エージェント用の手順（.claude/skills は同じ場所へのリンク）
-.github/workflows/         # CI・デプロイ・定期リンクチェック・新規候補レポート
+.github/workflows/         # CI・デプロイ・掲載リクエストの検査・定期リンクチェック・新規候補レポート
 ```
 
 ## License
 
-ISC
+対象ごとに分かれています。適用範囲の詳細は [LICENSE](./LICENSE) にあります。
+
+| 対象 | ライセンス |
+| --- | --- |
+| サイトのコード、スクリプト、文書 | MIT |
+| 一覧の登録データ（`src/content/guides/`） | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja) |
+| サイト内ガイドの本文と図（`src/content/native-guides/`） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)。著作権は各投稿者にあります |
+
+リンク先のビルドガイドや商品ページの権利は、それぞれの作者にあります。

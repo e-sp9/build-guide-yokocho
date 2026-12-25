@@ -53,18 +53,14 @@ export function sortByNewest<T extends { id: string; addedAt: string }>(list: T[
   );
 }
 
-/** 日本語タグ → 英語タグ・URL キーの対応表をデータから作る。 */
+/** 掲載中のタグの一覧。英語のタグ、URL キー、件数、絞り込みのグループを付ける。 */
 export function buildTagDictionary(guides: readonly GuideRecord[]): TagInfo[] {
-  const enVotes = new Map<string, Map<string, number>>();
+  const enByJa = new Map<string, string>();
   const counts = new Map<string, number>();
   for (const g of guides) {
     g.tags.forEach((tag, i) => {
       counts.set(tag, (counts.get(tag) ?? 0) + 1);
-      const en = g.tagsEn?.[i];
-      if (!en) return;
-      const votes = enVotes.get(tag) ?? new Map<string, number>();
-      votes.set(en, (votes.get(en) ?? 0) + 1);
-      enVotes.set(tag, votes);
+      if (!enByJa.has(tag)) enByJa.set(tag, g.tagsEn[i]);
     });
   }
 
@@ -76,8 +72,7 @@ export function buildTagDictionary(guides: readonly GuideRecord[]): TagInfo[] {
   const used = new Set<string>();
   const infos: TagInfo[] = [];
   for (const [ja, count] of counts) {
-    const votes = enVotes.get(ja);
-    const en = votes ? [...votes.entries()].sort((a, b) => b[1] - a[1])[0][0] : ja;
+    const en = enByJa.get(ja)!;
     let key = tagKeyFrom(en);
     if (used.has(key)) key = `${key}-${tagKeyFrom(ja)}`;
     used.add(key);

@@ -18,8 +18,18 @@ const NOTE_WITHOUT_LABEL = new RegExp(`[（(][^（）()${S}]*[）)]`, "g");
 const IN_PARENS = new RegExp(`^[^、。,;:.\\d${S}]*[（(]${S}`);
 /** 「M2×5 と M2×6」のように並べた規格の間。 */
 const COORDINATED = /^\s*(?:と|や|、|,|and|or|\/)+\s*$/;
-/** 英語で、本数と規格や screws の間に入る語。 */
-const BETWEEN = "(?:(?:of|the|more|extra|spare|remaining|long|longer|short|shorter|black|silver|stainless|steel|hex|socket|cap|M\\d+)\\s+)*";
+/** 英語で、本数とネジの間にあれば、その本数がネジの数ではないと分かる語。前置詞、動詞、単位など。 */
+const NOT_MODIFIER = [
+  "an?|and|or|but|not|than|then|each|every|per|this|that|which|where|when|while|if|only|feet|teeth",
+  "in|on|at|to|by|with|without|within|for|from|into|onto|through|via|using|near|under|over|above|below|between|behind|beside|around|inside|outside|before|after|against|along|across",
+  "are|is|be|use|take|need|require|accept|receive|get|have|hold|fit|go|share|secure|fasten",
+  "[mck]?m|k?g|m?V|m?A|mAh|k?Ω|N|Nm|[kMG]?Hz|[KMG]B",
+].join("|");
+/**
+ * 英語で、本数と規格や screws の間に入る修飾語（four supplied M2×12、2 of the long M2×6）。
+ * 2 以上の数がほかの物を数えていれば、その名詞は「two ears take M2×5」のように複数形の s で終わるので、そこで切る。
+ */
+export const MODIFIERS = `(?:(?!(?:${NOT_MODIFIER})\\s)(?:M\\d+|[A-Za-z‑-]*(?:[A-RT-Za-rt-z]|ss))\\s+){0,5}`;
 
 type Grammar = {
   /** 文の切れ目。文字は取り除かない。 */
@@ -72,7 +82,7 @@ const GRAMMAR: Record<Locale, Grammar> = {
     count: /(?<![\w.-])(\d+)(?![\w-]|\.\d)/g,
     clause: /[,;:]|\band\b/,
     aside: { before: /\b(?:not|than|unlike|instead of|never use|do not use|from)\s+(?:the\s+|an?\s+)?$/i, after: NEVER },
-    adjacent: new RegExp(`^\\s*${BETWEEN}${S}`),
+    adjacent: new RegExp(`^\\s*${MODIFIERS}${S}`),
     stated: new RegExp(`^\\s*(?:screws?,?\\s*)?(?:(?:here\\s+|(?:for|in|on|at)\\s+(?:(?!(?:and|or)\\b)[a-z-]+\\s+){1,4})?(?:are|use|take)\\s+)?(?:the\\s+)?${S}`),
     counted: /^\s*(?:$|[.,;)]|\((?:per|each|on|in|for)\b|(?:and|per|each|in total|altogether|respectively|on|in|for|left|right|(?:\w+\s+)?screws?)\b)/i,
     lead: /^\s*(?:on|in|for) (?:each|every|either|both)\b[^,]*,/i,
@@ -89,7 +99,7 @@ export function screwCounts(source: string, lang: Locale): ScrewCount[] {
   return text.split(grammar.sentence).flatMap((sentence) => countsIn({ text: sentence, at: at.slice(end, end += sentence.length) }, grammar));
 }
 
-const SPELLED_SCREWS = new RegExp(`^[a-z‑-]+\\s+${BETWEEN}screws?\\b`, "i");
+const SPELLED_SCREWS = new RegExp(`^[A-Za-z‑-]+\\s+${MODIFIERS}screws?\\b`);
 /** 英語の単語で書いたネジの本数。ほかの two や four と違い、数字で書いたときと同じく、日本語にも同じ数が要る。 */
 export function spelledScrewCounts(en: string): NumberAt[] {
   const counted = new Set(screwCounts(en, "en").map((c) => c.at));
