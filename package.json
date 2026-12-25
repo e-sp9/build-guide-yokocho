@@ -21,6 +21,7 @@
     "guide:new": "tsx scripts/new-guide.ts",
     "guide:facts": "tsx scripts/guide-facts.ts",
     "guide:validate": "tsx scripts/validate-guides.ts",
+    "guide:from-issue": "tsx scripts/guide-from-issue.ts",
     "guide:candidates": "tsx scripts/find-candidates.ts",
     "schema:generate": "tsx scripts/generate-schemas.ts",
     "verify": "pnpm guide:validate && pnpm lint && pnpm check && pnpm test && pnpm build"

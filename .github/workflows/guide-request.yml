@@ -1,0 +1,54 @@
+name: 掲載リクエストの検査
+
+# 掲載リクエストの Issue が作られるか編集されるたびに内容を検査し、結果と PR を作るリンクをコメントする。
+# Issue の本文は誰でも書けるので、シェルのコマンドには埋め込まず、イベントのファイルからスクリプトが読む。
+# リポジトリへの書き込みはしない。PR は投稿者が自分の操作で作る。
+on:
+  issues:
+    types: [opened, edited]
+
+permissions: {}
+
+concurrency:
+  group: guide-request-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.body, '### ビルドガイドの URL')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ^22.23.4
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: 登録データを組み立てて検査する
+        run: pnpm -s guide:from-issue "$GITHUB_EVENT_PATH" > comment.md
+
+      - name: 結果をコメントする（前のコメントがあれば書き換える）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: repos/${{ github.repository }}/issues/${{ github.event.issue.number }}
+          COMMENTS: repos/${{ github.repository }}/issues/comments
+        run: |
+          gh label create guide-request --repo "$GITHUB_REPOSITORY" --color D71921 --description "ビルドガイドの掲載リクエスト" --force
+          gh api "$ISSUE/labels" -f "labels[]=guide-request" --silent
+          id=$(gh api "$ISSUE/comments" --paginate --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- guide-request -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "$COMMENTS/$id" -F body=@comment.md --silent
+          else
+            gh api "$ISSUE/comments" -F body=@comment.md --silent
+          fi
