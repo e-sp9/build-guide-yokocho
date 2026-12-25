@@ -97,6 +97,42 @@ test.describe("ページの遷移", () => {
     expect(errors).toEqual([]);
   });
 
+  test("前の遷移の終了が後から届いても、付け直した機種名を消さない", async ({ page }) => {
+    await page.goto("/");
+    const names = await page.evaluate(async () => {
+      const title = document.querySelector<HTMLElement>(".guide-card__title")!;
+      const url = title.querySelector("a")!.href;
+      const start = () => {
+        const finished = Promise.withResolvers<void>();
+        const event = Object.assign(new Event("pageswap"), { viewTransition: { finished: finished.promise }, activation: { entry: { url } } });
+        dispatchEvent(event);
+        return finished;
+      };
+      const settled = () => new Promise((done) => setTimeout(done));
+      const [opened, returned] = [start(), start()]; // 詳細を開き、終わる前に戻る
+      const seen = [title.style.viewTransitionName];
+      opened.reject(new DOMException("skipped", "AbortError"));
+      await settled();
+      seen.push(title.style.viewTransitionName);
+      returned.resolve();
+      await settled();
+      return [...seen, title.style.viewTransitionName];
+    });
+    expect(names).toEqual([NAME, NAME, ""]);
+  });
+
+  test("詳細を開いてすぐ戻っても、機種名をつないだまま一覧に戻る", async ({ page }) => {
+    const errors = await recordReveals(page);
+    await page.goto("/");
+    const name = await titleLink(page, 1).innerText();
+    for (let i = 0; i < 4; i++) {
+      await titleLink(page, 1).click({ noWaitAfter: true });
+      await expect(page.locator("#detail-title")).toHaveText(name);
+      await expectCarried(page, () => page.goBack(), () => expect(page).toHaveURL("/"));
+    }
+    expect(errors).toEqual([]);
+  });
+
   test("動きを減らす設定では、演出なしで移動する", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const errors = await recordReveals(page);

@@ -369,6 +369,28 @@ test.describe("入力の反映（最後の入力から 50 ミリ秒）", () => {
     expect(errors).toEqual([]);
   });
 
+  test("最初の pushState だけ断られても、続きの入力で履歴に積み直し、戻ると入力前になる", async ({ page }) => {
+    await page.goto("/");
+    await ready(page);
+    const before = await page.evaluate(() => {
+      const push = history.pushState.bind(history);
+      history.pushState = () => {
+        history.pushState = push;
+        throw new DOMException("too many calls", "SecurityError");
+      };
+      return history.length;
+    });
+    await search(page).fill("key");
+    await expect(summary(page)).toContainText(`${expected({ q: "key" }).length} 件`);
+    await expect(page).toHaveURL("/");
+    await search(page).fill("keyball");
+    await expect(page).toHaveURL("/?q=keyball");
+    expect(await page.evaluate(() => history.length)).toBe(before + 1);
+    await page.goBack();
+    await expect(page).toHaveURL("/");
+    await expect(search(page)).toHaveValue("");
+  });
+
   test("/ で検索欄に移り、欄の中では文字として入力できる", async ({ page }) => {
     await page.goto("/?q=corne");
     await ready(page);

@@ -9,7 +9,8 @@ import { LONG_CACHE, MAX_HEADER_RULES } from "../../src/lib/asset-headers";
 
 const root = resolve(import.meta.dirname, "../..");
 const dist = (file: string) => readFileSync(resolve(root, "dist", file));
-const assets = readdirSync(resolve(root, "dist/_astro"), { recursive: true, encoding: "utf8" });
+const assets = readdirSync(resolve(root, "dist/_astro"), { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile()).map((entry) => relative(resolve(root, "dist/_astro"), resolve(entry.parentPath, entry.name)));
 
 describe("ビルド後のデプロイ設定", () => {
   it("wrangler deploy が wrangler.jsonc を使い、Worker を含まない", () => {
@@ -27,10 +28,13 @@ describe("ビルド後のデプロイ設定", () => {
     expect(output).not.toContain("redirected");
   });
 
-  it("_headers は実在するハッシュ付きファイルだけを、上限の範囲で 1 件ずつ指定する", () => {
+  it("_headers は実在するファイルを上限の範囲で 1 件ずつ指定し、CSS・JavaScript・フォントを漏らさない", () => {
     const rules = dist("_headers").toString().match(/^\S.*$/gm)!;
-    expect(rules.sort()).toEqual(assets.map((file) => `/_astro/${file}`).sort());
-    expect(rules.length).toBeLessThanOrEqual(MAX_HEADER_RULES);
+    const paths = assets.map((file) => `/_astro/${file}`);
+    expect(rules.filter((rule) => !paths.includes(rule))).toEqual([]);
+    expect(paths.filter((path) => /\.(css|js|woff2?)$/.test(path) && !rules.includes(path))).toEqual([]);
+    // 画像を省くのは、枠を使い切ったときだけ
+    expect(rules).toHaveLength(Math.min(paths.length, MAX_HEADER_RULES));
   });
 
   it("本文のリンクの下線を、Safari 26.1 以前が読めない一括指定にまとめない", () => {
