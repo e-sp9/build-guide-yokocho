@@ -16,7 +16,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ^22.23.4
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
@@ -25,6 +25,9 @@ jobs:
         run: pnpm validate && pnpm test
 
       - run: pnpm build
+
+      - name: 公開する dist の配信テスト（Worker なし・404・キャッシュ・OGP）
+        run: pnpm test:deploy
 
       - uses: cloudflare/wrangler-action@v3
         with:

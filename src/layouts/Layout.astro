@@ -52,6 +52,22 @@ const canonicalURL = canonicalProp ? new URL(canonicalProp, SITE_URL) : new URL(
 const jaURL = new URL(lang === "ja" ? pathname : alternatePath, SITE_URL);
 const enURL = new URL(lang === "en" ? pathname : alternatePath, SITE_URL);
 const feedPath = getLocalePath(lang, "/feed.xml");
+// 詳細ページへのリンクにポインタを重ねるか押した時点で、移動先の HTML を先に読む。
+// 許可したパスだけが対象。後から範囲を広げても、下の not に当たるものは読まない。
+const speculationRules = {
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: ["/guides/*/", "/en/guides/*/"] },
+          { not: { href_matches: ["/share/*", "/en/share/*", "/*.*"] } }, // 旧 URL と、拡張子のあるファイル（xml・json・画像）
+          { not: { selector_matches: ["[href^='#']", "[target=_blank]", "[download]"] } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+};
 const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
 ---
 
@@ -126,6 +142,41 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    {/*
+      ページの移動を短いクロスフェードでつなぐ（長さは global.css）。CSS ファイルに書くと、読み込みの途中で
+      「遷移なしのページ」と判定されて省かれることがあるため、ここで宣言する。
+    */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    {/*
+      一覧と詳細を行き来するとき、画面に見えている機種名だけを同じ要素としてつなぐ。
+      ページ遷移に対応しないブラウザと、動きを減らす設定では viewTransition がなく、何もしない。
+      pagereveal は最初の描画の直前に届くため、本文より先に登録する。
+    */}
+    <script is:inline>
+      (() => {
+        const guideId = (url) => url && new URL(url).pathname.match(/^(?:\/en)?\/guides\/([^/]+)\/$/)?.[1];
+        const release = (title) => title?.style.removeProperty("view-transition-name");
+        let carried;
+        const carryName = (transition, to, from) => {
+          release(carried); // 戻る操作で復元したページに、前回の名前が残っていることがある
+          const id = transition && (guideId(to) ?? guideId(from));
+          if (!id) return;
+          const title =
+            guideId(location.href) === id
+              ? document.getElementById("detail-title")
+              : document.querySelector(`[data-guide-id="${CSS.escape(id)}"] .guide-card__title`);
+          if (!title?.checkVisibility({ visibilityProperty: true })) return;
+          const { top, bottom } = title.getBoundingClientRect();
+          if (bottom <= 0 || top >= innerHeight) return;
+          title.style.viewTransitionName = "guide-name";
+          carried = title;
+          transition.finished.finally(() => release(title));
+        };
+        addEventListener("pageswap", (e) => carryName(e.viewTransition, e.activation?.entry?.url, location.href));
+        addEventListener("pagereveal", (e) => carryName(e.viewTransition, location.href, window["navigation"]?.activation?.from?.url));
+      })();
+    </script>
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
   </head>
   <body>

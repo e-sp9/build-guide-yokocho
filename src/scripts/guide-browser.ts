@@ -21,6 +21,9 @@ import {
 import type { StateVocabulary } from "../lib/url-state";
 import { loadGuideData, resetGuideData } from "./data-loader";
 
+/** 入力が止まってから検索を反映するまでの時間（ミリ秒） */
+const SEARCH_DELAY = 50;
+
 const fill = (tpl: string, vars: Record<string, string | number>) =>
   tpl.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
 
@@ -282,8 +285,12 @@ function init(root: HTMLElement) {
     }
     state = next;
     const url = hrefFor(state) + (location.hash === "#guides" ? "" : location.hash);
-    if (how === "push") history.pushState({ browser: true }, "", url);
-    else history.replaceState({ browser: true }, "", url);
+    try {
+      if (how === "push") history.pushState({ browser: true }, "", url);
+      else history.replaceState({ browser: true }, "", url);
+    } catch {
+      // キーを長押しすると続けて反映され、Safari は 10 秒に 100 回を超えた履歴の更新を例外にする。結果の表示は続ける。
+    }
     syncControls();
     render({ announce: true });
     if (opts.scroll) scrollToResults();
@@ -302,7 +309,7 @@ function init(root: HTMLElement) {
   }
 
   /** 入力が落ち着いた（またはIME確定した）検索語を反映する */
-  function scheduleSearch(delay = 150) {
+  function scheduleSearch() {
     cancelPendingSearch();
     if (composing) return;
     typingTimer = window.setTimeout(() => {
@@ -314,7 +321,7 @@ function init(root: HTMLElement) {
       const how = typingSession === "pushed" ? "replace" : "push";
       typingSession = "pushed";
       commit(next, how);
-    }, delay);
+    }, SEARCH_DELAY);
   }
 
   function scrollToResults() {

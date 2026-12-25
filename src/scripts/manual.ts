@@ -80,7 +80,8 @@ function setupManual(root: HTMLElement) {
       else end = mid;
     }
     // 最後の見出しがバー直下まで上がらない画面でも、言語切替としおりを最終節に合わせる。
-    if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight) i = headings.length - 1;
+    // 高さの端数は丸められるため、末尾まで来てもスクロール位置が 1px 足りないことがある。
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) i = headings.length - 1;
     if (current === i) return;
     links[current]?.removeAttribute("aria-current");
     current = i;

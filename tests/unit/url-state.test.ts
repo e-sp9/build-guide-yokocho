@@ -6,6 +6,7 @@ import {
   isInitialListing,
   parsePage,
   parseState,
+  sameState,
   serializeState,
   toQueryString,
   toggleValue,
@@ -89,6 +90,18 @@ describe("状態の更新", () => {
 
   it("ページだけを変えるときはそのまま", () => {
     expect(updateState(emptyState(), { page: 5 }).page).toBe(5);
+  });
+
+  it("入力の途中で検索語が変わっても、絞り込みと並び順は保つ", () => {
+    let s = parseState("?form=split&sort=name&page=3", vocab);
+    for (const q of ["c", "co", "cor"]) s = updateState(s, { q });
+    expect(toQueryString(s)).toBe("?q=cor&form=split&sort=name");
+  });
+
+  it("前後の空白だけの違いは同じ状態とみなす（語の区切りを打っただけでは履歴を書き換えない）", () => {
+    const s = updateState(emptyState(), { q: "corne" });
+    expect(sameState(updateState(s, { q: "corne " }), s)).toBe(true);
+    expect(sameState(updateState(s, { q: "corne 40" }), s)).toBe(false);
   });
 
   it("トグルは定義順を保つ", () => {
