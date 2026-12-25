@@ -13,7 +13,7 @@ export type PaletteIndex = { tags: string[]; shops: string[]; guides: GuideRow[]
 
 export type PaletteGuide = {
   id: string; name: string; designer: string; description: string; descriptionEn?: string;
-  tags: readonly string[]; tagsEn?: readonly string[]; shopLinks: readonly { name: string }[];
+  tags: readonly string[]; tagsEn: readonly string[]; shopLinks: readonly { name: string }[];
 };
 export type PaletteSection = { guide: string; anchor: string; heading: Record<Locale, string>; step?: string; body: string };
 
@@ -30,7 +30,7 @@ export function buildPaletteIndex(guides: readonly PaletteGuide[], sections: rea
       const description = { ja: g.description, en: g.descriptionEn ?? g.description };
       return [
         g.id, g.name, g.designer, description[lang], description[other] === description[lang] ? "" : description[other],
-        g.tags.map((ja, i) => tags.at([ja, g.tagsEn?.[i]].filter(Boolean).join(" "))),
+        g.tags.map((ja, i) => tags.at(`${ja} ${g.tagsEn[i]}`)),
         g.shopLinks.map((s) => shops.at(s.name)),
       ];
     }),

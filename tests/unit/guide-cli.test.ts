@@ -117,11 +117,19 @@ describe("guide:new", () => {
     expect(stdout).toContain('"url": "https://yokocho.build/guides/slate-sixty/",\n  "native": true,');
   });
 
-  it("外部ガイドの引数と出力は変えない", () => {
-    const { stdout, status } = run("new-guide.ts", "--url", "https://example.com/slate", ...base);
+  it("外部ガイドは、これまでの引数で作れ、対応表にあるタグの英語は書かない", () => {
+    const { stdout, stderr, status } = run("new-guide.ts", "--url", "https://example.com/slate", "--tags-en", "unibody,60%,MX", ...base);
     expect(status).toBe(0);
-    expect(JSON.parse(stdout)).toMatchObject({ name: "Slate Sixty", url: "https://example.com/slate", tagsEn: ["unibody", "60%", "MX-compatible"], addedAt: "2026-12-01" });
-    expect(stdout).not.toContain("native");
+    expect(JSON.parse(stdout)).toMatchObject({ name: "Slate Sixty", url: "https://example.com/slate", tags: ["一体型", "60%", "MX互換"], addedAt: "2026-12-01" });
+    expect(stdout).not.toMatch(/native|tagsEn/);
+    expect(stderr).toContain("対応表の「MX-compatible」を使います");
+  });
+
+  it("対応表にないタグがあるときだけ、tagsEn を書いて知らせる", () => {
+    const { stdout, stderr, status } = run("new-guide.ts", "--url", "https://example.com/slate", ...base, "--tags", "一体型,独自タグ", "--tags-en", ",custom");
+    expect(status).toBe(0);
+    expect(JSON.parse(stdout)).toMatchObject({ tags: ["一体型", "独自タグ"], tagsEn: ["unibody", "custom"] });
+    expect(stderr).toContain("タグ「独自タグ」は対応表（src/lib/tags.ts）にありません");
   });
 
   it("既存の ID・指定漏れ・別サイトの URL では何も作らない", () => {

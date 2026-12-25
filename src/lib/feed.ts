@@ -23,7 +23,7 @@ export function buildFeed(guides: readonly GuideRecord[], lang: Locale): string 
     .map((g) => {
       const link = new URL(guidePath(lang, g.id), SITE_URL).href;
       const desc = lang === "en" && g.descriptionEn ? g.descriptionEn : g.description;
-      const tags = lang === "en" && g.tagsEn ? g.tagsEn : g.tags;
+      const tags = lang === "en" ? g.tagsEn : g.tags;
       return `    <item>
       <title>${escapeHtml(`${g.name} — ${g.designer}`)}</title>
       <link>${link}</link>

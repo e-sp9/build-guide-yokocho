@@ -86,15 +86,29 @@ describe("validateGuides", () => {
     expect(shared.some((i) => i.message.includes("URL を共有"))).toBe(true);
   });
 
-  it("タグの英語表記の揺れを警告する", () => {
-    const w = warnings([
-      file("a.json", valid),
-      file("b.json", { ...valid, name: "B", url: "https://example.com/b" }),
-      file("c.json", { ...valid, name: "C", url: "https://example.com/c", tagsEn: ["Split", "40%", "column-staggered", "MX-compatible"] }),
-    ]);
-    expect(w.some((i) => i.file === "c.json" && i.field === "tagsEn")).toBe(true);
+  it("tagsEn を省くと、英語のタグを対応表から付ける", () => {
+    const { tagsEn: _, ...short } = valid;
+    const { issues, guides } = run([file("a.json", short)]);
+    expect(issues).toEqual([]);
+    expect(guides[0].tagsEn).toEqual(valid.tagsEn);
   });
-
+  it("対応表と違う tagsEn はエラーにし、正しい表記を示す", () => {
+    const e = errors([file("a.json", { ...valid, tagsEn: ["Split", "40%", "column-staggered", "MX-compatible"] })]);
+    expect(e.map((i) => [i.field, i.message])).toEqual([["tagsEn", "タグ「分割」の英語表記は「split」です（現在: 「Split」）"]]);
+  });
+  it("対応表にないタグは、tagsEn がなければエラー、あれば警告にし、近いタグを示す", () => {
+    const { tagsEn: _, ...short } = valid;
+    // 「constructor」のような名前を、オブジェクトの組み込みの値と取り違えない
+    for (const tag of ["独自タグ", "constructor"]) {
+      expect(errors([file("a.json", { ...short, tags: [...valid.tags, tag] })]).map((i) => [i.field, i.message])).toEqual([
+        ["tags.4", `タグ「${tag}」は対応表（src/lib/tags.ts）にないため、英語のタグを付けられません`],
+      ]);
+    }
+    const w = run([file("a.json", { ...valid, tags: [...valid.tags, "ホットスワッブ"], tagsEn: [...valid.tagsEn, "hotswap"] })]);
+    expect(w.issues.map((i) => [i.level, i.field])).toEqual([["warning", "tags"]]);
+    expect(w.issues[0].fix).toContain("「ホットスワップ」の書き間違い");
+    expect(w.guides[0].tagsEn.at(-1)).toBe("hotswap");
+  });
   it("書式の揺れを警告する", () => {
     const raw = JSON.stringify(valid);
     expect(warnings([{ file: "a.json", raw }]).some((i) => i.message.includes("書式"))).toBe(true);

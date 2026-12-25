@@ -28,7 +28,7 @@ export function guideJsonLd(guide: GuideRecord, lang: Locale) {
   const home = new URL(getLocalePath(lang, "/"), SITE_URL).href;
   const pageUrl = new URL(guidePath(lang, guide.id), SITE_URL).href;
   const description = lang === "en" && guide.descriptionEn ? guide.descriptionEn : guide.description;
-  const keywords = lang === "en" && guide.tagsEn ? guide.tagsEn : guide.tags;
+  const keywords = lang === "en" ? guide.tagsEn : guide.tags;
   return [
     {
       "@context": "https://schema.org",

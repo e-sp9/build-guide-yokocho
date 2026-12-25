@@ -1,0 +1,8 @@
+{
+  "json.schemas": [
+    { "fileMatch": ["/src/content/guides/*.json"], "url": "./schemas/guide.schema.json" }
+  ],
+  "yaml.schemas": {
+    "./schemas/native-guide.schema.json": "src/content/native-guides/*/guide.yaml"
+  }
+}

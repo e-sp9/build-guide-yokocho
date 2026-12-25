@@ -22,6 +22,7 @@
     "guide:facts": "tsx scripts/guide-facts.ts",
     "guide:validate": "tsx scripts/validate-guides.ts",
     "guide:candidates": "tsx scripts/find-candidates.ts",
+    "schema:generate": "tsx scripts/generate-schemas.ts",
     "verify": "pnpm guide:validate && pnpm lint && pnpm check && pnpm test && pnpm build"
   },
   "license": "ISC",
