@@ -36,7 +36,7 @@ for (const lang of ["ja", "en"]) {
             for (const card of cards) {
               const probe = document.createElement("i");
               probe.style.display = "inline-block";
-              card.querySelector(".guide-card__title a")!.prepend(probe);
+              card.querySelector(".guide-card__title span")!.prepend(probe);
             }
             for (const card of cards) {
               const id = card.dataset.guideId!;
@@ -47,7 +47,7 @@ for (const lang of ["ja", "en"]) {
               const link = card.querySelector(".guide-card__title a")!;
               if (link.getAttribute("href") !== url) issues.push(id + " detail");
               // REVIUNG39 が REVIUNG3 と 9 に分かれるような、型番内の改行を検出する。
-              const name = link.lastChild!;
+              const name = link.querySelector("span")!.lastChild!;
               const range = document.createRange();
               for (const token of name.textContent!.matchAll(/[A-Za-z0-9]{2,}/g)) {
                 range.setStart(name, token.index);
@@ -122,7 +122,7 @@ test("スマホでは絞り込みパネルを開閉できる", async ({ page, is
 test("タップ領域が 44px 以上（主要な操作）", async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/");
-  for (const sel of [".theme-toggle", ".guide-card", ".guide-card__shop", "[data-filters-toggle]", "[data-sort]"]) {
+  for (const sel of [".theme-toggle", ".nav-search", ".guide-card", ".guide-card__shop", "[data-filters-toggle]", "[data-sort]"]) {
     const box = await page.locator(sel).first().boundingBox();
     expect(box?.height ?? 0, sel).toBeGreaterThanOrEqual(44);
   }

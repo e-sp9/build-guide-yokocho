@@ -1,4 +1,4 @@
-/** 全ページ共通: テーマ切り替え・シェア・サムネイル読み込み失敗時の処理。 */
+/** 全ページ共通: テーマ切り替え・横断検索の呼び出し・シェア・サムネイル読み込み失敗時の処理。 */
 
 // ---- テーマ切り替え -------------------------------------------------------
 const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
@@ -32,6 +32,35 @@ if (themeToggle) {
     if (stored !== "light" && stored !== "dark") applyTheme(e.matches ? "dark" : "light");
   });
 }
+
+// ---- 横断検索（⌘K / Ctrl+K） ------------------------------------------------
+const paletteButton = document.querySelector<HTMLButtonElement>("[data-palette]");
+const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+let paletteRequested = false;
+function openPalette() {
+  if (paletteRequested) {
+    document.dispatchEvent(new Event("palette"));
+    return;
+  }
+  paletteRequested = true;
+  const script = document.createElement("script");
+  script.type = "module";
+  script.src = paletteButton!.dataset.palette!;
+  // 公開の切り替わりで古いファイルがなくなっていたら、一覧の検索へ送る。
+  script.addEventListener("error", () => { location.href = document.documentElement.lang === "en" ? "/en/" : "/"; });
+  document.body.append(script);
+}
+if (paletteButton) {
+  if (!mac) paletteButton.querySelector("kbd")!.textContent = "Ctrl K";
+  paletteButton.addEventListener("click", openPalette);
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "k" || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.isComposing) return;
+  // Mac の入力欄では、Ctrl+K は行末までの削除に使われる。
+  if (mac && !e.metaKey && (e.target as Element).closest?.("input, textarea, [contenteditable]")) return;
+  e.preventDefault();
+  if (!e.repeat) openPalette();
+});
 
 // ---- シェア --------------------------------------------------------------
 let liveTimer: number | undefined;

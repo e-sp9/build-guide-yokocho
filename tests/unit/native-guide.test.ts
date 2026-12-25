@@ -1,0 +1,153 @@
+/** サイト内ガイドの表・早見表・見出しが、guide.yaml と節の ID だけから正しく作られることを確かめる。 */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import type { Locale } from "../../src/i18n/ui";
+import { checkNativeGuide } from "../../src/lib/native-guide/check";
+import { guideContents, sectionRoles } from "../../src/lib/native-guide/contents";
+import { expandGuide, parseGuideMdx } from "../../src/lib/native-guide/expand";
+import { matchesFigure } from "../../src/lib/native-guide/image";
+import { textOf, walk, type MdNode } from "../../src/lib/native-guide/mdast";
+import { screwTotals } from "../../src/lib/native-guide/schema";
+import { parseGuideYaml } from "../../src/lib/native-guide/yaml";
+
+const ROOT = join(import.meta.dirname, "../..");
+const OMNIS = join(ROOT, "src/content/native-guides/omnis");
+const UNIBODY = join(ROOT, "tests/fixtures/native/unibody");
+const read = (dir: string, name: string) => readFileSync(join(dir, name), "utf8");
+const guideOf = (dir: string) => {
+  const { data, findings } = parseGuideYaml(read(dir, "guide.yaml"));
+  expect(findings).toEqual([]);
+  return data!;
+};
+
+function expand(dir: string, lang: Locale, edit: (source: string) => string = (s) => s, options = {}) {
+  const guide = guideOf(dir);
+  const tree = parseGuideMdx(edit(read(dir, `${lang}.mdx`)));
+  const { outline, findings } = expandGuide(tree, guide, lang, options);
+  expect(findings).toEqual([]);
+  const headings = outline.sections.map(({ id, depth, text }) => ({ slug: id, depth, text }));
+  return { guide, tree, outline, contents: guideContents(guide, headings, sectionRoles(outline), lang) };
+}
+const line = (node: MdNode) => textOf(node).replace(/\s+/g, " ").trim();
+const find = (tree: MdNode, type: string) => [...walk(tree)].filter((n) => n.type === type);
+const rowsOf = (table: MdNode) => table.children!.map((r) => r.children!.map(line));
+
+describe("Omnis の移行", () => {
+  /**
+   * 見本は、guide.yaml へ移す前（2884fde）に公開していたページから書き出した。
+   * 表の全セル・図・手順・見出しの ID のどれかが変わると、ここで差分が出る。意図した変更なら pnpm test -u で更新する。
+   */
+  it.each(["ja", "en"] as const)("%s の31表・13図・53の工程・全手順が、公開中の内容と一致する", async (lang) => {
+    const { guide, tree, outline } = expand(OMNIS, lang);
+    expect(find(tree, "table")).toHaveLength(31);
+    expect(outline.figures).toHaveLength(13);
+    expect(outline.sections.filter((s) => s.step)).toHaveLength(53);
+
+    const out: string[] = [];
+    let table = 0;
+    for (const node of walk(tree)) {
+      if (node.type === "heading") {
+        const section = outline.sections.find((s) => s.id === node.data!.hProperties!.id)!;
+        out.push("", `${"#".repeat(node.depth!)} ${section.id} | ${section.step ?? "-"} | ${line(node)}`);
+      } else if (node.type === "table") {
+        out.push("", `表 ${++table}`, ...rowsOf(node).map((cells) => `| ${cells.join(" | ")} |`));
+      } else if (node.type === "figure") {
+        const { id, alt } = outline.figures.find((f) => node.data!.hProperties!.id === `figure-${f.id}`)!;
+        const { file, width, height } = guide.figures[id];
+        out.push("", `図 ${file} ${width}x${height}`, `  ${alt}`, `  ${line(node.children![1])}`);
+      } else if (node.type === "list" && node.ordered) {
+        out.push("", ...node.children!.map((item, i) => `${i + 1}. ${line(item)}`));
+      }
+    }
+    await expect(`${out.join("\n").trim()}\n`).toMatchFileSnapshot(`../fixtures/native/omnis.${lang}.txt`);
+  });
+
+  it("ネジは左23・右17・計40本で、長さ別の本数が日英の表と早見表で同じ", () => {
+    for (const lang of ["ja", "en"] as const) {
+      const { guide, tree, contents } = expand(OMNIS, lang);
+      const totals = screwTotals(guide).map((s) => [s.label, s.left, s.right, s.total]);
+      expect(totals).toEqual([["M2×5", 14, 12, 26], ["M2×6", 7, 5, 12], ["M2×12", 2, 0, 2]]);
+      const summary = find(tree, "table").map(rowsOf).find((t) => t[0][0] === (lang === "ja" ? "ネジ" : "Screw"))!;
+      expect(summary.at(-1)!.slice(-3)).toEqual(["23", "17", "40"]);
+      expect(contents.fasteners).toMatchObject({ slug: "chapter-3-4", total: 40, rows: [{ total: 26 }, { total: 12 }, { total: 2 }] });
+    }
+  });
+
+  it("しおりと進捗の保存先は、対象の版が変わらない限り同じ", () => {
+    expect(guideOf(OMNIS).hardware).toBe("A-5.12.0-35deg");
+  });
+});
+
+describe("早見表と目次", () => {
+  it("一体型（total）は左右の列を作らず、集計・締結箇所・早見表の本数がそろう", () => {
+    const { tree, contents } = expand(UNIBODY, "ja");
+    const [screws, joints] = find(tree, "table").map(rowsOf);
+    expect(screws).toEqual([["ネジ", "品番", "合計"], ["M2×4", "", "8"], ["M2.5×6", "HSB-2506", "6"], ["合計", "", "14"]]);
+    expect(joints[0]).toEqual(["固定する場所", "ネジ", "本数", "ねじ込む相手", "締める節"]);
+    expect(joints.slice(1).map((r) => [r[0], r[2], r[4]])).toEqual([["プレート", "8", "「プレートを載せる」"], ["底面", "6", "「蓋を閉じる」"]]);
+    expect(contents.fasteners).toMatchObject({ slug: "small-parts", total: 14 });
+    expect(contents.quick.map((q) => q.heading.slug)).toEqual(["small-parts"]);
+    expect(contents.rail.map((h) => h.slug)).toEqual(["guide", "parts", "small-parts", "build", "help"]);
+  });
+
+  it("英語の一体型も、同じ節と本数を指す", () => {
+    const { tree, contents } = expand(UNIBODY, "en");
+    expect(find(tree, "table").map(rowsOf)[1].map((r) => r[4])).toEqual(["Section", '"Fit the plate"', '"Close the case"']);
+    expect(contents.fasteners).toMatchObject({ slug: "small-parts", total: 14 });
+  });
+
+  it("見出しの文言を変えても、早見表と近道は同じ節を指す", () => {
+    const before = expand(OMNIS, "ja").contents;
+    const after = expand(OMNIS, "ja", (s) => s.replace(/^(#{2,3}) (?:Phase \d+:? ?)?.*?( \{\/\* #)/gm, "$1 あたらしい題$2")).contents;
+    expect(after.index.slice(1).every((h) => h.text === "あたらしい題")).toBe(true);
+    expect(after.fasteners).toEqual(before.fasteners);
+    for (const key of ["rail", "quick"] as const) {
+      const slugs = (c: typeof before) => c[key].map((h) => ("heading" in h ? [h.label, h.heading.slug] : h.slug));
+      expect(slugs(after)).toEqual(slugs(before));
+    }
+  });
+
+  it("集計表を別の節へ移すと、早見表の行き先も移る", () => {
+    const { contents } = expand(UNIBODY, "ja", (s) => s.replace('<FactsTable of="screws" />\n\n', "").replace("[小物の数]", '<FactsTable of="screws" />\n\n[小物の数]'));
+    expect(contents.fasteners?.slug).toBe("help");
+  });
+});
+
+describe("ネジと図の位置", () => {
+  const spots = (tree: MdNode) => [...walk(tree)].flatMap((n) => {
+    const p = n.data?.hProperties;
+    return p?.["data-spot"] ? [{ text: line(n), spot: p["data-spot"], label: p.ariaLabel }] : [];
+  });
+
+  it("座標は、見える文字を変えずに、図の番号と位置を持つリンクになる", () => {
+    const { tree } = expand(OMNIS, "ja");
+    const found = spots(tree);
+    expect(found.length).toBeGreaterThanOrEqual(20);
+    expect(found).toContainEqual({ text: "電池受け", spot: "4 0.496 0.341", label: "電池受け（図4で位置を見る）" });
+    expect(find(tree, "figure").map((f) => f.data!.hProperties!.id)).toContain("figure-screw-map");
+  });
+
+  it("画像の内容か寸法が登録時と違えば、座標のリンクを作らない", () => {
+    const { figures } = guideOf(OMNIS);
+    const figure = figures["screw-map"];
+    const data = readFileSync(join(OMNIS, "images", figure.file));
+    expect(matchesFigure(figure, data)).toBe(true);
+    expect(matchesFigure(figure, undefined)).toBe(false);
+    expect(matchesFigure({ ...figure, width: figure.width + 1 }, data)).toBe(false);
+    const changed = Buffer.from(data);
+    changed[changed.length - 1] ^= 1;
+    expect(matchesFigure(figure, changed)).toBe(false);
+
+    const { tree } = expand(OMNIS, "ja", undefined, { spotsValid: (id: string) => id !== "screw-map" });
+    expect(spots(tree)).toEqual([]);
+    expect(find(tree, "table")).toHaveLength(31);
+  });
+});
+
+describe("新しいガイド", () => {
+  it("一体型の見本も、同じ検査に合格する", () => {
+    const texts = { "guide.yaml": read(UNIBODY, "guide.yaml"), "ja.mdx": read(UNIBODY, "ja.mdx"), "en.mdx": read(UNIBODY, "en.mdx") };
+    expect(checkNativeGuide({ id: "slate60", texts, images: new Map() })).toEqual([]);
+  });
+});

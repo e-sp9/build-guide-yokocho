@@ -1,3 +1,8 @@
+import { setupProgress } from "./build-progress";
+import { setupViewer } from "./figure-viewer";
+import { sectionStep } from "./section-keys";
+import { setupScrews } from "./screw-links";
+
 const guide = document.querySelector<HTMLElement>("#guide");
 if (guide) setupManual(guide);
 
@@ -7,25 +12,6 @@ function setupManual(root: HTMLElement) {
   const outline = find<HTMLDialogElement>(".outline");
   const links = [...outline.querySelectorAll<HTMLAnchorElement>("nav a")];
   const headings = links.map((a) => document.getElementById(a.hash.slice(1))!);
-  const fasteners = root.querySelector<HTMLAnchorElement>(".fasteners");
-  if (fasteners) {
-    // 早見表には部品表の合計列から、長さ別の本数と総計を表示する。
-    const tables = root.querySelectorAll<HTMLTableElement>(".manual-body table");
-    const table = [...tables].find(({ rows }) =>
-      /^(ネジ|Screw)$/.test(rows[0]?.cells[0]?.textContent ?? "") &&
-      /^(合計|Total)$/.test(rows[0]?.cells[4]?.textContent ?? ""));
-    const rows = table?.tBodies[0]?.rows;
-    if (rows?.length && rows.length <= 4) {
-      for (const row of rows) {
-        const pair = document.createElement("span");
-        const count = document.createElement("b");
-        count.textContent = row.cells[4].textContent;
-        pair.append(row.cells[0].textContent!, count);
-        fasteners.append(pair);
-      }
-      fasteners.hidden = false;
-    }
-  }
   const location = find<HTMLAnchorElement>(".location");
   const chapter = find("[data-chapter]");
   const title = chapter.textContent!;
@@ -34,8 +20,11 @@ function setupManual(root: HTMLElement) {
   const saved = find<HTMLAnchorElement>(".saved");
   const key = root.dataset.key!;
   const langs = document.querySelectorAll<HTMLAnchorElement>(".manual-lang, [data-lang-toggle]");
-  const shortcuts = [...root.querySelectorAll<HTMLAnchorElement>(".quick a, .rail a:not(.fasteners), .parts-link")];
+  const shortcuts = [...root.querySelectorAll<HTMLAnchorElement>(".quick a, .rail > a, .parts-link")];
   let current = -1;
+  /** 目次・j / k・#… 付きの URL から移る先の節。なければ -1。 */
+  let target = -1;
+  let settledAt = 0;
   let bookmark: HTMLAnchorElement | undefined;
 
   function updateBookmark() {
@@ -70,7 +59,14 @@ function setupManual(root: HTMLElement) {
     }
   }
 
-  function updatePosition() {
+  /** 移る先が決まったら、着くまでに通る節や、上端まで届かないページ末尾の節を、現在地と取り違えない。 */
+  function moveTo(hash: string) {
+    target = links.findIndex((link) => link.hash === hash);
+    settledAt = performance.now() + 1000;
+  }
+
+  /** スクロール位置から求めた、いま読んでいる節。 */
+  function sectionInView() {
     const offset = bar.offsetHeight + 28;
     let i = 0;
     let end = headings.length;
@@ -82,6 +78,11 @@ function setupManual(root: HTMLElement) {
     // 最後の見出しがバー直下まで上がらない画面でも、言語切替としおりを最終節に合わせる。
     // 高さの端数は丸められるため、末尾まで来てもスクロール位置が 1px 足りないことがある。
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) i = headings.length - 1;
+    return i;
+  }
+
+  function updatePosition() {
+    const i = target < 0 ? sectionInView() : target;
     if (current === i) return;
     links[current]?.removeAttribute("aria-current");
     current = i;
@@ -96,8 +97,8 @@ function setupManual(root: HTMLElement) {
         a.setAttribute("aria-current", "location");
       } else a.removeAttribute("aria-current");
     }
-    const phase = group.textContent!.match(/^Phase \d+/)?.[0];
-    chapter.textContent = phase ?? (parent === i ? title : group.textContent);
+    const phase = group.hash.match(/^#phase-(\d+)$/)?.[1];
+    chapter.textContent = phase ? `Phase ${phase}` : (parent === i ? title : group.textContent);
     section.textContent = phase && parent === i ? link.textContent!.replace(/^Phase \d+:?\s*/, "") : link.textContent;
     location.href = link.hash;
     for (const a of langs) a.hash = i === 0 && a.hasAttribute("data-lang-toggle") ? "" : link.hash;
@@ -122,8 +123,46 @@ function setupManual(root: HTMLElement) {
   });
   observer.observe(bar);
   observer.observe(root);
-  document.addEventListener("scroll", updatePosition, { passive: true });
+  // 読者がスクロールを始めたら、移る先ではなく画面の位置に合わせる。
+  for (const type of ["wheel", "touchmove", "keydown"]) {
+    document.addEventListener(type, () => { target = -1; }, { capture: true, passive: true });
+  }
+  document.addEventListener("scroll", () => {
+    // ページ内検索や読み上げのように、入力が届かないスクロールもある。移動が済んだあとなら追いかける。
+    if (performance.now() > settledAt) target = -1;
+    updatePosition();
+  }, { passive: true });
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+    if (!a?.hash || a.origin + a.pathname !== window.location.origin + window.location.pathname) return;
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    moveTo(a.hash);
+    setTimeout(updatePosition); // 「次の節」のリンク先は、このクリックでの移動が始まるまで書き換えない
+  });
+  // ページ内の「戻る」「進む」では、前に移った先を忘れ、URL の節に合わせる。スクロール位置が戻るより先に届く。
+  // URL に節がなければ、ブラウザが戻した位置の節に合わせる。
+  window.addEventListener("popstate", () => {
+    moveTo(window.location.hash);
+    updatePosition();
+  });
+  // 再読み込みと、別のページからの「戻る」では、ブラウザが前のスクロール位置に戻すので、URL の節とは限らない。
+  const [opened] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  if (opened?.type === "navigate") moveTo(window.location.hash);
   updatePosition();
+
+  // j / k で節を送る。押した回数だけ履歴が増えないよう、いまの履歴を置き換える。
+  document.addEventListener("keydown", (e) => {
+    const step = sectionStep(e, document);
+    const link = step && links[current + step];
+    if (!link) return;
+    e.preventDefault();
+    moveTo(link.hash);
+    window.location.replace(link.hash);
+    updatePosition();
+  });
+
+  setupProgress(root, links);
+  setupScrews(root, setupViewer(find<HTMLDialogElement>("#viewer"), [...root.querySelectorAll<HTMLButtonElement>(".manual-body figure button")]));
 
   const tables = root.querySelectorAll<HTMLElement>(".table-scroll");
   function updateTable(table: HTMLElement) {

@@ -20,6 +20,7 @@ import {
 } from "../lib/url-state";
 import type { StateVocabulary } from "../lib/url-state";
 import { loadGuideData, resetGuideData } from "./data-loader";
+import { typingHistory, type HistoryWrite } from "./typing-history";
 
 /** 入力が止まってから検索を反映するまでの時間（ミリ秒） */
 const SEARCH_DELAY = 50;
@@ -87,11 +88,11 @@ function init(root: HTMLElement) {
   // ---- 入力中の検索語（デバウンス・IME） ----------------------------------
   // typingTimer: 入力が落ち着いたら検索を反映するタイマー
   // composing:   IME で変換中（未確定の文字列は検索にも URL にも反映しない）
-  // typingSession: 一続きの入力。最初の反映だけ履歴に積み（push）、以降は置き換える（replace）
+  // typing:      一続きの入力を、履歴 1 件にまとめる
   let typingTimer: number | undefined;
   let composing = false;
   let lastCompositionEnd = -Infinity;
-  let typingSession: "idle" | "typing" | "pushed" = "idle";
+  const typing = typingHistory();
 
   /** 保留中の検索反映を破棄する（状態を直接決める操作・履歴移動の前に必ず呼ぶ） */
   function cancelPendingSearch() {
@@ -102,10 +103,6 @@ function init(root: HTMLElement) {
   /** 入力欄の確定済みの文字列（変換中なら現在の状態の検索語） */
   function typedQuery(): string {
     return composing ? state.q : els.input.value;
-  }
-
-  function endTypingSession() {
-    typingSession = "idle";
   }
 
   const hrefFor = (s: BrowserState) => `${config.basePath}${toQueryString(s)}`;
@@ -278,32 +275,36 @@ function init(root: HTMLElement) {
   // ---------------------------------------------------------------------
   // 状態の更新
   // ---------------------------------------------------------------------
-  function commit(next: BrowserState, how: "push" | "replace" = "push", opts: { scroll?: boolean } = {}) {
+  /** 状態を反映し、履歴に書けたかを返す。 */
+  function commit(next: BrowserState, how: HistoryWrite = "push", opts: { scroll?: boolean } = {}): boolean {
     if (sameState(next, state)) {
       if (opts.scroll) scrollToResults();
-      return;
+      return false;
     }
     state = next;
+    let saved = true;
     const url = hrefFor(state) + (location.hash === "#guides" ? "" : location.hash);
     try {
       if (how === "push") history.pushState({ browser: true }, "", url);
       else history.replaceState({ browser: true }, "", url);
     } catch {
       // キーを長押しすると続けて反映され、Safari は 10 秒に 100 回を超えた履歴の更新を例外にする。結果の表示は続ける。
+      saved = false;
     }
     syncControls();
     render({ announce: true });
     if (opts.scroll) scrollToResults();
+    return saved;
   }
 
   /**
    * 検索語以外の操作（絞り込み・並び替え・ページなど）。
    * 入力途中の検索語があれば一緒に確定し、保留中のタイマーは破棄する。
    */
-  function patch(p: Partial<BrowserState>, how: "push" | "replace" = "push", opts: { scroll?: boolean } = {}) {
+  function patch(p: Partial<BrowserState>, how: HistoryWrite = "push", opts: { scroll?: boolean } = {}) {
     const pending = typingTimer !== undefined;
     cancelPendingSearch();
-    endTypingSession();
+    typing.end();
     const withQuery = pending && !("q" in p) && typedQuery() !== state.q ? { ...p, q: typedQuery() } : p;
     commit(updateState(state, withQuery), how, opts);
   }
@@ -317,10 +318,7 @@ function init(root: HTMLElement) {
       if (composing) return;
       const next = updateState(state, { q: els.input.value });
       if (sameState(next, state)) return;
-      // 一続きの入力の最初の反映だけ履歴に積む（戻るで入力前の状態に戻れる）
-      const how = typingSession === "pushed" ? "replace" : "push";
-      typingSession = "pushed";
-      commit(next, how);
+      typing.save((how) => commit(next, how));
     }, SEARCH_DELAY);
   }
 
@@ -341,7 +339,6 @@ function init(root: HTMLElement) {
   els.input.addEventListener("compositionend", () => {
     composing = false;
     lastCompositionEnd = performance.now();
-    if (typingSession === "idle") typingSession = "typing";
     scheduleSearch();
   });
 
@@ -352,7 +349,6 @@ function init(root: HTMLElement) {
       cancelPendingSearch();
       return;
     }
-    if (typingSession === "idle") typingSession = "typing";
     scheduleSearch();
   });
 
@@ -363,17 +359,15 @@ function init(root: HTMLElement) {
     if (performance.now() - lastCompositionEnd < 100) return;
     cancelPendingSearch();
     const next = updateState(state, { q: els.input.value });
-    // まだ履歴に積んでいない入力なら push、積んである入力の続きなら replace
-    const how = typingSession === "pushed" ? "replace" : "push";
-    endTypingSession();
     // 同じ状態でも一覧の先頭へ移動する
-    commit(next, how, { scroll: true });
+    typing.save((how) => commit(next, how, { scroll: true }));
+    typing.end();
     if (matchMedia("(max-width: 760px)").matches) els.input.blur();
   });
 
   els.clear.addEventListener("click", () => {
     cancelPendingSearch();
-    endTypingSession();
+    typing.end();
     composing = false;
     els.input.value = "";
     commit(updateState(state, { q: "" }));
@@ -437,7 +431,7 @@ function init(root: HTMLElement) {
     }
     if (target.closest("[data-clear-all]")) {
       cancelPendingSearch();
-      endTypingSession();
+      typing.end();
       composing = false;
       els.input.value = "";
       commit({ ...emptyState(), sort: state.sort === "relevance" ? null : state.sort });
@@ -457,7 +451,7 @@ function init(root: HTMLElement) {
   window.addEventListener("popstate", () => {
     // 履歴から復元するときは、入力途中の検索を反映させない（進む履歴を消さないため）
     cancelPendingSearch();
-    endTypingSession();
+    typing.end();
     composing = false;
     state = parseState(location.search, vocab);
     els.input.value = state.q;

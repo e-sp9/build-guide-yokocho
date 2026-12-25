@@ -15,7 +15,7 @@
 #guide :is(button, a) { min-width: 44px; min-height: 44px; }
 #guide :is(button, a, .table-scroll):focus-visible { outline-offset: -2px; }
 #guide :is(.rail, .reader-bar, .outline) :is(button, a) { display: flex; align-items: center; }
-#guide :is(.rail, .reader-bar, .outline) :is(button, a[href]):hover { background: var(--tint); }
+#guide :is(.rail, .reader-bar, .outline) :is(button, a[href]):hover { background-color: var(--tint); }
 #guide :is(.rail, .outline) a[aria-current] { font-weight: 650; }
 #guide :is(.rail, .outline) a[aria-current]::after,
 .revision::before, .stop::before, .safety::before {
@@ -61,35 +61,37 @@
   color: var(--text-mute);
 }
 .rail .phase-link b { font: 15px "Yokocho Digits", var(--mono); }
+/* 組立済みの割合を、区切り線の上に濃い線で重ねる。 */
+.rail .phase-link { background: linear-gradient(var(--text) 0 0) 0 100% / var(--done, 0%) 1px no-repeat; }
 .rail .phase-link[aria-current] span { color: var(--ink); }
 .rail .phase-link:not(.phase-link + .phase-link) { margin-top: 12px; }
 .rail .phase-link + a:not(.phase-link, .sub), .rail .sub + a:last-child { border-top: 1px solid var(--border); }
 
-#guide .rail .fasteners {
+/* ネジの早見表。本文の表と同じ集計をビルド時に書き出すので、JS がなくても読める。 */
+.fasteners {
   display: flex;
   flex-wrap: wrap;
-  font: 13px var(--mono);
-  padding: 0;
+  font: 13px/20px var(--mono);
   margin: 24px var(--gutter) 0;
   border-block: 1px solid var(--border);
-  gap: 0;
 }
-.fasteners > span:first-child {
+#guide .fasteners > :first-child {
   flex-basis: 100%;
-  display: flex;
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
-  padding-block: 10px;
+  padding: 10px 0;
+  margin: 0;
   font: 13px/1.6 var(--font-sans);
   color: var(--text-soft);
 }
-.fasteners > span:not(:first-child) {
-  flex: 1;
+#guide .fasteners > :not(:first-child) {
+  display: block;
+  flex: 1 0 25%;
   text-align: center;
-  padding-block: 12px;
+  padding: 12px 0;
   color: var(--text-mute);
 }
-.fasteners > span:nth-child(n+3) { border-left: 1px solid var(--border); }
+.fasteners > :nth-child(n+3) { border-left: 1px solid var(--border); }
 .fasteners b { display: block; color: var(--text); font: 22px/1.6 "Yokocho Digits", var(--mono); }
 
 .manual-content { border-left: 1px solid var(--border); min-width: 0; }
@@ -247,6 +249,43 @@ html:has(#guide dialog[open]) { overflow: hidden; }
 .manual-body .safety + ol li::marker, .manual-body .caution::marker { color: var(--ink); }
 .manual-body p.caution { padding-inline-start: 20px; border-inline-start: 2px solid var(--signal); }
 
+/* 工程ごとの組立記録。番号の前に印を付け、見出しの文言は変えない。 */
+.done {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  min-height: 44px;
+  padding-inline-end: 12px;
+  font-size: 13px;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+.done input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--text-mute);
+  cursor: inherit;
+}
+.done input:checked { border-color: var(--text); }
+.done input:checked::before { content: ""; width: 10px; height: 10px; background: var(--text); }
+.done:hover, .done:has(:checked) { color: var(--text); }
+.manual-body h3[data-done]::before { content: "✓ " attr(data-step); color: var(--text); }
+.outline nav a[data-done]::before { content: "✓"; font: 13px var(--mono); }
+@media (forced-colors: active) { .done input { appearance: auto; } }
+
+/* 同じネジの早見表・表の行・工程を、同じ印でつなぐ。 */
+.manual-body tr[data-hot] { background: var(--tint); box-shadow: inset 2px 0 var(--signal); }
+.manual-body .screws[data-hot] { background: linear-gradient(var(--signal), var(--signal)) 0 100% / 100% 2px no-repeat; }
+#guide .fasteners a[data-hot] { color: var(--text); box-shadow: inset 0 -2px var(--signal); }
+.manual-body .spot { cursor: zoom-in; }
+/* 押せる高さを保ったまま、文中の行間は広げない。 */
+.manual-body :is(p, li) .spot { margin-block: -8px; }
+
 /* 表は狭いときだけ横に送る。GFM の数値列の右揃えを残す。 */
 .sheet { margin-block: 4px; }
 .table-scroll { overflow-x: auto; overscroll-behavior-x: contain; border-block: 1px solid var(--line); }
@@ -288,17 +327,28 @@ html:has(#guide dialog[open]) { overflow: hidden; }
   border-bottom-color: var(--line);
   white-space: nowrap;
 }
-.manual-body th:not([align]) { text-align: left; }
+.manual-body th { text-align: left; }
+.manual-body .num { text-align: right; }
 .manual-body tbody tr:last-child td { border-bottom: none; }
 .manual-body tbody tr:hover { background: var(--tint); }
 .manual-body td:first-child { font-weight: 520; }
-.manual-body td[align="right"] { font-family: var(--mono); white-space: nowrap; }
+.manual-body td.num { font-family: var(--mono); white-space: nowrap; }
 .manual-body td.prose { min-width: 13em; }
 .manual-body td.medium { min-width: 9em; text-wrap: balance; }
 .manual-body td.compact, .stop { white-space: nowrap; }
+/* セル全体を押せるようにして、行の高さは文字だけのときと変えない。 */
+.manual-body td > a:only-child {
+  display: block;
+  margin: -10px -16px;
+  padding: 10px 16px;
+  text-decoration: underline;
+  text-decoration-color: var(--text-mute);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
 .stop::before { display: inline-block; margin-right: 8px; vertical-align: .14em; width: 6px; height: 6px; }
 
-.manual-body figure { margin-block: 8px; }
+.manual-body figure { margin-block: 8px; scroll-margin-top: calc(var(--bar) + 20px); }
 .manual-body figure button {
   display: block;
   width: 100%;
@@ -373,10 +423,12 @@ html:has(#guide dialog[open]) { overflow: hidden; }
   .sheet.wide::before { padding-inline: var(--pad); }
   .manual-body :is(th, td) { padding: 9px 6px; }
   .manual-body :is(th, td):first-child { padding-inline-start: var(--pad); }
+  .manual-body td > a:only-child { margin: -9px -6px; padding: 9px 6px; }
+  .manual-body td:first-child > a:only-child { margin-inline-start: calc(-1 * var(--pad)); padding-inline-start: var(--pad); }
   .manual-body table { font-size: 13px; }
   .manual-body th { font-size: 12px; }
   .manual-body td.prose { min-width: 12em; }
   .manual-body table:has(th:nth-child(3):last-child) td.prose { min-width: 10em; }
 }
-html:not(.js) #guide :is([data-index],.reader-bar),
+html:not(.js) #guide :is([data-index],.reader-bar,.done),
 html:not(.js) #guide figure button::after { display: none; }

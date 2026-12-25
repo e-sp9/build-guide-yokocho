@@ -1,0 +1,8 @@
+(kicad_pcb (version 20171130) (host pcbnew 5.1.9)
+  (module keyswitches:Kailh_socket_MX (layer F.Cu) (tedit 5DD4FCB3) (at 10 10)
+    (fp_text reference K1 (at 0 0) (layer F.SilkS))
+    (fp_text value KEYSW (at 0 2) (layer F.Fab))
+    (fp_text user %R (at 0 0) (layer F.SilkS)))
+  (module Rotary_Encoder:RotaryEncoder_Alps_EC11E (layer F.Cu) (at 60 10)
+    (fp_text reference SW9 (at 0 0) (layer F.SilkS)))
+)

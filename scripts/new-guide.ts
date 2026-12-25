@@ -8,14 +8,21 @@
  *     --description "日本語の説明" --description-en "English description" \
  *     [--shop "遊舎工房=https://shop.yushakobo.jp/..."] [--date 2026-12-12] [--dry-run]
  *
- * 説明文を省略すると TODO が入り、`pnpm validate` がエラーにする（書き忘れ防止）。
+ * 本文をこのサイトに載せるときは --native を付ける（--url は不要）。--hardware には対象の版を書く。
+ * src/content/native-guides/<id>/ に guide.yaml・ja.mdx・en.mdx・images/ のひな形も作る。
+ *
+ *   pnpm guide:new --native --id slate60 --name Slate60 --designer foostan --hardware rev1.2 --tags 一体型,60%,MX互換
+ *
+ * 説明文を省略すると TODO が入り、`pnpm guide:validate` がエラーにする（書き忘れ防止）。
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { todayInJst } from "../src/lib/dates";
 import { formatGuideJson } from "../src/lib/guide-format";
 import { GUIDE_ID_PATTERN, guideSchema } from "../src/lib/guide-schema";
+import { SITE_URL } from "../src/lib/site";
 import { findDuplicates } from "../src/lib/validate";
+import { nativeTemplate } from "./lib/native-template";
 
 const ROOT = join(import.meta.dirname, "..");
 const GUIDES_DIR = join(ROOT, "src/content/guides");
@@ -31,6 +38,7 @@ function getAll(name: string): string[] {
 }
 const get = (name: string) => getAll(name).at(-1);
 const dryRun = args.includes("--dry-run");
+const native = args.includes("--native");
 
 function fail(message: string): never {
   console.error(`✖ ${message}`);
@@ -46,9 +54,12 @@ const slugify = (s: string) =>
 
 const name = get("name") ?? fail("--name（キーボード名）を指定してください");
 const designer = get("designer") ?? fail("--designer（設計者）を指定してください");
-const url = get("url") ?? fail("--url（ビルドガイドの URL）を指定してください");
 const id = get("id") ?? slugify(name);
 if (!GUIDE_ID_PATTERN.test(id)) fail(`ID「${id}」は小文字英数字とハイフンだけにしてください（--id で指定できます）`);
+const ownUrl = `${SITE_URL}/guides/${id}/`;
+const url = get("url") ?? (native ? ownUrl : fail("--url（ビルドガイドの URL）を指定してください"));
+if (native && url !== ownUrl) fail(`--native のガイドの URL は ${ownUrl} に決まっています。--url を外してください`);
+const hardware = get("hardware") ?? (native ? fail("--hardware（ガイドの対象にするハードウェアの版。例: rev1.2）を指定してください") : undefined);
 
 const tags = (get("tags") ?? "")
   .split(",")
@@ -63,6 +74,8 @@ const existing: Existing[] = readdirSync(GUIDES_DIR)
   .map((file) => ({ file, ...JSON.parse(readFileSync(join(GUIDES_DIR, file), "utf8")) }));
 
 if (existsSync(join(GUIDES_DIR, `${id}.json`))) fail(`${id}.json は既にあります`);
+const nativeDir = join(ROOT, "src/content/native-guides", id);
+if (existsSync(nativeDir)) fail(`src/content/native-guides/${id}/ は既にあります。上書きしません`);
 // 既存ガイド 1 件ずつについて判定する（別々のガイドの名前一致と URL 一致を混ぜない）
 const duplicates = findDuplicates({ id, name, url }, existing);
 const sameId = duplicates.filter((d) => d.reasons.includes("id"));
@@ -109,6 +122,7 @@ const entry: Record<string, unknown> = {
   description: get("description") ?? "TODO: 日本語の説明（280 文字以内）",
   descriptionEn: get("description-en") ?? "TODO: English description (max 280 characters)",
   url,
+  ...(native && { native: true }),
   tags,
   tagsEn,
   shopLinks,
@@ -121,11 +135,20 @@ if (!parsed.success) {
   process.exit(1);
 }
 
-const out = formatGuideJson(entry);
+const outputs = new Map([[`src/content/guides/${id}.json`, formatGuideJson(entry)]]);
+if (native) {
+  const texts = nativeTemplate({ name, hardware: hardware!, split: tags.includes("分割") });
+  for (const [file, text] of Object.entries(texts)) outputs.set(`src/content/native-guides/${id}/${file}`, text);
+}
+
 if (dryRun) {
-  console.log(out);
+  for (const [path, text] of outputs) console.log(outputs.size > 1 ? `--- ${path}\n${text}` : text);
 } else {
-  writeFileSync(join(GUIDES_DIR, `${id}.json`), out);
-  console.log(`✔ src/content/guides/${id}.json を作成しました`);
-  if (String(entry.description).startsWith("TODO")) console.log("  説明文（description / descriptionEn）を書いてから `pnpm validate` を実行してください。");
+  if (native) mkdirSync(join(nativeDir, "images"), { recursive: true });
+  for (const [path, text] of outputs) {
+    writeFileSync(join(ROOT, path), text, { flag: "wx" }); // 既にあるファイルは上書きしない
+    console.log(`✔ ${path} を作成しました`);
+  }
+  if (native) console.log(`  次に guide.yaml へ確かめた値を書き、\`pnpm guide:validate ${id}\` の指摘がなくなるまで直してください。`);
+  else if (String(entry.description).startsWith("TODO")) console.log("  説明文（description / descriptionEn）を書いてから `pnpm guide:validate` を実行してください。");
 }

@@ -34,12 +34,13 @@
 
 ### チェックリスト
 
-- [ ] `pnpm validate` でエラーがない（スキーマ・重複・日付・URL 形式）
+- [ ] `pnpm guide:validate` でエラーがない（スキーマ・重複・日付・URL 形式・サイト内ガイドの本文）
 - [ ] `pnpm check-links --only <id>` でリンク切れがない
 - [ ] `description` / `descriptionEn` は 280 文字以内で、`tags` と `tagsEn` は同じ数・同じ順序
 - [ ] `tags` は既存のタグから優先して選び、形状（分割 / 一体型 / マクロパッド）を入れた
 - [ ] `shopLinks` は現在購入できるものだけにした
 - [ ] 修正の場合は `updatedAt` を今日の日付にした
+- [ ] サイト内ガイドの場合は、本文と図の掲載許諾を得て、値の出典を `guide.yaml` の `source` に書いた
 
 ### 補足・コメント
 

@@ -157,23 +157,35 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
         const guideId = (url) => url && new URL(url).pathname.match(/^(?:\/en)?\/guides\/([^/]+)\/$/)?.[1];
         const release = (title) => title?.style.removeProperty("view-transition-name");
         let carried;
+        let generation = 0;
         const carryName = (transition, to, from) => {
+          const current = ++generation;
           release(carried); // 戻る操作で復元したページに、前回の名前が残っていることがある
           const id = transition && (guideId(to) ?? guideId(from));
           if (!id) return;
           const title =
             guideId(location.href) === id
               ? document.getElementById("detail-title")
-              : document.querySelector(`[data-guide-id="${CSS.escape(id)}"] .guide-card__title`);
+              : document.querySelector(`[data-guide-id="${CSS.escape(id)}"] .guide-card__title span`);
           if (!title?.checkVisibility({ visibilityProperty: true })) return;
           const { top, bottom } = title.getBoundingClientRect();
           if (bottom <= 0 || top >= innerHeight) return;
           title.style.viewTransitionName = "guide-name";
           carried = title;
-          transition.finished.finally(() => release(title));
+          // 開いてすぐ戻ると、前の遷移の終了が後から届く。その間に付け直した名前は消さない。
+          const settle = () => current === generation && release(title);
+          transition.finished.then(settle, settle);
         };
-        addEventListener("pageswap", (e) => carryName(e.viewTransition, e.activation?.entry?.url, location.href));
-        addEventListener("pagereveal", (e) => carryName(e.viewTransition, location.href, window["navigation"]?.activation?.from?.url));
+        // ページ全体は、離れるときだけ取り込む（理由は global.css）。
+        const root = document.documentElement.style;
+        addEventListener("pageswap", (e) => {
+          root.viewTransitionName = "root";
+          carryName(e.viewTransition, e.activation?.entry?.url, location.href);
+        });
+        addEventListener("pagereveal", (e) => {
+          root.removeProperty("view-transition-name"); // 戻る操作で復元したページには、離れたときの指定が残っている
+          carryName(e.viewTransition, location.href, window["navigation"]?.activation?.from?.url);
+        });
       })();
     </script>
     <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />

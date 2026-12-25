@@ -2,6 +2,9 @@
 import { languages, type Locale } from "../i18n/ui";
 import { useTranslations, getLocalePath, getAlternateLang } from "../i18n/utils";
 import { wordmarkDots } from "../lib/wordmark";
+// 横断検索は、開いたときに site.ts がこの URL から読み込む。一覧の検索と共通の部品を使うため、通常の書き方では
+// 共通部分が別ファイルに分かれ、一覧の初期読み込みが 1 件増える。?worker&url は、独立した 1 ファイルにまとめる指定。
+import paletteUrl from "../scripts/palette.ts?worker&url";
 
 type Props = { lang: Locale; alternatePath: string };
 const { lang, alternatePath } = Astro.props;
@@ -21,6 +24,9 @@ const home = getLocalePath(lang);
       <span>{t("meta.siteName")}</span>
     </a>
     <nav class="nav" aria-label={t("nav.label")}>
+      <button type="button" class="nav-search" data-palette={paletteUrl} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
+        {t("nav.search")}<kbd aria-hidden="true">⌘K</kbd>
+      </button>
       <a href={getLocalePath(lang, "/guides/")} class="nav-index" title={t("index.title")}>A–Z</a>
       <a href={alternatePath} data-lang-toggle hreflang={alternateLang} lang={alternateLang}>
         {languages[alternateLang]}
@@ -65,22 +71,27 @@ const home = getLocalePath(lang);
     font-weight: 500;
     margin-inline-end: -12px;
   }
-  .nav a, .theme-toggle {
+  .nav a, .nav button {
     display: grid;
     place-items: center;
     min-width: 44px;
     min-height: 44px;
   }
-  .nav a:hover { text-decoration: underline; }
+  .nav a:hover, .nav-search:hover { text-decoration: underline; }
+  .nav .nav-search { grid-auto-flow: column; gap: 10px; }
+  kbd { color: var(--text-mute); font: 12px var(--mono); }
   .theme-toggle svg { transition: transform .25s; }
   .theme-toggle[aria-pressed="true"] svg { transform: rotate(180deg); }
-  :global(html:not(.js)) .theme-toggle { display: none; }
+  :global(html:not(.js)) .nav button { display: none; }
+  @media (max-width: 960px), (hover: none) {
+    kbd { display: none; }
+  }
 
   @media (max-width: 700px) {
     .header-inner { min-height: 76px; }
-    .nav { gap: 10px; font-size: 13px; }
+    .nav { gap: 8px; font-size: 13px; }
     .nav .nav-index { display: none; }
     .logo { font-size: 0; gap: 0; }
-    .logo-svg { width: min(47vw, 200px); }
+    .logo-svg { width: min(45vw, 200px); }
   }
 </style>

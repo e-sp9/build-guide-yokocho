@@ -35,7 +35,8 @@ export function emptyState(): BrowserState {
 const HYPHENS = /[‐-―−﹘﹣－]/g;
 
 /**
- * 検索用の正規化: 全角/半角（NFKC）、大文字/小文字、カタカナ/ひらがな、ハイフン類の揺れを吸収する。
+ * 検索用の正規化: 全角/半角（NFKC）、大文字/小文字、カタカナ/ひらがな、ハイフン類、
+ * 寸法のかけ算記号（M2×5 と M2x5、3 × 6 と 3x6）の揺れを吸収する。
  */
 export function normalizeText(input: string): string {
   return input
@@ -43,13 +44,14 @@ export function normalizeText(input: string): string {
     .toLowerCase()
     .replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60))
     .replace(HYPHENS, "-")
+    .replace(/(\d) ?[x×✕] ?(?=\d)/g, "$1x")
     .replace(/\s+/g, " ")
     .trim();
 }
 
 /** 区切り文字を取り除いた形（"corne v4" と "cornev4"、"3x6" と "3 x 6" を同一視する） */
 export function compactText(normalized: string): string {
-  return normalized.replace(/[\s\-_.・/#()（）[\]]+/g, "");
+  return normalized.replace(/[\s\-_.・·/#()（）[\]]+/g, "");
 }
 
 /** スペース（全角含む）区切りのキーワード。重複は除く。 */

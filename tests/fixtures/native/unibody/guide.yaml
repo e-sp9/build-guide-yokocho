@@ -1,0 +1,32 @@
+# 一体型の機種の見本。検査とひな形のテストで使い、サイトには載せない。
+hardware: rev1.2
+status: released
+title: { ja: Slate60 ビルドガイド, en: Slate60 Build Guide }
+keys: { total: 61, source: "pcb:slate60.kicad_pcb の SW1〜SW61" }
+sections: { troubleshooting: help }
+screws:
+  M2x4: { source: "bom:bom.csv の 4 行目" }
+  M2.5x6: { part: HSB-2506, source: "bom:bom.csv の 5 行目" }
+joints:
+  - id: plate
+    screw: M2x4
+    total: 8
+    name: { ja: プレート, en: Switch plate }
+    into: { ja: 基板のスペーサー, en: PCB spacers }
+    recount: { ja: プレート, en: on the plate }
+    source: "cad:case.step"
+  - id: bottom
+    screw: M2.5x6
+    total: 6
+    name: { ja: 底面, en: Base }
+    into: { ja: ケースのインサート, en: Case inserts }
+    recount: { ja: 底面, en: on the base }
+    source: "cad:case.step"
+boards:
+  - silk: SLATE60 R1.2
+    name: { ja: メイン基板, en: Main board }
+    faces: front
+    qty: 1
+    keys: 61
+    role: { ja: 全61キーと USB-C, en: All 61 keys and USB-C }
+    source: "pcb:slate60.kicad_pcb"
