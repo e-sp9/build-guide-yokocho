@@ -174,6 +174,7 @@ pnpm test:e2e                         # 配信と画面のテスト。先に pnp
 - 検索と絞り込みは `src/lib/search.ts`、URL との同期は `src/lib/url-state.ts` にあります。
 - `⌘K` の検索は [`src/scripts/palette.ts`](./src/scripts/palette.ts)、索引と並び順は [`src/lib/palette.ts`](./src/lib/palette.ts) にあります。スクリプト、CSS、索引（`/data/search-ja.json`、`/data/search-en.json`）は、検索を開くまで読み込みません。
 - サイト内ガイドの `guide.yaml` と本文は [`src/lib/native-guide/`](./src/lib/native-guide/) で読み取り、展開し、検査します。サイトのビルド、`pnpm guide:validate`、検索の索引、テストが同じ処理を使います。
+- 外部のリンクは新しいタブ、ページ内とサイト内のリンクは同じタブで開きます。サイト内ガイドの本文には [`src/lib/external-links.ts`](./src/lib/external-links.ts) がビルド時に指定を付けます。コンポーネントに外部のリンクを書くときは `target="_blank" rel="noopener noreferrer"` と、新しいタブで開くことを伝える読み上げ用の文字を付けます。漏れは `pnpm test:deploy` で見つかります。
 - ページの遷移と詳細ページの先読みは [`src/layouts/Layout.astro`](./src/layouts/Layout.astro) にまとめてあり、`tests/e2e/navigation.spec.ts` で確認しています。
 - 登録データや `guide.yaml` の項目を変えたら、`pnpm schema:generate` で `schemas/` を書き出し直します。エディタの候補と説明に使います。
 - OGP 画像は `scripts/lib/og.ts` で描きます。`pnpm build` が `public/og/` などに作り、`dist/` に入ります。見た目を変えたら `scripts/lib/og-files.ts` の `TEMPLATE_VERSION` を上げてください。画像の URL には中身に応じた `?v=` が付くので、SNS には新しい画像として伝わります。
@@ -197,7 +198,7 @@ pnpm test:e2e                         # 配信と画面のテスト。先に pnp
 | `pnpm build:og` | OGP 画像のうち、載せる内容が変わったものを作る。`--force` で全件を作り直す |
 | `pnpm build` | OGP 画像を作り、サイトを `dist/` に書き出す |
 | `pnpm test` | 単体テスト |
-| `pnpm test:deploy` | `dist/` の配信テスト。Cloudflare の設定、404、キャッシュ、全ページの OGP 画像を確かめる |
+| `pnpm test:deploy` | `dist/` の配信テスト。Cloudflare の設定、404、キャッシュ、全ページの OGP 画像とリンクの開き方を確かめる |
 | `pnpm test:e2e` | `pnpm test:deploy` のあと、`dist/` をブラウザで開いて確かめる。ポートは環境変数 `E2E_PORT`（既定は 4399） |
 | `pnpm verify` | `guide:validate`、lint、型チェック、単体テスト、ビルドを順に実行する |
 

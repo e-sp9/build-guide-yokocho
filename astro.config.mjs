@@ -2,6 +2,7 @@ import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import { defineConfig, passthroughImageService } from "astro/config";
 import { assetHeaders } from "./src/lib/asset-headers.ts";
+import { rehypeExternalLinks } from "./src/lib/external-links.ts";
 import { rehypeNativeGuide } from "./src/lib/native-guide/rehype.ts";
 import { nativeGuideWatch, remarkNativeGuide } from "./src/lib/native-guide/remark.ts";
 
@@ -16,7 +17,7 @@ export default defineConfig({
   image: { service: passthroughImageService() },
   // サイト内ガイドの MDX もこの設定を受け継ぐ。
   markdown: {
-    processor: unified({ smartypants: false, remarkPlugins: [remarkNativeGuide], rehypePlugins: [rehypeNativeGuide] }),
+    processor: unified({ smartypants: false, remarkPlugins: [remarkNativeGuide], rehypePlugins: [rehypeNativeGuide, rehypeExternalLinks] }),
   },
   integrations: [mdx(), assetHeaders()],
   vite: {
