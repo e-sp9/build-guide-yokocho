@@ -12,10 +12,10 @@ const t = useTranslations(lang);
   <a href={getLocalePath(lang)}>{t("meta.siteName")}</a>
   <ul>
     <li><a href={getLocalePath(lang, "/guides/")}>{t("footer.index")}</a></li>
-    <li><a href={CONTRIBUTING_URL}>{t("footer.contribute")}</a></li>
-    <li><a href={NEW_GUIDE_ISSUE_URL}>{t("footer.request")}</a></li>
+    <li><a href={CONTRIBUTING_URL} target="_blank" rel="noopener noreferrer">{t("footer.contribute")}<span class="sr-only">{t("a11y.newTab")}</span></a></li>
+    <li><a href={NEW_GUIDE_ISSUE_URL} target="_blank" rel="noopener noreferrer">{t("footer.request")}<span class="sr-only">{t("a11y.newTab")}</span></a></li>
     <li><a href={getLocalePath(lang, "/feed.xml")}>{t("footer.feed")}</a></li>
-    <li><a href={REPO_URL}>GitHub</a></li>
+    <li><a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only">{t("a11y.newTab")}</span></a></li>
   </ul>
 </footer>
 
