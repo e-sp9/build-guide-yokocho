@@ -65,12 +65,14 @@ export function factsTable(name: TableName, guide: NativeGuide, lang: Locale, wh
           { head: t("実装済み（1枚）", "Pre-assembled (per board)"), cell: (b) => b.populated ?? "", number: true },
         guide.boards.some((b) => b.fit) &&
           { head: t("自分で付ける部品（1枚）", "You fit (per board)"), cell: (b) => b.fit?.[lang] ?? t("なし", "None") },
+        guide.boards.some((b) => b.orientation) &&
+          { head: t("取り付け向き", "Orientation"), cell: (b) => b.orientation?.[lang] ?? "—" },
         { head: t("役割", "Role"), cell: (b) => b.role[lang] },
       ]);
     case "handsolder":
       return table(guide.handsolder, [
         { head: t("部品", "Part"), cell: (p) => p.name[lang] },
-        { head: t("型番", "Part number"), cell: (p) => p.part },
+        { head: t("型番・仕様", "Part number or size"), cell: (p) => p.part },
         { head: t("1台の個数", "Per keyboard"), cell: (p) => p.qty, number: true },
         { head: t("付ける場所", "Location"), cell: (p) => p.place[lang] },
         { head: t("部品を置く面", "Side the part sits on"), cell: (p) => SIDES[lang][p.side] },

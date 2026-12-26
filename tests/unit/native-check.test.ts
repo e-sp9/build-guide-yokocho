@@ -31,23 +31,26 @@ const EN = "en.mdx";
 
 const MUTATIONS: Mutation[] = [
   // ---- 構造データ ----
-  ["yaml/syntax", "引用符の閉じ忘れ", Y, swap(Y, 'fit: { ja: ソケット18、LED 1, en: "18 sockets, 1 LED" }', 'fit: { ja: ソケット18、LED 1, en: "18 sockets, 1 LED }')],
-  ["yaml/alias", "エイリアスの書き間違い", Y, swap(Y, "    part: UC-0212\n    source: *parts", "    part: UC-0212\n    source: *part")],
+  ["data/duplicate", "手順 ID の重複", Y, swap(Y, "  - id: case", "  - id: kit")],
+  ["route/chapter", "開始する章を省略している", Y, (g) => { edit(g, Y, "start: phase-1", "start: swd"); }],
+  ["route/chapter", "前工程に章以外を指定", Y, (g) => { edit(g, Y, "include: [ print, inserts ]", "include: [ print, keycaps ]"); }],
+  ["yaml/syntax", "引用符の閉じ忘れ", Y, swap(Y, 'fit: { ja: SK1〜SK18、D23、電池線J1, en: "SK1–SK18, D23, battery J1" }', 'fit: { ja: SK1〜SK18、D23、電池線J1, en: "SK1–SK18, D23, battery J1 }')],
+  ["yaml/alias", "エイリアスの書き間違い", Y, swap(Y, "    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *parts", "    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *part")],
   ["yaml/alias", "自分自身を含むエイリアス", Y, swap(Y, "status: prototype", "status: &loop [ *loop ]")],
   ["data/unknown-key", "項目名の書き間違い", Y, swap(Y, "screwMaker: WILCO", "screwMakr: WILCO")],
-  ["data/no-source", "根拠の欠落", Y, swap(Y, "    part: UC-0212\n    source: *parts", "    part: UC-0212")],
+  ["data/no-source", "根拠の欠落", Y, swap(Y, "    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *parts", "    part: UC-0206")],
   ["data/source", "出典の種類がない", Y, swap(Y, "  right: 18\n  source: *readme", "  right: 18\n  source: README")],
   ["fact/approximate", "構造データの「約4」", Y, swap(Y, "    left: 4\n    right: 4", "    left: 約4\n    right: 4")],
   ["data/schema", "負の本数", Y, swap(Y, "    left: 4\n    right: 4", "    left: -4\n    right: 4")],
   ["data/duplicate", "締結箇所の ID の重複", Y, swap(Y, "  - id: usb-boards\n    screw", "  - id: plates\n    screw")],
-  ["joint/unknown-screw", "登録していない長さのネジ", Y, swap(Y, "    screw: M2x12", "    screw: M2x10")],
+  ["joint/unknown-screw", "登録していない長さのネジ", Y, swap(Y, "    screw: M2x6", "    screw: M2x10")],
   ["data/mixed-count", "左右に分かれた機種での total", Y, swap(Y, "    left: 3\n    right: 3", "    total: 6")],
-  ["screw/unused", "使う場所のないネジ", Y, swap(Y, "  M2x12:\n    part: UC-0212\n    source: *parts", "  M2x12:\n    part: UC-0212\n    source: *parts\n  M2x8: { source: *parts }")],
-  ["screw/recount", "再確認表の書き漏れ", Y, swap(Y, "recount: [ base, plates, window-clamps ]", "recount: [ base, plates ]")],
+  ["screw/unused", "使う場所のないネジ", Y, swap(Y, "  M2x6:\n    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *parts", "  M2x6:\n    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *parts\n  M2x8: { source: *parts }")],
+  ["screw/recount", "再確認表の書き漏れ", Y, swap(Y, "recount: [ base, plates, window-clamps, enc-retainer ]", "recount: [ base, plates ]")],
   ["keys/boards", "基板ごとのキー数との食い違い", Y, swap(Y, "  right: 18\n  source", "  right: 17\n  source")],
   ["figure/spot", "座標が画像の外", Y, swap(Y, "main-boards: [ 173, 326 ]", "main-boards: [ 1730, 326 ]")],
   ["figure/spot", "座標の締結箇所の書き間違い", Y, swap(Y, "      main-boards: [ 173, 326 ]", "      main-board: [ 173, 326 ]")],
-  ["data/parity", "表の説明の日英で数が違う", Y, swap(Y, "19 × 11.6 × 3.8 mm, 5 g each", "19 × 11.6 × 3.3 mm, 5 g each")],
+  ["data/parity", "表の説明の日英で数が違う", Y, swap(Y, "19.0 × 11.6 × 3.8 mm, 5 g each", "19.0 × 11.6 × 3.3 mm, 5 g each")],
   ["data/unverified", "公開中のガイドに残った unverified", Y, swap(Y, "  right: 18\n  source: *readme", "  right: 18\n  source: unverified")],
   ["data/unverified", "公開中のガイドに残った未確認の一覧", Y, (g) => void (g.texts[Y] += "unverified:\n  - ダイヤルの重さ\n")],
   ["status/draft", "執筆中のままの公開", Y, swap(Y, "status: prototype", "status: draft")],
@@ -106,21 +109,21 @@ const MUTATIONS: Mutation[] = [
   // ---- 本文の数値と表記 ----
   ["fact/approximate", "「約4本」", JA, swap(JA, "内側から M2×5 を4本、対角に", "内側から M2×5 を約4本、対角に")],
   ["fact/approximate", "about 4 screws", EN, swap(EN, "tighten 4 M2×5 screws a little", "tighten about 4 M2×5 screws a little")],
-  ["fact/unsupported-number", "根拠のないネジの本数", JA, swap(JA, "M2×5 の26本、M2×6 の12本", "M2×5 の26本、M2×6 の13本")],
+  ["fact/unsupported-number", "根拠のないネジの本数", JA, swap(JA, "M2×5 の26本、M2×6 の14本", "M2×5 の26本、M2×6 の13本")],
   ["fact/unsupported-number", "その節で締める本数との違い", JA, swap(JA, "底から M2×6 を片手に3本ずつ入れ", "底から M2×6 を片手に2本ずつ入れ")],
   ["fact/unsupported-number", "表に書いた本数の誤り", JA, swap(JA, "`04L CORNER` の筒状の押さえ | M2×5（UC-0205） | 2 |", "`04L CORNER` の筒状の押さえ | M2×5（UC-0205） | 5 |")],
-  ["fact/unsupported-number", "英語の本数の誤り", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all 26 M2×5, 13 M2×6")],
-  ["fact/unsupported-number", "英語の本数の誤り（単語）", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all twenty-six M2×5, thirteen M2×6")],
-  ["fact/unsupported-number", "修飾語を挟んだ英語の本数の誤り", EN, swap(EN, "The M2×12 screws fix this retainer to the control module", "The four supplied M2×12 screws fix this retainer to the control module")],
-  ["fact/unsupported-number", "英語の本数の誤り（13x）", EN, swap(EN, "used all 26 M2×5, 12 M2×6", "used all 26x M2×5, 13x M2×6")],
+  ["fact/unsupported-number", "英語の本数の誤り", EN, swap(EN, "used all 26 M2×5, 14 M2×6", "used all 26 M2×5, 13 M2×6")],
+  ["fact/unsupported-number", "英語の本数の誤り（単語）", EN, swap(EN, "used all 26 M2×5, 14 M2×6", "used all twenty-six M2×5, thirteen M2×6")],
+  ["fact/unsupported-number", "修飾語を挟んだ英語の本数の誤り", EN, swap(EN, "The M2×6 screws fix this retainer to the control module", "The seven supplied M2×6 screws fix this retainer to the control module")],
+  ["fact/unsupported-number", "英語の本数の誤り（13x）", EN, swap(EN, "used all 26 M2×5, 14 M2×6", "used all 26x M2×5, 13x M2×6")],
   ["fact/unsupported-number", "行を折り返した本数の誤り", EN, swap(EN, "and 40 screws per keyboard", "and 41\nscrews per keyboard")],
   ["fact/unsupported-number", "キー数の誤り", JA, swap(JA, "左右に分かれた39キーの", "左右に分かれた38キーの")],
   ["fact/unsupported-number", "左右のキー数の誤り", JA, swap(JA, "39キー（左21、右18）", "39キー（左20、右19）")],
-  ["fact/unsupported-number", "部品の個数の誤り", JA, swap(JA, "支持球3個が入り", "支持球4個が入り")],
-  ["version/mismatch", "対象と違う版", JA, swap(JA, "| ケース | A-5.12.0-35deg |", "| ケース | A-5.11.0-35deg |")],
+  ["fact/unsupported-number", "部品の個数の誤り", JA, swap(JA, "セラミックの支持球3個", "セラミックの支持球4個")],
+  ["version/mismatch", "対象と違う版", JA, swap(JA, "RMK 0.9.0", "RMK 0.8.0")],
   ["version/mismatch", "基板の版の違い", EN, swap(EN, "REV.0", "REV.1")],
   ["screw/unknown", "使っていないネジの長さ", JA, swap(JA, "M2×6 は先端が穴の底に近づくので", "M2×8 は先端が穴の底に近づくので")],
-  ["part/mismatch", "品番の書き間違い", JA, swap(JA, "使うネジは M2×5（UC-0205）が4本です", "使うネジは M2×5（UC-0202）が4本です")],
+  ["part/mismatch", "品番の書き間違い", JA, swap(JA, "M2×5（UC-0205）", "M2×5（UC-0202）")],
   ["silk/mismatch", "刻印の書き間違い", JA, swap(JA, "`05L ENC` を水平に保ちます", "`05R ENC` を水平に保ちます")],
   ["silk/mismatch", "刻印の字抜け", EN, swap(EN, "keep `05L ENC` level", "keep `05L EN` level")],
   ["text/placeholder", "書きかけの印", JA, swap(JA, "底面を閉じるネジは", "TODO 底面を閉じるネジは")],
@@ -137,8 +140,11 @@ const MUTATIONS: Mutation[] = [
   // ---- 日英の一致 ----
   ["parity/sections", "英語の節の抜け", EN, (g) => { const text = g.texts[EN]!; g.texts[EN] = text.slice(0, text.indexOf("### ", text.indexOf("#phase-4-12 "))) + text.slice(text.indexOf("### ", text.indexOf("#phase-4-13 "))); }],
   ["parity/steps", "英語の手順の抜け", EN, (g) => { g.texts[EN] = g.texts[EN]!.replace(/\n\d+\. From the back of the board, tighten[^\n]*/, ""); }],
-  ["parity/tables", "英語の表の行の抜け", EN, (g) => { edit(g, EN, "| Key pitch | 17 mm |\n", ""); return 9; }],
-  ["parity/components", "片方だけの <Screws>", EN, (g) => { edit(g, EN, 'Screws: <Screws joint="main-boards" />.', "Use the screws from the bag."); return 665; }],
+  ["parity/tables", "英語の表の行の抜け", EN, (g) => {
+    const row = g.texts[EN]!.split("\n").find((line) => line.startsWith("| Upper shell |"))!;
+    return edit(g, EN, row + "\n", "") - 2;
+  }],
+  ["parity/components", "片方だけの <Screws>", EN, (g) => { return edit(g, EN, 'Screws: <Screws joint="main-boards" />.', "Use the screws from the bag.") - 2; }],
   ["parity/blocks", "片方だけの段落", EN, swap(EN, "\n\n## Phase 1", "\n\nAn extra paragraph.\n\n## Phase 1")],
   ["parity/screws", "ネジの種類の取り違え", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom", "Never use M2×12 here, because its tip comes close to the bottom")],
   ["parity/screw-count", "ネジの規格ごとの本数の入れ替え", EN, swap(EN, "by M2×5, 4 per hand, and the plates are fixed to the upper shells by M2×6, 2 per hand", "by M2×5, 2 per hand, and the plates are fixed to the upper shells by M2×6, 4 per hand")],
@@ -152,14 +158,14 @@ const MUTATIONS: Mutation[] = [
   ["parity/screw-count", "片手の本数を全体の本数にする", EN, swap(EN, "The base is closed with M2×6, 3 per hand.", "The base is closed with M2×6, 3 in total.")],
   ["parity/number", "表の左右の数の入れ替え", EN, swap(EN, "| Upper shell | 5 | 3 |", "| Upper shell | 3 | 5 |")],
   ["parity/codes", "刻印の訳し漏れ", EN, swap(EN, "keep `05L ENC` level", "keep the encoder board level")],
-  ["parity/units", "単位の取り違え", EN, swap(EN, "| Key pitch | 17 mm |", "| Key pitch | 17 cm |")],
+  ["parity/units", "単位の取り違え", EN, swap(EN, "a 0.4 mm nozzle", "a 0.4 cm nozzle")],
   ["parity/number", "数の写し間違い", EN, swap(EN, "in 24 directions", "in 42 directions")],
   ["parity/number", "英語だけに数字で書いたネジの本数", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom of the hole.\n- The base", "Never use the 4 M2×6 screws here, because the tip comes close to the bottom of the hole.\n- The base")],
   ["parity/number", "英語だけに単語で書いたネジの本数", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom of the hole.\n- The base", "Never use the four M2×6 screws here, because the tip comes close to the bottom of the hole.\n- The base")],
-  ["parity/number", "英語だけに、修飾語を挟んで単語で書いたネジの本数", EN, swap(EN, "The M2×12 screws fix this retainer to the control module", "The four supplied M2×12 screws fix this retainer to the control module")],
-  ["parity/number", "英語だけに、修飾語を挟んで数字で書いたネジの本数", EN, swap(EN, "The M2×12 screws fix this retainer to the control module", "The 4 supplied M2×12 screws fix this retainer to the control module")],
+  ["parity/number", "英語だけに、修飾語を挟んで単語で書いたネジの本数", EN, swap(EN, "The M2×6 screws fix this retainer to the control module", "The seven supplied M2×6 screws fix this retainer to the control module")],
+  ["parity/number", "英語だけに、修飾語を挟んで数字で書いたネジの本数", EN, swap(EN, "The M2×6 screws fix this retainer to the control module", "The 4 supplied M2×6 screws fix this retainer to the control module")],
   ["parity/number", "折り返した行にある、英語だけのネジの本数", EN, (g) => edit(g, EN, "Never use M2×6 here, because its tip comes close to the bottom of the hole.\n- The base", "Never use the\n  four long screws or M2×6 here, because the tip comes close to the bottom of the hole.\n- The base") + 1],
-  ["parity/code-block", "コマンドの違い", EN, (g) => edit(g, EN, "cd omnis-keyboard/firmware", "cd omnis/firmware") - 2],
+  ["parity/code-block", "コマンドの違い", EN, (g) => edit(g, EN, "cd omnis-keyboard/firmware", "cd omnis/firmware") - 1],
 
   // ---- ファイル ----
   ["file/missing", "英語の本文がない", EN, (g) => void delete g.texts[EN]],
@@ -213,9 +219,12 @@ describe("変異テスト", () => {
     for (const [file, lang] of [[JA, "ja"], [EN, "en"]] as const) {
       for (const text of omnis.texts[file]!.split("\n").filter((t) => /M2×/.test(t))) {
         const want = read(text, lang);
-        for (const { index } of text.matchAll(/ |(?<=[、。をはがの本])(?=[^\s、。])/g)) {
-          expect(read(`${text.slice(0, index)}\n${text.slice(index).trimStart()}`, lang), text).toEqual(want);
-          wrapped++;
+        // 文章量によらず英語の数詞や 2x 表記でも折り返しを検査する。
+        for (const variant of new Set(file === EN ? [text, inWords(text), times(text)] : [text])) {
+          for (const { index } of variant.matchAll(/ |(?<=[、。をはがの本])(?=[^\s、。])/g)) {
+            expect(read(`${variant.slice(0, index)}\n${variant.slice(index).trimStart()}`, lang), variant).toEqual(want);
+            wrapped++;
+          }
         }
         if (lang === "en") for (const rewritten of [inWords(text), times(text)]) expect(read(rewritten, lang), rewritten).toEqual(want);
       }

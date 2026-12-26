@@ -132,7 +132,7 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
   const add = (code: string, path: Path, message: string, fix: string, values: Pick<Finding, "expected" | "actual"> = {}) =>
     findings.push({ code, line: lineOf(path), message, ...values, fix });
 
-  const unique = (field: "joints" | "boards" | "prints", pick: (index: number) => string, label: string) => {
+  const unique = (field: "joints" | "boards" | "prints" | "routes", pick: (index: number) => string, label: string) => {
     const seen = new Set<string>();
     data[field].forEach((_, i) => {
       const value = pick(i);
@@ -140,6 +140,7 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
       seen.add(value);
     });
   };
+  unique("routes", (i) => data.routes[i].id, "手順");
   unique("joints", (i) => data.joints[i].id, "締結箇所");
   unique("boards", (i) => data.boards[i].silk, "刻印");
   unique("prints", (i) => data.prints[i].file, "造形ファイル");

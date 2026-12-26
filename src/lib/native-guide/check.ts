@@ -187,6 +187,18 @@ function checkFacts(guide: NativeGuide, { lineOf }: ParsedYaml, bodies: Body[], 
       });
     }
   }
+  const chapters = new Set(bodies.flatMap((b) => b.outline.sections.filter((s) => s.depth === 2).map((s) => s.id)));
+  const extra = new Set(guide.routes.flatMap((r) => r.include));
+  for (const [i, route] of guide.routes.entries()) {
+    for (const id of [route.start, ...route.include]) {
+      if (!chapters.has(id) || (extra.has(id) && !route.include.includes(id))) {
+        report({
+          code: "route/chapter", line: lineOf(["routes", i]), message: `${route.id} では章 ${id} を開けません`,
+          actual: id, fix: "## で始まる章の ID を指定し、開始する章が前工程なら include に加えます。",
+        });
+      }
+    }
+  }
   const figures = new Set(bodies.flatMap((b) => b.outline.figures.map((f) => f.id)));
   for (const id of Object.keys(guide.figures)) {
     if (!figures.has(id)) {

@@ -15,14 +15,15 @@ const alternate = getAlternateLang(lang);
 const [guide, entry] = await Promise.all([getEntry("nativeGuides", id), getEntry("nativeGuideTexts", `${id}/${lang}`)]);
 if (!guide || !entry) throw new Error(`本文がありません: src/content/native-guides/${id}/ の guide.yaml と ${lang}.mdx を確認してください`);
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
-const { hardware, title, status } = guide.data;
-const { index, rail, quick, parts, fasteners } = guideContents(guide.data, headings, remarkPluginFrontmatter as SectionRoles, lang);
+const { hardware, title, status, routes } = guide.data;
+const { index, rail, quick, parts, fasteners, inserts, preparation, extra } = guideContents(guide.data, headings, remarkPluginFrontmatter as SectionRoles, lang);
 const revision = {
   draft: ja ? "下書き" : "Draft",
   prototype: ja ? "試作版" : "Prototype",
   released: ja ? "正式版" : "Released",
 }[status];
 const all = ja ? "すべての節" : "All sections";
+const choose = ja ? "手順を選ぶ" : "Choose a route";
 const pin = ja ? "この節にしおりを挟む" : "Bookmark this section";
 const close = ja ? "閉じる" : "Close";
 ---
@@ -33,9 +34,10 @@ const close = ja ? "閉じる" : "Close";
       <button type="button" data-index aria-haspopup="dialog">{all} <span aria-hidden="true">＋</span></button>
     </div>
     {rail.map(({ slug, depth, phase, text }) => (
-      <a href={`#${slug}`} class:list={{ sub: depth === 3, "phase-link": depth === 2 && !!phase }}>
+      <a href={`#${slug}`} data-prep={extra.has(slug) ? slug : undefined} class:list={{ sub: depth === 3, "phase-link": depth === 2 && !!phase }}>
         {depth === 2 && phase && <span>Phase <b>{phase.padStart(2, "0")}</b></span>}
-        {depth === 2 && phase ? text.replace(/^Phase \d+:?\s*/, "") : text}
+        {slug === "guide" && routes.length ? choose : depth === 2 && phase ? text.replace(/^Phase \d+:?\s*/, "") : text}
+        {slug === "guide" && routes.length > 0 && <small data-route-label />}
       </a>
     ))}
     {fasteners && (
@@ -44,6 +46,11 @@ const close = ja ? "閉じる" : "Close";
         {fasteners.rows.map((s) => <a href={`#${fasteners.slug}`} data-screw={s.id}>{s.label}<b>{s.total}</b></a>)}
         <span>{ja ? "合計" : "Total"}<b>{fasteners.total}</b></span>
       </div>
+    )}
+    {inserts && (
+      <a class="inserts" data-prep={extra.has(inserts.slug) ? inserts.slug : undefined} href={`#${inserts.slug}`}>
+        {ja ? "インサート" : "Inserts"} <b>{inserts.total}</b>
+      </a>
     )}
   </nav>
   <div class="manual-content">
@@ -66,6 +73,11 @@ const close = ja ? "閉じる" : "Close";
         <a class="prev" aria-label={ja ? "前の節" : "Previous section"} aria-keyshortcuts="k">↑</a>
         <a class="next" aria-label={ja ? "次の節" : "Next section"} aria-keyshortcuts="j">↓</a>
       </div>
+      {preparation.length > 0 && (
+        <nav class="quick prep-links" aria-label={ja ? "組み立ての準備" : "Preparation"}>
+          {preparation.map((h) => <a data-prep={h.slug} href={`#${h.slug}`}>{h.text}</a>)}
+        </nav>
+      )}
       <nav class="quick" aria-label={ja ? "よく使う項目" : "Shortcuts"}>
         {quick.map(({ heading, label }) => (
           <a href={`#${heading.slug}`} title={heading.text} aria-label={`${label} · ${heading.text}`}>{label}</a>
@@ -76,6 +88,16 @@ const close = ja ? "閉じる" : "Close";
       <header>
         <div class="revision">{revision} <span>{hardware}</span></div>
         <h2 id="manual-title">{title[lang]}</h2>
+        {routes.length > 0 && (
+          <nav class="routes" aria-label={choose}>
+            {routes.map((route) => (
+              <a href={`#${route.start}`} data-route={route.id} data-include={route.include.join(" ")}>
+                <strong>{route.label[lang]}</strong>
+                <span>{route.summary[lang]}</span>
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
       <Content />
     </div>
@@ -87,7 +109,7 @@ const close = ja ? "閉じる" : "Close";
       <button type="button" aria-label={close}>×</button>
     </div>
     <nav aria-label={all}>
-      {index.map((h) => <a class:list={{ sub: h.depth === 3 }} href={`#${h.slug}`}>{h.text}</a>)}
+      {index.map((h) => <a class:list={{ sub: h.depth === 3 }} href={`#${h.slug}`}>{h.slug === "guide" && routes.length ? choose : h.text}</a>)}
     </nav>
   </dialog>
   <FigureViewer lang={lang} />

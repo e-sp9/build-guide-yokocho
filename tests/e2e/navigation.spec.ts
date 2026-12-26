@@ -187,11 +187,12 @@ test.describe("ページの遷移", () => {
 
     test("前のページの画像は、下へスクロールした位置に着いても、新しいページに重なって消えていく", async ({ page }) => {
       await hold(page);
-      await page.goto(JA);
+      // 既定のキットでは前工程が省かれるので、はんだ付けの節で長いスクロールを再現する。
+      await page.goto("/guides/omnis/#phase-2-3");
       await page.evaluate(() => document.body.insertAdjacentHTML("beforeend",
         '<div style="position:fixed;inset:auto 0 0;height:100px;background:rgb(255 0 0);pointer-events:none"></div>'));
       await page.locator(toggle).click();
-      await page.waitForURL(EN);
+      await page.waitForURL("/en/guides/omnis/#phase-2-3");
       expect(await page.evaluate(() => scrollY)).toBeGreaterThan(10_000);
       /** 前のページにだけある赤い帯の色が、どれだけ残っているか。一部だけを撮ると、画面に出ない部分まで描かれてしまう */
       const redness = async () => {
