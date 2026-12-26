@@ -22,9 +22,9 @@ routes:
 
 versions:
   - value: REV.0
-    source: &readme doc:omnis-keyboard@fa40d95c case/README.md と設計者提供の REV.0 / v10 組立仕様（2026-12-26）
+    source: &readme doc:omnis-keyboard@c889ed7c case/README.md と設計者提供の REV.0 / v10 組立仕様（2026-12-26）
   - value: 0.9.0
-    source: doc:omnis-keyboard@fa40d95c firmware/README.md（初回通電検査、SWDの接続と電圧測定）
+    source: doc:omnis-keyboard@c889ed7c firmware/README.md（初回通電検査、SWDの接続と電圧測定）
 
 keys:
   left: 21
@@ -44,7 +44,7 @@ screws:
   M2x5:
     part: UC-0205
     recount: [ main-boards, usb-boards, cradles, corner-retainers, enc-ears, optical-board ]
-    source: &parts doc:omnis-keyboard@fa40d95c case/README.md「ネジと熱圧入インサート」
+    source: &parts doc:omnis-keyboard@c889ed7c case/README.md「ネジと熱圧入インサート」
   M2x6:
     part: UC-0206
     recount: [ base, plates, window-clamps, enc-retainer ]
@@ -52,15 +52,6 @@ screws:
 
 # ネジで固定する場所。作業する順に並べる。
 joints:
-  - id: enc-ears
-    screw: M2x5
-    left: 2
-    right: 0
-    name: { ja: 左エンコーダー小基板 `05L ENC` の耳, en: Left encoder board `05L ENC` ears }
-    insert: true
-    into: { ja: 左エンコーダー押さえの圧入済みインサート, en: Installed inserts in the left encoder retainer }
-    recount: { ja: "`05L ENC` の耳", en: on the `05L ENC` ears }
-    source: &joints doc:omnis-keyboard@fa40d95c case/README.md「ネジと熱圧入インサート」
   - id: main-boards
     screw: M2x5
     left: 4
@@ -69,6 +60,15 @@ joints:
     insert: true
     into: { ja: プレートの圧入済みインサート, en: Installed inserts in the plate }
     recount: { ja: "`01L MAIN` と `02R MAIN`", en: on `01L MAIN` and `02R MAIN` }
+    source: &joints doc:omnis-keyboard@c889ed7c case/README.md「ネジと熱圧入インサート」
+  - id: enc-ears
+    screw: M2x5
+    left: 2
+    right: 0
+    name: { ja: 左エンコーダー小基板 `05L ENC` の耳, en: Left encoder board `05L ENC` ears }
+    insert: true
+    into: { ja: 左エンコーダー押さえの圧入済みインサート, en: Installed inserts in the left encoder retainer }
+    recount: { ja: "`05L ENC` の耳", en: on the `05L ENC` ears }
     source: *joints
   - id: corner-retainers
     screw: M2x5
@@ -171,14 +171,14 @@ boards:
     source: *boards
   # 左35°コーナー（REV.0）
   - silk: 04L CORNER
-    orientation: { ja: 左クリック+90°・右クリック−90°・音声0°, en: "Left click +90°, right click −90°, voice 0°" }
+    orientation: { ja: 180°（1か所）右クリックSK2, en: "180° (1) right click SK2" }
     name: { ja: 左コーナー基板, en: Left corner board }
     faces: both
     qty: 1
     keys: 3
     fit: { ja: SK1〜SK3、配線J1・J2, en: "SK1–SK3, leads J1 and J2" }
     role: { ja: 角の3キーとエンコーダーの中継, en: 3 corner keys and the encoder connection }
-    source: *boards
+    source: doc:設計者提供の左コーナー確定仕様（2026-12-26）と omnis-keyboard@c889ed7c case/README.md「組み立てる」
   - silk: 05L ENC
     name: { ja: 左エンコーダー小基板, en: Left encoder board }
     faces: back
@@ -305,7 +305,7 @@ prints:
   - file: 01a_left_case.3mf
     name: { ja: 左アッパーケース, en: "Left upper shell" }
     qty: 1
-    source: &prints cad:omnis-keyboard@fa40d95c case/3mf/ と case/README.md「STLの一覧」
+    source: &prints cad:omnis-keyboard@c889ed7c case/3mf/ と case/README.md「STLの一覧」
   - file: 01b_right_case.3mf
     name: { ja: 右アッパーケース, en: "Right upper shell" }
     qty: 1
@@ -339,8 +339,8 @@ prints:
     qty: 1
     source: *prints
   - file: 04c_small_parts.3mf
-    name: { ja: ドラム・押さえ・段付きキー・スライダー, en: "Drum, retainers, stepped keys and sliders" }
-    qty: 12
+    name: { ja: ドラム・軸受・押さえ・段付きキー・スライダー, en: "Drum, bearing, retainers, stepped keys and sliders" }
+    qty: 13
     source: *prints
   - file: 05_right_trackball.3mf
     name: { ja: カップとベゼル, en: "Cup and bezel" }
@@ -400,26 +400,27 @@ figures:
     width: 1600
     height: 1000
     sha256: 2d8d63b662790ecf97a009e78005129953cc5838bb4822589c91d77ec8701483
+  # 図7・9・10は、omnis-keyboard@c889ed7c の公開STLの形と、基板データの部品位置から描いた。
+  # 図1・2・3・4・12の左コーナーは旧型。REV.0では手前にクリック2個を上下に並べ、上に1.75uの音声入力を置く。
+  # Figures 1, 2, 3, 4 and 12 show the earlier left corner, before the stacked clicks and 1.75u voice key.
   handsolder-map:
     file: fig-06-pcb-handsolder-map.webp
     width: 1600
     height: 1000
-    sha256: 3b4cace254ccfb400e58cdae9f7e27895a0c9dad3b5cc8bfa9c31b8162945795
-    focus: [ 1154, 513 ]
+    sha256: 33b2067e09d52988dcd2548f13a42dcc19c192a970921d26657ee284718df8c3
+    focus: [ 352, 800 ]
   left-module:
     file: fig-07-left-encoder-mount.webp
     width: 1600
     height: 1000
-    sha256: 9d91eda7c92d1e3f7b99fffdbde6bdffeca1a7aefffb8eb05b80c571a0c689d6
-    focus: [ 184, 379 ]
-  # 図10の白いコネクタは旧版。接続は本文と配線図（v10）を優先する。
-  # Figure 10 shows older white connectors. Follow the v10 instructions and wiring diagram.
+    sha256: c74e0dd7a2aaf2b200ceefc5b879e925126d70156d6b1d0b5a44df3024b3ff78
+    focus: [ 1240, 268 ]
   plates-and-switches:
     file: fig-11-switches-and-thumb.webp
     width: 1600
     height: 1000
-    sha256: d8b7fe3f7d4777cc1d8ded74da98a2b68a0c0faf54b71c162f137e639e583134
-    focus: [ 1344, 327 ]
+    sha256: 57dfbda17d2eadb1ea5c2f99676d25786e8430bf719245397fb1616a2e2e494f
+    focus: [ 800, 742 ]
   rear-and-optical:
     file: fig-08-right-sensor-and-cup.webp
     width: 1600
@@ -442,7 +443,7 @@ figures:
     width: 1600
     height: 1000
     sha256: 408dc6efc5518db0b437908eda0d107572423f9a7eaf55439f4fc9ee0c6b11bc
-  # フォーム、キー穴、ウエイトの区画、ネジ穴は omnis-keyboard@fa40d95c case/foam/ の型紙4枚、
+  # フォーム、キー穴、ウエイトの区画、ネジ穴は omnis-keyboard@c889ed7c case/foam/ の型紙4枚、
   # プレートと下ベースの外形とリブは同じコミットの公開STLから描いた。
   acoustic-foam:
     file: fig-13-acoustic-foam.webp

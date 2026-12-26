@@ -123,10 +123,10 @@ for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
   });
 }
 
-test("Omnis: 15表・14図・39の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
+test("Omnis: 17表・14図・39の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
   for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
     await page.goto(path);
-    await expect(page.locator("#guide table")).toHaveCount(15);
+    await expect(page.locator("#guide table")).toHaveCount(17);
     await expect(page.locator("#guide figure")).toHaveCount(14);
     await expect(page.locator("#guide h3[data-step]")).toHaveCount(39);
     await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
@@ -517,7 +517,7 @@ test.describe("JavaScript が使えないとき", () => {
     await page.goto("/guides/omnis/");
     await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
     await expect(page.locator(".fasteners")).toBeVisible();
-    await expect(page.locator("#guide table:visible")).toHaveCount(15);
+    await expect(page.locator("#guide table:visible")).toHaveCount(17);
     await expect(page.locator(".done:visible, .reader-bar:visible, .nav-search:visible")).toHaveCount(0);
     await page.locator('.manual-body tr[data-joint="cradles"] .spot').click();
     await expect(page.locator("#figure-screw-map")).toBeInViewport();

@@ -38,9 +38,9 @@ describe("Omnis の移行", () => {
    * 見本は REV.0 / v10 の原稿から書き出した。
    * 表の全セル・図・手順・見出しの ID のどれかが変わると、ここで差分が出る。意図した変更なら pnpm test -u で更新する。
    */
-  it.each(["ja", "en"] as const)("%s の15表・14図・39の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
+  it.each(["ja", "en"] as const)("%s の17表・14図・39の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
     const { guide, tree, outline } = expand(OMNIS, lang);
-    expect(find(tree, "table")).toHaveLength(15);
+    expect(find(tree, "table")).toHaveLength(17);
     expect(outline.figures).toHaveLength(14);
     expect(outline.sections.filter((s) => s.step)).toHaveLength(39);
 
@@ -84,7 +84,7 @@ describe("Omnis の移行", () => {
   it("REV.0 の造形・インサート・基板・手はんだ部品を内訳から照合する", () => {
     const { guide, contents } = expand(OMNIS, "ja");
     expect(guide.prints).toHaveLength(12);
-    expect(guide.prints.reduce((sum, p) => sum + p.qty, 0)).toBe(67);
+    expect(guide.prints.reduce((sum, p) => sum + p.qty, 0)).toBe(68);
     expect(contents.inserts).toEqual({ slug: "inserts", total: 32 });
     expect(guide.parts.find((p) => p.name.en === "Threaded inserts")?.qty).toBe(contents.inserts?.total);
     expect(guide.boards.map((b) => [b.silk, b.qty])).toEqual([
@@ -173,7 +173,7 @@ describe("ネジと図の位置", () => {
     expect(spots(tree)).toEqual([]);
     const map = find(tree, "figure").find((f) => f.data!.hProperties!.id === "figure-screw-map")!;
     expect(find(map, "button")[0].data!.hProperties).not.toHaveProperty("data-focus");
-    expect(find(tree, "table")).toHaveLength(15);
+    expect(find(tree, "table")).toHaveLength(17);
   });
 });
 
