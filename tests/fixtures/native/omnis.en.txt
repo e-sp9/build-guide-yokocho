@@ -353,12 +353,12 @@
 | Encoder retainer | M2×6 (UC-0206) | 2 | Step 6 of this section |
 | Window-frame clamps | M2×6 (UC-0206) | 2 | Step 2 of the next section |
 
-1. Check that the 2 inserts in the encoder retainer do not protrude from their seats. Lower 05L ENC straight down 25 mm from the tip end of the shaft. From the front (F side), tighten 2 M2×5 screws alternately. You can retighten these screws even after fitting the drum.
+1. Check that the 2 inserts in the encoder retainer do not protrude from their seats. Lower 05L ENC straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten 2 M2×5 screws alternately. You can retighten these screws even after fitting the drum.
 2. Support the retainer from below, line up the flat on the shaft and slide the drum on. Insert the 4.20 mm diameter axle of the bearing into the 4.30 mm diameter hole on the opposite side. The axle goes 0.60 mm into the hole. Use no shims or locating pins.
 3. Match the numbers on the 2.54 mm pitch rear pads of 05L ENC J1 and 04L CORNER J2. Pin 1 is A, pin 2 is B and pin 3 is GND. Solder 3 thin wires (6.7 / 10.8 / 15.0 mm, insulated OD up to 0.56 mm), check continuity and secure the insulation.
 4. Before inserting the switches, bring 04L CORNER to the bearing from the front and insert the tab on the board into the notch in the bearing. If the fit is tight because of board tolerance, lightly sand about 0.15 mm off the end face of the tab.
 5. Hold the retainer, the 2 boards, the drum and the bearing together and line up the bearing with the groove on the back of 04a. Move both ends of the 3 wires together and slide everything in 32 mm, perpendicular to the window.
-6. Check that the parts are fully seated and that the drum turns a full revolution. Put the tubular retainers over the large holes in 04L CORNER and secure them with 2 M2×5 screws. Secure the encoder retainer with 2 M2×6 screws.
+6. Check that the parts are fully seated and that the drum turns a full revolution. Put the tubular retainers over the large holes in 04L CORNER and secure them with 2 M2×5 screws. Secure the encoder retainer with 2 M2×6 screws. Then check again that the encoder body does not tilt or rattle.
 7. Check that no terminals or wires are pinched. Support 04L CORNER from behind with a finger and insert the 3 switches. SK1 and SK3 face the same way, and only SK2 is rotated 180°. Without support, a socket can tear the pads off the board.
 
 図 fig-07-left-encoder-mount.webp 1600x1000
@@ -379,6 +379,7 @@
 4. Place the module on the bench. Before anything else, remove the keycaps and pull out all 3 switches.
 5. Remove the encoder retainer screws, the 04L CORNER screws and the tubular retainers. Leave the screws in the 05L ENC ears.
 6. Support the 2 boards so that you do not pull on the 3 wires. Draw them straight out 32 mm together with the retainer, drum and bearing.
+7. Only if you are removing 05L ENC itself, continue as follows. Release the fixing that holds the insulation of the 3 wires, desolder the wires and move them aside. Slide 04L CORNER toward the front to free its tab from the notch in the bearing, then remove the front bearing, left_wheel_journal. Support the retainer and pull the drum, left_wheel, off along the shaft. Remove the 2 M2×5 screws from the ears, then lift 05L ENC straight up 25 mm toward the tip end of the shaft without tilting it.
 
 ### phase-4-4 | 4.04 | Placing the right cup
 
