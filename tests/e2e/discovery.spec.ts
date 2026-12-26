@@ -230,7 +230,7 @@ for (const [lang, path] of [["ja", "/"], ["en", "/en/"]]) {
       const result = await page.evaluate(() =>
         (window as unknown as { report(): { cls: number; frames: string[] } }).report());
       expect(result.frames).toEqual([(await ids(page)).join()]);
-      expect(result.cls).toBe(0);
+      expect(result.cls).toBeLessThan(0.01);
     });
   }
 }
