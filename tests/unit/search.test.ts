@@ -1,3 +1,5 @@
+import { shuffle } from "../../src/lib/discovery";
+import { PAGE_SIZE } from "../../src/lib/site";
 import { describe, expect, it } from "vitest";
 import {
   buildIndex,
@@ -112,11 +114,18 @@ describe("絞り込み", () => {
 });
 
 describe("並び替え", () => {
-  it("既定は更新日順で、同じ日の並びは入力順が変わっても同じ", () => {
-    expect(effectiveSort(state())).toBe("updated");
-    const sorted = ids(sortGuides(index, state()));
+  it("既定はランダムで、同じシードなら日英で並びが一致する", () => {
+    const query = state({ seed: 42 });
+    const en = buildIndex(payloadEn.guides, payloadEn.tags);
+    expect(effectiveSort(query)).toBe("random");
+    expect(ids(sortGuides(en, query))).toEqual(ids(sortGuides(index, query)));
+    expect(ids(sortGuides(index, query))).not.toEqual(ids(sortGuides(index, state({ seed: 13 }))));
+  });
+
+  it("更新日順で、同じ日の並びは入力順やシードが変わっても同じ", () => {
+    const sorted = ids(sortGuides(index, state({ sort: "updated" })));
     expect(sorted[0]).toBe("keyball44");
-    expect(ids(sortGuides([...index].reverse(), state()))).toEqual(sorted);
+    expect(ids(sortGuides([...index].reverse(), state({ sort: "updated", seed: 23 })))).toEqual(sorted);
   });
 
   it("新着順（掲載日の新しい順）", () => {
@@ -129,8 +138,8 @@ describe("並び替え", () => {
     expect(list[0].guide.id).toBe("keyball44");
   });
 
-  it("キーワードなしで関連度順を指定したら更新日順として扱う", () => {
-    expect(effectiveSort(state({ sort: "relevance" }))).toBe("updated");
+  it("キーワードなしで関連度順を指定したらランダムに戻る", () => {
+    expect(effectiveSort(state({ sort: "relevance" }))).toBe("random");
   });
 
   it("更新日順・名前順・設計者順", () => {
@@ -175,4 +184,75 @@ it("横丁で読める機種を、検索語やショップの有無と組み合�
   expect(facetCounts(sample, both)).toMatchObject({ shop: 1, native: 1 });
   expect(facetCounts(sample, state({ q: "分割" })).native).toBe(2);
   expect(facetCounts(sample, state({ q: "bdn9" })).native).toBe(0);
+});
+
+describe("訪問ごとの並び", () => {
+  const corne = payloadJa.guides.find((guide) => guide.id === "corne-classic")!;
+  const model = (id: string, designer = id) => ({ ...corne, id, designer });
+
+  it("設計者が違っても keyball44 と keyball61 は隣り合わせにしない", () => {
+    const list = buildIndex([model("keyball44"), model("keyball61"), model("mint60")], payloadJa.tags);
+    const seed = 5;
+    expect(ids(shuffle(list, seed))).toEqual(["keyball44", "keyball61", "mint60"]);
+    expect(ids(sortGuides(list, state({ seed })))).toEqual(["keyball44", "mint60", "keyball61"]);
+  });
+
+  it.each(["設計者", "系列"])("末尾に同じ%sの 2 件だけが残ったら、前の機種の間に差し込む", (kind) => {
+    const pair = kind === "設計者"
+      ? [model("alpha", "same"), model("beta", "same")]
+      : [model("alpha-a"), model("alpha-b")];
+    const list = buildIndex([model("mint60"), model("corne"), ...pair], payloadJa.tags);
+    const seed = 80;
+    expect(ids(shuffle(list, seed))).toEqual(ids(list));
+    expect(ids(sortGuides(list, state({ seed })))).toEqual(["mint60", pair[1].id, "corne", pair[0].id]);
+  });
+
+  it.each([["form", "unibody"], ["size", "60"], ["switch", "choc"]])(
+    "先頭ページにまだない仕様（%s）を持つ機種を優先する", (key, value) => {
+      const guides = Array.from({ length: PAGE_SIZE + 1 }, (_, i) => model(`k${i}`));
+      const last = guides[PAGE_SIZE];
+      last.facets = { ...last.facets, [key]: [value] };
+      const list = buildIndex(guides, payloadJa.tags);
+      const seed = 43;
+      expect(shuffle(list, seed).at(-1)?.guide.id).toBe(last.id);
+      expect(ids(runQuery(list, state({ seed }), PAGE_SIZE).pageItems)).toContain(last.id);
+    }
+  );
+
+  // 設計者と系譜がそれぞれ異なる繰り返し方で現れる一覧。
+  const sample = buildIndex(Array.from({ length: 96 }, (_, i) => ({
+    ...payloadJa.guides[i % payloadJa.guides.length],
+    id: `k${i % 16}-${i}`,
+    designer: `Designer ${i % 24}`,
+  })), payloadJa.tags);
+
+  it("同じシードの全ページをつなぐと、元の全機種が 1 度ずつ現れる", () => {
+    const query = state({ seed: 123 });
+    const pages = Array.from({ length: 4 }, (_, i) => runQuery(sample, { ...query, page: i + 1 }, 24));
+    const all = pages.flatMap((page) => ids(page.pageItems));
+    expect(all).toEqual(ids(sortGuides(sample, query)));
+    expect(all.sort()).toEqual(ids(sample).sort());
+  });
+
+  it("100 通りで、無作為に並べたときより隣り合う同じ設計者と系列を減らす", () => {
+    const count = (items: typeof sample) => items.filter((x, i) => i > 0 &&
+      (x.designer === items[i - 1].designer ||
+       x.guide.id.split("-")[0] === items[i - 1].guide.id.split("-")[0])).length;
+    let random = 0;
+    let mixed = 0;
+    for (let seed = 0; seed < 100; seed++) {
+      const baseline = shuffle(sample, seed);
+      const result = sortGuides(sample, state({ seed }));
+      expect(result[0]).toBe(baseline[0]);
+      random += count(baseline);
+      mixed += count(result);
+    }
+    expect(mixed).toBeLessThan(random / 4);
+  });
+
+  it("同じ設計者しかいなくても、空の結果でも、機種を落とさない", () => {
+    const single = sample.map((x) => ({ ...x, designer: "only" }));
+    expect(ids(sortGuides(single, state())).sort()).toEqual(ids(sample).sort());
+    expect(sortGuides([], state())).toEqual([]);
+  });
 });
