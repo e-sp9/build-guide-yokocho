@@ -71,7 +71,7 @@ describe("探す範囲", () => {
   it("本文の節は、日英とも概要と見出しの数だけあり、同じ ID を指す", () => {
     const anchors = (lang: "ja" | "en") => index(lang).sections.map((s) => s[1]);
     expect(anchors("ja")).toEqual(anchors("en"));
-    expect(anchors("ja")).toHaveLength(1 + 64);
+    expect(anchors("ja")).toHaveLength(1 + 69);
     expect(anchors("ja")[0]).toBe("guide");
   });
 

@@ -9,7 +9,7 @@ async function checkVisible(page: Page, route: Route, width: number) {
   const chapters = page.locator(".manual-body h2:not(#manual-title):visible");
   expect(await chapters.evaluateAll((els) => els.map((h) => h.id))).toEqual([
     ...visible.filter((id) => id !== "swd"), "chapter-1", "chapter-2", "chapter-3", "chapter-4",
-    "phase-1", "phase-2", ...(route === "scratch" ? ["swd"] : []), "phase-3", "phase-4", "phase-5", "chapter-10",
+    "phase-1", "phase-2", ...(route === "scratch" ? ["swd"] : []), "phase-3", "phase-4", "phase-5", "acoustic-foam", "chapter-10",
   ]);
   await expect(page.locator("#phase-3-6")).toBeVisible({ visible: route === "scratch" });
   await expect(page.locator(".prep-links")).toBeVisible({ visible: width < 961 && route !== "kit" });
@@ -22,7 +22,7 @@ async function checkVisible(page: Page, route: Route, width: number) {
   await expect(page.locator(".rail .inserts b")).toHaveText("32");
   await expect(page.locator(".rail .inserts")).toBeVisible({ visible: width > 960 && route !== "kit" });
   await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
-  await expect(page.locator(".manual-body table:visible")).toHaveCount({ kit: 11, case: 13, scratch: 14 }[route]);
+  await expect(page.locator(".manual-body table:visible")).toHaveCount({ kit: 12, case: 14, scratch: 15 }[route]);
 }
 
 async function checkRoute(page: Page, route: Route, width: number) {
@@ -127,7 +127,7 @@ test("印刷ではキットの選択を変えずに前工程も読める", async
   await page.goto(base);
   await expect(page.locator("#print")).toBeHidden();
   await page.emulateMedia({ media: "print" });
-  await expect(page.locator(".manual-body table:visible")).toHaveCount(14);
+  await expect(page.locator(".manual-body table:visible")).toHaveCount(15);
   await expect(page.locator(".manual-body h2[data-prep]:visible")).toHaveCount(4);
   await page.emulateMedia({ media: "screen" });
   await expect(page.locator("#print")).toBeHidden();
@@ -138,10 +138,35 @@ test("JavaScript がなくても各手順へのリンクと前工程の表が使
   await page.goto(base);
   await page.locator('[data-route="case"]').click();
   await expect(page.locator("#print")).toBeInViewport();
-  await expect(page.locator(".manual-body table:visible")).toHaveCount(14);
+  await expect(page.locator(".manual-body table:visible")).toHaveCount(15);
   await expect(page.locator("#swd")).toBeVisible();
   await page.close();
 });
+
+for (const [prefix, width] of [["", 1440], ["", 390], ["/en", 1440], ["/en", 390]] as const) {
+  test(`Omnis ${prefix || "/ja"} ${width} 組み立ての途中から任意の吸音フォームへ進み、元の手順に戻れる`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
+    for (const route of ["kit", "case", "scratch"] as const) {
+      await page.goto(prefix + base + (route === "kit" ? "" : `?route=${route}`));
+      for (const [link, target] of [
+        ["#phase-4-1 + p + ol a", "#foam-plate"], ["#phase-4-12 + p a", "#foam-base"], ["#phase-4-12 + p a", "#foam-drop-check"],
+      ]) {
+        await page.locator(`${link}[href="${target}"]`).click();
+        await at(page, target);
+        await checkRoute(page, route, width);
+      }
+      await page.locator('#foam-drop-check ~ p a[href="#phase-4-12"]').click();
+      await at(page, "#phase-4-12");
+    }
+    const templates = await page.locator('.manual-body a[href$=".svg"]').evaluateAll((els) => (els as HTMLAnchorElement[]).map((a) => a.href));
+    expect(templates).toEqual(["left_plate", "right_plate", "left_floor", "right_floor"].map((name) =>
+      `https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/case/foam/${name}.svg`));
+    await page.locator("#figure-acoustic-foam button").click();
+    await page.locator('#viewer [data-zoom="2"]').click();
+    await expect(page.locator('#viewer [data-zoom="2"]')).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => page.locator("#viewer img").evaluate((img) => img.getBoundingClientRect().width)).toBe(3200);
+  });
+}
 
 const openings = [
   ["", "kit"], ["#phase-3", "kit"], ["?route=case", "case"],

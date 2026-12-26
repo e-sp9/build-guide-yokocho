@@ -11,22 +11,27 @@ The scroll drum is on the left and the 55 mm trackball on the right. This earlie
 PCB files are scheduled for release in the [public repository](https://github.com/e-sp9/omnis-keyboard) under CC BY-NC-SA 4.0 after several production runs. The current public files alone are insufficient to order the boards.
 
 1. Check the [board list](#chapter-3-2) for 9 boards of 7 types. Get 5 factory-assembled boards and 4 bare boards for hand soldering.
-2. Gather the [hand-soldered parts](#chapter-3-3), [screws](#chapter-3-4), [hardware and cables](#chapter-3-5). Weights are optional.
+2. Gather the [hand-soldered parts](#chapter-3-3), [screws](#chapter-3-4), [hardware and cables](#chapter-3-5). Weights and [acoustic foam](#acoustic-foam) are optional.
 3. A blank controller needs an initial SWD flash. Do not power it until you have the test equipment and the board protection test procedure.
 
 ## 3D printing {/* #print */}
 
-To reprint just the kit case, select the parts you need from the [3MF set](https://github.com/e-sp9/omnis-keyboard/tree/7e101d8607d8c33565f2f40975913d64efae575d/case/3mf). The full set uses 67 parts from 27 STL files across 12 plates.
+To reprint just the kit case, select the parts you need from the [3MF set](https://github.com/e-sp9/omnis-keyboard/tree/fa40d95c8480f2b9a71eaff93a63805e074cb31c/case/3mf). The full set uses 67 parts from 27 STL files across 12 plates.
 
 1. Open each file as a project in Bambu Studio to retain part orientation and support settings.
 2. Use Textured PEI Plate at 65 °C for every plate. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
+4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. Check in the preview that layer 5 closes over the foam recesses.
 
 ### All 12 plates {/* #chapter-3-1 */}
 
 The table lists parts used. Plate 04c also prints 2 spares each for the stepped keys and power sliders.
 
 <FactsTable of="prints" />
+
+Bambu Studio 02.09.02.65 estimates 32:40:47 (h:min:s) and 439.76 g for all 12 plates. Of these, 02a takes 01:03:26 and 22.36 g, and 02b takes 01:03:32 and 22.36 g. See the [public table](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/case/README.md#bambustudioで印刷する) for the other plates.
+
+The assembled halves weigh an estimated 415.20 g (left) and 429.00 g (right). This includes the boards, switches, weights and right ball. It excludes the cells and battery hardware, fasteners, rubber feet and foam.
 
 ### Keycaps and support removal {/* #keycaps */}
 
@@ -119,6 +124,8 @@ Drive 32 of the 40 screws into inserts. Only the 8 battery cradle screws go dire
 ### Other parts {/* #chapter-3-5 */}
 
 <FactsTable of="parts" />
+
+Acoustic foam is optional. To use it, prepare the [materials and full-size templates](#foam-templates) before you start assembly.
 
 ## Tools {/* #chapter-4 */}
 
@@ -276,7 +283,7 @@ The 2 `03L·R USB` boards are identical, and each fits either hand.
 
 **Only follow this chapter if building from scratch with a blank controller.** The public REV.0 firmware uses no bootloader. Flash the test image and then the normal image directly over SWD. Do not flash earlier circuits.
 
-Open the [first-flash commands and pass criteria](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md). Stop here on any error or out-of-range measurement.
+Open the [first-flash commands and pass criteria](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/firmware/README.md). Stop here on any error or out-of-range measurement.
 
 ### Build test and normal images {/* #phase-3-1 */}
 
@@ -348,7 +355,7 @@ Plug in at open squares and solder at solid dots. Match pin numbers at the left 
 
 This section uses `01L MAIN` and `02R MAIN`. Screws: <Screws joint="main-boards" />. Each plate also has 2 inserts for M2×6, but leave those empty in this section.
 
-1. Turn the plate upside down and insert 2 stepped keys per hand into the recesses on the back, thick end first. They are seated when the step sits 0.20 mm below the back of the plate.
+1. Turn the plate upside down and insert 2 stepped keys per hand into the recesses on the back, thick end first. They are seated when the step sits 0.20 mm below the back of the plate. If you are using [acoustic foam](#acoustic-foam) (optional), do [Step A](#foam-plate) now. Otherwise, leave the 4 rectangular recesses empty.
 2. `01L MAIN` goes on the left plate and `02R MAIN` on the right plate. Pass the thin ends of the keys through the locating holes in the board and lay the board on the back of the plate. If it does not sit flat, do not pull it down with the screws. Remove the burrs at the edges of the recesses.
 3. From the back of the board, tighten 4 M2×5 screws per hand in a diagonal pattern.
 4. From the front, check that all 18 holes line up with the sockets.
@@ -467,9 +474,11 @@ The weights are metal, so check that they do not touch the battery wires or scre
 
 ### Before closing {/* #phase-4-12 */}
 
+If you are fitting acoustic foam (optional) to the floor, complete [Step B](#foam-base) and the [drop check](#foam-drop-check) now.
+
 Keep wires away from the screw bosses and rim. Check FFC latches, battery wire insulation and isolation between the poles. Do not apply power yet.
 
-**For builds from scratch only**, temporarily attach leads to TP2, TP3 and TP7, plus TP12 on the right, for [assembled tests](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md#無通電で組み込む). Insulate each end individually. Stop before closing if any wire cannot exit without being pinched.
+**For builds from scratch only**, temporarily attach leads to TP2, TP3 and TP7, plus TP12 on the right, for [assembled tests](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/firmware/README.md#無通電で組み込む). Insulate each end individually. Stop before closing if any wire cannot exit without being pinched.
 
 ### Base screws {/* #phase-4-13 */}
 
@@ -517,7 +526,7 @@ Insert the ball from outside. Turn the bezel 18° counterclockwise to lock it. T
 
 Disconnect USB and set the switch to OFF. Test each half separately. Apply 1.50 V from a current-limited battery simulator, wait at least 1 second and switch on. On the right, wait at least 2 more seconds and press a key. Follow the linked procedure for voltage, discharge and reverse-current limits.
 
-[Tests and requirements before using cells](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md#電池を入れて動作を確かめる)
+[Tests and requirements before using cells](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/firmware/README.md#電池を入れて動作を確かめる)
 
 ### Inserting the AA cells {/* #phase-5-4 */}
 
@@ -530,7 +539,7 @@ Use 1 AA cell per side. The beveled octagonal lid on the bottom gives tool-free 
 
 If you notice an unusual smell, heat or no response to input, immediately set `SW1` to OFF, remove the cells and disconnect USB.
 
-**For builds from scratch only**, follow the [measurement procedure](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md#電池を入れて動作を確かめる) to verify voltages on first use. Switch off and remove cells. Verify discharge before removing test leads, then close the base and refit the ball and bezel.
+**For builds from scratch only**, follow the [measurement procedure](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/firmware/README.md#電池を入れて動作を確かめる) to verify voltages on first use. Switch off and remove cells. Verify discharge before removing test leads, then close the base and refit the ball and bezel.
 
 ### Testing the keyboard and exploring the Omnis Studio demo {/* #phase-5-5 */}
 
@@ -559,9 +568,66 @@ Stop the right side, switch off, unplug USB-C and remove the cell. Leave the cas
 | The status light stays off at power-on | The default firmware does not light it. This is not a fault |
 | Left corner unresponsive | With power off, check the 8 wires at J4 and the 3 encoder wires |
 
+## Acoustic foam (optional) {/* #acoustic-foam */}
+
+You can build the keyboard without foam. The screws and the `plate_key` stepped keys are the same either way. The main board also stays at the same height, −2.20 mm from the surface that supports the switch flanges. Skip this chapter if you are not using foam.
+
+A 3 mm floor sheet mainly softens high-frequency reflections and resonance inside the case. It does not remove every low-frequency echo. The change in typing sound, switch retention and electrical contact still need to be checked on a built keyboard.
+
+### Materials and full-size templates {/* #foam-templates */}
+
+Choose a soft, black, non-adhesive (tape-free) grade of SlimFlex (formerly PORON), made by the company formerly named Rogers Inoac. Do not use firm grades such as `H-48`. They push back too hard and lift the board or case.
+
+| Location | Recommended grade | Thickness | Pieces |
+| --- | --- | --- | --- |
+| A. Between the plate and main board | `SR-S-24P` | 0.9 mm (11.1% nominal compression) | 4 per hand |
+| A. Between the plate and main board | `SS-24P` | 1.0 mm (20% nominal compression) | 4 per hand |
+| B. Floor of the 50° case | `LE-20` | 2.0 mm | 2 left, 1 right |
+| B. Floor of the 50° case | `L-24` | 3.0 mm | 2 left, 1 right |
+
+Choose either grade for A and either grade for B. `SR-S-24P` in 0.8 mm only fills the gap, with 0% nominal compression. A thin piece may not touch the board.
+
+A needs no tape. **Always secure B with thin removable double-sided tape.** Choose tape no thicker than 0.10 mm and keep the actual thickness of the sheet and tape together at or below 3.10 mm.
+
+1. Save the 4 SVG templates and print them on A4 at 100% (actual size): [left plate](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/case/foam/left_plate.svg), [right plate](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/case/foam/right_plate.svg), [left floor](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/case/foam/left_floor.svg) and [right floor](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/case/foam/right_floor.svg).
+2. Measure the scale line with a ruler or calipers and check that its ends are 100.0 mm apart. If they are not, correct the scale and print again.
+3. Cut the sheets along the center of the red lines (the `cut` group in the SVG).
+4. Check the sizes and count the pieces. The plates take 4 per hand (12.8 × 8.8 mm, 27.6 × 2.4 mm, 6.8 × 6.4 mm and 2.2 × 5.6 mm, 234.72 mm² in total). The floors take 2 on the left (730.45 mm² in total) and 1 on the right (1,558.58 mm²).
+
+### Step A: Back of the plate {/* #foam-plate */}
+
+Do this after you insert the stepped keys in step 1 of [Main boards and plates](#phase-4-1) and before you lay the main board on the plate.
+
+1. Turn both plates over with the rear still at the top. The templates are drawn from above, so the recesses appear mirrored left to right.
+2. Check that each plate has its 2 stepped keys (`plate_key`). Place 1 piece of foam in the center of each of the 4 recesses, which are 0.80 mm deep.
+3. Lay the main board on the plate and tighten 4 M2×5 screws per hand in a diagonal pattern. If the board does not sit flat, do not force it down with the screws. Remove it and check the thickness and position of the foam.
+4. When you insert or remove a switch, support the board from behind, right next to the hole.
+
+<Figure id="acoustic-foam" alt="At the top, both plates are turned over. Red hatching marks foam in 4 recesses, and the section between them shows a depth of 0.80 mm. Below are the insides of the lower bases, with 2 foam pieces toward the right of the left base and 1 toward the left of the right base. The section between them shows tape up to 0.10 mm thick.">
+Red hatching marks the foam. Step A at the top appears mirrored compared with the templates, and Step B below matches them. Dark gray marks the weight compartments and open circles mark the screw holes.
+</Figure>
+
+### Step B: Floor of the lower base {/* #foam-base */}
+
+Do this after you stack the [weights](#phase-4-9) and before you close the case.
+
+1. Remove the cells and unplug USB-C. Place the lower base with its inside up and its rear away from you. Support both case halves so that the connected wires stay slack.
+2. Match the gray rectangles on the template to the weight compartments and the circles to the case screw holes. Check where the red outline falls on the floor.
+3. Stick the sheet to the floor at the red outline with thin removable double-sided tape. Check that it does not cover any ribs or wires.
+
+### Drop check (required) {/* #foam-drop-check */}
+
+If you fitted a floor sheet, always do this check before you close the case. A sheet that falls when you turn the keyboard over to change the cells can get caught in the wires or FFC, or enter the wireless module's antenna keep-out area.
+
+1. With the cells removed, hold the weights in place by hand and turn the lower base upside down.
+2. Check that no sheet moves and that no edge peels.
+3. **Remove any sheet that moves or peels before you close the case. Do not fit a sheet that you cannot secure with double-sided tape or a similar method.**
+
+When the check is complete, return to [Before closing](#phase-4-12).
+
 ## Links {/* #chapter-10 */}
 
 - [e-sp9.dev/omnis](https://e-sp9.dev/omnis)
-- [Omnis REV.0](https://github.com/e-sp9/omnis-keyboard/tree/7e101d8607d8c33565f2f40975913d64efae575d)
-- [Case and printing](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/case/README.md) Follow this guide (v10) for the rear and left corner wiring.
-- [Firmware and first power-up](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md)
+- [Omnis REV.0](https://github.com/e-sp9/omnis-keyboard/tree/fa40d95c8480f2b9a71eaff93a63805e074cb31c)
+- [Case and printing](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/case/README.md) Follow this guide (v10) for the rear and left corner wiring.
+- [Firmware and first power-up](https://github.com/e-sp9/omnis-keyboard/blob/fa40d95c8480f2b9a71eaff93a63805e074cb31c/firmware/README.md)

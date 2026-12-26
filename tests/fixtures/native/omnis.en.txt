@@ -5,7 +5,7 @@
 ## sourcing | - | Sourcing
 
 1. Check the board list for 9 boards of 7 types. Get 5 factory-assembled boards and 4 bare boards for hand soldering.
-2. Gather the hand-soldered parts, screws, hardware and cables. Weights are optional.
+2. Gather the hand-soldered parts, screws, hardware and cables. Weights and acoustic foam are optional.
 3. A blank controller needs an initial SWD flash. Do not power it until you have the test equipment and the board protection test procedure.
 
 ## print | - | 3D printing
@@ -13,6 +13,7 @@
 1. Open each file as a project in Bambu Studio to retain part orientation and support settings.
 2. Use Textured PEI Plate at 65 °C for every plate. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
+4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. Check in the preview that layer 5 closes over the foam recesses.
 
 ### chapter-3-1 | - | All 12 plates
 
@@ -315,7 +316,7 @@
 
 ### phase-4-1 | 4.01 | Main boards and plates
 
-1. Turn the plate upside down and insert 2 stepped keys per hand into the recesses on the back, thick end first. They are seated when the step sits 0.20 mm below the back of the plate.
+1. Turn the plate upside down and insert 2 stepped keys per hand into the recesses on the back, thick end first. They are seated when the step sits 0.20 mm below the back of the plate. If you are using acoustic foam (optional), do Step A now. Otherwise, leave the 4 rectangular recesses empty.
 2. 01L MAIN goes on the left plate and 02R MAIN on the right plate. Pass the thin ends of the keys through the locating holes in the board and lay the board on the back of the plate. If it does not sit flat, do not pull it down with the screws. Remove the burrs at the edges of the recesses.
 3. From the back of the board, tighten 4 M2×5 screws per hand in a diagonal pattern.
 4. From the front, check that all 18 holes line up with the sockets.
@@ -478,5 +479,44 @@
 | The lid does not close | Whether both ends of the leaf spring are in the cradle slots, and whether you hooked the clips on the dimple side first |
 | The status light stays off at power-on | The default firmware does not light it. This is not a fault |
 | Left corner unresponsive | With power off, check the 8 wires at J4 and the 3 encoder wires |
+
+## acoustic-foam | - | Acoustic foam (optional)
+
+### foam-templates | - | Materials and full-size templates
+
+表 15
+| Location | Recommended grade | Thickness | Pieces |
+| A. Between the plate and main board | SR-S-24P | 0.9 mm (11.1% nominal compression) | 4 per hand |
+| A. Between the plate and main board | SS-24P | 1.0 mm (20% nominal compression) | 4 per hand |
+| B. Floor of the 50° case | LE-20 | 2.0 mm | 2 left, 1 right |
+| B. Floor of the 50° case | L-24 | 3.0 mm | 2 left, 1 right |
+
+1. Save the 4 SVG templates and print them on A4 at 100% (actual size): left plate, right plate, left floor and right floor.
+2. Measure the scale line with a ruler or calipers and check that its ends are 100.0 mm apart. If they are not, correct the scale and print again.
+3. Cut the sheets along the center of the red lines (the cut group in the SVG).
+4. Check the sizes and count the pieces. The plates take 4 per hand (12.8 × 8.8 mm, 27.6 × 2.4 mm, 6.8 × 6.4 mm and 2.2 × 5.6 mm, 234.72 mm² in total). The floors take 2 on the left (730.45 mm² in total) and 1 on the right (1,558.58 mm²).
+
+### foam-plate | - | Step A: Back of the plate
+
+1. Turn both plates over with the rear still at the top. The templates are drawn from above, so the recesses appear mirrored left to right.
+2. Check that each plate has its 2 stepped keys (plate_key). Place 1 piece of foam in the center of each of the 4 recesses, which are 0.80 mm deep.
+3. Lay the main board on the plate and tighten 4 M2×5 screws per hand in a diagonal pattern. If the board does not sit flat, do not force it down with the screws. Remove it and check the thickness and position of the foam.
+4. When you insert or remove a switch, support the board from behind, right next to the hole.
+
+図 fig-13-acoustic-foam.webp 1600x1000
+  At the top, both plates are turned over. Red hatching marks foam in 4 recesses, and the section between them shows a depth of 0.80 mm. Below are the insides of the lower bases, with 2 foam pieces toward the right of the left base and 1 toward the left of the right base. The section between them shows tape up to 0.10 mm thick.
+  Figure 14. Red hatching marks the foam. Step A at the top appears mirrored compared with the templates, and Step B below matches them. Dark gray marks the weight compartments and open circles mark the screw holes.
+
+### foam-base | - | Step B: Floor of the lower base
+
+1. Remove the cells and unplug USB-C. Place the lower base with its inside up and its rear away from you. Support both case halves so that the connected wires stay slack.
+2. Match the gray rectangles on the template to the weight compartments and the circles to the case screw holes. Check where the red outline falls on the floor.
+3. Stick the sheet to the floor at the red outline with thin removable double-sided tape. Check that it does not cover any ribs or wires.
+
+### foam-drop-check | - | Drop check (required)
+
+1. With the cells removed, hold the weights in place by hand and turn the lower base upside down.
+2. Check that no sheet moves and that no edge peels.
+3. Remove any sheet that moves or peels before you close the case. Do not fit a sheet that you cannot secure with double-sided tape or a similar method.
 
 ## chapter-10 | - | Links
