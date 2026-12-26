@@ -618,6 +618,10 @@
             "minimum": 0,
             "maximum": 9999
           },
+          "insert": {
+            "description": "インサートナットなら true。個数を joints の insert: true の合計と照合する",
+            "type": "boolean"
+          },
           "spec": {
             "type": "object",
             "properties": {

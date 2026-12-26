@@ -4,20 +4,31 @@ const base = "/guides/omnis/";
 const prep = { kit: [], case: ["print", "inserts"], scratch: ["sourcing", "print", "inserts", "swd"] };
 type Route = keyof typeof prep;
 
-async function checkRoute(page: Page, route: Route, width: number) {
+async function checkVisible(page: Page, route: Route, width: number) {
   const visible = prep[route];
-  await expect(page.locator(".routes [aria-current]")).toHaveAttribute("data-route", route);
-  expect(new URL(page.url()).searchParams.get("route")).toBe(route === "kit" ? null : route);
+  const chapters = page.locator(".manual-body h2:not(#manual-title):visible");
+  expect(await chapters.evaluateAll((els) => els.map((h) => h.id))).toEqual([
+    ...visible.filter((id) => id !== "swd"), "chapter-1", "chapter-2", "chapter-3", "chapter-4",
+    "phase-1", "phase-2", ...(route === "scratch" ? ["swd"] : []), "phase-3", "phase-4", "phase-5", "chapter-10",
+  ]);
+  await expect(page.locator("#phase-3-6")).toBeVisible({ visible: route === "scratch" });
+  await expect(page.locator(".prep-links")).toBeVisible({ visible: width < 961 && route !== "kit" });
   const ids = await page.locator(".manual-body h2[data-prep]:visible").evaluateAll((els) => els.map((h) => h.id));
   expect(ids).toEqual(visible);
   const nav = width < 961 ? ".prep-links > a" : ".rail > a:not(.inserts)";
   expect(await page.locator(`${nav}[data-prep]:visible`).evaluateAll((els) => els.map((a) => a.getAttribute("data-prep")))).toEqual(visible);
-  expect(await page.locator(".outline nav a:not([data-omitted])").evaluateAll((els) => els.slice(1).map((a) => a.getAttribute("href"))))
+  expect(await page.locator(".outline nav a").evaluateAll((els) => els.filter((a) => getComputedStyle(a).display !== "none").slice(1).map((a) => a.getAttribute("href"))))
     .toEqual(await page.locator(".manual-body :is(h2,h3):not(#manual-title):visible").evaluateAll((els) => els.map((h) => "#" + h.id)));
   await expect(page.locator(".rail .inserts b")).toHaveText("32");
   await expect(page.locator(".rail .inserts")).toBeVisible({ visible: width > 960 && route !== "kit" });
   await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
   await expect(page.locator(".manual-body table:visible")).toHaveCount({ kit: 11, case: 13, scratch: 14 }[route]);
+}
+
+async function checkRoute(page: Page, route: Route, width: number) {
+  await expect(page.locator(".routes [aria-current]")).toHaveAttribute("data-route", route);
+  expect(new URL(page.url()).searchParams.get("route")).toBe(route === "kit" ? null : route);
+  await checkVisible(page, route, width);
   const problems = await page.evaluate(() => {
     const issues = [];
     if (document.documentElement.scrollWidth > innerWidth) issues.push("overflow");
@@ -131,3 +142,64 @@ test("JavaScript がなくても各手順へのリンクと前工程の表が使
   await expect(page.locator("#swd")).toBeVisible();
   await page.close();
 });
+
+const openings = [
+  ["", "kit"], ["#phase-3", "kit"], ["?route=case", "case"],
+  ["?route=scratch", "scratch"], ["#phase-3-6", "scratch"],
+] as const;
+for (const width of [1440, 390]) {
+  for (const [suffix, route] of openings) {
+    test(`Omnis ${width} 外部JSの読み込み前から手順を表示 ${suffix || "/"}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      let resume!: () => void;
+      const paused = new Promise<void>((resolve) => { resume = resolve; });
+      await page.route("**/_astro/*.js", async (request) => {
+        await paused;
+        await request.continue();
+      });
+      try {
+        await page.goto(base + suffix, { waitUntil: "commit" });
+        await page.locator("#chapter-10").waitFor();
+        await expect(page.locator(".routes [aria-current]")).toHaveCount(0);
+        await checkVisible(page, route, width);
+      } finally {
+        resume();
+      }
+      await checkRoute(page, route, width);
+    });
+  }
+
+  test(`Omnis ${width} #phase-3 外部JSが800ms遅れても本文がずれない`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.addInitScript(() => {
+      let first = 0;
+      let last = 0;
+      let score = 0;
+      const metrics = Object.assign(window, { cls: 0 });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          const shift = entry as PerformanceEntry & { hadRecentInput: boolean; value: number };
+          if (shift.hadRecentInput) continue;
+          if (!score || shift.startTime - last >= 1000 || shift.startTime - first >= 5000) {
+            first = shift.startTime;
+            score = 0;
+          }
+          last = shift.startTime;
+          score += shift.value;
+          metrics.cls = Math.max(metrics.cls, score);
+        }
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.route("**/_astro/*.js", async (request) => {
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      await request.continue();
+    });
+    await page.goto(base + "#phase-3");
+    await at(page, "#phase-3");
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const cls = await page.evaluate(() => (window as typeof window & { cls: number }).cls);
+    console.log(`#phase-3 ${width}px 800ms CLS ${cls}`);
+    expect(cls).toBeLessThan(0.05);
+  });
+}

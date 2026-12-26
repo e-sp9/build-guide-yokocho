@@ -72,6 +72,7 @@ Stop here if a board marking or orientation differs, if there is a short or if a
 1. Set rear `SW1` to OFF and remove both USB-C cables and AA cells before soldering, wiring, opening or closing the case. Keep USB-C and real cells separate through initial power and short checks.
 2. If you see smoke or fire, move away without touching the keyboard and call the fire service.
 3. Never look into the optics. Once `06R OPT` is wired in, keep USB and cells disconnected until the base is closed, the 55 mm ball is in place and the octagonal bezel is locked with an 18° turn.
+4. If you notice an unusual smell, heat or no response to input, immediately set `SW1` to OFF, remove the cells and disconnect USB.
 
 ## Parts list {/* #chapter-3 */}
 
@@ -106,7 +107,7 @@ Use stainless steel M2 socket head cap screws. There are 2 lengths and 40 screws
 M2×5 and M2×6 differ by only 1 mm in length, measured from under the head. Sort them with calipers before you start, and write the length on each bag.
 
 <Figure id="screw-map" alt="Screw locations by length. Dark gray marks the 26 M2×5 screws and yellow marks the 14 M2×6 screws. The left encoder retainer is at bottom right.">
-Drive 32 of the 40 screws into inserts. Only the 8 battery cradle screws go directly into plastic. Use 2 M2×6 screws for the encoder retainer.
+Drive 32 of the 40 screws into inserts. Only the 8 battery cradle screws go directly into plastic. Use 2 M2×6 screws for the encoder retainer. Some photos show white connectors from an earlier design. Follow the v10 instructions and wiring diagram (Figure 8) for the actual connections.
 </Figure>
 
 <FactsTable of="joints" />
@@ -130,6 +131,8 @@ Set rear `SW1` to OFF on both halves and remove USB-C cables and cells. Once you
 The kit case is printed with all 32 inserts installed. Leave the 8 plastic holes for the battery cradles empty.
 
 Both kit main boards ship with `omnis-left` and `omnis-right` installed. Initial SWD flashing, voltage calibration, USB path testing and shutdown checks are complete. Skip flashing and calibration for the kit.
+
+**Do not solder temporary test leads to official kit boards.** Doing so risks solder bridges and pad damage. Tests using temporary leads, a battery simulator or an oscilloscope are for builds from scratch only.
 
 ### Check boards and parts {/* #phase-1-1 */}
 
@@ -222,7 +225,7 @@ Fit 18 Kailh Choc V2 sockets to `SK1`–`SK18` on the back (`B.Cu`) of each boar
 
 ### Status LEDs {/* #phase-2-4 */}
 
-On the front (`F.Cu`), fit 1 warm white 1608 surface-mount LED at `D23` in each `SK17` switch opening for left Space and right Enter. Match the polarity mark to the silkscreen, solder and check switch clearance.
+On the front (`F.Cu`), fit 1 warm white 1608 surface-mount LED at `D23` in each `SK17` switch opening for left Space and right Enter. Align the cathode mark with the front silkscreen line. After soldering and before inserting the switches, visually check that the mark faces the line and verify polarity with a multimeter in diode mode. Check switch clearance as well.
 
 ### Left 35° corner sockets {/* #phase-2-5 */}
 
@@ -262,11 +265,16 @@ The 2 `03L·R USB` boards are identical, and each fits either hand.
 
 ### Resistance checks before power-up {/* #phase-2-11 */}
 
-With power disconnected, use a meter to check for shorts between adjacent solder joints and across the power rails. Do not power up if a check fails.
+**Remove the cells, unplug USB and set rear `SW1` to OFF.** These checks are required for the official kit as well. Use a multimeter to check adjacent solder joints for shorts, then work through the following checks. Do not power up if a check fails.
+
+1. On each `07L·R LUG`, check continuity between `J1` and `J2` through fuse `F1`. Verify that the battery leads have the correct polarity.
+2. Check for a short between pins 1 (+) and 2 (−) of `J1` on each main board.
+3. Place one meter probe on `TP3` (marked `G`), the GND reference pad for power measurements. Touch the other probe to `TP1`, `TP4` and `TP7` in turn. Verify that none is shorted to GND.
+4. On the right half, also check for a short between pins 1 (power) and 2 (GND) of `06R OPT J1`.
 
 ## Initial SWD {/* #swd */}
 
-Only blank controllers need this step. The public REV.0 firmware uses no bootloader. Flash the test image and then the normal image directly over SWD. Do not flash earlier circuits.
+**Only follow this chapter if building from scratch with a blank controller.** The public REV.0 firmware uses no bootloader. Flash the test image and then the normal image directly over SWD. Do not flash earlier circuits.
 
 Open the [first-flash commands and pass criteria](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md). Stop here on any error or out-of-range measurement.
 
@@ -286,7 +294,7 @@ cd omnis-keyboard/firmware
 ### Back up and flash each half separately {/* #phase-3-6 */}
 
 1. Pass the rear board protection and cable acceptance tests. Remove the cells and `06R OPT`, and power off the board and probe.
-2. On the main board back, connect TP3 to GND, TP7 to the VTref input, TP8 to SWDIO and TP9 to SWCLK. Connect TP10 to nRESET if supported. Disable probe power and stop signal output while the board is unpowered.
+2. On the back of the main board, connect TP11 to probe GND first. Connect TP7 (VSYS) to the VTref input, TP8 to SWDIO and TP9 (SWDCLK) to SWCLK. Connect TP10 to nRESET if supported. Disable probe power and stop signal output while the board is unpowered.
 3. Use a 5 V supply limited to 100 mA. Do not power from a computer USB port. Switch off if the limit trips.
 4. Save Flash and UICR, then flash and verify the test ELF for that side. Avoid mass erase.
 
@@ -302,7 +310,7 @@ On the side that passed, leave SWD connected, update only the normal application
 
 ## Phase 3: Wiring {/* #phase-3 */}
 
-Set rear `SW1` to OFF. Disconnect USB-C and cells and leave power off while wiring. Both main boards skip `J2`.
+Set rear `SW1` to OFF. Disconnect USB-C and cells and leave power off while wiring. Neither main board has a `J2`.
 
 ### Solder the 8 left corner wires {/* #corner-wires */}
 
@@ -403,7 +411,7 @@ For disassembly, disconnect power and desolder `J4` before removing the plate.
 3. After inserting 18 on each side, check from the back that no terminal has folded and missed its hole.
 
 <Figure id="plates-and-switches" alt="The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. Below are 18 keys per side and 3 in the left corner, with voice above the drum and a click key on each side.">
-On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 7 and the outlines on the actual board.
+On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 7 and the outlines on the actual board. Some photos show white connectors from an earlier design. Follow the v10 instructions and wiring diagram (Figure 8) for the actual connections.
 </Figure>
 
 ### Rear USB boards and right optical board {/* #phase-4-7 */}
@@ -437,10 +445,10 @@ Fit the unmodified contacts against the 45° slope of the battery roof, followin
 
 ### Connect the battery leads, FFCs and optics {/* #phase-4-11 */}
 
-Complete battery wire fixture tests before soldering to the main boards. Finish powered tests of the right main board before connecting the optical board. Verify TP1, TP2, TP6, TP7 and TP12 are each below 0.3 V relative to TP3.
+**For builds from scratch only**, complete battery wire fixture tests before soldering to the main boards. Finish powered tests of the right main board before connecting the optical board. Verify TP1, TP2, TP6, TP7 and TP12 are each below 0.3 V relative to TP3.
 
 1. Support both case halves and protect the walls with polyimide tape. On the back of each main board, solder the red positive lead to pin 1 of `J1` (4.20 mm pitch) and the black negative lead to pin 2. Check insulation and polarity.
-2. Lock the [rear USB FFC](#phase-4-10) between main `J3` and rear `J2` on each half.
+2. Insert each [8-pin rear USB FFC](#phase-4-10) straight and fully into `MAIN J3` and `03L·R USB J2`. Check that neither end is skewed into an adjacent pin and that both latches are closed.
 3. Plug the 6 leads from `06R OPT J1` into the factory-fitted top-entry connector at `02R MAIN J5` (1.0 mm pitch). **Keep USB and cells disconnected until you close the base, fit the 55 mm ball and turn the bezel 18° counterclockwise to lock it.**
 
 ### Weights (optional) {/* #phase-4-9 */}
@@ -461,7 +469,7 @@ The weights are metal, so check that they do not touch the battery wires or scre
 
 Keep wires away from the screw bosses and rim. Check FFC latches, battery wire insulation and isolation between the poles. Do not apply power yet.
 
-For [assembled tests](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md#無通電で組み込む), temporarily attach leads to TP2, TP3 and TP7, plus TP12 on the right. Insulate each end individually. Stop before closing if any wire cannot exit without being pinched.
+**For builds from scratch only**, temporarily attach leads to TP2, TP3 and TP7, plus TP12 on the right, for [assembled tests](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md#無通電で組み込む). Insulate each end individually. Stop before closing if any wire cannot exit without being pinched.
 
 ### Base screws {/* #phase-4-13 */}
 
@@ -503,7 +511,9 @@ Insert the ball from outside. Turn the bezel 18° counterclockwise to lock it. T
 
 ### Conditions for inserting AA cells {/* #phase-5-3 */}
 
-**Do not fit real cells if test results are unknown.** Verify board protection and temperature tests, wiring insulation, strain relief, pull and clearance checks, reverse current and assembled operation on a battery simulator.
+**For the official kit**, confirm that you [checked for shorts and fuse continuity](#phase-2-11), [verified LED polarity before inserting the switches](#phase-2-4) and [fully seated and locked the FFCs](#phase-4-11). On the right, keep cells and USB disconnected until you close the lower base, fit the 55 mm ball and turn the octagonal bezel 18° counterclockwise to lock it. Never power the right half with the ball removed or look into the optics. Once these checks pass, go to [inserting the cells](#phase-5-4).
+
+**The following tests are for builds from scratch only.** Do not fit real cells if test results are unknown. Verify board protection and temperature tests, wiring insulation, strain relief, pull and clearance checks, reverse current and assembled operation on a battery simulator.
 
 Disconnect USB and set the switch to OFF. Test each half separately. Apply 1.50 V from a current-limited battery simulator, wait at least 1 second and switch on. On the right, wait at least 2 more seconds and press a key. Follow the linked procedure for voltage, discharge and reverse-current limits.
 
@@ -518,12 +528,14 @@ Use 1 AA cell per side. The beveled octagonal lid on the bottom gives tool-free 
 3. Match polarity. Push the negative end against the spring, then lower the positive end. Hook the lid clips and close flush.
 4. Wait at least 1 second before switching on. On the right, wait at least 2 seconds and press a key. Roll the trackball along both axes to check tracking.
 
-For first use, follow the [measurement procedure](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md#電池を入れて動作を確かめる) to verify voltages. Switch off and remove cells. Verify discharge before removing test leads, then close the base and refit the ball and bezel.
+If you notice an unusual smell, heat or no response to input, immediately set `SW1` to OFF, remove the cells and disconnect USB.
+
+**For builds from scratch only**, follow the [measurement procedure](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md#電池を入れて動作を確かめる) to verify voltages on first use. Switch off and remove cells. Verify discharge before removing test leads, then close the base and refit the ball and bezel.
 
 ### Testing the keyboard and exploring the Omnis Studio demo {/* #phase-5-5 */}
 
-1. Refit the cells, switch on and pair with Omnis 39 on the left over Bluetooth. Test keys on both sides and turn the drum.
-2. Before using USB, stop the right side by holding Y, P and Enter for 5 seconds. Switch off and remove real cells. Only connect the left half to a computer after the D+ fixture test, using a load-tested port and cable.
+1. If you removed the cells for testing, refit them and switch on. Pair with Omnis 39 on the left over Bluetooth. Test keys on both sides and turn the drum.
+2. Before using USB, stop the right side by holding Y, P and Enter for 5 seconds. Switch off and remove real cells. If building from scratch, complete the D+ fixture test before connecting the left half to a computer. Use a load-tested port and cable.
 
 **The public web version of [Omnis Studio](https://omnis-studio.e-sp9.dev/) is a demo only.** The STILL interface lets you try 3D and 2D keymap editing and the 5-step update flow. It cannot connect to your keyboard or change its settings or firmware. Until device support is available, follow the [official repository](https://github.com/e-sp9/omnis-keyboard).
 
@@ -551,5 +563,5 @@ Stop the right side, switch off, unplug USB-C and remove the cell. Leave the cas
 
 - [e-sp9.dev/omnis](https://e-sp9.dev/omnis)
 - [Omnis REV.0](https://github.com/e-sp9/omnis-keyboard/tree/7e101d8607d8c33565f2f40975913d64efae575d)
-- [Case and printing](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/case/README.md)
+- [Case and printing](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/case/README.md) Follow this guide (v10) for the rear and left corner wiring.
 - [Firmware and first power-up](https://github.com/e-sp9/omnis-keyboard/blob/7e101d8607d8c33565f2f40975913d64efae575d/firmware/README.md)

@@ -74,6 +74,13 @@ describe("Omnis の移行", () => {
     }
   });
 
+  it("部品表のインサート数と締結箇所の合計が違えば検査に失敗する", () => {
+    const yaml = read(OMNIS, "guide.yaml").replace("qty: 32", "qty: 31");
+    const { findings } = parseGuideYaml(yaml);
+    expect(findings).toMatchObject([{ code: "parts/inserts", expected: 32, actual: 31 }]);
+    expect(yaml.split("\n")[findings[0].line - 1].trim()).toBe("qty: 31");
+  });
+
   it("REV.0 の造形・インサート・基板・手はんだ部品を内訳から照合する", () => {
     const { guide, contents } = expand(OMNIS, "ja");
     expect(guide.prints).toHaveLength(12);

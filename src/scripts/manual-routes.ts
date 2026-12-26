@@ -1,55 +1,33 @@
-/** 前工程は章単位。本文と目次の同じ範囲を隠し、印刷では全文を残す。 */
-export function manualRoutes(root: HTMLElement, index: HTMLAnchorElement[]) {
-  const choices = [...root.querySelectorAll<HTMLAnchorElement>(".routes a")];
-  if (!choices.length) return () => index;
+/** 初回描画前に NativeGuide が登録する。前工程の章と節の対応はビルド時に確定する。 */
+type GuideRoot = HTMLElement & { selectRoute?: (url: URL) => { id: string; include: string[] } };
 
-  const routes = choices.map((link) => ({
-    link, id: link.dataset.route!, include: link.dataset.include!.split(" ").filter(Boolean),
-  }));
-  const chapters = new Set(routes.flatMap((r) => r.include));
+export function manualRoutes(root: GuideRoot, index: HTMLAnchorElement[]) {
+  const { selectRoute } = root;
+  if (!selectRoute) return () => index;
+  const choices = [...root.querySelectorAll<HTMLAnchorElement>(".routes a")];
   const label = root.querySelector<HTMLElement>("[data-route-label]")!;
-  const owners = new Map<string, string>();
-  let chapter = "";
-  for (const child of root.querySelectorAll<HTMLElement>(".manual-body > *")) {
-    if (child.tagName === "H2") chapter = chapters.has(child.id) ? child.id : "";
-    if (!chapter) continue;
-    child.dataset.prep = chapter;
-    for (const element of [child, ...child.querySelectorAll("[id]")]) {
-      if (!element.id) continue;
-      owners.set("#" + element.id, chapter);
-    }
-  }
-  for (const link of root.querySelectorAll<HTMLAnchorElement>(".rail a, .reader-bar a, .outline nav a")) {
-    const owner = owners.get(link.hash);
-    if (owner) (link.closest<HTMLElement>(".fasteners") ?? link).dataset.prep = owner;
-  }
-  const optional = root.querySelectorAll<HTMLElement>("[data-prep]");
   const bar = root.querySelector<HTMLElement>(".reader-bar")!;
-  const routeURL = (route: typeof routes[number], hash: string) => {
+  const routeURL = (link: HTMLAnchorElement, hash: string) => {
     const url = new URL(location.href);
-    if (route === routes[0]) url.searchParams.delete("route");
-    else url.searchParams.set("route", route.id);
+    if (link === choices[0]) url.searchParams.delete("route");
+    else url.searchParams.set("route", link.dataset.route!);
     url.hash = hash;
     return url;
   };
 
   return () => {
     const url = new URL(location.href);
-    const requested = routes.find((r) => r.id === url.searchParams.get("route")) ?? routes[0];
-    // 共通の節では選択を保ち、非表示の節への直リンクでは最初に該当する手順を選ぶ。
-    const owner = owners.get(url.hash);
-    const route = owner && !requested.include.includes(owner)
-      ? routes.find((r) => r.include.includes(owner))! : requested;
-    const canonical = routeURL(route, url.hash);
+    const route = selectRoute(url);
+    const selected = choices.find((a) => a.dataset.route === route.id)!;
+    const canonical = routeURL(selected, url.hash);
     if (canonical.href !== url.href) history.replaceState(history.state, "", canonical);
-    label.textContent = route.link.querySelector("strong")!.textContent;
-    for (const item of routes) {
-      item.link.href = routeURL(item, item.link.hash).href;
-      if (route === item) item.link.setAttribute("aria-current", "true");
-      else item.link.removeAttribute("aria-current");
+    label.textContent = selected.querySelector("strong")!.textContent;
+    for (const link of choices) {
+      link.href = routeURL(link, link.hash).href;
+      if (selected === link) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
     }
-    for (const el of optional) el.toggleAttribute("data-omitted", !route.include.includes(el.dataset.prep!));
     root.style.setProperty("--bar", `${bar.offsetHeight}px`);
-    return index.filter((a) => !a.hasAttribute("data-omitted"));
+    return index.filter((a) => !a.dataset.prep || route.include.includes(a.dataset.prep));
   };
 }

@@ -3,7 +3,7 @@ import { LineCounter, isAlias, isMap, isNode, isScalar, isSeq, parseDocument, vi
 import type { z } from "astro/zod";
 import { nearest, type Finding } from "./issue";
 import { digitsIn, type NumberAt } from "./numbers";
-import { isSplit, nativeGuideSchema, totalOf, type NativeGuide } from "./schema";
+import { insertTotal, isSplit, nativeGuideSchema, totalOf, type NativeGuide } from "./schema";
 import { conflictingScrewCounts, COUNT_FIX, spelledScrewCounts } from "./screw-counts";
 
 type Path = (string | number)[];
@@ -168,6 +168,16 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
       add("screw/recount", ["screws", id, "recount"], `${id} の recount が、このネジを使う締結箇所と一致しません`,
         "このネジを使う締結箇所を 1 回ずつ書くか、recount を消します。", { expected: ids, actual: order });
     }
+  }
+
+  const required = insertTotal(data);
+  const listed = data.parts.reduce((n, p) => n + (p.insert ? p.qty : 0), 0);
+  if (listed !== required) {
+    const first = data.parts.findIndex((p) => p.insert);
+    add("parts/inserts", first < 0 ? ["parts"] : ["parts", first, "qty"],
+      "部品表のインサートナットの個数と、インサートを使うネジの本数が違います",
+      "部品表のインサートナットと対象の締結箇所に insert: true を付け、一次資料で個数と本数を確かめます。",
+      { expected: required, actual: listed });
   }
 
   const keyed = data.boards.filter((b) => b.keys !== undefined);

@@ -14,7 +14,7 @@ import { nearest, type Finding } from "./issue";
 import { element, lineAt, text, textOf, type MdNode } from "./mdast";
 import type { NativeGuide } from "./schema";
 
-export type Section = { id: string; depth: number; text: string; line: number; phase?: string; step?: string };
+export type Section = { id: string; depth: number; text: string; line: number; prep?: string; phase?: string; step?: string };
 type Use = { line: number; section?: Section };
 export type ScrewUse = Use & { joints: string[]; trial: boolean };
 export type FigureUse = Use & { id: string; number: number; alt: string };
@@ -58,6 +58,7 @@ export function expandGuide(tree: MdNode, guide: NativeGuide | null, lang: Local
     findings.push({ code, line: lineAt(node), message, ...values, fix });
 
   let section: Section | undefined;
+  const prep = new Set(guide?.routes.flatMap((r) => r.include));
   let chapter: Section | undefined;
   let step = 0;
 
@@ -91,6 +92,7 @@ export function expandGuide(tree: MdNode, guide: NativeGuide | null, lang: Local
         section.step = `${chapter.phase}.${String(step).padStart(2, "0")}`;
       }
     }
+    if (chapter && prep.has(chapter.id)) section.prep = chapter.id;
     outline.sections.push(section);
 
     const first = children[0];
@@ -108,6 +110,7 @@ export function expandGuide(tree: MdNode, guide: NativeGuide | null, lang: Local
         hProperties: {
           id: section.id,
           tabIndex: -1,
+          ...(section.prep && { "data-prep": section.prep }),
           ...(section.step && { "data-step": section.step }),
           ...(id && guide?.sections.safety === id && { className: ["safety"] }),
         },

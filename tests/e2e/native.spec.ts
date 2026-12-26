@@ -96,7 +96,7 @@ for (const id of NATIVE_IDS) {
         headings.map((h) => ["#" + h.id, h.textContent])));
       // 共通の本文は常時表示する。前工程の出し分けは routes.spec.ts で全経路を照合する。
       expect(await guide.locator(".manual-body :is(h2,h3,p,li,figure,table):not(:visible)").evaluateAll((items) =>
-        items.filter((el) => !el.closest("[data-omitted]")).map((el) => el.outerHTML))).toEqual([]);
+        items.filter((el) => !el.closest("[data-prep]")).map((el) => el.outerHTML))).toEqual([]);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: `${width}px` }).toBeLessThanOrEqual(width);

@@ -1,4 +1,5 @@
 ---
+import { getEntry } from "astro:content";
 import type { Locale } from "../i18n/ui";
 import { useTranslations, getLocalePath, guidePath } from "../i18n/utils";
 import { formatDate } from "../lib/dates";
@@ -11,6 +12,7 @@ import { REPO_URL } from "../lib/site";
 type Props = { lang: Locale; guide: GuideRecord; guides: GuideRecord[] };
 const { lang, guide, guides } = Astro.props;
 const t = useTranslations(lang);
+const hasRoutes = guide.native && (await getEntry("nativeGuides", guide.id))?.data.routes.length;
 const Specs = guide.native ? "details" : "div";
 const dict = buildTagDictionary(guides);
 const dictByJa = new Map(dict.map((d) => [d.ja, d]));
@@ -31,7 +33,7 @@ const specs = [...FACET_GROUPS, { id: "tags", label: { [lang]: t("detail.feature
 const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内容の修正: ${guide.name}`)}&body=${encodeURIComponent(`対象: src/content/guides/${guide.id}.json\n\n修正したい内容:\n`)}`;
 ---
 
-<article class="detail" data-native={guide.native} aria-labelledby="detail-title">
+<article class="detail" data-native={guide.native} data-has-routes={hasRoutes ? "" : undefined} aria-labelledby="detail-title">
   <div class="detail-nav container">
     <a href={home} data-back>←&nbsp; {t("detail.back")}</a>
     <button type="button" data-share-path={guidePath(lang, guide.id)} data-share-title={guide.name}

@@ -90,7 +90,13 @@ export const nativeGuideSchema = z.strictObject({
     side: z.enum(["front", "back"]).describe("部品を置く面"),
     source,
   })).default([]).describe("手ではんだ付けする部品"),
-  parts: z.array(z.strictObject({ name: bilingual, qty: count, spec: bilingual.describe("仕様"), source })).default([]).describe("そのほかの部品"),
+  parts: z.array(z.strictObject({
+    name: bilingual,
+    qty: count,
+    insert: z.boolean().optional().describe("インサートナットなら true。個数を joints の insert: true の合計と照合する"),
+    spec: bilingual.describe("仕様"),
+    source,
+  })).default([]).describe("そのほかの部品"),
   figures: z.record(slug, z.strictObject({
     file: z.string().regex(/^[\w.-]+\.webp$/, "images/ に置いた WebP のファイル名を書いてください").describe("images/ に置いた WebP のファイル名"),
     width: pixels,
@@ -116,6 +122,7 @@ export type Bilingual = Record<Locale, string>;
 /** guide.yaml の M2x5 を、紙面で使う M2×5 にする。 */
 export const screwLabel = (id: string) => id.replace("x", "×");
 export const totalOf = ({ left = 0, right = 0, total }: Quantity) => total ?? left + right;
+export const insertTotal = (guide: NativeGuide) => guide.joints.reduce((n, j) => n + (j.insert ? totalOf(j) : 0), 0);
 /** 左右を分けて数える機種か。混在は parseGuideYaml が受け付けない。 */
 export const isSplit = (guide: NativeGuide) => guide.keys.total === undefined;
 

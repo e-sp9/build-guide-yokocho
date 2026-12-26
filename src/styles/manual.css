@@ -476,7 +476,7 @@ html:not(.js) #guide figure button::after { display: none; }
 .manual-body h2[data-prep]:lang(en)::before { content: "Prep"; }
 #guide .prep-links a { font: 12px/1.3 var(--font-sans); padding: 4px; text-align: center; }
 @media screen {
-  #guide [data-prep][data-omitted], .prep-links:not(:has(a:not([data-omitted]))) { display: none; }
+  html.js #guide[data-no-prep] .prep-links { display: none; }
 }
 @media (min-width: 1180px) {
   .manual-body:has(.routes) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }

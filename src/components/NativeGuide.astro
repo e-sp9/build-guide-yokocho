@@ -16,7 +16,13 @@ const [guide, entry] = await Promise.all([getEntry("nativeGuides", id), getEntry
 if (!guide || !entry) throw new Error(`本文がありません: src/content/native-guides/${id}/ の guide.yaml と ${lang}.mdx を確認してください`);
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 const { hardware, title, status, routes } = guide.data;
-const { index, rail, quick, parts, fasteners, inserts, preparation, extra } = guideContents(guide.data, headings, remarkPluginFrontmatter as SectionRoles, lang);
+const { index, rail, quick, parts, fasteners, inserts, preparation, prepOwners } = guideContents(guide.data, headings, remarkPluginFrontmatter as SectionRoles, lang);
+const choices = routes.map(({ id, include }) => ({ id, include }));
+// 章と手順の ID はスキーマで半角英数字とハイフンに限定している。
+const routeStyles = choices.flatMap(({ id, include }) => {
+  const omit = preparation.filter((h) => !include.includes(h.slug)).map((h) => `[data-prep="${h.slug}"]`);
+  return omit.length ? [`html.js #guide[data-manual-route="${id}"] :is(${omit.join(",")}){display:none}`] : [];
+}).join("");
 const revision = {
   draft: ja ? "下書き" : "Draft",
   prototype: ja ? "試作版" : "Prototype",
@@ -28,27 +34,44 @@ const pin = ja ? "この節にしおりを挟む" : "Bookmark this section";
 const close = ja ? "閉じる" : "Close";
 ---
 <section id="guide" aria-labelledby="manual-title" data-key={`guide:${id}:${hardware}`} tabindex="-1">
+  {routes.length > 0 && <>
+    <style is:inline media="screen" set:html={routeStyles} />
+    <script is:inline define:vars={{ choices, prepOwners }}>
+      const root = document.currentScript.parentElement;
+      // 初回描画と、その後のページ内移動で同じ判定を使う。
+      root.selectRoute = (url) => {
+        const requested = choices.find((r) => r.id === url.searchParams.get("route")) ?? choices[0];
+        const owner = prepOwners[url.hash.slice(1)];
+        const route = owner && !requested.include.includes(owner)
+          ? choices.find((r) => r.include.includes(owner)) ?? requested : requested;
+        root.dataset.manualRoute = route.id;
+        root.toggleAttribute("data-no-prep", !route.include.length);
+        return route;
+      };
+      root.selectRoute(new URL(location.href));
+    </script>
+  </>}
   <nav class="rail" aria-label={t("native.toc")}>
     <div class="rail-title">
       <strong>{t("native.toc")}</strong>
       <button type="button" data-index aria-haspopup="dialog">{all} <span aria-hidden="true">＋</span></button>
     </div>
     {rail.map(({ slug, depth, phase, text }) => (
-      <a href={`#${slug}`} data-prep={extra.has(slug) ? slug : undefined} class:list={{ sub: depth === 3, "phase-link": depth === 2 && !!phase }}>
+      <a href={`#${slug}`} data-prep={prepOwners[slug]} class:list={{ sub: depth === 3, "phase-link": depth === 2 && !!phase }}>
         {depth === 2 && phase && <span>Phase <b>{phase.padStart(2, "0")}</b></span>}
         {slug === "guide" && routes.length ? choose : depth === 2 && phase ? text.replace(/^Phase \d+:?\s*/, "") : text}
         {slug === "guide" && routes.length > 0 && <small data-route-label />}
       </a>
     ))}
     {fasteners && (
-      <div class="fasteners">
+      <div class="fasteners" data-prep={prepOwners[fasteners.slug]}>
         <a href={`#${fasteners.slug}`}>{ja ? "ネジの本数" : "Screw quantities"} <span aria-hidden="true">→</span></a>
         {fasteners.rows.map((s) => <a href={`#${fasteners.slug}`} data-screw={s.id}>{s.label}<b>{s.total}</b></a>)}
         <span>{ja ? "合計" : "Total"}<b>{fasteners.total}</b></span>
       </div>
     )}
     {inserts && (
-      <a class="inserts" data-prep={extra.has(inserts.slug) ? inserts.slug : undefined} href={`#${inserts.slug}`}>
+      <a class="inserts" data-prep={prepOwners[inserts.slug]} href={`#${inserts.slug}`}>
         {ja ? "インサート" : "Inserts"} <b>{inserts.total}</b>
       </a>
     )}
@@ -62,7 +85,7 @@ const close = ja ? "閉じる" : "Close";
           </svg>
         </button>
         <a class="location" href="#guide"><span data-chapter>{ja ? "ビルドガイド" : "Build guide"}</span><span data-section>{index[0].text}</span></a>
-        {parts && <a class="parts-link" href={`#${parts.slug}`}>{ja ? "部品表" : "Parts"}</a>}
+        {parts && <a data-prep={prepOwners[parts.slug]} class="parts-link" href={`#${parts.slug}`}>{ja ? "部品表" : "Parts"}</a>}
         <a class="saved" hidden>{ja ? "しおりへ" : "Resume"}</a>
         <button type="button" class="pin" aria-label={pin} title={pin} aria-pressed="false">
           <svg width="16" height="20" viewBox="0 0 16 20" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
@@ -80,7 +103,7 @@ const close = ja ? "閉じる" : "Close";
       )}
       <nav class="quick" aria-label={ja ? "よく使う項目" : "Shortcuts"}>
         {quick.map(({ heading, label }) => (
-          <a href={`#${heading.slug}`} title={heading.text} aria-label={`${label} · ${heading.text}`}>{label}</a>
+          <a data-prep={prepOwners[heading.slug]} href={`#${heading.slug}`} title={heading.text} aria-label={`${label} · ${heading.text}`}>{label}</a>
         ))}
       </nav>
     </div>
@@ -91,7 +114,7 @@ const close = ja ? "閉じる" : "Close";
         {routes.length > 0 && (
           <nav class="routes" aria-label={choose}>
             {routes.map((route) => (
-              <a href={`#${route.start}`} data-route={route.id} data-include={route.include.join(" ")}>
+              <a href={`${route === routes[0] ? "" : "?route=" + route.id}#${route.start}`} data-route={route.id}>
                 <strong>{route.label[lang]}</strong>
                 <span>{route.summary[lang]}</span>
               </a>
@@ -109,7 +132,7 @@ const close = ja ? "閉じる" : "Close";
       <button type="button" aria-label={close}>×</button>
     </div>
     <nav aria-label={all}>
-      {index.map((h) => <a class:list={{ sub: h.depth === 3 }} href={`#${h.slug}`}>{h.slug === "guide" && routes.length ? choose : h.text}</a>)}
+      {index.map((h) => <a data-prep={prepOwners[h.slug]} class:list={{ sub: h.depth === 3 }} href={`#${h.slug}`}>{h.slug === "guide" && routes.length ? choose : h.text}</a>)}
     </nav>
   </dialog>
   <FigureViewer lang={lang} />

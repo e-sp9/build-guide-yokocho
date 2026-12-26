@@ -143,7 +143,7 @@ function setupManual(root: HTMLElement) {
     if (!a?.hash || a.origin + a.pathname !== window.location.origin + window.location.pathname) return;
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
     // 同じガイドの検索結果としおりも、選択中の手順を基準にする。
-    if (a.dataset.route || index.some((link) => link.hash === a.hash && link.hasAttribute("data-omitted"))) {
+    if (a.dataset.route || index.some((link) => link.hash === a.hash && !links.includes(link))) {
       e.preventDefault();
       const url = new URL(window.location.href);
       if (a.dataset.route) url.search = a.search;

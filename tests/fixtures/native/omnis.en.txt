@@ -65,6 +65,7 @@
 1. Set rear SW1 to OFF and remove both USB-C cables and AA cells before soldering, wiring, opening or closing the case. Keep USB-C and real cells separate through initial power and short checks.
 2. If you see smoke or fire, move away without touching the keyboard and call the fire service.
 3. Never look into the optics. Once 06R OPT is wired in, keep USB and cells disconnected until the base is closed, the 55 mm ball is in place and the octagonal bezel is locked with an 18° turn.
+4. If you notice an unusual smell, heat or no response to input, immediately set SW1 to OFF, remove the cells and disconnect USB.
 
 ## chapter-3 | - | Parts list
 
@@ -108,7 +109,7 @@
 
 図 fig-03a-screw-map.webp 1600x1000
   Screw locations by length. Dark gray marks the 26 M2×5 screws and yellow marks the 14 M2×6 screws. The left encoder retainer is at bottom right.
-  Figure 4. Drive 32 of the 40 screws into inserts. Only the 8 battery cradle screws go directly into plastic. Use 2 M2×6 screws for the encoder retainer.
+  Figure 4. Drive 32 of the 40 screws into inserts. Only the 8 battery cradle screws go directly into plastic. Use 2 M2×6 screws for the encoder retainer. Some photos show white connectors from an earlier design. Follow the v10 instructions and wiring diagram (Figure 8) for the actual connections.
 
 表 6
 | Joint | Screw | Left | Right | Threads into | Phase and section |
@@ -253,6 +254,11 @@
 
 ### phase-2-11 | 2.10 | Resistance checks before power-up
 
+1. On each 07L·R LUG, check continuity between J1 and J2 through fuse F1. Verify that the battery leads have the correct polarity.
+2. Check for a short between pins 1 (+) and 2 (−) of J1 on each main board.
+3. Place one meter probe on TP3 (marked G), the GND reference pad for power measurements. Touch the other probe to TP1, TP4 and TP7 in turn. Verify that none is shorted to GND.
+4. On the right half, also check for a short between pins 1 (power) and 2 (GND) of 06R OPT J1.
+
 ## swd | - | Initial SWD
 
 ### phase-3-1 | - | Build test and normal images
@@ -265,7 +271,7 @@
 ### phase-3-6 | - | Back up and flash each half separately
 
 1. Pass the rear board protection and cable acceptance tests. Remove the cells and 06R OPT, and power off the board and probe.
-2. On the main board back, connect TP3 to GND, TP7 to the VTref input, TP8 to SWDIO and TP9 to SWCLK. Connect TP10 to nRESET if supported. Disable probe power and stop signal output while the board is unpowered.
+2. On the back of the main board, connect TP11 to probe GND first. Connect TP7 (VSYS) to the VTref input, TP8 to SWDIO and TP9 (SWDCLK) to SWCLK. Connect TP10 to nRESET if supported. Disable probe power and stop signal output while the board is unpowered.
 3. Use a 5 V supply limited to 100 mA. Do not power from a computer USB port. Switch off if the limit trips.
 4. Save Flash and UICR, then flash and verify the test ELF for that side. Avoid mass erase.
 
@@ -363,7 +369,7 @@
 
 図 fig-11-switches-and-thumb.webp 1600x1000
   The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. Below are 18 keys per side and 3 in the left corner, with voice above the drum and a click key on each side.
-  Figure 10. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 7 and the outlines on the actual board.
+  Figure 10. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 7 and the outlines on the actual board. Some photos show white connectors from an earlier design. Follow the v10 instructions and wiring diagram (Figure 8) for the actual connections.
 
 ### phase-4-7 | 4.07 | Rear USB boards and right optical board
 
@@ -391,7 +397,7 @@
 ### phase-4-11 | 4.09 | Connect the battery leads, FFCs and optics
 
 1. Support both case halves and protect the walls with polyimide tape. On the back of each main board, solder the red positive lead to pin 1 of J1 (4.20 mm pitch) and the black negative lead to pin 2. Check insulation and polarity.
-2. Lock the rear USB FFC between main J3 and rear J2 on each half.
+2. Insert each 8-pin rear USB FFC straight and fully into MAIN J3 and 03L·R USB J2. Check that neither end is skewed into an adjacent pin and that both latches are closed.
 3. Plug the 6 leads from 06R OPT J1 into the factory-fitted top-entry connector at 02R MAIN J5 (1.0 mm pitch). Keep USB and cells disconnected until you close the base, fit the 55 mm ball and turn the bezel 18° counterclockwise to lock it.
 
 ### phase-4-9 | 4.10 | Weights (optional)
@@ -452,8 +458,8 @@
 
 ### phase-5-5 | 5.05 | Testing the keyboard and exploring the Omnis Studio demo
 
-1. Refit the cells, switch on and pair with Omnis 39 on the left over Bluetooth. Test keys on both sides and turn the drum.
-2. Before using USB, stop the right side by holding Y, P and Enter for 5 seconds. Switch off and remove real cells. Only connect the left half to a computer after the D+ fixture test, using a load-tested port and cable.
+1. If you removed the cells for testing, refit them and switch on. Pair with Omnis 39 on the left over Bluetooth. Test keys on both sides and turn the drum.
+2. Before using USB, stop the right side by holding Y, P and Enter for 5 seconds. Switch off and remove real cells. If building from scratch, complete the D+ fixture test before connecting the left half to a computer. Use a load-tested port and cable.
 
 ### phase-5-6 | 5.06 | Cleaning
 

@@ -24,7 +24,7 @@ versions:
   - value: REV.0
     source: &readme doc:omnis-keyboard@7e101d86 case/README.md と設計者提供の REV.0 / v10 組立仕様（2026-12-26）
   - value: 0.9.0
-    source: doc:omnis-keyboard@7e101d86 firmware/README.md
+    source: doc:omnis-keyboard@7e101d86 firmware/README.md（初回通電検査、SWDの接続と電圧測定）
 
 keys:
   left: 21
@@ -296,6 +296,7 @@ parts:
     source: *boards
   - name: { ja: インサートナット, en: Threaded inserts }
     qty: 32
+    insert: true
     spec: { ja: M2・長さ3.0 mm・外径3.5 mm・キットは圧入済み, en: "M2, 3.0 mm long, 3.5 mm OD, installed in kit" }
     source: *readme
 
@@ -369,6 +370,8 @@ figures:
     width: 1600
     height: 1000
     sha256: 40f8508efe20ab2c0214dca1eaea16964ed9f3f0019d3b6af682f62b966e7d50
+  # 図4の白いコネクタは旧版。接続は本文と配線図（v10）を優先する。
+  # Figure 4 shows older white connectors. Follow the v10 instructions and wiring diagram.
   screw-map:
     file: fig-03a-screw-map.webp
     width: 1600
@@ -409,6 +412,8 @@ figures:
     height: 1000
     sha256: 9d91eda7c92d1e3f7b99fffdbde6bdffeca1a7aefffb8eb05b80c571a0c689d6
     focus: [ 184, 379 ]
+  # 図10の白いコネクタは旧版。接続は本文と配線図（v10）を優先する。
+  # Figure 10 shows older white connectors. Follow the v10 instructions and wiring diagram.
   plates-and-switches:
     file: fig-11-switches-and-thumb.webp
     width: 1600
