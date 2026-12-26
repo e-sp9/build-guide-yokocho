@@ -257,8 +257,12 @@ export function expandGuide(tree: MdNode, guide: NativeGuide | null, lang: Local
       type: "image", url: `./images/${data.file}`, alt: String(props.alt),
       data: { hProperties: number === 1 ? { loading: "eager" } : {} },
     };
+    const focus = data.focus && spotsValid(id) ? [data.focus[0] / data.width, data.focus[1] / data.height] : undefined;
     return [element("figure", [
-      element("button", [image], { type: "button", ariaHasPopup: "dialog", ariaLabel: ja ? `図${number}を拡大` : `Enlarge figure ${number}` }),
+      element("button", [image], {
+        type: "button", ariaHasPopup: "dialog", ariaLabel: ja ? `図${number}を拡大` : `Enlarge figure ${number}`,
+        ...(focus && { "data-focus": focus.join(" ") }),
+      }),
       element("figcaption", [element("b", [text(ja ? `図${number}` : `Figure ${number}.`)]), text(" "), ...caption.flatMap(expand)]),
     ], { id: `figure-${id}` })];
   }

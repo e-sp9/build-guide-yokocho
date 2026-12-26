@@ -371,6 +371,24 @@ test.describe("組み立て中の操作", () => {
     await expect(hot(page)).toHaveCount(0);
   });
 
+  test("図ごとの指定位置を200%で開き、図送りで拡大位置を切り替える", async ({ page }) => {
+    const { guide } = expected("omnis", "ja");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/guides/omnis/");
+    await page.locator("#figure-hero button").click();
+    const viewer = page.locator("#viewer");
+    const ids = await page.locator(".manual-body figure").evaluateAll((figs) => figs.map((f) => f.id.slice("figure-".length)));
+    for (const [i, id] of ids.entries()) {
+      if (i) await viewer.locator('[data-dir="1"]').click();
+      const { width, height, focus = [width / 2, height / 2] } = guide.figures[id];
+      await viewer.locator('[data-zoom="2"]').click();
+      const at = await centre(page);
+      expect(at.zoom).toBe(width * 2);
+      expect(at.x).toBeCloseTo(focus[0] / width, 2);
+      expect(at.y).toBeCloseTo(focus[1] / height, 2);
+    }
+  });
+
   test("締結箇所から、図の同じ場所を 200% で画面の中央に開き、閉じると元の行に戻る", async ({ page }) => {
     const { guide } = expected("omnis", "ja");
     const map = guide.figures["screw-map"];

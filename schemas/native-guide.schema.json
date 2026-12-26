@@ -683,6 +683,23 @@
             "pattern": "^[0-9a-f]{64}$",
             "description": "画像の SHA-256（shasum -a 256）"
           },
+          "focus": {
+            "description": "図全体から拡大したときに中央に置く位置。元画像のピクセルで [横, 縦]。省略時は画像の中央",
+            "type": "array",
+            "items": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "number",
+                "minimum": 0
+              }
+            ],
+            "additionalItems": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
           "spots": {
             "description": "目で確かめた締結箇所の位置。元画像のピクセルで [横, 縦]。画像が変わると、確かめ直すまで使われない",
             "type": "object",

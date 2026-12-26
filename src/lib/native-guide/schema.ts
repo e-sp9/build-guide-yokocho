@@ -96,6 +96,7 @@ export const nativeGuideSchema = z.strictObject({
     width: pixels,
     height: pixels,
     sha256: z.string().regex(/^[0-9a-f]{64}$/, "sha256sum の値を小文字 64 桁で書いてください").describe("画像の SHA-256（shasum -a 256）"),
+    focus: point.optional().describe("図全体から拡大したときに中央に置く位置。元画像のピクセルで [横, 縦]。省略時は画像の中央"),
     spots: z.record(slug, point).optional().describe("目で確かめた締結箇所の位置。元画像のピクセルで [横, 縦]。画像が変わると、確かめ直すまで使われない"),
   })).default({}).describe("図。本文の <Figure id=\"…\"> で指す名前ごとに書く"),
   sections: z.strictObject({

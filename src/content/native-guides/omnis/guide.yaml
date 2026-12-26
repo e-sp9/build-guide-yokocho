@@ -154,7 +154,7 @@ boards:
     role: { ja: 左18キー、FFC J3、リセットSW2, en: "18 left keys, FFC J3, reset SW2" }
     source: &boards doc:設計者提供の REV.0 / v10 実基板照合結果（2026-12-26、反転位置・D23・各基板の配線・出荷時の検査）と図3の刻印
   - silk: 02R MAIN
-    orientation: { ja: 180°（7か所）/ P O K I M thumb3, en: "180° (7) / P O K I M thumb3" }
+    orientation: { ja: 180°（7か所）/ P O K I M 小指側のOption（thumb3）, en: "180° (7) / P O K I M Option (thumb3, pinky side)" }
     name: { ja: 右メイン基板, en: Right main board }
     faces: both
     qty: 1
@@ -362,7 +362,8 @@ figures:
     file: fig-02-case-exploded.webp
     width: 1600
     height: 1000
-    sha256: 94b375248c246477d152ac6d2192969243cbae07aacd2d350d09c030689e5c3a
+    sha256: 601e085eea6d03c2408236cdc1b7f19ee23bb3a20ead820846df8b55b7f1ca31
+    focus: [ 790, 680 ]
   boards:
     file: fig-05-pcb-overview-7boards.webp
     width: 1600
@@ -372,7 +373,8 @@ figures:
     file: fig-03a-screw-map.webp
     width: 1600
     height: 1000
-    sha256: d325131ba5f6a5778120671e84a65c6bb6a9b4ae5b877a96821024fd2bff0055
+    sha256: 034d8d173da8a0201a234943f61da02c03cae643fded08fb4ec425ffa78d39ae
+    focus: [ 1428, 675 ]
     spots:
       main-boards: [ 173, 326 ]
       usb-boards: [ 485, 342 ]
@@ -388,7 +390,8 @@ figures:
     file: fig-03b-ceramic-bearings.webp
     width: 1600
     height: 1000
-    sha256: c24e79034ce171a589724f32ea35713be06737d28eb6fd29a31bbe3efab29852
+    sha256: 5ab85875e62b4f8eb77fdae492c77e65e313bd9814264a0be1f7725647ba9041
+    focus: [ 1222, 288 ]
   battery-bay:
     file: fig-04-battery-door-assembly.webp
     width: 1600
@@ -398,27 +401,32 @@ figures:
     file: fig-06-pcb-handsolder-map.webp
     width: 1600
     height: 1000
-    sha256: 5c982b3b2f7ee060e6c79f85f733b49cb2c1e35a72d6e43a06cf181ca3cffe81
+    sha256: 3b4cace254ccfb400e58cdae9f7e27895a0c9dad3b5cc8bfa9c31b8162945795
+    focus: [ 1154, 513 ]
   left-module:
     file: fig-07-left-encoder-mount.webp
     width: 1600
     height: 1000
-    sha256: c90050c8d669ee192f87b5609ea2b3920419f96a464ef8d69d4f4445df1e4ad2
+    sha256: 9d91eda7c92d1e3f7b99fffdbde6bdffeca1a7aefffb8eb05b80c571a0c689d6
+    focus: [ 184, 379 ]
   plates-and-switches:
     file: fig-11-switches-and-thumb.webp
     width: 1600
     height: 1000
-    sha256: ba9aa9fccd9aafd84ae52eaaa9d713fa939d4cda9a595a8cac432ba8352ea4af
+    sha256: d8b7fe3f7d4777cc1d8ded74da98a2b68a0c0faf54b71c162f137e639e583134
+    focus: [ 1344, 327 ]
   rear-and-optical:
     file: fig-08-right-sensor-and-cup.webp
     width: 1600
     height: 1000
-    sha256: c2b6c9333374c45eaa30894e00d2412589fbd713f293a0d98eaf4f91050acc68
+    sha256: b2b6cc09eaad4d3b9b12e3b9ff60a4cc078b8b819e3ff888ce9127ecfdb66421
+    focus: [ 351, 395 ]
   harnesses:
     file: fig-09-internal-wiring-harness.webp
     width: 1600
     height: 1000
-    sha256: 428309b4eed2f5c323586d185725d21fa37d0ce4a77643640bb6fdbf36d74364
+    sha256: c0b8aa5cd9bef274542c9e5c1bae8f5e67ffcad791999904a6d6c0afd62d8bc6
+    focus: [ 656, 322 ]
   base-screws:
     file: fig-10-base-closure-screws.webp
     width: 1600

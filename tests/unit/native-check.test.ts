@@ -48,6 +48,7 @@ const MUTATIONS: Mutation[] = [
   ["screw/unused", "使う場所のないネジ", Y, swap(Y, "  M2x6:\n    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *parts", "  M2x6:\n    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *parts\n  M2x8: { source: *parts }")],
   ["screw/recount", "再確認表の書き漏れ", Y, swap(Y, "recount: [ base, plates, window-clamps, enc-retainer ]", "recount: [ base, plates ]")],
   ["keys/boards", "基板ごとのキー数との食い違い", Y, swap(Y, "  right: 18\n  source", "  right: 17\n  source")],
+  ["figure/focus", "拡大位置が画像の外", Y, swap(Y, "focus: [ 790, 680 ]", "focus: [ 790, 1001 ]")],
   ["figure/spot", "座標が画像の外", Y, swap(Y, "main-boards: [ 173, 326 ]", "main-boards: [ 1730, 326 ]")],
   ["figure/spot", "座標の締結箇所の書き間違い", Y, swap(Y, "      main-boards: [ 173, 326 ]", "      main-board: [ 173, 326 ]")],
   ["data/parity", "表の説明の日英で数が違う", Y, swap(Y, "19.0 × 11.6 × 3.8 mm, 5 g each", "19.0 × 11.6 × 3.3 mm, 5 g each")],

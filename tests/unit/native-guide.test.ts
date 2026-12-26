@@ -84,10 +84,17 @@ describe("Omnis の移行", () => {
       ["01L MAIN", 1], ["02R MAIN", 1], ["03L·R USB", 2], ["04L CORNER", 1],
       ["05L ENC", 1], ["06R OPT", 1], ["07L·R LUG", 2],
     ]);
-    expect(guide.boards.slice(0, 2).map((b) => b.orientation?.en)).toEqual(["180° (5) Q R B G T", "180° (7) / P O K I M thumb3"]);
+    expect(guide.boards.slice(0, 2).map((b) => b.orientation?.en)).toEqual(["180° (5) Q R B G T", "180° (7) / P O K I M Option (thumb3, pinky side)"]);
     expect(guide.parts.find((p) => p.name.en === "Same-side FFC")).toMatchObject({ qty: 2, spec: { en: expect.stringContaining("MAIN J3 to USB J2") } });
     expect(guide.handsolder.find((p) => p.part.includes("D23"))).toMatchObject({ side: "front", qty: 2 });
     expect(guide.handsolder.find((p) => p.name.en.includes("socket"))?.qty).toBe(39);
+  });
+
+  it.each(["ja", "en"] as const)("%s でスイッチ、光学配線、底面、球の固定、電池の順を守る", (lang) => {
+    const { outline, tree } = expand(OMNIS, lang);
+    const order = ["phase-4-6", "phase-4-11", "phase-4-13", "phase-5-2", "phase-5-3", "phase-5-4"];
+    expect(outline.sections.map((s) => s.id).filter((id) => order.includes(id))).toEqual(order);
+    expect(line(tree)).toContain(lang === "ja" ? "実機には接続できず" : "cannot connect to your keyboard");
   });
 
   it("しおりと進捗の保存先は、対象の版が変わらない限り同じ", () => {
@@ -157,6 +164,8 @@ describe("ネジと図の位置", () => {
 
     const { tree } = expand(OMNIS, "ja", undefined, { spotsValid: (id: string) => id !== "screw-map" });
     expect(spots(tree)).toEqual([]);
+    const map = find(tree, "figure").find((f) => f.data!.hProperties!.id === "figure-screw-map")!;
+    expect(find(map, "button")[0].data!.hProperties).not.toHaveProperty("data-focus");
     expect(find(tree, "table")).toHaveLength(14);
   });
 });

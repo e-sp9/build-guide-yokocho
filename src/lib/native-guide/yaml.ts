@@ -178,6 +178,10 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
   }
 
   for (const [id, figure] of Object.entries(data.figures)) {
+    if (figure.focus && (figure.focus[0] > figure.width || figure.focus[1] > figure.height)) {
+      add("figure/focus", ["figures", id, "focus"], `図 ${id} の拡大位置が画像の外にあります`, "元画像を開いて座標を測り直します。",
+        { expected: `0〜${figure.width}, 0〜${figure.height}`, actual: figure.focus });
+    }
     for (const [joint, [x, y]] of Object.entries(figure.spots ?? {})) {
       const path = ["figures", id, "spots", joint];
       if (!data.joints.some((j) => j.id === joint)) {
