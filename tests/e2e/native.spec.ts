@@ -123,11 +123,11 @@ for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
   });
 }
 
-test("Omnis: 14表・13図・39の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
+test("Omnis: 15表・14図・39の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
   for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
     await page.goto(path);
-    await expect(page.locator("#guide table")).toHaveCount(14);
-    await expect(page.locator("#guide figure")).toHaveCount(13);
+    await expect(page.locator("#guide table")).toHaveCount(15);
+    await expect(page.locator("#guide figure")).toHaveCount(14);
     await expect(page.locator("#guide h3[data-step]")).toHaveCount(39);
     await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
     await expect(page.locator(".fasteners a").first()).toHaveAttribute("href", "#chapter-3-4");
@@ -329,17 +329,17 @@ test("図を先頭から末尾まで送り、表示番号と画像・代替文�
   const next = viewer.getByRole("button", { name: "次の図" });
   const prev = viewer.getByRole("button", { name: "前の図" });
   await expect(prev).toBeDisabled();
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; i < 14; i++) {
     if (i) await next.click();
     const source = figures.nth(i).locator("img");
-    await expect(viewer.locator(".counter span")).toHaveText(`${String(i + 1).padStart(2, "0")} / ${13}`);
+    await expect(viewer.locator(".counter span")).toHaveText(`${String(i + 1).padStart(2, "0")} / ${14}`);
     await expect(viewer.locator("img")).toHaveAttribute("src", await source.evaluate((img: HTMLImageElement) => img.src));
     await expect(viewer.locator("img")).toHaveAttribute("alt", (await source.getAttribute("alt"))!);
     await expect(viewer.locator("#view-caption")).toHaveText((await figures.nth(i).locator("figcaption").textContent())!);
   }
   await expect(next).toBeDisabled();
   await prev.click();
-  await expect(viewer.locator(".counter span")).toHaveText("12 / 13");
+  await expect(viewer.locator(".counter span")).toHaveText("13 / 14");
 });
 
 /** 拡大表示の中央が、画像のどこに当たるか（幅と高さに対する比率）。 */
@@ -398,7 +398,7 @@ test.describe("組み立て中の操作", () => {
       const link = page.locator(`.manual-body tr[data-joint="${joint}"] .spot`);
       await link.click();
       await expect(viewer.locator('[data-zoom="2"]')).toHaveAttribute("aria-pressed", "true");
-      await expect(viewer.locator(".counter span")).toHaveText("04 / 13");
+      await expect(viewer.locator(".counter span")).toHaveText("04 / 14");
       const [x, y] = map.spots![joint];
       await expect.poll(async () => (await centre(page)).zoom).toBe(map.width * 2);
       // 図の端に近い場所は、端まで送ったところで止まる
@@ -517,7 +517,7 @@ test.describe("JavaScript が使えないとき", () => {
     await page.goto("/guides/omnis/");
     await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
     await expect(page.locator(".fasteners")).toBeVisible();
-    await expect(page.locator("#guide table:visible")).toHaveCount(14);
+    await expect(page.locator("#guide table:visible")).toHaveCount(15);
     await expect(page.locator(".done:visible, .reader-bar:visible, .nav-search:visible")).toHaveCount(0);
     await page.locator('.manual-body tr[data-joint="cradles"] .spot').click();
     await expect(page.locator("#figure-screw-map")).toBeInViewport();

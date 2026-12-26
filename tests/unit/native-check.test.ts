@@ -79,7 +79,7 @@ const MUTATIONS: Mutation[] = [
   ["figure/unknown", "図の ID の書き間違い", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="screw-mpa"')],
   ["figure/duplicate", "同じ図の 2 回掲載", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="boards"')],
   ["figure/markdown", "Markdown で貼った画像", JA, swap(JA, "\n\n## 作業の流れ", "\n\n![完成図](./images/fig-01-hero.webp)\n\n## 作業の流れ")],
-  ["figure/ref", "ない図への参照", JA, swap(JA, "閉じる前に図4と見比べて", "閉じる前に図14と見比べて")],
+  ["figure/ref", "ない図への参照", JA, swap(JA, "閉じる前に図4と見比べて", "閉じる前に図15と見比べて")],
 
   // ---- 部品と組版 ----
   ["component/unknown", "許可していない部品", JA, swap(JA, "\n\n## 作業の流れ", "\n\n<Callout>注意</Callout>\n\n## 作業の流れ")],

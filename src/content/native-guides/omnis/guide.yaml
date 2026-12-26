@@ -22,9 +22,9 @@ routes:
 
 versions:
   - value: REV.0
-    source: &readme doc:omnis-keyboard@7e101d86 case/README.md と設計者提供の REV.0 / v10 組立仕様（2026-12-26）
+    source: &readme doc:omnis-keyboard@fa40d95c case/README.md と設計者提供の REV.0 / v10 組立仕様（2026-12-26）
   - value: 0.9.0
-    source: doc:omnis-keyboard@7e101d86 firmware/README.md（初回通電検査、SWDの接続と電圧測定）
+    source: doc:omnis-keyboard@fa40d95c firmware/README.md（初回通電検査、SWDの接続と電圧測定）
 
 keys:
   left: 21
@@ -44,7 +44,7 @@ screws:
   M2x5:
     part: UC-0205
     recount: [ main-boards, usb-boards, cradles, corner-retainers, enc-ears, optical-board ]
-    source: &parts doc:omnis-keyboard@7e101d86 case/README.md「ネジと熱圧入インサート」
+    source: &parts doc:omnis-keyboard@fa40d95c case/README.md「ネジと熱圧入インサート」
   M2x6:
     part: UC-0206
     recount: [ base, plates, window-clamps, enc-retainer ]
@@ -60,7 +60,7 @@ joints:
     insert: true
     into: { ja: 左エンコーダー押さえの圧入済みインサート, en: Installed inserts in the left encoder retainer }
     recount: { ja: "`05L ENC` の耳", en: on the `05L ENC` ears }
-    source: &joints doc:omnis-keyboard@7e101d86 case/README.md「ネジと熱圧入インサート」
+    source: &joints doc:omnis-keyboard@fa40d95c case/README.md「ネジと熱圧入インサート」
   - id: main-boards
     screw: M2x5
     left: 4
@@ -305,7 +305,7 @@ prints:
   - file: 01a_left_case.3mf
     name: { ja: 左アッパーケース, en: "Left upper shell" }
     qty: 1
-    source: &prints cad:omnis-keyboard@7e101d86 case/3mf/ と case/README.md「STLの一覧」
+    source: &prints cad:omnis-keyboard@fa40d95c case/3mf/ と case/README.md「STLの一覧」
   - file: 01b_right_case.3mf
     name: { ja: 右アッパーケース, en: "Right upper shell" }
     qty: 1
@@ -442,3 +442,11 @@ figures:
     width: 1600
     height: 1000
     sha256: 408dc6efc5518db0b437908eda0d107572423f9a7eaf55439f4fc9ee0c6b11bc
+  # フォーム、キー穴、ウエイトの区画、ネジ穴は omnis-keyboard@fa40d95c case/foam/ の型紙4枚、
+  # プレートと下ベースの外形とリブは同じコミットの公開STLから描いた。
+  acoustic-foam:
+    file: fig-13-acoustic-foam.webp
+    width: 1600
+    height: 1000
+    sha256: b43f845f84db3ee5562d952e6ce661a5e44bcf68c029244c4e9b2d3231f9af22
+    focus: [ 403, 406 ]
