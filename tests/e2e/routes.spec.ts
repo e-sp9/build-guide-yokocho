@@ -154,6 +154,11 @@ for (const [prefix, width] of [["", 1440], ["", 390], ["/en", 1440], ["/en", 390
         await page.locator(`${link}[href="${target}"]`).click();
         await at(page, target);
         await checkRoute(page, route, width);
+        if (target === "#foam-plate") {
+          await page.locator('#figure-acoustic-foam + p:has(+ #foam-base) a[href="#phase-4-1"]').click();
+          await at(page, "#phase-4-1");
+          await checkRoute(page, route, width);
+        }
       }
       await page.locator('#foam-drop-check ~ p a[href="#phase-4-12"]').click();
       await at(page, "#phase-4-12");

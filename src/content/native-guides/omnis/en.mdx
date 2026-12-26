@@ -21,7 +21,7 @@ To reprint just the kit case, select the parts you need from the [3MF set](https
 1. Open each file as a project in Bambu Studio to retain part orientation and support settings.
 2. Use Textured PEI Plate at 65 °C for every plate. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
-4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. Check in the preview that layer 5 closes over the foam recesses.
+4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. In the preview, check that the first layer has no isolated lines outside the slot for the switch clip at G on 02a and at H on 02b, and that layer 5 closes over the foam recesses. Leave the bridge angle on 02a at 90°. It supports both ends of the bridges near the locating hole on the little finger side.
 
 ### All 12 plates {/* #chapter-3-1 */}
 
@@ -576,7 +576,7 @@ A 3 mm floor sheet mainly softens high-frequency reflections and resonance insid
 
 ### Materials and full-size templates {/* #foam-templates */}
 
-Choose a soft, black, non-adhesive (tape-free) grade of SlimFlex (formerly PORON), made by the company formerly named Rogers Inoac. Do not use firm grades such as `H-48`. They push back too hard and lift the board or case.
+Choose a soft, black, non-adhesive (tape-free) grade of SlimFlex (formerly PORON), made by INOAC SlimFlex (formerly Rogers Inoac). Do not use firm grades such as `H-48`. They push back too hard and lift the board or case.
 
 | Location | Recommended grade | Thickness | Pieces |
 | --- | --- | --- | --- |
@@ -596,20 +596,22 @@ A needs no tape. **Always secure B with thin removable double-sided tape.** Choo
 
 ### Step A: Back of the plate {/* #foam-plate */}
 
-Do this after you insert the stepped keys in step 1 of [Main boards and plates](#phase-4-1) and before you lay the main board on the plate.
+Once you have inserted 2 stepped keys (`plate_key`) per hand in step 1 of [Main boards and plates](#phase-4-1), keep the back of each plate facing up, with the rear edge at the top as in the figure below. If you are starting from this section, first turn the plates over and insert the stepped keys as described in that step.
 
-1. Turn both plates over with the rear still at the top. The templates are drawn from above, so the recesses appear mirrored left to right.
-2. Check that each plate has its 2 stepped keys (`plate_key`). Place 1 piece of foam in the center of each of the 4 recesses, which are 0.80 mm deep.
-3. Lay the main board on the plate and tighten 4 M2×5 screws per hand in a diagonal pattern. If the board does not sit flat, do not force it down with the screws. Remove it and check the thickness and position of the foam.
-4. When you insert or remove a switch, support the board from behind, right next to the hole.
+1. Compare each plate with its template and check that the recesses appear mirrored left to right. The templates are drawn from above, but the plates are upside down.
+2. On each plate, place 1 piece of foam in the center of each of the 4 recesses, which are 0.80 mm deep.
+
+If the main board does not sit flat when you lay it on the plate later, do not force it down with the screws. Remove it and check the thickness and position of the foam. When you insert or remove a switch, support the board from behind, right next to the hole.
 
 <Figure id="acoustic-foam" alt="At the top, both plates are turned over. Red hatching marks foam in 4 recesses, and the section between them shows a depth of 0.80 mm. Below are the insides of the lower bases, with 2 foam pieces toward the right of the left base and 1 toward the left of the right base. The section between them shows tape up to 0.10 mm thick.">
 Red hatching marks the foam. Step A at the top appears mirrored compared with the templates, and Step B below matches them. Dark gray marks the weight compartments and open circles mark the screw holes.
 </Figure>
 
+Once all 4 pieces are in place on each plate, return to step 2 of [Main boards and plates](#phase-4-1) to mount the main boards.
+
 ### Step B: Floor of the lower base {/* #foam-base */}
 
-Do this after you stack the [weights](#phase-4-9) and before you close the case.
+Do this before you close the case. If you are fitting the optional [weights](#phase-4-9), stack them first. Otherwise, go straight ahead.
 
 1. Remove the cells and unplug USB-C. Place the lower base with its inside up and its rear away from you. Support both case halves so that the connected wires stay slack.
 2. Match the gray rectangles on the template to the weight compartments and the circles to the case screw holes. Check where the red outline falls on the floor.

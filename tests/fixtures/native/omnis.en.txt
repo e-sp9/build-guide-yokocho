@@ -13,7 +13,7 @@
 1. Open each file as a project in Bambu Studio to retain part orientation and support settings.
 2. Use Textured PEI Plate at 65 °C for every plate. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
-4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. Check in the preview that layer 5 closes over the foam recesses.
+4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. In the preview, check that the first layer has no isolated lines outside the slot for the switch clip at G on 02a and at H on 02b, and that layer 5 closes over the foam recesses. Leave the bridge angle on 02a at 90°. It supports both ends of the bridges near the locating hole on the little finger side.
 
 ### chapter-3-1 | - | All 12 plates
 
@@ -498,10 +498,8 @@
 
 ### foam-plate | - | Step A: Back of the plate
 
-1. Turn both plates over with the rear still at the top. The templates are drawn from above, so the recesses appear mirrored left to right.
-2. Check that each plate has its 2 stepped keys (plate_key). Place 1 piece of foam in the center of each of the 4 recesses, which are 0.80 mm deep.
-3. Lay the main board on the plate and tighten 4 M2×5 screws per hand in a diagonal pattern. If the board does not sit flat, do not force it down with the screws. Remove it and check the thickness and position of the foam.
-4. When you insert or remove a switch, support the board from behind, right next to the hole.
+1. Compare each plate with its template and check that the recesses appear mirrored left to right. The templates are drawn from above, but the plates are upside down.
+2. On each plate, place 1 piece of foam in the center of each of the 4 recesses, which are 0.80 mm deep.
 
 図 fig-13-acoustic-foam.webp 1600x1000
   At the top, both plates are turned over. Red hatching marks foam in 4 recesses, and the section between them shows a depth of 0.80 mm. Below are the insides of the lower bases, with 2 foam pieces toward the right of the left base and 1 toward the left of the right base. The section between them shows tape up to 0.10 mm thick.
