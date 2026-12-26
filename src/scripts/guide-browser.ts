@@ -3,7 +3,7 @@
  * 状態は URL クエリと同期し、リロード・戻る/進む・URL 共有に対応する。
  */
 import type { BrowserConfig } from "../lib/browser-config";
-import type { TagInfo } from "../lib/guides";
+import type { ClientPayload, TagInfo } from "../lib/guides";
 import { escapeHtml as escape, nativeLabel, renderGuideCard } from "../lib/render-card";
 import { renderPager } from "../lib/render-pager";
 import { FACET_KEYS, buildIndex, effectiveSort, emptyState, facetCounts, runQuery } from "../lib/search";
@@ -12,6 +12,7 @@ import {
   activeFilterCount,
   isFiltered,
   isInitialListing,
+  parseSeed,
   parseState,
   sameState,
   toQueryString,
@@ -24,6 +25,7 @@ import { typingHistory, type HistoryWrite } from "./typing-history";
 
 /** 入力が止まってから検索を反映するまでの時間（ミリ秒） */
 const SEARCH_DELAY = 50;
+const SEED_FRAGMENT = "#seed=";
 
 const fill = (tpl: string, vars: Record<string, string | number>) =>
   tpl.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
@@ -34,6 +36,23 @@ function q<T extends Element>(root: ParentNode, selector: string): T {
   return el;
 }
 
+type ListPosition = {
+  seed: number;
+  y: number;
+  panel: boolean;
+  group?: string;
+};
+
+type Snapshot = { revision: string; payload: ClientPayload; position: ListPosition };
+
+function readSnapshot(revision: string): Snapshot | undefined {
+  if (!document.documentElement.dataset.restoreList) return;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("last-list") ?? "null") as Snapshot | null;
+    if (saved?.revision === revision) return saved;
+  } catch { /* ストレージが使えないときは再取得 */ }
+}
+
 function init(root: HTMLElement) {
   const config = JSON.parse(q<HTMLScriptElement>(root, "[data-browser-config]").textContent || "{}") as BrowserConfig;
 
@@ -41,6 +60,7 @@ function init(root: HTMLElement) {
     form: q<HTMLFormElement>(root, "[data-search-form]"),
     input: q<HTMLInputElement>(root, "[data-search-input]"),
     clear: q<HTMLButtonElement>(root, "[data-search-clear]"),
+    shuffle: q<HTMLButtonElement>(root, "[data-shuffle]"),
     sort: q<HTMLSelectElement>(root, "[data-sort]"),
     panel: q<HTMLElement>(root, "[data-filter-panel]"),
     native: q<HTMLButtonElement>(root, "[data-native-filter]"),
@@ -81,6 +101,14 @@ function init(root: HTMLElement) {
   };
 
   let state: BrowserState = parseState(location.search, vocab);
+  // 詳細から戻る際は、同じ版のデータなら最初の描画までに機種名も復元できる。
+  const snapshot = readSnapshot(root.dataset.revision!);
+  // 言語切り替えや別タブへのページ送りでは、一時的なフラグメントで並びを渡す。
+  // 受け取ったら履歴に移し、手動で入れ替えたときだけ ?seed= を残す。
+  const incoming = location.hash.startsWith(SEED_FRAGMENT) ? parseSeed(location.hash.slice(SEED_FRAGMENT.length)) : undefined;
+  const previous = document.documentElement.dataset.restoreList ? history.state : null;
+  const position: ListPosition | undefined = previous?.position ?? snapshot?.position;
+  let seed: number = state.seed ?? incoming ?? previous?.seed ?? position?.seed ?? crypto.getRandomValues(new Uint32Array(1))[0];
   let index: IndexedGuide[] | null = null;
   let loadStatus: "loading" | "ready" | "error" = "loading";
   let tagsByKey = new Map<string, TagInfo>();
@@ -107,6 +135,7 @@ function init(root: HTMLElement) {
   }
 
   const hrefFor = (s: BrowserState) => `${config.basePath}${toQueryString(s)}`;
+  const carrySeed = () => state.seed === undefined && effectiveSort(state) === "random" ? SEED_FRAGMENT + seed : "";
 
   // ---------------------------------------------------------------------
   // コントロールの表示を状態に合わせる
@@ -125,6 +154,7 @@ function init(root: HTMLElement) {
       relevance.disabled = !hasQuery;
     }
     els.sort.value = effectiveSort(state);
+    els.shuffle.hidden = els.sort.value !== "random";
 
     root.querySelectorAll<HTMLButtonElement>("[data-facet]").forEach((btn) => {
       const key = btn.dataset.facet as (typeof FACET_KEYS)[number];
@@ -175,7 +205,8 @@ function init(root: HTMLElement) {
       return;
     }
     els.loadError.hidden = true;
-    const result = runQuery(index, state, config.pageSize);
+    const result = runQuery(index, { ...state, seed }, config.pageSize);
+    els.shuffle.disabled = result.items.length < 2;
     const info = result.pageInfo;
 
     // 範囲外のページ番号は丸めて URL も直す
@@ -199,7 +230,7 @@ function init(root: HTMLElement) {
     els.grid.hidden = info.total === 0;
     els.empty.hidden = info.total !== 0;
 
-    const pagerHtml = renderPager(info, (page) => hrefFor({ ...state, page }), config.pagerLabels);
+    const pagerHtml = renderPager(info, (page) => hrefFor({ ...state, page }) + carrySeed(), config.pagerLabels);
     els.pager.innerHTML = pagerHtml;
     els.pager.hidden = pagerHtml === "";
 
@@ -226,16 +257,16 @@ function init(root: HTMLElement) {
 
   /**
    * 検索用データがまだ無い（読み込み中・失敗）ときの表示。
-   * 一覧・ページ送りはサーバー描画のまま（条件なし・更新日順・1 ページ目の内容）なので:
-   * - 条件なしの 1 ページ目: そのまま正しいので、初期の件数表示・一覧・ページ送りを見せる
-   * - 条件付き: 絞り込まれていない一覧・ページ送りは隠し、読み込み中か失敗かを件数表示に出す
-   * 失敗中は、条件の有無にかかわらず再試行の案内を出す（検索・絞り込みが使えないため）。
+   * 静的な更新日順は、その指定があるときと、条件なしの先頭ページで読み込みに失敗したときだけ見せる。
    */
   function renderUnavailable() {
-    const isDefault = isInitialListing(state);
+    const isDefault = isInitialListing(state) ||
+      (!isFiltered(state) && state.page === 1 && effectiveSort(state) === "random" && loadStatus === "error");
     els.empty.hidden = true;
     els.loadError.hidden = loadStatus !== "error";
     if (isDefault) {
+      els.sort.value = "updated";
+      els.shuffle.hidden = true;
       els.grid.hidden = false;
       els.grid.setAttribute("aria-busy", "false");
       els.pager.hidden = initialView.pagerHidden;
@@ -245,7 +276,8 @@ function init(root: HTMLElement) {
     els.grid.hidden = true;
     els.pager.hidden = true;
     els.grid.setAttribute("aria-busy", String(loadStatus === "loading"));
-    els.summary.textContent = loadStatus === "loading" ? config.text.loadingData : config.text.loadErrorSummary;
+    els.summary.textContent = loadStatus === "error" ? config.text.loadErrorSummary
+      : isFiltered(state) ? config.text.loadingData : initialView.summary;
   }
 
   function updateCounts() {
@@ -275,7 +307,7 @@ function init(root: HTMLElement) {
     if (!toggle) return;
     const base = toggle.dataset.basePath ?? toggle.getAttribute("href") ?? "/";
     toggle.dataset.basePath = base;
-    toggle.setAttribute("href", `${base}${toQueryString(state)}`);
+    toggle.setAttribute("href", base + toQueryString(state) + carrySeed());
   }
 
   // ---------------------------------------------------------------------
@@ -288,11 +320,12 @@ function init(root: HTMLElement) {
       return false;
     }
     state = next;
+    seed = state.seed ?? seed;
     let saved = true;
     const url = hrefFor(state) + (location.hash === "#guides" ? "" : location.hash);
     try {
-      if (how === "push") history.pushState({ browser: true }, "", url);
-      else history.replaceState({ browser: true }, "", url);
+      if (how === "push") history.pushState({ browser: true, seed }, "", url);
+      else history.replaceState({ browser: true, seed }, "", url);
     } catch {
       // キーを長押しすると続けて反映され、Safari は 10 秒に 100 回を超えた履歴の更新を例外にする。結果の表示は続ける。
       saved = false;
@@ -387,6 +420,22 @@ function init(root: HTMLElement) {
     patch({ sort: value === auto ? null : value });
   });
 
+  els.shuffle.addEventListener("click", () => {
+    if (!index) return;
+    const current = els.grid.firstElementChild?.getAttribute("data-guide-id");
+    let next = crypto.getRandomValues(new Uint32Array(1))[0];
+    // 絞り込みで候補が少ない場合も先頭を変える。1 件以下ではボタン自体を無効にする。
+    for (let i = 0; i < 16; i++) {
+      const first = runQuery(index, { ...state, seed: next, page: 1 }, config.pageSize).pageItems[0];
+      if (next !== seed && first?.guide.id !== current) break;
+      next = (next + 1) >>> 0;
+    }
+    patch({ seed: next });
+    window.clearTimeout(liveTimer);
+    const name = els.grid.querySelector(".guide-card__title")?.textContent ?? "";
+    els.live.textContent = fill(config.text.shuffled, { name });
+  });
+
   els.native.addEventListener("click", () => patch({ native: !state.native }));
 
   els.panel.addEventListener("click", (e) => {
@@ -443,7 +492,7 @@ function init(root: HTMLElement) {
       typing.end();
       composing = false;
       els.input.value = "";
-      commit({ ...emptyState(), sort: state.sort === "relevance" ? null : state.sort });
+      commit({ ...emptyState(), seed: state.seed, sort: state.sort === "relevance" ? null : state.sort });
       syncControls();
       els.input.focus({ preventScroll: true });
       return;
@@ -463,6 +512,7 @@ function init(root: HTMLElement) {
     typing.end();
     composing = false;
     state = parseState(location.search, vocab);
+    seed = state.seed ?? history.state?.seed ?? seed;
     els.input.value = state.q;
     syncControls();
     render({ announce: true });
@@ -482,25 +532,51 @@ function init(root: HTMLElement) {
   // ---------------------------------------------------------------------
   // 不正な値を含む URL（例: ?page=2junk）は、解釈した状態の正しい URL に置き換える
   const canonical = hrefFor(state);
-  if (location.search && `${location.pathname}${location.search}` !== canonical) {
-    history.replaceState(history.state, "", canonical + location.hash);
+  try {
+    history.replaceState({ ...history.state, browser: true, seed }, "", canonical + (incoming === undefined ? location.hash : ""));
+  } catch { /* 履歴を保存できなくても一覧は表示する */ }
+
+  function saveList(payload: ClientPayload) {
+    const position: ListPosition = {
+      seed,
+      y: scrollY,
+      panel: els.panel.classList.contains("is-open"),
+      group: [...groups].find((button) => button.getAttribute("aria-expanded") === "true")?.dataset.group,
+    };
+    // ストレージが無効でも、再取得後にスクロール位置と絞り込みパネルを復元する。
+    try {
+      history.replaceState({ ...history.state, position }, "");
+    } catch { /* 履歴の書き込み制限 */ }
+    try {
+      const saved: Snapshot = { revision: root.dataset.revision!, payload, position };
+      sessionStorage.setItem("last-list", JSON.stringify(saved));
+    } catch { /* 復帰時に再取得 */ }
   }
 
-  syncControls();
-
-  async function load() {
+  async function load(cached?: ClientPayload) {
     loadStatus = "loading";
+    syncControls();
     render();
     try {
-      const payload = await loadGuideData(config.dataSrc);
+      // キー数用の小さな埋め込みフォントも、最初のカードを出すまでに読み終える。
+      const payload = cached ?? (await Promise.all([
+        loadGuideData(config.dataSrc),
+        document.fonts.load('16px "Yokocho Digits"', "0").catch(() => []),
+      ]))[0];
       tagsByKey = new Map(payload.tags.map((t) => [t.key, t]));
       index = buildIndex(payload.guides, payload.tags);
       loadStatus = "ready";
+      window.addEventListener("pagehide", () => saveList(payload));
     } catch (err) {
       console.error(err);
       loadStatus = "error";
     }
     render();
+    if (index && position?.seed === seed && !location.hash) {
+      if (position.panel) els.panelToggle.click();
+      if (position.group) expandGroup([...groups].find((button) => button.dataset.group === position.group));
+      window.scrollTo(0, position.y);
+    }
   }
 
   els.retry.addEventListener("click", () => {
@@ -513,12 +589,11 @@ function init(root: HTMLElement) {
     });
   });
 
-  void load();
-  // 初期表示の切り替え（読み込み中は件数表示に「読み込み中」、条件付きなら一覧を隠す）はここで済んでいるので、
-  // 読み込みの完了を待たずに表示する（読み込みが遅いときも「読み込み中」を出し続けるため）
+  void load(snapshot?.payload);
+  // ここから先は render が一覧の表示を制御する。データの取得中でも絞り込み操作はできる。
   document.documentElement.dataset.browserInit = "1";
   document.documentElement.classList.add("browser-ready");
 }
 
 const root = document.querySelector<HTMLElement>("[data-guide-browser]");
-if (root) init(root);
+if (root && !document.documentElement.classList.contains("browser-static")) init(root);

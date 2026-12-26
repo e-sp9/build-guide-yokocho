@@ -29,13 +29,16 @@ async function ready(page: Page) {
   await expect(page.locator("[data-grid]")).toHaveAttribute("aria-busy", "false");
 }
 
-test("初期表示: 更新日順で 1 ページ目と件数・ページ送りを表示する", async ({ page }) => {
+test("初期表示: 訪問ごとの並びで 1 ページ目と件数・ページ送りを表示する", async ({ page }) => {
   await page.goto("/");
   await ready(page);
   const total = payload.guides.length;
   await expect(cards(page)).toHaveCount(Math.min(PAGE_SIZE, total));
   await expect(summary(page)).toHaveText(`${total} 件`);
-  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({})[0].guide.name);
+  await expect(page.locator("[data-sort]")).toHaveValue("random");
+  const seed = await page.evaluate(() => history.state.seed);
+  expect(await cards(page).evaluateAll((els) => els.map((el) => el.getAttribute("data-guide-id"))))
+    .toEqual(expected({ seed }).slice(0, PAGE_SIZE).map((x) => x.guide.id));
   const pages = Math.ceil(total / PAGE_SIZE);
   await expect(page.getByRole("navigation", { name: "ページ送り" })).toContainText(`1 / ${pages} ページ`);
 });
@@ -110,11 +113,12 @@ test("絞り込み: 項目を開いて絞り込み、件数・URL・選択中の
 test("ページ送り: 2 ページ目へ移動し、戻る/進むで状態が戻る", async ({ page }) => {
   await page.goto("/");
   await ready(page);
+  const seed = await page.evaluate(() => history.state.seed);
   const nav = page.getByRole("navigation", { name: "ページ送り" });
   await nav.getByRole("link", { name: "次へ" }).click();
   await expect(page).toHaveURL(/\?page=2$/);
-  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({})[PAGE_SIZE].guide.id);
-  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({})[PAGE_SIZE].guide.name);
+  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({ seed })[PAGE_SIZE].guide.id);
+  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({ seed })[PAGE_SIZE].guide.name);
   await expect(nav.locator('[aria-current="page"]')).toHaveText("2");
   // 一覧の先頭へスクロールし、件数表示にフォーカスを移している
   await expect
@@ -127,7 +131,7 @@ test("ページ送り: 2 ページ目へ移動し、戻る/進むで状態が戻
   await expect(page).toHaveURL(/\?page=3$/);
   await page.goBack();
   await expect(page).toHaveURL(/\?page=2$/);
-  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({})[PAGE_SIZE].guide.id);
+  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({ seed })[PAGE_SIZE].guide.id);
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('[data-pager] [aria-current="page"]')).toHaveText("1");
@@ -138,7 +142,8 @@ test("ページ送り: 2 ページ目へ移動し、戻る/進むで状態が戻
 test("条件を変えると 1 ページ目に戻る", async ({ page }) => {
   await page.goto("/?page=3");
   await ready(page);
-  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({})[PAGE_SIZE * 2].guide.id);
+  const seed = await page.evaluate(() => history.state.seed);
+  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({ seed })[PAGE_SIZE * 2].guide.id);
   await page.locator("[data-sort]").selectOption("name");
   await expect(page).toHaveURL(/\?sort=name$/);
   await expect(page.locator('[data-pager] [aria-current="page"]')).toHaveText("1");
@@ -553,7 +558,7 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
       await expect(summary(page)).toHaveText(`${total} 件`);
       await expect(page.locator("[data-grid]")).toBeVisible();
       await expect(cards(page)).toHaveCount(shown(total));
-      await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({})[0].guide.name);
+      await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({ sort: "updated" })[0].guide.name);
       const pages = Math.ceil(total / PAGE_SIZE);
       const pager = page.locator("[data-pager]");
       await expect(pager).toBeVisible();
@@ -659,7 +664,7 @@ for (const [base, filteredSummary] of [
     }
 
     await ready(page);
-    const native = expected({}).filter(({ guide }) => guide.native);
+    const native = expected({ native: true, seed: await page.evaluate(() => history.state.seed) });
     const total = native.length;
     expect(total).toBeGreaterThan(0);
     await expect(cards(page)).toHaveCount(shown(total));
@@ -686,7 +691,8 @@ for (const [base, label] of [["/", "横丁で読める"], ["/en/", "Read on Yoko
     await expect(native).toHaveAttribute("aria-pressed", "true");
     await expect(cards(page)).toHaveCount(shown(total));
     await expect(cards(page).locator(".native-label")).toHaveText(Array(shown(total)).fill(label));
-    await expect(page.locator("[data-lang-toggle]")).toHaveAttribute("href", `${base === "/" ? "/en/" : "/"}?native=1`);
+    const seed = await page.evaluate(() => history.state.seed);
+    await expect(page.locator("[data-lang-toggle]")).toHaveAttribute("href", `${base === "/" ? "/en/" : "/"}?native=1#seed=${seed}`);
     await expect(page.locator("[data-active-filters]")).toBeHidden();
     await expect(page.locator("[data-filter-count]")).toBeEmpty();
     await native.click();

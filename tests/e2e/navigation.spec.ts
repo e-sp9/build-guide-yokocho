@@ -78,7 +78,11 @@ test.describe("ページの遷移", () => {
   test("機種名が画面の外にあるカードや、一覧にカードがない機種は、つながずに移動する", async ({ page }) => {
     const errors = await recordReveals(page);
     await page.goto("/");
+    await expect(page.locator('.browser-ready [data-grid][aria-busy="false"]')).toBeVisible();
     const card = page.locator(".guide-card").nth(5);
+    const present = await page.locator(".guide-card").evaluateAll((els) => els.map((el) => el.dataset.guideId));
+    const payload = await (await page.request.get("/data/guides-ja.json")).json();
+    const absent = payload.guides.find((guide: { id: string }) => !present.includes(guide.id)).id;
     await card.evaluate((el) => {
       const title = el.querySelector(".guide-card__title")!;
       window.scrollTo(0, title.getBoundingClientRect().bottom + window.scrollY + 1);
@@ -89,16 +93,17 @@ test.describe("ページの遷移", () => {
     expect((await revealed(page)).pseudos).not.toContain(OLD);
 
     // 2 ページ目以降の機種は、条件なしの一覧に戻ってもカードがない
-    await page.goto("/guides/corne-classic/");
+    await page.goto(`/guides/${absent}/`);
     await page.locator("[data-back]").click();
     await expect(page).toHaveURL("/");
-    await expect(page.locator('[data-guide-id="corne-classic"]')).toHaveCount(0);
+    await expect(page.locator(`[data-guide-id="${absent}"]`)).toHaveCount(0);
     expect((await revealed(page)).pseudos).not.toContain(NEW);
     expect(errors).toEqual([]);
   });
 
   test("前の遷移の終了が後から届いても、付け直した機種名を消さない", async ({ page }) => {
     await page.goto("/");
+    await expect(titleLink(page, 0)).toBeVisible();
     const names = await page.evaluate(async () => {
       const title = document.querySelector<HTMLElement>(".guide-card__title span")!;
       const url = title.closest("a")!.href;
@@ -174,6 +179,7 @@ test.describe("ページの遷移", () => {
       await hold(page);
       await page.goto("/");
       const card = ".guide-card:nth-of-type(2) .guide-card__title a";
+      await expect(page.locator(card)).toBeVisible();
       const detail = (await page.locator(card).getAttribute("href"))!;
       await page.locator(card).click();
       for (let i = 0; i < 2; i++) {
@@ -249,6 +255,7 @@ test.describe("詳細ページの先読み", () => {
     test(`${path}: 詳細ページへのリンクだけを候補にする`, async ({ page, baseURL }) => {
       const watched = await watchPreloads(page, baseURL!);
       await page.goto(path);
+      if (path === "/" || path === "/en/") await expect(titleLink(page, 0)).toBeVisible();
       // 対象外にすべきリンクを足しても、候補は増えない
       const expected = await page.evaluate(() => {
         const own = [...document.querySelectorAll<HTMLAnchorElement>("a[href]")]
@@ -273,6 +280,7 @@ test.describe("詳細ページの先読み", () => {
   test("リンクにポインタを重ねるまで読まず、重ねた機種だけを読んで移動に使う", async ({ page, baseURL }) => {
     const watched = await watchPreloads(page, baseURL!);
     await page.goto("/");
+    await expect(titleLink(page, 2)).toBeVisible();
     const href = (await titleLink(page, 2).getAttribute("href"))!;
     await page.locator(".site-header .logo").hover();
     await page.waitForTimeout(600);

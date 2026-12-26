@@ -6,6 +6,9 @@ import type { Locale } from "../i18n/ui";
 import { useTranslations, getAlternateLocalePath, getLocalePath, siteOgPath } from "../i18n/utils";
 import { ogImageUrl } from "../lib/og-image";
 import { SITE_URL } from "../lib/site";
+import geistUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import plexUrl from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url";
+import browserUrl from "../scripts/guide-browser.ts?worker&url";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 
@@ -86,15 +89,6 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
         } catch {
           /* noop */
         }
-        // 検索条件付き URL で開いたときは、検索 UI のスクリプトが表示を切り替えるまで一覧を隠す。
-        // スクリプト自体が 4 秒以内に動かなかった場合（JavaScript が使えない・読み込めない）だけ、静的な一覧を見せる。
-        // スクリプトが動いた後は、読み込み中・失敗の表示はスクリプト側が管理する。
-        if (/[?&](q|form|size|layout|switch|tag|shop|native|sort|page)=/.test(location.search)) {
-          root.classList.add("has-query");
-          setTimeout(() => {
-            if (!root.dataset.browserInit) root.classList.add("browser-ready");
-          }, 4000);
-        }
       })();
     </script>
     <meta charset="UTF-8" />
@@ -121,7 +115,40 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
     <link rel="alternate" type="application/rss+xml" title={t("meta.siteName")} href={feedPath} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-    {preloadData && <link rel="preload" href={preloadData} as="fetch" crossorigin="anonymous" />}
+    {preloadData && (
+      <>
+        <link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+        <link rel="preload" href={plexUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+        <script is:inline type="module" {...{ blocking: "render" }} src={browserUrl} id="browser-script"></script>
+        <script is:inline data-src={preloadData}>
+          (() => {
+            const root = document.documentElement;
+            if (location.search) root.classList.add("has-query");
+            // 詳細から戻るときは、機種名を描いてから画面をつなぐ。初回はヘッダーを先に見せる。
+            const from = document.referrer && new URL(document.referrer);
+            const resume = history.state?.browser && performance.getEntriesByType("navigation")[0]?.type !== "navigate";
+            if (resume || (from && from.origin === location.origin && /^\/(en\/)?guides\/[^/]+\/$/.test(from.pathname))) {
+              root.dataset.restoreList = "1";
+            } else {
+              document.getElementById("browser-script").removeAttribute("blocking");
+              const link = document.createElement("link");
+              link.rel = "preload";
+              link.as = "fetch";
+              link.crossOrigin = "anonymous";
+              link.href = document.currentScript.dataset.src;
+              document.head.append(link);
+            }
+            // 起動できなければ静的な一覧を残し、後から表示を置き換えない。
+            setTimeout(() => {
+              if (!root.dataset.browserInit) {
+                document.getElementById("browser-script").removeAttribute("blocking");
+                root.classList.add("browser-static");
+              }
+            }, 4000);
+          })();
+        </script>
+      </>
+    )}
 
     <!-- OGP -->
     <meta property="og:type" content={ogType} />

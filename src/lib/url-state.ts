@@ -1,7 +1,7 @@
 /**
  * 検索状態 ⇔ URL クエリの変換。
  * 例: /?q=corne&form=split&size=40&tag=wireless,hotswap&shop=1&native=1&sort=name&page=2
- * 既定値はクエリに含めないので、条件なしのトップページは常に「/」になる。
+ * 新しい訪問では「/」のままにし、共有する並びだけ seed を付ける。
  */
 import { FACET_KEYS, SORT_KEYS, effectiveSort, emptyState } from "./search";
 import type { BrowserState, SortKey } from "./search";
@@ -21,6 +21,10 @@ export function parsePage(raw: string | null): number {
   return Number.isSafeInteger(n) ? n : 1;
 }
 
+export function parseSeed(raw: string | null): number | undefined {
+  if (raw && /^(0|[1-9]\d{0,9})$/.test(raw) && Number(raw) < 2 ** 32) return Number(raw);
+}
+
 function readList(params: URLSearchParams, key: string, allowed: readonly string[]): string[] {
   const raw = params.getAll(key).flatMap((v) => v.split(","));
   const picked = new Set(raw.map((v) => v.trim()).filter((v) => allowed.includes(v)));
@@ -38,6 +42,8 @@ export function parseState(input: string | URLSearchParams, vocab: StateVocabula
   state.native = params.get("native") === "1";
   const sort = params.get("sort");
   state.sort = sort && (SORT_KEYS as readonly string[]).includes(sort) ? (sort as SortKey) : null;
+  const seed = parseSeed(params.get("seed"));
+  if (seed !== undefined) state.seed = seed;
   state.page = parsePage(params.get("page"));
   return state;
 }
@@ -51,6 +57,7 @@ export function serializeState(state: BrowserState): URLSearchParams {
   if (state.shop) params.set("shop", "1");
   if (state.native) params.set("native", "1");
   if (state.sort) params.set("sort", state.sort);
+  if (state.seed !== undefined) params.set("seed", String(state.seed));
   if (state.page > 1) params.set("page", String(state.page));
   return params;
 }

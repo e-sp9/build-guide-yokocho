@@ -104,8 +104,8 @@ for (const path of ["/", "/en/"]) {
 for (const theme of ["light", "dark"]) {
   test(`${theme} のロゴと一覧の主要文字が WCAG AA のコントラストを保つ`, async ({ page }) => {
     await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveClass(/browser-ready/);
+    await page.goto("/?seed=7");
+    await expect(page.locator('.browser-ready [data-grid][aria-busy="false"]')).toBeVisible();
     const ratios = await page.evaluate(() => {
       const luminance = (color: string) => {
         const [r, g, b] = color.match(/[\d.]+/g)!.map(Number).map((c) =>
@@ -115,7 +115,7 @@ for (const theme of ["light", "dark"]) {
       };
       const bg = luminance(getComputedStyle(document.body).backgroundColor);
       return [".logo-svg circle", ".guide-card__title", ".guide-card__designer", ".guide-card__specs", ".guide-card__keys",
-        ".facet-label", ".results-summary", "[data-sort]", "[data-search-input]"].map((selector) => {
+        ".facet-label", ".results-summary", "[data-sort]", "[data-shuffle]", "[data-search-input]"].map((selector) => {
         const el = document.querySelector(selector)!;
         const style = getComputedStyle(el, selector === "[data-search-input]" ? "::placeholder" : null);
         const text = luminance(el instanceof SVGElement ? style.fill : style.color);
