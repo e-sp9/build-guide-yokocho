@@ -19,6 +19,18 @@ async function expectNewTab(links: Locator) {
   }
 }
 
+/** 複数の販売元があるカードはサイト内の #shops に移る。 */
+async function expectCardLinks(page: Page) {
+  const grid = page.locator('.browser-ready [data-grid][aria-busy="false"]');
+  await expect(grid.locator(".guide-card__title a").first()).toBeVisible();
+  const invalid = await grid.locator("a[href]").evaluateAll((links) =>
+    (links as HTMLAnchorElement[]).filter((a) => a.origin === location.origin
+      ? a.hasAttribute("target") || a.hasAttribute("rel")
+      : a.target !== "_blank" || a.rel !== "noopener noreferrer"
+    ).map((a) => a.outerHTML));
+  expect(invalid).toEqual([]);
+}
+
 /** 押すと新しいタブが開き、元のページはそのまま残る。 */
 async function opensNewTab(page: Page, context: BrowserContext, link: Locator) {
   const { pathname } = new URL(page.url());
@@ -83,10 +95,15 @@ for (const { base, newTab, index } of SITES) {
     await staysInTab(page, context, page.locator("[data-back]"), `${base}/`);
   });
 
-  test(`${base}/: 一覧のカードは、ショップだけを新しいタブで開く`, async ({ page, context }) => {
-    // ブラウザで描き直したカードも、書き出した HTML と同じ開き方にする。
-    await page.goto(`${base}/?shop=1`);
-    await expect(page.locator("html")).toHaveClass(/browser-ready/);
+  test(`${base}/: 入れ替え・絞り込み・ページ送りの後も外部のショップだけを新しいタブで開く`, async ({ page, context }) => {
+    await page.goto(`${base}/`);
+    await expectCardLinks(page);
+    await page.locator("[data-shuffle]").click();
+    await expectCardLinks(page);
+    await page.locator("[data-shop]").click();
+    await expectCardLinks(page);
+    await page.locator('a[rel="next"]').click();
+    await expectCardLinks(page);
     const shops = page.locator(".guide-card__shop").and(page.locator(external));
     await expectNewTab(shops);
     await opensNewTab(page, context, shops.first());

@@ -19,6 +19,7 @@ export type BrowserConfig = {
   pagerLabels: PagerLabels;
   text: {
     summary: string;
+    shuffled: string;
     summaryFiltered: string;
     summaryEmpty: string;
     remove: string;
@@ -59,6 +60,7 @@ export function buildBrowserConfig(lang: Locale, payload: ClientPayload): Browse
     },
     text: {
       summary: t("browser.summary"),
+      shuffled: t("browser.shuffled"),
       summaryFiltered: t("browser.summaryFiltered"),
       summaryEmpty: t("browser.summaryEmpty"),
       remove: t("browser.remove"),

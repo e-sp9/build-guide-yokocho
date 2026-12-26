@@ -29,13 +29,16 @@ async function ready(page: Page) {
   await expect(page.locator("[data-grid]")).toHaveAttribute("aria-busy", "false");
 }
 
-test("初期表示: 更新日順で 1 ページ目と件数・ページ送りを表示する", async ({ page }) => {
+test("初期表示: 訪問ごとの並びで 1 ページ目と件数・ページ送りを表示する", async ({ page }) => {
   await page.goto("/");
   await ready(page);
   const total = payload.guides.length;
   await expect(cards(page)).toHaveCount(Math.min(PAGE_SIZE, total));
   await expect(summary(page)).toHaveText(`${total} 件`);
-  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({})[0].guide.name);
+  await expect(page.locator("[data-sort]")).toHaveValue("random");
+  const seed = await page.evaluate(() => history.state.seed);
+  expect(await cards(page).evaluateAll((els) => els.map((el) => el.getAttribute("data-guide-id"))))
+    .toEqual(expected({ seed }).slice(0, PAGE_SIZE).map((x) => x.guide.id));
   const pages = Math.ceil(total / PAGE_SIZE);
   await expect(page.getByRole("navigation", { name: "ページ送り" })).toContainText(`1 / ${pages} ページ`);
 });
@@ -110,11 +113,12 @@ test("絞り込み: 項目を開いて絞り込み、件数・URL・選択中の
 test("ページ送り: 2 ページ目へ移動し、戻る/進むで状態が戻る", async ({ page }) => {
   await page.goto("/");
   await ready(page);
+  const seed = await page.evaluate(() => history.state.seed);
   const nav = page.getByRole("navigation", { name: "ページ送り" });
   await nav.getByRole("link", { name: "次へ" }).click();
   await expect(page).toHaveURL(/\?page=2$/);
-  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({})[PAGE_SIZE].guide.id);
-  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({})[PAGE_SIZE].guide.name);
+  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({ seed })[PAGE_SIZE].guide.id);
+  await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({ seed })[PAGE_SIZE].guide.name);
   await expect(nav.locator('[aria-current="page"]')).toHaveText("2");
   // 一覧の先頭へスクロールし、件数表示にフォーカスを移している
   await expect
@@ -127,7 +131,7 @@ test("ページ送り: 2 ページ目へ移動し、戻る/進むで状態が戻
   await expect(page).toHaveURL(/\?page=3$/);
   await page.goBack();
   await expect(page).toHaveURL(/\?page=2$/);
-  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({})[PAGE_SIZE].guide.id);
+  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({ seed })[PAGE_SIZE].guide.id);
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('[data-pager] [aria-current="page"]')).toHaveText("1");
@@ -138,7 +142,8 @@ test("ページ送り: 2 ページ目へ移動し、戻る/進むで状態が戻
 test("条件を変えると 1 ページ目に戻る", async ({ page }) => {
   await page.goto("/?page=3");
   await ready(page);
-  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({})[PAGE_SIZE * 2].guide.id);
+  const seed = await page.evaluate(() => history.state.seed);
+  await expect(cards(page).first()).toHaveAttribute("data-guide-id", expected({ seed })[PAGE_SIZE * 2].guide.id);
   await page.locator("[data-sort]").selectOption("name");
   await expect(page).toHaveURL(/\?sort=name$/);
   await expect(page.locator('[data-pager] [aria-current="page"]')).toHaveText("1");
@@ -488,6 +493,82 @@ test.describe("回帰: URL とヘッダーのリンク", () => {
 });
 
 test.describe("回帰: 検索用データの読み込み失敗", () => {
+  test("応答がなければ読み込みを打ち切り、再試行で一覧を表示する", async ({ page }) => {
+    const held = Promise.withResolvers<void>();
+    await page.route("**/data/guides-ja.json", async (route) => {
+      await held.promise;
+      await route.abort();
+    }, { times: 1 });
+    await page.clock.install();
+    try {
+      await page.goto("/");
+      const grid = page.locator("[data-grid]");
+      await expect(grid).toHaveAttribute("aria-busy", "true");
+      await page.clock.fastForward(8100);
+      const alert = page.getByRole("alert");
+      await expect(alert).toBeVisible();
+      await expect(grid).toHaveAttribute("aria-busy", "false");
+      await alert.getByRole("button", { name: "再試行する" }).click();
+      await expect(alert).toBeHidden();
+      await expect(page.locator("[data-shuffle]")).toBeEnabled();
+      await expect(grid).toBeVisible();
+      await expect(cards(page)).toHaveCount(shown(payload.guides.length));
+    } finally {
+      held.resolve();
+    }
+  });
+
+  test("詳細から戻るとき、保存したデータの版が違えば最新の一覧を取得する", async ({ page }) => {
+    await page.goto("/");
+    await ready(page);
+    const before = await cards(page).evaluateAll((els) => els.map((el) => el.getAttribute("data-guide-id")));
+    await cards(page).first().locator(".guide-card__title a").click();
+    await expect(page.locator("#detail-title")).toBeVisible();
+    await page.evaluate(() => {
+      const saved = JSON.parse(sessionStorage.getItem("last-list")!);
+      saved.revision = "old";
+      saved.payload.guides = [];
+      sessionStorage.setItem("last-list", JSON.stringify(saved));
+    });
+    const requests: string[] = [];
+    page.on("request", (request) => requests.push(new URL(request.url()).pathname));
+    await page.goBack();
+    await ready(page);
+    expect(await cards(page).evaluateAll((els) => els.map((el) => el.getAttribute("data-guide-id")))).toEqual(before);
+    expect(requests).toContain("/data/guides-ja.json");
+  });
+
+  for (const [query, filters] of [
+    ["q=corne", { q: "corne" }], ["native=1", { native: true }],
+    ["shop=1", { shop: true }], ["form=split", { form: ["split"] }],
+  ] satisfies [string, Partial<BrowserState>][]) {
+    test(`JS の起動に 4 秒以上かかっても ${query} の結果だけを見せる`, async ({ page }) => {
+      const scripts = Promise.withResolvers<void>();
+      await page.route("**/_astro/*.js", async (route) => {
+        await scripts.promise;
+        await route.continue();
+      });
+      await page.clock.install();
+      try {
+        await page.goto("/?" + query, { waitUntil: "commit" });
+        await expect(page.locator("[data-browser-config]")).toBeAttached();
+        await page.clock.fastForward(4600);
+        await expect(page.locator(".browser-loading")).toBeVisible();
+        await expect(page.locator("[data-grid]")).toBeHidden();
+        await expect(page.locator("[data-pager]")).toBeHidden();
+      } finally {
+        scripts.resolve();
+      }
+      await ready(page);
+      await expect(page.locator(".browser-loading")).toBeHidden();
+      const seed = await page.evaluate(() => history.state.seed);
+      const matches = expected({ ...filters, seed });
+      await expect(page.locator("[data-grid]")).toBeVisible();
+      expect(await cards(page).evaluateAll((els) => els.map((el) => el.getAttribute("data-guide-id"))))
+        .toEqual(matches.slice(0, PAGE_SIZE).map((x) => x.guide.id));
+    });
+  }
+
   test("条件付きの URL で失敗したら、絞り込まれていない一覧を見せずにエラーと再試行を出し、再試行で復旧する", async ({ page }) => {
     let fail = true;
     await page.route("**/data/guides-ja.json", (route) => (fail ? route.abort() : route.continue()));
@@ -553,7 +634,7 @@ test.describe("回帰: 検索用データの読み込み失敗", () => {
       await expect(summary(page)).toHaveText(`${total} 件`);
       await expect(page.locator("[data-grid]")).toBeVisible();
       await expect(cards(page)).toHaveCount(shown(total));
-      await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({})[0].guide.name);
+      await expect(cards(page).first().locator(".guide-card__title")).toHaveText(expected({ sort: "updated" })[0].guide.name);
       const pages = Math.ceil(total / PAGE_SIZE);
       const pager = page.locator("[data-pager]");
       await expect(pager).toBeVisible();
@@ -659,7 +740,7 @@ for (const [base, filteredSummary] of [
     }
 
     await ready(page);
-    const native = expected({}).filter(({ guide }) => guide.native);
+    const native = expected({ native: true, seed: await page.evaluate(() => history.state.seed) });
     const total = native.length;
     expect(total).toBeGreaterThan(0);
     await expect(cards(page)).toHaveCount(shown(total));
@@ -686,7 +767,8 @@ for (const [base, label] of [["/", "横丁で読める"], ["/en/", "Read on Yoko
     await expect(native).toHaveAttribute("aria-pressed", "true");
     await expect(cards(page)).toHaveCount(shown(total));
     await expect(cards(page).locator(".native-label")).toHaveText(Array(shown(total)).fill(label));
-    await expect(page.locator("[data-lang-toggle]")).toHaveAttribute("href", `${base === "/" ? "/en/" : "/"}?native=1`);
+    const seed = await page.evaluate(() => history.state.seed);
+    await expect(page.locator("[data-lang-toggle]")).toHaveAttribute("href", `${base === "/" ? "/en/" : "/"}?native=1#seed=${seed}`);
     await expect(page.locator("[data-active-filters]")).toBeHidden();
     await expect(page.locator("[data-filter-count]")).toBeEmpty();
     await native.click();

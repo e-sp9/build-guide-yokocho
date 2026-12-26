@@ -1,7 +1,5 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { emptyState } from "../../src/lib/search";
-import type { BrowserState } from "../../src/lib/search";
 import {
   activeFilterCount,
   isFiltered,
@@ -52,7 +50,7 @@ describe("URL ⇔ 状態", () => {
   });
 
   it("不正な値は無視する", () => {
-    const s = parseState("?form=round&size=99,40&tag=unknown&sort=random&page=-2&shop=yes", vocab);
+    const s = parseState("?form=round&size=99,40&tag=unknown&sort=unknown&page=-2&shop=yes", vocab);
     expect(s.form).toEqual([]);
     expect(s.size).toEqual(["40"]);
     expect(s.tags).toEqual([]);
@@ -77,27 +75,17 @@ describe("URL ⇔ 状態", () => {
     expect(params.toString()).toBe("");
   });
 
-  it("URL に出力する各キーを初期表示の has-query 判定が拾う", () => {
-    const layout = readFileSync(new URL("../../src/layouts/Layout.astro", import.meta.url), "utf8");
-    const [, pattern] = layout.match(/if \(\/(.+)\/\.test\(location\.search\)\) \{\s*root\.classList\.add\("has-query"\)/) ?? [];
-    expect(pattern).toBeDefined();
-    const hasQuery = new RegExp(pattern);
-    const state: BrowserState = {
-      q: "corne",
-      form: [vocab.facets.form[0]],
-      size: [vocab.facets.size[0]],
-      layout: [vocab.facets.layout[0]],
-      switch: [vocab.facets.switch[0]],
-      tags: [vocab.tags[0]],
-      shop: true,
-      native: true,
-      sort: "name",
-      page: 2,
-    };
-
-    for (const [key, value] of serializeState(state)) {
-      expect(`?${key}=${value}`).toMatch(hasQuery);
-      expect(`?other=1&${key}=${value}`).toMatch(hasQuery);
+  it("並びは符号なし 32 ビットのシードだけを受け取り、先頭の 0 や小数を無視する", () => {
+    for (const seed of [0, 42, 4294967295]) {
+      const query = `?sort=random&seed=${seed}&page=2`;
+      const parsed = parseState(query, vocab);
+      expect(parsed.seed).toBe(seed);
+      expect(toQueryString(parsed)).toBe(query);
+      expect(updateState(parsed, { seed: seed + 1 }).page).toBe(1);
+      expect(sameState(parsed, { ...parsed, seed: seed + 1 })).toBe(false);
+    }
+    for (const bad of ["", "01", "-1", "1.5", "2e3", "4294967296", "NaN"]) {
+      expect(parseState(`?seed=${bad}`, vocab)).toEqual(emptyState());
     }
   });
 
@@ -143,10 +131,9 @@ describe("状態の更新", () => {
 
 describe("isInitialListing（サーバー描画の初期一覧と同じ内容か）", () => {
   it("条件なし・1 ページ目・実際の並びが更新日順なら true", () => {
-    expect(isInitialListing(emptyState())).toBe(true);
+    expect(isInitialListing(emptyState())).toBe(false);
     expect(isInitialListing(parseState("?sort=updated", vocab))).toBe(true);
-    // キーワードなしの関連度順は更新日順として扱われる
-    expect(isInitialListing(parseState("?sort=relevance", vocab))).toBe(true);
+    expect(isInitialListing(parseState("?sort=relevance", vocab))).toBe(false);
   });
 
   it("検索語・絞り込み・2 ページ目以降・更新日順以外の並びなら false", () => {

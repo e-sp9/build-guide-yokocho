@@ -1,5 +1,6 @@
 ---
 import "../styles/browser.css";
+import { createHash } from "node:crypto";
 import type { Locale } from "../i18n/ui";
 import { useTranslations, fillTemplate, getLocalePath } from "../i18n/utils";
 import { buildBrowserConfig } from "../lib/browser-config";
@@ -14,10 +15,11 @@ type Props = { lang: Locale; payload: ClientPayload };
 const { lang, payload } = Astro.props;
 const t = useTranslations(lang);
 const config = buildBrowserConfig(lang, payload);
+const revision = createHash("sha256").update(JSON.stringify(payload)).digest("hex");
 
 // 初期表示（条件なし・更新日順・1ページ目）をサーバーで描画しておく
 const index = buildIndex(payload.guides, payload.tags);
-const state = emptyState();
+const state = { ...emptyState(), sort: "updated" as const };
 const result = runQuery(index, state, config.pageSize);
 const counts = facetCounts(index, state);
 const tagsByKey = new Map(payload.tags.map((tag) => [tag.key, tag]));
@@ -44,6 +46,7 @@ const summary = fillTemplate(config.text.summary, {
 });
 
 const sortOptions = [
+  { value: "random", label: t("browser.sort.random") },
   { value: "relevance", label: t("browser.sort.relevance") },
   { value: "updated", label: t("browser.sort.updated") },
   { value: "new", label: t("browser.sort.new") },
@@ -52,7 +55,7 @@ const sortOptions = [
 ];
 ---
 
-<section class="browser" id="guides" aria-labelledby="guides-title" data-guide-browser>
+<section class="browser" id="guides" aria-labelledby="guides-title" data-guide-browser data-revision={revision}>
   <h1 class="sr-only" id="guides-title">{t("browser.title")}</h1>
   <div class="browser-controls">
     <form class="search" role="search" action={config.basePath} method="get" data-search-form>
@@ -111,12 +114,17 @@ const sortOptions = [
       <span class="native-clear" aria-hidden="true">×</span>
     </button>
     <p class="results-summary" tabindex="-1" data-summary>{summary}</p>
-    <label class="sort">
-      <span class="sr-only">{t("browser.sort")}</span>
-      <select data-sort>
-        {sortOptions.map((o) => <option value={o.value} selected={o.value === "updated"}>{o.label}</option>)}
-      </select>
-    </label>
+    <div class="ordering">
+      <label class="sort">
+        <span class="sr-only">{t("browser.sort")}</span>
+        <select data-sort aria-controls="guide-results">
+          {sortOptions.map((o) => <option value={o.value} selected={o.value === "random"}>{o.label}</option>)}
+        </select>
+      </label>
+      <button type="button" data-shuffle disabled aria-controls="guide-results" title={t("browser.shuffleHint")}>
+        {t("browser.shuffle")}
+      </button>
+    </div>
     <div class="active-filters" data-active-filters hidden>
       <ul data-active-list aria-label={t("browser.active")}></ul>
       <button type="button" class="clear-all" data-clear-all>{t("browser.clearAll")}</button>
@@ -124,6 +132,7 @@ const sortOptions = [
   </div>
   <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-live></p>
 
+  <p class="browser-loading" role="status">{t("browser.loadingData")}</p>
   <div class="card-grid" id="guide-results" data-grid aria-busy="false" set:html={cardsHtml} />
 
   <div class="load-error" role="alert" data-load-error hidden>
@@ -156,7 +165,3 @@ const sortOptions = [
   </noscript>
   <script type="application/json" data-browser-config set:html={JSON.stringify(config).replace(/</g, "\\u003c")} />
 </section>
-
-<script>
-  import "../scripts/guide-browser";
-</script>

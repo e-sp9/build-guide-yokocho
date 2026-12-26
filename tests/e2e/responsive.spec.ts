@@ -14,13 +14,32 @@ for (const path of ["/", "/guides/", "/guides/corne-classic/", "/en/"]) {
 }
 
 for (const lang of ["ja", "en"]) {
+  test(`一覧の操作欄で入れ替えボタンが単独で折り返さない（${lang}）`, async ({ page, isMobile }) => {
+    await page.goto(lang === "ja" ? "/" : "/en/");
+    await expect(page.locator("[data-shuffle]")).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+    const widths = isMobile ? [320, 390, 640] : [768, 960, 1024, 1140, 1159, 1160, 1200, 1240, 1280, 1360, 1440, 1494, 1600];
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      const rows = await page.locator(".browser-controls").evaluate((bar) => {
+        const controls = bar.querySelectorAll(".search, .filters-toggle, .facet-label, [data-shop], [data-native-filter], [data-summary], [data-sort], [data-shuffle]");
+        const centers = [...controls].map((el) => el.getBoundingClientRect())
+          .filter((rect) => rect.width).map((rect) => Math.round(rect.y + rect.height / 2));
+        return [...new Set(centers)].map((y) => centers.filter((c) => c === y).length);
+      });
+      expect(rows.length, `${width}px`).toBe(width >= 1160 ? 1 : 2);
+      expect(Math.min(...rows), `${width}px`).toBeGreaterThan(1);
+    }
+  });
+
   for (const theme of ["light", "dark"] as const) {
     test(`全ページの行内位置、リンク、表示幅を確認する（${lang} / ${theme}）`, async ({ page, request, isMobile }) => {
       await page.emulateMedia({ colorScheme: theme });
       const base = lang === "ja" ? "/" : "/en/";
       const { guides }: ClientPayload = await (await request.get(`/data/guides-${lang}.json`)).json();
-      await page.goto(base);
-      await expect(page.locator("html")).toHaveClass(/browser-ready/);
+      // ラベルの折り返しと 1 画面の行数は並びによるため、比較する並びを揃える。
+      await page.goto(base + "?seed=7");
+      await expect(page.locator('.browser-ready [data-grid][aria-busy="false"]')).toBeVisible();
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await page.evaluate(() => document.fonts.ready);
       for (const width of isMobile ? [320, 360, 375, 390, 430, 520] : [768, 1440]) {
@@ -41,7 +60,7 @@ for (const lang of ["ja", "en"]) {
             for (const card of cards) {
               const id = card.dataset.guideId!;
               const { top, bottom } = card.getBoundingClientRect();
-              if (bottom <= innerHeight && top >= 0 && !location.search) visible++;
+              if (bottom <= innerHeight && top >= 0 && !new URLSearchParams(location.search).has("page")) visible++;
               seen.push(id);
               const url = `${base}guides/${id}/`;
               const link = card.querySelector(".guide-card__title a")!;
@@ -121,8 +140,9 @@ test("スマホでは絞り込みパネルを開閉できる", async ({ page, is
 
 test("タップ領域が 44px 以上（主要な操作）", async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/");
-  for (const sel of [".theme-toggle", ".nav-search", ".guide-card", ".guide-card__shop", "[data-filters-toggle]", "[data-native-filter]", "[data-sort]"]) {
+  await page.goto("/?seed=7");
+  await expect(page.locator('.browser-ready [data-grid][aria-busy="false"]')).toBeVisible();
+  for (const sel of [".theme-toggle", ".nav-search", ".guide-card", ".guide-card__shop", "[data-filters-toggle]", "[data-native-filter]", "[data-sort]", "[data-shuffle]"]) {
     const box = await page.locator(sel).first().boundingBox();
     expect(box?.height ?? 0, sel).toBeGreaterThanOrEqual(44);
   }

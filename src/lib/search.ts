@@ -1,11 +1,12 @@
 /**
  * 検索・絞り込み・並び替え・ページ分割のロジック（ブラウザとテストで共用）。
  */
+import { discover } from "./discovery";
 import type { ClientGuide, TagInfo } from "./guides";
 import type { FacetGroupId } from "./facets";
 
-export type SortKey = "relevance" | "new" | "updated" | "name" | "designer";
-export const SORT_KEYS: readonly SortKey[] = ["relevance", "new", "updated", "name", "designer"];
+export type SortKey = "random" | "relevance" | "new" | "updated" | "name" | "designer";
+export const SORT_KEYS: readonly SortKey[] = ["random", "relevance", "new", "updated", "name", "designer"];
 
 export type BrowserState = {
   q: string;
@@ -19,8 +20,10 @@ export type BrowserState = {
   shop: boolean;
   /** 横丁で本文を読めるガイドだけ */
   native: boolean;
-  /** null のときは自動（キーワードがあれば関連度順、なければ更新日順） */
+  /** null のときは自動（キーワードがあれば関連度順、なければランダム） */
   sort: SortKey | null;
+  /** URL で指定された並び。省略時は訪問ごとに履歴に記録する。 */
+  seed?: number;
   page: number;
 };
 
@@ -202,8 +205,8 @@ export function facetCounts(index: readonly IndexedGuide[], state: BrowserState)
 
 export function effectiveSort(state: Pick<BrowserState, "q" | "sort">): SortKey {
   const hasQuery = tokenize(state.q).length > 0;
-  if (state.sort === null) return hasQuery ? "relevance" : "updated";
-  if (state.sort === "relevance" && !hasQuery) return "updated";
+  if (state.sort === null) return hasQuery ? "relevance" : "random";
+  if (state.sort === "relevance" && !hasQuery) return "random";
   return state.sort;
 }
 
@@ -229,8 +232,9 @@ function byNewest(a: IndexedGuide, b: IndexedGuide): number {
   return a.guide.id.localeCompare(b.guide.id);
 }
 
-export function sortGuides(list: readonly IndexedGuide[], state: Pick<BrowserState, "q" | "sort">): IndexedGuide[] {
+export function sortGuides(list: readonly IndexedGuide[], state: Pick<BrowserState, "q" | "sort" | "seed">): IndexedGuide[] {
   const sort = effectiveSort(state);
+  if (sort === "random") return discover(list, state.seed ?? 0);
   const out = [...list];
   switch (sort) {
     case "relevance": {
