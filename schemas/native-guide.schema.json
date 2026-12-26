@@ -37,6 +37,79 @@
       "additionalProperties": false,
       "description": "ガイドの題名"
     },
+    "routes": {
+      "default": [],
+      "description": "読み手別の手順。先頭が既定。省くと全文を表示する",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "URL の route の値"
+          },
+          "label": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false,
+            "description": "この手順で追加する作業や開始条件"
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "選ぶと移動する章の ID"
+          },
+          "include": {
+            "default": [],
+            "description": "この手順で表示する前工程の章 ID。どの手順にも指定しない章は共通",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "summary",
+          "start"
+        ],
+        "additionalProperties": false
+      }
+    },
     "versions": {
       "default": [],
       "description": "本文に出てよい、対象とは別の版（流用元の部品、ファームウェアなど）",
@@ -189,6 +262,10 @@
             "additionalProperties": false,
             "description": "締結箇所の名前"
           },
+          "insert": {
+            "description": "ネジごとにインサートが必要な締結箇所",
+            "type": "boolean"
+          },
           "into": {
             "type": "object",
             "properties": {
@@ -294,6 +371,25 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 9999
+          },
+          "orientation": {
+            "description": "ソケットなど向きが異なる部品の位置と角度",
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
           },
           "populated": {
             "description": "部品実装を頼んだときに、基板 1 枚に最初から付いている部品の数",
@@ -522,6 +618,10 @@
             "minimum": 0,
             "maximum": 9999
           },
+          "insert": {
+            "description": "インサートナットなら true。個数を joints の insert: true の合計と照合する",
+            "type": "boolean"
+          },
           "spec": {
             "type": "object",
             "properties": {
@@ -587,6 +687,23 @@
             "pattern": "^[0-9a-f]{64}$",
             "description": "画像の SHA-256（shasum -a 256）"
           },
+          "focus": {
+            "description": "図全体から拡大したときに中央に置く位置。元画像のピクセルで [横, 縦]。省略時は画像の中央",
+            "type": "array",
+            "items": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "number",
+                "minimum": 0
+              }
+            ],
+            "additionalItems": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
           "spots": {
             "description": "目で確かめた締結箇所の位置。元画像のピクセルで [横, 縦]。画像が変わると、確かめ直すまで使われない",
             "type": "object",
@@ -626,6 +743,11 @@
       "description": "目次の近道と強調に使う節。値は本文の見出しに付けた ID",
       "type": "object",
       "properties": {
+        "inserts": {
+          "description": "インサートの早見表から移動する章",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
         "stop": {
           "type": "string",
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"

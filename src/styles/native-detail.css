@@ -61,3 +61,25 @@
   .detail[data-native] .detail-main p { margin: 6px 0 24px; }
   .detail[data-native] .summary-specs { display: none; }
 }
+
+/* 手順を選ぶガイドでは、狭い画面でも選択肢まで見えるようにする。 */
+.detail[data-native][data-has-routes] .detail-main { padding-block: 16px; }
+.detail[data-native][data-has-routes] .detail-main p { margin: 0; max-width: none; font-size: 14px; }
+.detail[data-native][data-has-routes] h1 { font-size: clamp(38px, 4vw, 76px); }
+@media (max-width: 960px) {
+  .detail[data-native][data-has-routes] .detail-main {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+  }
+  .detail[data-native][data-has-routes] .detail-guide-link {
+    grid-area: 1 / 2 / 3 / 3;
+    margin-left: 0;
+    font-size: 13px;
+    padding-inline: 12px;
+    gap: 10px;
+  }
+  .detail[data-native][data-has-routes] .detail-main p { grid-area: 3 / 1 / 4 / 3; line-height: 1.7; }
+  .detail[data-native][data-has-routes] .detail-byline { grid-column: 1 / 2; gap: 8px; }
+  .detail[data-native][data-has-routes] .designer { font-size: 14px; }
+}

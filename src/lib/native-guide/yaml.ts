@@ -3,7 +3,7 @@ import { LineCounter, isAlias, isMap, isNode, isScalar, isSeq, parseDocument, vi
 import type { z } from "astro/zod";
 import { nearest, type Finding } from "./issue";
 import { digitsIn, type NumberAt } from "./numbers";
-import { isSplit, nativeGuideSchema, totalOf, type NativeGuide } from "./schema";
+import { insertTotal, isSplit, nativeGuideSchema, totalOf, type NativeGuide } from "./schema";
 import { conflictingScrewCounts, COUNT_FIX, spelledScrewCounts } from "./screw-counts";
 
 type Path = (string | number)[];
@@ -132,7 +132,7 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
   const add = (code: string, path: Path, message: string, fix: string, values: Pick<Finding, "expected" | "actual"> = {}) =>
     findings.push({ code, line: lineOf(path), message, ...values, fix });
 
-  const unique = (field: "joints" | "boards" | "prints", pick: (index: number) => string, label: string) => {
+  const unique = (field: "joints" | "boards" | "prints" | "routes", pick: (index: number) => string, label: string) => {
     const seen = new Set<string>();
     data[field].forEach((_, i) => {
       const value = pick(i);
@@ -140,6 +140,7 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
       seen.add(value);
     });
   };
+  unique("routes", (i) => data.routes[i].id, "手順");
   unique("joints", (i) => data.joints[i].id, "締結箇所");
   unique("boards", (i) => data.boards[i].silk, "刻印");
   unique("prints", (i) => data.prints[i].file, "造形ファイル");
@@ -169,6 +170,16 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
     }
   }
 
+  const required = insertTotal(data);
+  const listed = data.parts.reduce((n, p) => n + (p.insert ? p.qty : 0), 0);
+  if (listed !== required) {
+    const first = data.parts.findIndex((p) => p.insert);
+    add("parts/inserts", first < 0 ? ["parts"] : ["parts", first, "qty"],
+      "部品表のインサートナットの個数と、インサートを使うネジの本数が違います",
+      "部品表のインサートナットと対象の締結箇所に insert: true を付け、一次資料で個数と本数を確かめます。",
+      { expected: required, actual: listed });
+  }
+
   const keyed = data.boards.filter((b) => b.keys !== undefined);
   const onBoards = keyed.reduce((n, b) => n + b.keys! * b.qty, 0);
   if (keyed.length && onBoards !== totalOf(data.keys)) {
@@ -177,6 +188,10 @@ function crossCheck(data: NativeGuide, lineOf: LineOf): Finding[] {
   }
 
   for (const [id, figure] of Object.entries(data.figures)) {
+    if (figure.focus && (figure.focus[0] > figure.width || figure.focus[1] > figure.height)) {
+      add("figure/focus", ["figures", id, "focus"], `図 ${id} の拡大位置が画像の外にあります`, "元画像を開いて座標を測り直します。",
+        { expected: `0〜${figure.width}, 0〜${figure.height}`, actual: figure.focus });
+    }
     for (const [joint, [x, y]] of Object.entries(figure.spots ?? {})) {
       const path = ["figures", id, "spots", joint];
       if (!data.joints.some((j) => j.id === joint)) {

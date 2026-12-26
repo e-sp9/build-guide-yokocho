@@ -187,6 +187,18 @@ function checkFacts(guide: NativeGuide, { lineOf }: ParsedYaml, bodies: Body[], 
       });
     }
   }
+  const chapters = new Set(bodies.flatMap((b) => b.outline.sections.filter((s) => s.depth === 2).map((s) => s.id)));
+  const extra = new Set(guide.routes.flatMap((r) => r.include));
+  for (const [i, route] of guide.routes.entries()) {
+    for (const id of [route.start, ...route.include]) {
+      if (!chapters.has(id) || (extra.has(id) && !route.include.includes(id))) {
+        report({
+          code: "route/chapter", line: lineOf(["routes", i]), message: `${route.id} では章 ${id} を開けません`,
+          actual: id, fix: "## で始まる章の ID を指定し、開始する章が前工程なら include に加えます。",
+        });
+      }
+    }
+  }
   const figures = new Set(bodies.flatMap((b) => b.outline.figures.map((f) => f.id)));
   for (const id of Object.keys(guide.figures)) {
     if (!figures.has(id)) {
@@ -242,7 +254,7 @@ function checkImages(guide: NativeGuide, { lineOf }: ParsedYaml, images: GuideFi
       report({
         code: "image/changed", line: line("file"), message: `図 ${id} の画像が、guide.yaml に登録したときから変わっています`,
         expected: { width: figure.width, height: figure.height, sha256: figure.sha256 }, actual: { ...size, sha256: hash },
-        fix: figure.spots ? "図を開いて spots の座標をすべて確かめ直してから、width・height・sha256 を実際の値に直します。直すまで座標は使われません。"
+        fix: figure.spots || figure.focus ? "図を開いて focus と spots の座標をすべて確かめ直してから、width・height・sha256 を実際の値に直します。直すまで座標は使われません。"
           : "差し替えが正しければ、width・height・sha256 を実際の値に直します。",
       });
     }

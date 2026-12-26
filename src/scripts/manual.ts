@@ -1,3 +1,4 @@
+import { manualRoutes } from "./manual-routes";
 import { setupProgress } from "./build-progress";
 import { setupViewer } from "./figure-viewer";
 import { sectionStep } from "./section-keys";
@@ -10,8 +11,10 @@ function setupManual(root: HTMLElement) {
   const find = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
   const bar = find(".reader-bar");
   const outline = find<HTMLDialogElement>(".outline");
-  const links = [...outline.querySelectorAll<HTMLAnchorElement>("nav a")];
-  const headings = links.map((a) => document.getElementById(a.hash.slice(1))!);
+  const index = [...outline.querySelectorAll<HTMLAnchorElement>("nav a")];
+  const syncRoute = manualRoutes(root, index);
+  let links = index;
+  let headings: HTMLElement[] = [];
   const location = find<HTMLAnchorElement>(".location");
   const chapter = find("[data-chapter]");
   const title = chapter.textContent!;
@@ -38,7 +41,7 @@ function setupManual(root: HTMLElement) {
 
   try {
     const hash = localStorage.getItem(key);
-    bookmark = links.find((link) => link.hash === hash);
+    bookmark = index.find((link) => link.hash === hash);
   } catch { /* ストレージが使えなくてもページ内では使える。 */ }
   pin.addEventListener("click", () => {
     bookmark = links[current] === bookmark ? undefined : links[current];
@@ -101,7 +104,10 @@ function setupManual(root: HTMLElement) {
     chapter.textContent = phase ? `Phase ${phase}` : (parent === i ? title : group.textContent);
     section.textContent = phase && parent === i ? link.textContent!.replace(/^Phase \d+:?\s*/, "") : link.textContent;
     location.href = link.hash;
-    for (const a of langs) a.hash = i === 0 && a.hasAttribute("data-lang-toggle") ? "" : link.hash;
+    for (const a of langs) {
+      a.search = window.location.search;
+      a.hash = i === 0 && a.hasAttribute("data-lang-toggle") ? "" : link.hash;
+    }
     setTarget(find(".prev"), links[i - 1]);
     setTarget(find(".next"), links[i + 1]);
     updateBookmark();
@@ -136,19 +142,50 @@ function setupManual(root: HTMLElement) {
     const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
     if (!a?.hash || a.origin + a.pathname !== window.location.origin + window.location.pathname) return;
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    // 同じガイドの検索結果としおりも、選択中の手順を基準にする。
+    if (a.dataset.route || index.some((link) => link.hash === a.hash && !links.includes(link))) {
+      e.preventDefault();
+      const url = new URL(window.location.href);
+      if (a.dataset.route) url.search = a.search;
+      url.hash = a.hash;
+      if (url.href !== window.location.href) history.pushState(null, "", url);
+      navigate(true);
+      return;
+    }
+    if (a.closest(".palette")) a.search = window.location.search;
     moveTo(a.hash);
     setTimeout(updatePosition); // 「次の節」のリンク先は、このクリックでの移動が始まるまで書き換えない
   });
   // ページ内の「戻る」「進む」では、前に移った先を忘れ、URL の節に合わせる。スクロール位置が戻るより先に届く。
   // URL に節がなければ、ブラウザが戻した位置の節に合わせる。
-  window.addEventListener("popstate", () => {
-    moveTo(window.location.hash);
+  function navigate(follow: boolean) {
+    links[current]?.removeAttribute("aria-current");
+    current = -1;
+    links = syncRoute();
+    headings = links.map((a) => document.getElementById(a.hash.slice(1))!);
+    const hash = window.location.hash;
+    moveTo(follow ? hash : "");
     updatePosition();
+    if (follow && hash) {
+      const dest = document.getElementById(hash.slice(1));
+      dest?.focus({ preventScroll: true });
+      dest?.scrollIntoView();
+    }
+  }
+  window.addEventListener("popstate", () => {
+    const previous = links;
+    navigate(true);
+    // 履歴の復元でブラウザが戻すのは切替ボタンを押した位置。章が増減したら、復元後に節へ合わせる。
+    if (target >= 0 && (previous.length !== links.length || previous.some((a, i) => a !== links[i]))) {
+      const heading = headings[target];
+      requestAnimationFrame(() => {
+        if (heading === headings[target]) heading.scrollIntoView();
+      });
+    }
   });
   // 再読み込みと、別のページからの「戻る」では、ブラウザが前のスクロール位置に戻すので、URL の節とは限らない。
   const [opened] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
-  if (opened?.type === "navigate") moveTo(window.location.hash);
-  updatePosition();
+  navigate(opened?.type === "navigate");
 
   // j / k で節を送る。押した回数だけ履歴が増えないよう、いまの履歴を置き換える。
   document.addEventListener("keydown", (e) => {
@@ -161,7 +198,7 @@ function setupManual(root: HTMLElement) {
     updatePosition();
   });
 
-  setupProgress(root, links);
+  setupProgress(root, index);
   setupScrews(root, setupViewer(find<HTMLDialogElement>("#viewer"), [...root.querySelectorAll<HTMLButtonElement>(".manual-body figure button")]));
 
   const tables = root.querySelectorAll<HTMLElement>(".table-scroll");

@@ -97,14 +97,17 @@ export function rehypeNativeGuide() {
     closeStep();
     // 図に隣接する一連の手順は、広い画面で図を参照しながら読めるようにする。
     tree.children = [];
+    let prep: unknown;
     for (let i = 0; i < out.length; i++) {
       const first = out[i];
       const second = out[i + 1];
+      if (first.tagName === "h2") prep = first.properties?.dataPrep;
       if ((first.tagName === "ol" && second?.tagName === "figure") ||
           (first.tagName === "figure" && second?.tagName === "ol" && out[i - 1]?.tagName === "h3")) {
         tree.children.push(element("div", [first, second], { className: ["illustrated"] }));
         i++;
       } else tree.children.push(first);
+      if (prep) (tree.children.at(-1)!.properties ??= {}).dataPrep = prep;
     }
   };
 }

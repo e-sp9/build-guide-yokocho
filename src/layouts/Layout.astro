@@ -61,7 +61,7 @@ const speculationRules = {
         and: [
           { href_matches: ["/guides/*/", "/en/guides/*/"] },
           { not: { href_matches: ["/share/*", "/en/share/*", "/*.*"] } }, // 旧 URL と、拡張子のあるファイル（xml・json・画像）
-          { not: { selector_matches: ["[href^='#']", "[target=_blank]", "[download]"] } },
+          { not: { selector_matches: ["[href^='#']", "[target=_blank]", "[download]", "[data-route]"] } },
         ],
       },
       eagerness: "moderate",

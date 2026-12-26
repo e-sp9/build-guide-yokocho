@@ -63,7 +63,7 @@ test("ヘッダーのボタンでも開き、Esc・×・背景・もう一度の
 test("上下キーと Enter で、表示中の言語の節へ直接移る", async ({ page }) => {
   for (const [home, title] of [["/", "ネジとインサート"], ["/en/", "Screws and inserts"]] as const) {
     await page.goto(home);
-    await open(page, "UC-0212");
+    await open(page, `UC-0206 ${title}`);
     const first = options(page).first();
     await expect(first).toContainText(title);
     await expect(first).toHaveAttribute("aria-selected", "true");

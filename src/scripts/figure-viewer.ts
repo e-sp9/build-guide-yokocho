@@ -32,7 +32,9 @@ export function setupViewer(dialog: HTMLDialogElement, figures: HTMLButtonElemen
     image.style.width = value ? `${fullWidth * value}px` : "";
     dialog.classList.toggle("zoomed", !!scale);
     for (const b of scales) b.setAttribute("aria-pressed", String(Number(b.dataset.zoom) === scale));
-    centre = value ? { x, y } : { x: .5, y: .5 };
+    // 全体表示に戻すと、次の拡大はその図で指定した位置から始める。
+    if (!value) [x, y] = figures[index].dataset.focus?.split(" ").map(Number) ?? [.5, .5];
+    centre = { x, y };
     place();
   }
 

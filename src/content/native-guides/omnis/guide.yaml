@@ -1,19 +1,30 @@
 # Omnis の構造データ。本数・枚数・刻印・図の座標はここだけに書き、本文（ja.mdx / en.mdx）の表と早見表に差し込む。
 # 直したら pnpm guide:validate を実行する。項目の意味は src/lib/native-guide/schema.ts にある。
-hardware: A-5.12.0-35deg
+hardware: REV.0 / v10
 status: prototype
 title: { ja: Omnis ビルドガイド, en: Omnis Build Guide }
 
-# 本文に出てくる、このガイドの対象とは別の版。
+routes:
+  - id: kit
+    label: { ja: 公式キット, en: Official kit }
+    summary: { ja: ケースは印刷済み。32か所に圧入済み, en: Printed case with all 32 inserts fitted }
+    start: phase-1
+  - id: case
+    label: { ja: ケースだけ印刷, en: Print the case }
+    summary: { ja: 12プレートの印刷と32か所の熱圧入, en: Print 12 plates and fit 32 inserts }
+    start: print
+    include: [ print, inserts ]
+  - id: scratch
+    label: { ja: ゼロから自作, en: Build from scratch }
+    summary: { ja: 部品調達、印刷、熱圧入、初回SWD, en: "Source parts, print, fit inserts and flash via SWD" }
+    start: sourcing
+    include: [ sourcing, print, inserts, swd ]
+
 versions:
-  - value: A-5.5.2
-    source: &readme doc:omnis-keyboard@0e026c6 README.md「主な特徴」
   - value: REV.0
-    source: &boards doc:図3（基板7種類の裏面）と build-guide-yokocho@2884fde の本文「基板」
+    source: &readme doc:omnis-keyboard@7e101d86 case/README.md と設計者提供の REV.0 / v10 組立仕様（2026-12-26）
   - value: 0.9.0
-    source: &firmware doc:omnis-keyboard@0e026c6 firmware/README.md
-  - value: 1.100.1
-    source: *firmware
+    source: doc:omnis-keyboard@7e101d86 firmware/README.md（初回通電検査、SWDの接続と電圧測定）
 
 keys:
   left: 21
@@ -23,6 +34,7 @@ keys:
 # 目次の近道に使う節。値は本文の見出しに付けた ID。
 sections:
   stop: chapter-1-1
+  inserts: inserts
   safety: chapter-2
   parts: chapter-3
   troubleshooting: phase-5-7
@@ -32,13 +44,10 @@ screws:
   M2x5:
     part: UC-0205
     recount: [ main-boards, usb-boards, cradles, corner-retainers, enc-ears, optical-board ]
-    source: &parts doc:omnis-keyboard@0e026c6 case/a/README.md「用意する部品」
+    source: &parts doc:omnis-keyboard@7e101d86 case/README.md「ネジと熱圧入インサート」
   M2x6:
     part: UC-0206
-    recount: [ base, plates, window-clamps ]
-    source: *parts
-  M2x12:
-    part: UC-0212
+    recount: [ base, plates, window-clamps, enc-retainer ]
     source: *parts
 
 # ネジで固定する場所。作業する順に並べる。
@@ -48,14 +57,16 @@ joints:
     left: 2
     right: 0
     name: { ja: 左エンコーダー小基板 `05L ENC` の耳, en: Left encoder board `05L ENC` ears }
+    insert: true
     into: { ja: 左エンコーダー押さえの圧入済みインサート, en: Installed inserts in the left encoder retainer }
     recount: { ja: "`05L ENC` の耳", en: on the `05L ENC` ears }
-    source: &joints cad:omnis-keyboard@0e026c6 case/a/omnis_a/fasteners.py の joints() と case/a/README.md「用意する部品」の内訳表
+    source: &joints doc:omnis-keyboard@7e101d86 case/README.md「ネジと熱圧入インサート」
   - id: main-boards
     screw: M2x5
     left: 4
     right: 4
     name: { ja: メイン基板 `01L MAIN`、`02R MAIN` とプレート, en: Main boards `01L MAIN` and `02R MAIN` to plate }
+    insert: true
     into: { ja: プレートの圧入済みインサート, en: Installed inserts in the plate }
     recount: { ja: "`01L MAIN` と `02R MAIN`", en: on `01L MAIN` and `02R MAIN` }
     source: *joints
@@ -64,14 +75,17 @@ joints:
     left: 2
     right: 0
     name: { ja: 左コーナー基板 `04L CORNER` の押さえ, en: Left corner board `04L CORNER` retainers }
+    insert: true
     into: { ja: 左の操作モジュールの圧入済みインサート, en: Installed inserts in the left control module }
     recount: { ja: "`04L CORNER` の押さえ", en: on the `04L CORNER` retainers }
     source: *joints
+  # 左35°コーナーの押さえ（left_encoder_retainer）
   - id: enc-retainer
-    screw: M2x12
+    screw: M2x6
     left: 2
     right: 0
     name: { ja: 左エンコーダー押さえ, en: Left encoder retainer }
+    insert: true
     into: { ja: 左の操作モジュールの圧入済みインサート, en: Installed inserts in the left control module }
     recount: { ja: 左エンコーダー押さえ, en: on the left encoder retainer }
     source: *joints
@@ -80,6 +94,7 @@ joints:
     left: 2
     right: 0
     name: { ja: 左の窓枠押さえ, en: Left window-frame clamps }
+    insert: true
     into: { ja: 上ケースの圧入済みインサート, en: Installed inserts in the upper shell }
     recount: { ja: 左の窓枠押さえ, en: on the left window-frame clamps }
     source: *joints
@@ -88,6 +103,7 @@ joints:
     left: 2
     right: 2
     name: { ja: プレートと上ケース, en: Plate to upper shell }
+    insert: true
     into: { ja: プレートの圧入済みインサート, en: Installed inserts in the plate }
     recount: { ja: プレートと上ケースの間, en: between the plates and upper shells }
     source: *joints
@@ -96,6 +112,7 @@ joints:
     left: 2
     right: 2
     name: { ja: 背面USB基板 `03L·R USB`, en: Rear USB board `03L·R USB` }
+    insert: true
     into: { ja: 下ベースの圧入済みインサート, en: Installed inserts in the lower base }
     recount: { ja: "`03L·R USB`", en: on `03L·R USB` }
     source: *joints
@@ -104,6 +121,7 @@ joints:
     left: 0
     right: 2
     name: { ja: 右光学基板 `06R OPT`, en: Right optical board `06R OPT` }
+    insert: true
     into: { ja: 下ベースの圧入済みインサート, en: Installed inserts in the lower base }
     recount: { ja: "`06R OPT`", en: on `06R OPT` }
     source: *joints
@@ -120,84 +138,90 @@ joints:
     left: 3
     right: 3
     name: { ja: 下ベースと上ケース, en: Lower base to upper shell }
+    insert: true
     into: { ja: 上ケースの圧入済みインサート, en: Installed inserts in the upper shell }
     recount: { ja: 底面, en: on the base }
     source: *joints
 
 boards:
   - silk: 01L MAIN
+    orientation: { ja: 180°（5か所）Q R B G T, en: "180° (5) Q R B G T" }
     name: { ja: 左メイン基板, en: Left main board }
     faces: both
     qty: 1
     keys: 18
-    populated: 107
-    fit: { ja: ソケット18、LED 1, en: "18 sockets, 1 LED" }
-    role: { ja: 左手18キー、無線、PCへの送信, en: "18 left keys, wireless, sending to the computer" }
-    source: &main-boards doc:omnis-keyboard@0e026c6 case/a/README.md（主基板の検査用データ）と図3
+    fit: { ja: SK1〜SK18、D23、電池線J1、コーナー線J4, en: "SK1–SK18, D23, battery J1, corner J4" }
+    role: { ja: 左18キー、FFC J3、リセットSW2, en: "18 left keys, FFC J3, reset SW2" }
+    source: &boards doc:設計者提供の REV.0 / v10 実基板照合結果（2026-12-26、反転位置・D23・各基板の配線・出荷時の検査）と図3の刻印
   - silk: 02R MAIN
+    orientation: { ja: 180°（7か所）/ P O K I M 小指側のOption（thumb3）, en: "180° (7) / P O K I M Option (thumb3, pinky side)" }
     name: { ja: 右メイン基板, en: Right main board }
     faces: both
     qty: 1
     keys: 18
-    populated: 129
-    fit: { ja: ソケット18、LED 1, en: "18 sockets, 1 LED" }
-    role: { ja: 右手18キー、無線、トラックボールの電源と通信, en: "18 right keys, wireless, trackball power and data" }
-    source: *main-boards
+    fit: { ja: SK1〜SK18、D23、電池線J1, en: "SK1–SK18, D23, battery J1" }
+    role: { ja: 右18キー、FFC J3、光学J5、リセットSW2, en: "18 right keys, FFC J3, optical J5, reset SW2" }
+    source: *boards
   - silk: 03L·R USB
     name: { ja: 背面USB基板, en: Rear USB board }
     faces: back
     qty: 2
-    populated: 20
-    role: { ja: USB-C、入力の保護、電源スイッチ, en: "USB-C, input protection, power switch" }
+    fit: { ja: J1のシェル脚4か所, en: 4 shell tabs on J1 }
+    role: { ja: USB-C J1、FFC J2、電源SW1, en: "USB-C J1, FFC J2, power SW1" }
     source: *boards
+  # 左35°コーナー（REV.0）
   - silk: 04L CORNER
+    orientation: { ja: 左クリック+90°・右クリック−90°・音声0°, en: "Left click +90°, right click −90°, voice 0°" }
     name: { ja: 左コーナー基板, en: Left corner board }
     faces: both
     qty: 1
     keys: 3
-    populated: 4
-    fit: { ja: ソケット3, en: 3 sockets }
+    fit: { ja: SK1〜SK3、配線J1・J2, en: "SK1–SK3, leads J1 and J2" }
     role: { ja: 角の3キーとエンコーダーの中継, en: 3 corner keys and the encoder connection }
     source: *boards
   - silk: 05L ENC
     name: { ja: 左エンコーダー小基板, en: Left encoder board }
     faces: back
     qty: 1
-    populated: 1
-    role: { ja: 水平ダイヤルのエンコーダー, en: Encoder for the horizontal dial }
+    fit: { ja: ENC1、渡り線J1, en: "ENC1, jumpers J1" }
+    role: { ja: スクロールドラムの回転検出, en: Scroll drum rotation }
     source: *boards
   - silk: 06R OPT
     name: { ja: 右光学基板, en: Right optical board }
     faces: both
     qty: 1
-    populated: 10
-    fit: { ja: 光学センサー1, en: 1 optical sensor }
+    fit: { ja: センサーU1、配線J1, en: "Sensor U1, leads J1" }
     role: { ja: トラックボールの読み取り, en: Trackball tracking }
     source: *boards
   - silk: 07L·R LUG
     name: { ja: 電池小基板, en: Battery lug board }
     faces: back
     qty: 2
-    populated: 0
-    fit: { ja: ヒューズ1, en: 1 fuse }
+    fit: { ja: ヒューズF1、配線J1・J2, en: "Fuse F1, leads J1 and J2" }
     role: { ja: 正極側のヒューズ, en: Fuse on the positive side }
     source: *boards
 
 handsolder:
-  - name: { ja: Choc用ソケット, en: Choc socket }
+  - name: { ja: Kailh Choc V2 用ソケット, en: Kailh Choc V2 socket }
     part: CPG135001S30
     qty: 39
     place: { ja: "`01L MAIN` に18、`02R MAIN` に18、`04L CORNER` に3", en: "18 on `01L MAIN`, 18 on `02R MAIN`, 3 on `04L CORNER`" }
     side: back
-    source: &solder doc:build-guide-yokocho@2884fde の本文「手はんだする部品」
-  - name: { ja: ステータスライトのLED（D23）, en: Status light LED (D23) }
-    part: XL-1608WWC-06
+    source: &solder doc:設計者提供の REV.0 / v10 手はんだ仕様と build-guide-yokocho@2884fde の手はんだ部品表
+  - name: { ja: 暖色白ステータスLED, en: Warm white status LED }
+    part: "1608 / D23"
     qty: 2
-    place: { ja: "`01L MAIN` と `02R MAIN` に1個ずつ", en: 1 each on `01L MAIN` and `02R MAIN` }
+    place: { ja: "D23（左Space・右Enterの開口内に各1個）", en: "D23 (1 each in left Space and right Enter openings)" }
     side: front
-    source: *solder
-  - name: { ja: ヒューズ（F1、0.75 A）, en: "Fuse (F1, 0.75 A)" }
-    part: 0466.750NRHF
+    source: *boards
+  - name: { ja: 中空軸エンコーダー, en: Hollow-shaft encoder }
+    part: Alps Alpine EC12E2420301
+    qty: 1
+    place: { ja: "`05L ENC`", en: "`05L ENC`" }
+    side: front
+    source: *boards
+  - name: { ja: 保護ヒューズ, en: Protection fuse }
+    part: 1206 / 0.75 A
     qty: 2
     place: { ja: 2枚の `07L·R LUG` に1個ずつ, en: 1 on each of the 2 `07L·R LUG` boards }
     side: front
@@ -213,166 +237,118 @@ parts:
   - name: { ja: スイッチ, en: Switches }
     qty: 39
     spec: { ja: Kailh Choc V2, en: Kailh Choc V2 }
-    source: *parts
+    source: *readme
   - name: { ja: トラックボール, en: Trackball }
     qty: 1
     spec: { ja: 直径55 mm, en: 55 mm diameter }
-    source: *parts
+    source: *readme
   - name: { ja: 支持球, en: Support balls }
     qty: 3
     spec: { ja: 直径3.000 mmのセラミックボール、G5またはG10, en: "Ceramic balls, 3.000 mm diameter, G5 or G10" }
-    source: *parts
+    source: *readme
   - name: { ja: レンズ, en: Lens }
     qty: 1
     spec: { ja: LM18-LSI, en: LM18-LSI }
-    source: *parts
+    source: *readme
   - name: { ja: 正極端子, en: Positive contacts }
     qty: 2
     spec: { ja: タカチ IT-3SP, en: Takachi IT-3SP }
-    source: *parts
+    source: *readme
   - name: { ja: 負極端子, en: Negative contacts }
     qty: 2
     spec: { ja: タカチ IT-3SM, en: Takachi IT-3SM }
-    source: *parts
+    source: *readme
   - name: { ja: 単3電池, en: AA cells }
     qty: 2
     spec: { ja: アルカリまたはニッケル水素, en: Alkaline or NiMH }
-    source: *parts
-  - name: { ja: ウエイト, en: Weights }
+    source: *readme
+  - name: { ja: ウエイト（任意・最大）, en: Weights (optional maximum) }
     qty: 55
-    spec: { ja: 19 × 11.6 × 3.8 mm、1枚5 g, en: "19 × 11.6 × 3.8 mm, 5 g each" }
-    source: *parts
+    spec: { ja: 19.0 × 11.6 × 3.8 mm、1枚5 g, en: "19.0 × 11.6 × 3.8 mm, 5 g each" }
+    source: *readme
   - name: { ja: ゴム足, en: Rubber feet }
     qty: 12
-    spec: { ja: 3M SJ-5302、直径7.9 mm, en: "3M SJ-5302, 7.9 mm diameter" }
-    source: *parts
-  - name: { ja: JST SHの線束, en: JST SH harnesses }
-    qty: 5
-    spec: { ja: 4極2本、7極2本、8極1本, en: "2 with 4 pins, 2 with 7 pins, 1 with 8 pins" }
-    source: *solder
+    spec: { ja: Ø7.90 × 2.20 mm, en: Ø7.90 × 2.20 mm }
+    source: *readme
+  - name: { ja: キーキャップ, en: Keycaps }
+    qty: 39
+    spec: { ja: 専用5形状, en: 5 custom profiles }
+    source: *readme
+  - name: { ja: 同面FFC, en: Same-side FFC }
+    qty: 2
+    spec: { ja: 8極・1.0 mmピッチ・120 mm、各MAIN J3とUSB J2, en: "8 pins, 1.0 mm pitch, 120 mm per MAIN J3 to USB J2" }
+    source: *boards
+  - name: { ja: 左コーナー配線, en: Left corner wires }
+    qty: 8
+    spec: { ja: MAIN J4とCORNER J1、外径0.65 mm以下・各46.2 mm, en: "MAIN J4 to CORNER J1, up to 0.65 mm OD, 46.2 mm each" }
+    source: *boards
+  - name: { ja: 光学ハーネス, en: Optical harness }
+    qty: 1
+    spec: { ja: OPT J1とMAIN J5、6芯・外径0.40〜0.45 mm・経路約86 mm, en: "OPT J1 to MAIN J5, 6 leads, 0.40–0.45 mm OD, about 86 mm route" }
+    source: *boards
+  - name: { ja: 電池線, en: Battery wire sets }
+    qty: 2
+    spec: { ja: 正極からLUG J1、LUG J2と負極からMAIN J1, en: "Positive to LUG J1, LUG J2 and negative to MAIN J1" }
+    source: *boards
+  - name: { ja: 渡り線, en: Jumper wires }
+    qty: 3
+    spec: { ja: ENC J1とCORNER J2、外径0.56 mm以下・6.7 / 10.8 / 15.0 mm, en: "ENC J1 to CORNER J2, up to 0.56 mm OD, 6.7 / 10.8 / 15.0 mm" }
+    source: *boards
+  - name: { ja: インサートナット, en: Threaded inserts }
+    qty: 32
+    insert: true
+    spec: { ja: M2・長さ3.0 mm・外径3.5 mm・キットは圧入済み, en: "M2, 3.0 mm long, 3.5 mm OD, installed in kit" }
+    source: *readme
 
+# 04c の予備を除いた使用数
 prints:
-  - file: 01a_silver_left_base.3mf
-    name: { ja: 左の上ケース, en: Left upper shell }
+  - file: 01a_left_case.3mf
+    name: { ja: 左アッパーケース, en: "Left upper shell" }
     qty: 1
-    source: &prints cad:omnis-keyboard@0e026c6 case/a/3mf/ の同名ファイル
-  - file: 01b_silver_right_base.3mf
-    name: { ja: 右の上ケース, en: Right upper shell }
-    qty: 1
-    source: *prints
-  - file: 02a_black_left_plate.3mf
-    name: { ja: 左のプレート, en: Left plate }
+    source: &prints cad:omnis-keyboard@7e101d86 case/3mf/ と case/README.md「STLの一覧」
+  - file: 01b_right_case.3mf
+    name: { ja: 右アッパーケース, en: "Right upper shell" }
     qty: 1
     source: *prints
-  - file: 02b_black_right_plate.3mf
-    name: { ja: 右のプレート, en: Right plate }
+  - file: 02a_left_plate.3mf
+    name: { ja: 左プレート, en: "Left switch plate" }
     qty: 1
     source: *prints
-  - file: 02c_black_left_foot.3mf
-    name: { ja: 左の下ベース, en: Left lower base }
+  - file: 02b_right_plate.3mf
+    name: { ja: 右プレート, en: "Right switch plate" }
     qty: 1
     source: *prints
-  - file: 02d_black_right_foot.3mf
-    name: { ja: 右の下ベース, en: Right lower base }
+  - file: 03a_left_bottom.3mf
+    name: { ja: 左ボトムベース, en: "Left lower base" }
     qty: 1
     source: *prints
-  - file: 02e_black_battery_parts.3mf
-    name: { ja: 左右の電池蓋、電池受け、板ばね, en: "Battery lids, battery cradles and leaf springs for both hands" }
+  - file: 03b_right_bottom.3mf
+    name: { ja: 右ボトムベース, en: "Right lower base" }
+    qty: 1
+    source: *prints
+  - file: 03c_battery_parts.3mf
+    name: { ja: 左右の電池蓋・受け・板ばね, en: "Battery lids, cradles and leaf springs" }
     qty: 6
     source: *prints
-  - file: 03_black_corner.3mf
-    name: { ja: 左の操作モジュール、左エンコーダー押さえ, en: "Left control module, left encoder retainer" }
+  - file: 04a_left_corner_module.3mf
+    name: { ja: 左操作モジュール, en: "Left control module" }
+    qty: 1
+    source: *prints
+  - file: 04b_left_corner_bezel.3mf
+    name: { ja: 左八角枠, en: "Left octagonal frame" }
+    qty: 1
+    source: *prints
+  - file: 04c_small_parts.3mf
+    name: { ja: ドラム・押さえ・段付きキー・スライダー, en: "Drum, retainers, stepped keys and sliders" }
+    qty: 12
+    source: *prints
+  - file: 05_right_trackball.3mf
+    name: { ja: カップとベゼル, en: "Cup and bezel" }
     qty: 2
     source: *prints
-  - file: 03b_black_control_frame.3mf
-    name: { ja: 左の八角枠, en: Left octagonal frame }
-    qty: 1
-    source: *prints
-  - file: 04_black_small.3mf
-    name: { ja: 段付きキー6、電源スライダー4、窓枠押さえ2、左基板押さえ2、ダイヤル1, en: "6 stepped keys, 4 power sliders, 2 window-frame clamps, 2 left board retainers, 1 dial" }
-    qty: 15
-    source: *prints
-  - file: 05_black_cap_delta.3mf
-    name: { ja: 1.25uキャップ2、1uキャップ2（A-5.5.2のキャップを流用するとき）, en: "2 1.25u caps, 2 1u caps (only when reusing A-5.5.2 caps)" }
-    qty: 4
-    kind: upgrade
-    source: *prints
-  - file: 06a_black_caps.3mf
-    name: { ja: 1uキャップ34、1.75uキャップ2、1.25uキャップ2, en: "34 1u caps, 2 1.75u caps, 2 1.25u caps" }
-    qty: 38
-    source: *prints
-  - file: 06b_copper_voice.3mf
-    name: { ja: 音声入力キャップ, en: Voice input cap }
-    qty: 1
-    source: *prints
-  - file: 06c_black_ball_cup.3mf
-    name: { ja: 右カップ、右八角ベゼル, en: "Right cup, right octagonal bezel" }
-    qty: 2
-    source: *prints
-  - file: 07a_black_insert_fit.3mf
-    name: { ja: インサートの圧入（このガイドでは使わない）, en: Insert fit (not used in this guide) }
-    qty: 1
-    kind: test
-    source: *prints
-  - file: 07b_black_rear_fit.3mf
-    name: { ja: 背面の開口と電源スライダー, en: Rear openings and power slider }
-    qty: 1
-    kind: test
-    source: *prints
-  - file: 07c_black_dial_fit.3mf
-    name: { ja: ダイヤルのはまり具合, en: Dial fit }
-    qty: 1
-    kind: test
-    source: *prints
-  - file: 07d_black_fit.3mf
-    name: { ja: スイッチの穴, en: Switch holes }
-    qty: 1
-    kind: test
-    source: *prints
-  - file: 07e_black_cap_fit.3mf
-    name: { ja: キャップの柱, en: Cap stems }
-    qty: 1
-    kind: test
-    source: *prints
-  - file: 07f_silver_roof_fit.3mf
-    name: { ja: 左の上ケースの屋根, en: Left upper shell roof }
-    qty: 1
-    kind: test
-    source: *prints
-  - file: 07g_silver_web_fit.3mf
-    name: { ja: 左の上ケースのリブ, en: Left upper shell rib }
-    qty: 1
-    kind: test
-    source: *prints
-  - file: 07h_black_battery_fit.3mf
-    name: { ja: 電池室の試験台、左の電池蓋、電池受け、板ばね, en: "Battery bay test stand, left battery lid, battery cradle, leaf spring" }
-    qty: 4
-    kind: test
-    source: *prints
-  - file: 07i_black_ball_bezel_fit.3mf
-    name: { ja: 試験用カップ、右八角ベゼル, en: "Test cup, right octagonal bezel" }
-    qty: 2
-    kind: test
-    source: *prints
-  - file: 07j_black_corner_fit.3mf
-    name: { ja: 八角枠の爪と受け、反射面、頂部, en: "Octagonal frame clips and catches, reflective face, top" }
-    qty: 4
-    kind: test
-    source: *prints
-  - file: 07k_silver_seam_fit.3mf
-    name: { ja: 上ケースと下ベースの合わせ目, en: Seam between upper shell and lower base }
-    qty: 2
-    kind: test
-    source: *prints
-  - file: 08a_black_left_mock.3mf
-    name: { ja: 左メイン、左コーナー、エンコーダーの模型, en: "Mock-ups of the left main board, left corner board and encoder" }
-    qty: 3
-    kind: mockup
-    source: *prints
-  - file: 08b_black_right_mock.3mf
-    name: { ja: 右メイン、光学基板、センサー、背面基板2、単3電池2の模型, en: "Mock-ups of the right main board, optical board, sensor, 2 rear boards and 2 AA cells" }
-    qty: 7
-    kind: mockup
+  - file: 06_keycaps.3mf
+    name: { ja: キーキャップ, en: "Keycaps" }
+    qty: 39
     source: *prints
 
 # spots は、図の中で締結箇所を拡大するときの中心（元画像のピクセル）。
@@ -387,17 +363,21 @@ figures:
     file: fig-02-case-exploded.webp
     width: 1600
     height: 1000
-    sha256: 94b375248c246477d152ac6d2192969243cbae07aacd2d350d09c030689e5c3a
+    sha256: 601e085eea6d03c2408236cdc1b7f19ee23bb3a20ead820846df8b55b7f1ca31
+    focus: [ 790, 680 ]
   boards:
     file: fig-05-pcb-overview-7boards.webp
     width: 1600
     height: 1000
     sha256: 40f8508efe20ab2c0214dca1eaea16964ed9f3f0019d3b6af682f62b966e7d50
+  # 図4の白いコネクタは旧版。接続は本文と配線図（v10）を優先する。
+  # Figure 4 shows older white connectors. Follow the v10 instructions and wiring diagram.
   screw-map:
     file: fig-03a-screw-map.webp
     width: 1600
     height: 1000
-    sha256: d325131ba5f6a5778120671e84a65c6bb6a9b4ae5b877a96821024fd2bff0055
+    sha256: 034d8d173da8a0201a234943f61da02c03cae643fded08fb4ec425ffa78d39ae
+    focus: [ 1428, 675 ]
     spots:
       main-boards: [ 173, 326 ]
       usb-boards: [ 485, 342 ]
@@ -413,7 +393,8 @@ figures:
     file: fig-03b-ceramic-bearings.webp
     width: 1600
     height: 1000
-    sha256: c24e79034ce171a589724f32ea35713be06737d28eb6fd29a31bbe3efab29852
+    sha256: 5ab85875e62b4f8eb77fdae492c77e65e313bd9814264a0be1f7725647ba9041
+    focus: [ 1222, 288 ]
   battery-bay:
     file: fig-04-battery-door-assembly.webp
     width: 1600
@@ -423,27 +404,34 @@ figures:
     file: fig-06-pcb-handsolder-map.webp
     width: 1600
     height: 1000
-    sha256: 5c982b3b2f7ee060e6c79f85f733b49cb2c1e35a72d6e43a06cf181ca3cffe81
+    sha256: 3b4cace254ccfb400e58cdae9f7e27895a0c9dad3b5cc8bfa9c31b8162945795
+    focus: [ 1154, 513 ]
   left-module:
     file: fig-07-left-encoder-mount.webp
     width: 1600
     height: 1000
-    sha256: c90050c8d669ee192f87b5609ea2b3920419f96a464ef8d69d4f4445df1e4ad2
+    sha256: 9d91eda7c92d1e3f7b99fffdbde6bdffeca1a7aefffb8eb05b80c571a0c689d6
+    focus: [ 184, 379 ]
+  # 図10の白いコネクタは旧版。接続は本文と配線図（v10）を優先する。
+  # Figure 10 shows older white connectors. Follow the v10 instructions and wiring diagram.
   plates-and-switches:
     file: fig-11-switches-and-thumb.webp
     width: 1600
     height: 1000
-    sha256: ba9aa9fccd9aafd84ae52eaaa9d713fa939d4cda9a595a8cac432ba8352ea4af
+    sha256: d8b7fe3f7d4777cc1d8ded74da98a2b68a0c0faf54b71c162f137e639e583134
+    focus: [ 1344, 327 ]
   rear-and-optical:
     file: fig-08-right-sensor-and-cup.webp
     width: 1600
     height: 1000
-    sha256: c2b6c9333374c45eaa30894e00d2412589fbd713f293a0d98eaf4f91050acc68
+    sha256: b2b6cc09eaad4d3b9b12e3b9ff60a4cc078b8b819e3ff888ce9127ecfdb66421
+    focus: [ 351, 395 ]
   harnesses:
     file: fig-09-internal-wiring-harness.webp
     width: 1600
     height: 1000
-    sha256: 428309b4eed2f5c323586d185725d21fa37d0ce4a77643640bb6fdbf36d74364
+    sha256: c0b8aa5cd9bef274542c9e5c1bae8f5e67ffcad791999904a6d6c0afd62d8bc6
+    focus: [ 656, 322 ]
   base-screws:
     file: fig-10-base-closure-screws.webp
     width: 1600

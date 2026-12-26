@@ -24,7 +24,7 @@ describe("表記のゆれ", () => {
     expect(normalizeText("max xda")).toBe("max xda");
   });
 
-  it.each(["M2x12", "M2×12", "Ｍ２×１２", "UC-0212", "uc0212"])("%s で、そのネジを使う節が出る", (query) => {
+  it.each(["M2x6", "M2×6", "Ｍ２×６", "UC-0206", "uc0206"])("%s で、そのネジを使う節が出る", (query) => {
     const found = hrefs(query);
     expect(found).toContain("/guides/omnis/#chapter-3-4");
     expect(found).toContain("/guides/omnis/#phase-4-2");
@@ -55,23 +55,23 @@ describe("探す範囲", () => {
 
   it("本文の節を、部品の品番・基板の刻印・もう一方の言語の見出しから探せる", () => {
     expect(hrefs("CPG135001S30")).toContain("/guides/omnis/#chapter-3-3");
-    expect(hrefs("03L USB").length).toBeGreaterThan(0);
+    expect(hrefs("03L·R USB").length).toBeGreaterThan(0);
     expect(hrefs("Troubleshooting")).toContain("/guides/omnis/#phase-5-7");
     expect(hrefs("困ったとき", "en")).toContain("/en/guides/omnis/#phase-5-7");
   });
 
   it("最初の見出しより前の概要も、ガイドの先頭を指す節として探せる", () => {
-    for (const [lang, base, words] of [["ja", "/guides/", "外寸 82.45"], ["en", "/en/guides/", "Outer size 82.45"]] as const) {
-      for (const query of ["82.45", "RMK 0.9.0", words]) expect(hrefs(query, lang), `${lang} ${query}`).toContain(`${base}omnis/#guide`);
+    for (const [lang, base, words] of [["ja", "/guides/", "無線 39"], ["en", "/en/guides/", "wireless 39"]] as const) {
+      for (const query of ["Kailh Choc V2", "RMK 0.9.0", words]) expect(hrefs(query, lang), `${lang} ${query}`).toContain(`${base}omnis/#guide`);
     }
-    expect(searchPalette(entries.ja, "82.45", "ja").hits[0]).toMatchObject({ title: "概要", meta: "Omnis" });
-    expect(searchPalette(entries.en, "82.45", "en").hits[0]).toMatchObject({ title: "Overview", meta: "Omnis" });
+    expect(searchPalette(entries.ja, "RMK 0.9.0", "ja").hits[0]).toMatchObject({ title: "概要", meta: "Omnis" });
+    expect(searchPalette(entries.en, "RMK 0.9.0", "en").hits[0]).toMatchObject({ title: "Overview", meta: "Omnis" });
   });
 
   it("本文の節は、日英とも概要と見出しの数だけあり、同じ ID を指す", () => {
     const anchors = (lang: "ja" | "en") => index(lang).sections.map((s) => s[1]);
     expect(anchors("ja")).toEqual(anchors("en"));
-    expect(anchors("ja")).toHaveLength(1 + 69);
+    expect(anchors("ja")).toHaveLength(1 + 64);
     expect(anchors("ja")[0]).toBe("guide");
   });
 

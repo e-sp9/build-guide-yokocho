@@ -38,6 +38,13 @@ export const nativeGuideSchema = z.strictObject({
   hardware: line.max(60).describe("このガイドが対象にするハードウェアの版（rev1.2 など）。しおりと組立記録も版ごとに分ける"),
   status: z.enum(["draft", "prototype", "released"]).describe("draft は執筆中で公開できない。prototype は試作版、released は正式版のガイド"),
   title: bilingual.describe("ガイドの題名"),
+  routes: z.array(z.strictObject({
+    id: slug.describe("URL の route の値"),
+    label: bilingual,
+    summary: bilingual.describe("この手順で追加する作業や開始条件"),
+    start: slug.describe("選ぶと移動する章の ID"),
+    include: z.array(slug).default([]).describe("この手順で表示する前工程の章 ID。どの手順にも指定しない章は共通"),
+  })).default([]).describe("読み手別の手順。先頭が既定。省くと全文を表示する"),
   versions: z.array(z.strictObject({ value: line, source })).default([]).describe("本文に出てよい、対象とは別の版（流用元の部品、ファームウェアなど）"),
   keys: z.strictObject({ ...quantity, source }).refine(oneWay, ONE_WAY).describe("キー数"),
   screwMaker: line.optional().describe("ネジのメーカー"),
@@ -51,6 +58,7 @@ export const nativeGuideSchema = z.strictObject({
     screw: screwId.describe("screws に書いた規格"),
     ...quantity,
     name: bilingual.describe("締結箇所の名前"),
+    insert: z.boolean().optional().describe("ネジごとにインサートが必要な締結箇所"),
     into: bilingual.describe("ねじ込む相手"),
     recount: bilingual.describe("再確認表での短い呼び名。英語は前置詞から書く（on the base）"),
     source,
@@ -61,6 +69,7 @@ export const nativeGuideSchema = z.strictObject({
     faces: z.enum(["front", "back", "both"]).describe("刻印のある面"),
     qty: count.describe("1 台の枚数"),
     keys: count.optional().describe("基板 1 枚あたりのキー数。書いた場合は、機種全体の keys と照合する"),
+    orientation: bilingual.optional().describe("ソケットなど向きが異なる部品の位置と角度"),
     populated: count.optional().describe("部品実装を頼んだときに、基板 1 枚に最初から付いている部品の数"),
     fit: bilingual.optional().describe("自分で付ける部品（基板 1 枚あたり）"),
     role: bilingual.describe("基板の役割"),
@@ -81,15 +90,23 @@ export const nativeGuideSchema = z.strictObject({
     side: z.enum(["front", "back"]).describe("部品を置く面"),
     source,
   })).default([]).describe("手ではんだ付けする部品"),
-  parts: z.array(z.strictObject({ name: bilingual, qty: count, spec: bilingual.describe("仕様"), source })).default([]).describe("そのほかの部品"),
+  parts: z.array(z.strictObject({
+    name: bilingual,
+    qty: count,
+    insert: z.boolean().optional().describe("インサートナットなら true。個数を joints の insert: true の合計と照合する"),
+    spec: bilingual.describe("仕様"),
+    source,
+  })).default([]).describe("そのほかの部品"),
   figures: z.record(slug, z.strictObject({
     file: z.string().regex(/^[\w.-]+\.webp$/, "images/ に置いた WebP のファイル名を書いてください").describe("images/ に置いた WebP のファイル名"),
     width: pixels,
     height: pixels,
     sha256: z.string().regex(/^[0-9a-f]{64}$/, "sha256sum の値を小文字 64 桁で書いてください").describe("画像の SHA-256（shasum -a 256）"),
+    focus: point.optional().describe("図全体から拡大したときに中央に置く位置。元画像のピクセルで [横, 縦]。省略時は画像の中央"),
     spots: z.record(slug, point).optional().describe("目で確かめた締結箇所の位置。元画像のピクセルで [横, 縦]。画像が変わると、確かめ直すまで使われない"),
   })).default({}).describe("図。本文の <Figure id=\"…\"> で指す名前ごとに書く"),
   sections: z.strictObject({
+    inserts: slug.optional().describe("インサートの早見表から移動する章"),
     stop: slug.optional(),
     safety: slug.optional(),
     parts: slug.optional(),
@@ -105,6 +122,7 @@ export type Bilingual = Record<Locale, string>;
 /** guide.yaml の M2x5 を、紙面で使う M2×5 にする。 */
 export const screwLabel = (id: string) => id.replace("x", "×");
 export const totalOf = ({ left = 0, right = 0, total }: Quantity) => total ?? left + right;
+export const insertTotal = (guide: NativeGuide) => guide.joints.reduce((n, j) => n + (j.insert ? totalOf(j) : 0), 0);
 /** 左右を分けて数える機種か。混在は parseGuideYaml が受け付けない。 */
 export const isSplit = (guide: NativeGuide) => guide.keys.total === undefined;
 

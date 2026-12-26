@@ -432,3 +432,83 @@ html:has(#guide dialog[open]) { overflow: hidden; }
 }
 html:not(.js) #guide :is([data-index],.reader-bar,.done),
 html:not(.js) #guide figure button::after { display: none; }
+
+/* 選んだ手順の差だけを示す。JS が動くまでは全章が通常のページ内リンクで読める。 */
+.rail [data-route-label] { font-size: 12px; font-weight: 400; color: var(--text-soft); }
+.routes { margin-top: 20px; border-bottom: 1px solid var(--border); }
+.routes a {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 12px 32px 12px 18px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.routes a::after { content: "↓"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
+.routes span { font-size: 13px; color: var(--text-soft); }
+.routes a:hover, .routes a[aria-current], .rail a[data-prep], .prep-links { background: var(--native-bg); }
+.routes a[aria-current]::before, .rail a[data-prep]:not(.inserts)::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  background: var(--text);
+}
+.routes a[aria-current]::before { position: absolute; left: 0; top: 16px; }
+.rail .inserts { justify-content: space-between; font-size: 13px; }
+.rail .inserts b { font: 19px "Yokocho Digits", var(--mono); margin-left: auto; }
+.manual-body h2[data-prep] {
+  background: var(--native-bg);
+  padding: 16px 20px;
+  margin-top: 24px;
+  font-size: clamp(20px, 2vw, 28px);
+}
+.manual-body h2[data-prep]::before {
+  content: "準備";
+  display: inline-block;
+  border-left: 3px solid var(--text);
+  margin-right: 18px;
+  padding-left: 10px;
+  font: 13px/1.2 var(--mono);
+  vertical-align: middle;
+}
+.manual-body h2[data-prep]:lang(en)::before { content: "Prep"; }
+#guide .prep-links a { font: 12px/1.3 var(--font-sans); padding: 4px; text-align: center; }
+@media screen {
+  html.js #guide[data-no-prep] .prep-links { display: none; }
+}
+@media (min-width: 1180px) {
+  .manual-body:has(.routes) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .manual-body:has(.routes) header { align-self: center; }
+}
+@media print {
+  #guide { display: block; --bar: 0px; }
+  #guide .rail, #guide .reader-bar, #guide .routes, #guide .done, #guide figure button::after, #guide .sheet::before { display: none; }
+  #guide .manual-content { border: none; }
+  #guide .manual-body { display: block; padding: 0; }
+  #guide .manual-body > * { margin-block: 12px; }
+  #guide .table-scroll { overflow: visible; }
+  #guide .manual-body :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #guide .manual-body table { table-layout: fixed; font-size: 9pt; overflow-wrap: anywhere; }
+  #guide .manual-body :is(th,td,td .unit,code) { font-size: inherit; min-width: 0; white-space: normal; padding: 2px; }
+  #guide :is(figure,thead) { position: static; }
+  #guide :is(figure,tr) { break-inside: avoid; }
+  #guide :is(h2,h3) { break-after: avoid; }
+}
+
+#guide:has(.routes) .rail .phase-link { margin-top: 0; }
+#guide:has(.routes) .fasteners { margin-top: 12px; }
+#guide:has(.routes) .fasteners > :not(:first-child) { padding-block: 5px; }
+#guide:has(.routes) .manual-body p.caution { border-color: var(--text); }
+#guide:has(.routes) .manual-body .safety { border-color: var(--line); }
+#guide:has(.routes) .manual-body :is(p, li) a:not(.spot) { display: inline-flex; align-items: center; max-width: 100%; line-height: inherit; }
+#guide:has(.routes) .reader-tools .location { min-width: 0; }
+#guide:has(.routes) :is(.reader-tools .location, code) { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  #guide .rail [data-route-label] { font-size: 12px; font-weight: 400; color: var(--text-soft); }
+.routes { margin-top: 14px; }
+  #guide .routes a { padding-block: 9px; }
+  #guide:has(.routes) .manual-body { padding-top: 20px; }
+  #guide:has(.routes) #manual-title { margin-top: 6px; }
+}

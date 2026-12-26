@@ -94,7 +94,9 @@ for (const id of NATIVE_IDS) {
         links.slice(1).map((a) => [a.getAttribute("href"), a.textContent]));
       expect(sections).toEqual(await guide.locator(".manual-body :is(h2,h3):not(#manual-title)").evaluateAll((headings) =>
         headings.map((h) => ["#" + h.id, h.textContent])));
-      await expect(guide.locator(".manual-body :is(h2,h3,p,li,figure,table):not(:visible)")).toHaveCount(0);
+      // 共通の本文は常時表示する。前工程の出し分けは routes.spec.ts で全経路を照合する。
+      expect(await guide.locator(".manual-body :is(h2,h3,p,li,figure,table):not(:visible)").evaluateAll((items) =>
+        items.filter((el) => !el.closest("[data-prep]")).map((el) => el.outerHTML))).toEqual([]);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: `${width}px` }).toBeLessThanOrEqual(width);
@@ -121,13 +123,13 @@ for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
   });
 }
 
-test("Omnis: 31表・13図・53の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
+test("Omnis: 14表・13図・39の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
   for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
     await page.goto(path);
-    await expect(page.locator("#guide table")).toHaveCount(31);
+    await expect(page.locator("#guide table")).toHaveCount(14);
     await expect(page.locator("#guide figure")).toHaveCount(13);
-    await expect(page.locator("#guide h3[data-step]")).toHaveCount(53);
-    await expect(page.locator(".fasteners b")).toHaveText(["26", "12", "2", "40"]);
+    await expect(page.locator("#guide h3[data-step]")).toHaveCount(39);
+    await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
     await expect(page.locator(".fasteners a").first()).toHaveAttribute("href", "#chapter-3-4");
     await expect(page.locator("#guide tr").filter({ hasText: /^\s*(合計|Total)\s*23\s*17\s*40\s*$/ })).toHaveCount(1);
   }
@@ -164,7 +166,7 @@ test.describe("言語の切り替え先", () => {
   /** 本文・目次・ヘッダーの言語リンクが指す節と、画面の上端にある節。 */
   const read = (page: Page) => page.evaluate(() => {
     const top = document.querySelector<HTMLElement>(".reader-bar")!.offsetHeight + 28;
-    const passed = [...document.querySelectorAll(".manual-body :is(h2,h3)[data-step], .manual-body h2[id]")].filter((h) => h.getBoundingClientRect().top <= top);
+    const passed = [...document.querySelectorAll(".manual-body :is(h2,h3)[data-step], .manual-body h2[id]")].filter((h) => h.getClientRects().length && h.getBoundingClientRect().top <= top);
     return {
       langs: [...new Set([...document.querySelectorAll<HTMLAnchorElement>(".manual-lang, [data-lang-toggle]")].map((a) => a.hash))],
       inView: `#${passed.at(-1)?.id}`,
@@ -259,7 +261,7 @@ test.describe("言語の切り替え先", () => {
   test("節のない URL に戻ると、移る前に読んでいた位置の節を指す", async ({ page }) => {
     await page.goto("/guides/omnis/");
     await page.mouse.move(800, 500);
-    await page.mouse.wheel(0, 16_000);
+    await page.mouse.wheel(0, await page.locator("#phase-1-3").evaluate((h) => h.getBoundingClientRect().top));
     await expect.poll(async () => (await read(page)).inView).toMatch(/^#phase-1-/);
     const { inView } = await read(page);
     await page.locator('.rail a[href="#phase-3"]').click();
@@ -351,8 +353,8 @@ test.describe("組み立て中の操作", () => {
 
   test("早見表・締結箇所の表・工程のネジが、同じ種類どうしで光る", async ({ page }) => {
     await page.goto("/guides/omnis/#chapter-3-4");
-    await page.locator('.fasteners a[data-screw="M2x12"]').hover();
-    await expect(hot(page)).toHaveCount(await page.locator('#guide [data-screw="M2x12"]').count());
+    await page.locator('.fasteners a[data-screw="M2x6"]').hover();
+    await expect(hot(page)).toHaveCount(await page.locator('#guide [data-screw="M2x6"]').count());
     await expect(page.locator('.manual-body tr[data-joint="enc-retainer"]')).toHaveAttribute("data-hot");
     await expect(page.locator('.manual-body .screws[data-joint="enc-retainer"]')).toHaveAttribute("data-hot");
     await page.locator("#manual-title").hover();
@@ -367,6 +369,24 @@ test.describe("組み立て中の操作", () => {
     await row.click();
     await page.locator("#manual-title").hover();
     await expect(hot(page)).toHaveCount(0);
+  });
+
+  test("図ごとの指定位置を200%で開き、図送りで拡大位置を切り替える", async ({ page }) => {
+    const { guide } = expected("omnis", "ja");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/guides/omnis/");
+    await page.locator("#figure-hero button").click();
+    const viewer = page.locator("#viewer");
+    const ids = await page.locator(".manual-body figure").evaluateAll((figs) => figs.map((f) => f.id.slice("figure-".length)));
+    for (const [i, id] of ids.entries()) {
+      if (i) await viewer.locator('[data-dir="1"]').click();
+      const { width, height, focus = [width / 2, height / 2] } = guide.figures[id];
+      await viewer.locator('[data-zoom="2"]').click();
+      const at = await centre(page);
+      expect(at.zoom).toBe(width * 2);
+      expect(at.x).toBeCloseTo(focus[0] / width, 2);
+      expect(at.y).toBeCloseTo(focus[1] / height, 2);
+    }
   });
 
   test("締結箇所から、図の同じ場所を 200% で画面の中央に開き、閉じると元の行に戻る", async ({ page }) => {
@@ -436,14 +456,14 @@ test.describe("組み立て中の操作", () => {
   test("組立済みの節は、読み込み直しても、日英を切り替えても残る", async ({ page }) => {
     await page.goto("/guides/omnis/#phase-1-2");
     const box = (id: string) => page.locator(`.done input[value="${id}"]`);
-    await expect(page.locator(".done input")).toHaveCount(53);
+    await expect(page.locator(".done input")).toHaveCount(39);
     await box("phase-1-1").check();
     await box("phase-1-2").check();
     await box("phase-1-1").uncheck();
-    expect(await page.evaluate(() => localStorage.getItem("guide:omnis:A-5.12.0-35deg:done"))).toBe('["phase-1-2"]');
+    expect(await page.evaluate(() => localStorage.getItem("guide:omnis:REV.0 / v10:done"))).toBe('["phase-1-2"]');
     await page.reload();
     await expect(box("phase-1-2")).toBeChecked();
-    await expect(page.locator('.rail .phase-link[href="#phase-1"]')).toHaveAttribute("title", "組立済み 1/9");
+    await expect(page.locator('.rail .phase-link[href="#phase-1"]')).toHaveAttribute("title", "組立済み 1/6");
     await page.goto("/en/guides/omnis/#phase-1-2");
     await expect(box("phase-1-2")).toBeChecked();
     await expect(box("phase-1-1")).not.toBeChecked();
@@ -452,7 +472,7 @@ test.describe("組み立て中の操作", () => {
   });
 
   test("保存した記録が壊れていても、保存できない設定でも、本文は使える", async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("guide:omnis:A-5.12.0-35deg:done", "{broken"));
+    await page.addInitScript(() => localStorage.setItem("guide:omnis:REV.0 / v10:done", "{broken"));
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/guides/omnis/#phase-1-2");
@@ -495,9 +515,9 @@ test.describe("JavaScript が使えないとき", () => {
 
   test("ネジの早見表・すべての表・図への案内を読め、動かない操作は出さない", async ({ page }) => {
     await page.goto("/guides/omnis/");
-    await expect(page.locator(".fasteners b")).toHaveText(["26", "12", "2", "40"]);
+    await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
     await expect(page.locator(".fasteners")).toBeVisible();
-    await expect(page.locator("#guide table:visible")).toHaveCount(31);
+    await expect(page.locator("#guide table:visible")).toHaveCount(14);
     await expect(page.locator(".done:visible, .reader-bar:visible, .nav-search:visible")).toHaveCount(0);
     await page.locator('.manual-body tr[data-joint="cradles"] .spot').click();
     await expect(page.locator("#figure-screw-map")).toBeInViewport();
