@@ -1,4 +1,5 @@
 import { shuffle } from "../../src/lib/discovery";
+import { PAGE_SIZE } from "../../src/lib/site";
 import { describe, expect, it } from "vitest";
 import {
   buildIndex,
@@ -186,6 +187,38 @@ it("横丁で読める機種を、検索語やショップの有無と組み合�
 });
 
 describe("訪問ごとの並び", () => {
+  const corne = payloadJa.guides.find((guide) => guide.id === "corne-classic")!;
+  const model = (id: string, designer = id) => ({ ...corne, id, designer });
+
+  it("設計者が違っても keyball44 と keyball61 は隣り合わせにしない", () => {
+    const list = buildIndex([model("keyball44"), model("keyball61"), model("mint60")], payloadJa.tags);
+    const seed = 5;
+    expect(ids(shuffle(list, seed))).toEqual(["keyball44", "keyball61", "mint60"]);
+    expect(ids(sortGuides(list, state({ seed })))).toEqual(["keyball44", "mint60", "keyball61"]);
+  });
+
+  it.each(["設計者", "系列"])("末尾に同じ%sの 2 件だけが残ったら、前の機種の間に差し込む", (kind) => {
+    const pair = kind === "設計者"
+      ? [model("alpha", "same"), model("beta", "same")]
+      : [model("alpha-a"), model("alpha-b")];
+    const list = buildIndex([model("mint60"), model("corne"), ...pair], payloadJa.tags);
+    const seed = 80;
+    expect(ids(shuffle(list, seed))).toEqual(ids(list));
+    expect(ids(sortGuides(list, state({ seed })))).toEqual(["mint60", pair[1].id, "corne", pair[0].id]);
+  });
+
+  it.each([["form", "unibody"], ["size", "60"], ["switch", "choc"]])(
+    "先頭ページにまだない仕様（%s）を持つ機種を優先する", (key, value) => {
+      const guides = Array.from({ length: PAGE_SIZE + 1 }, (_, i) => model(`k${i}`));
+      const last = guides[PAGE_SIZE];
+      last.facets = { ...last.facets, [key]: [value] };
+      const list = buildIndex(guides, payloadJa.tags);
+      const seed = 43;
+      expect(shuffle(list, seed).at(-1)?.guide.id).toBe(last.id);
+      expect(ids(runQuery(list, state({ seed }), PAGE_SIZE).pageItems)).toContain(last.id);
+    }
+  );
+
   // 設計者と系譜がそれぞれ異なる繰り返し方で現れる一覧。
   const sample = buildIndex(Array.from({ length: 96 }, (_, i) => ({
     ...payloadJa.guides[i % payloadJa.guides.length],

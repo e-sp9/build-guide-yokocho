@@ -110,6 +110,13 @@ const reportUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(`掲載内�
       const previous = new URL(document.referrer);
       if (previous.origin === location.origin && previous.pathname === back.pathname) {
         back.search = previous.search;
+        // ロゴと戻り先が同じ URL でも、このリンクで戻ったときだけ位置を復元する。
+        back.addEventListener("click", (event) => {
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          try {
+            sessionStorage.setItem("return-to-list", back.href);
+          } catch { /* 保存できないときも検索条件は URL で引き継ぐ */ }
+        });
       }
     }
   </script>

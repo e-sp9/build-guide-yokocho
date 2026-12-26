@@ -37,6 +37,7 @@ function q<T extends Element>(root: ParentNode, selector: string): T {
 }
 
 type ListPosition = {
+  url: string;
   seed: number;
   y: number;
   panel: boolean;
@@ -101,13 +102,15 @@ function init(root: HTMLElement) {
   };
 
   let state: BrowserState = parseState(location.search, vocab);
+  const hrefFor = (s: BrowserState) => `${config.basePath}${toQueryString(s)}`;
   // 詳細から戻る際は、同じ版のデータなら最初の描画までに機種名も復元できる。
   const snapshot = readSnapshot(root.dataset.revision!);
   // 言語切り替えや別タブへのページ送りでは、一時的なフラグメントで並びを渡す。
   // 受け取ったら履歴に移し、手動で入れ替えたときだけ ?seed= を残す。
   const incoming = location.hash.startsWith(SEED_FRAGMENT) ? parseSeed(location.hash.slice(SEED_FRAGMENT.length)) : undefined;
   const previous = document.documentElement.dataset.restoreList ? history.state : null;
-  const position: ListPosition | undefined = previous?.position ?? snapshot?.position;
+  const savedPosition: ListPosition | undefined = previous?.position ?? snapshot?.position;
+  const position = savedPosition?.url === hrefFor(state) ? savedPosition : undefined;
   let seed: number = state.seed ?? incoming ?? previous?.seed ?? position?.seed ?? crypto.getRandomValues(new Uint32Array(1))[0];
   let index: IndexedGuide[] | null = null;
   let loadStatus: "loading" | "ready" | "error" = "loading";
@@ -134,7 +137,6 @@ function init(root: HTMLElement) {
     return composing ? state.q : els.input.value;
   }
 
-  const hrefFor = (s: BrowserState) => `${config.basePath}${toQueryString(s)}`;
   const carrySeed = () => state.seed === undefined && effectiveSort(state) === "random" ? SEED_FRAGMENT + seed : "";
 
   // ---------------------------------------------------------------------
@@ -513,6 +515,12 @@ function init(root: HTMLElement) {
     composing = false;
     state = parseState(location.search, vocab);
     seed = state.seed ?? history.state?.seed ?? seed;
+    // スキップリンクなどのページ内移動で作られた履歴にも、今の並びを残す。
+    if (history.state?.seed === undefined) {
+      try {
+        history.replaceState({ ...history.state, browser: true, seed }, "");
+      } catch { /* 履歴の書き込み制限 */ }
+    }
     els.input.value = state.q;
     syncControls();
     render({ announce: true });
@@ -538,6 +546,7 @@ function init(root: HTMLElement) {
 
   function saveList(payload: ClientPayload) {
     const position: ListPosition = {
+      url: hrefFor(state),
       seed,
       y: scrollY,
       panel: els.panel.classList.contains("is-open"),
@@ -572,7 +581,7 @@ function init(root: HTMLElement) {
       loadStatus = "error";
     }
     render();
-    if (index && position?.seed === seed && !location.hash) {
+    if (index && position?.seed === seed && position.url === hrefFor(state) && (!location.hash || location.hash === "#main")) {
       if (position.panel) els.panelToggle.click();
       if (position.group) expandGroup([...groups].find((button) => button.dataset.group === position.group));
       window.scrollTo(0, position.y);

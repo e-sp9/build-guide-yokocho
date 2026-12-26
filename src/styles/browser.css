@@ -1,6 +1,12 @@
 .js:not(.browser-ready, .browser-static) :is([data-grid], [data-pager]),
-.has-query:not(.browser-ready, .browser-static) :is([data-summary], .ordering) {
+.has-query:not(.browser-ready) :is([data-summary], .ordering) {
   visibility: hidden;
+}
+.browser-loading { display: none; }
+.browser-waiting:not(.browser-ready) .browser-loading {
+  display: block;
+  margin: 24px var(--gutter);
+  color: var(--text-soft);
 }
 .browser-controls {
   display: flex;

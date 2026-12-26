@@ -92,10 +92,12 @@ test.describe("ページの遷移", () => {
     await expect(page.locator("#detail-title")).toBeVisible();
     expect((await revealed(page)).pseudos).not.toContain(OLD);
 
-    // 2 ページ目以降の機種は、条件なしの一覧に戻ってもカードがない
-    await page.goto(`/guides/${absent}/`);
+    // 同じ一覧から来た場合を再現する。新規訪問では並びが変わり、機種が先頭ページに入ることがある。
+    await page.goto(`/guides/${absent}/`, { referer: new URL("/", page.url()).href });
     await page.locator("[data-back]").click();
     await expect(page).toHaveURL("/");
+    await expect(page.locator('.browser-ready [data-grid][aria-busy="false"]')).toBeVisible();
+    expect(await page.locator(".guide-card").evaluateAll((els) => els.map((el) => el.dataset.guideId))).toEqual(present);
     await expect(page.locator(`[data-guide-id="${absent}"]`)).toHaveCount(0);
     expect((await revealed(page)).pseudos).not.toContain(NEW);
     expect(errors).toEqual([]);

@@ -2,14 +2,17 @@
 import type { ClientPayload } from "../lib/guides";
 
 const cache = new Map<string, Promise<ClientPayload>>();
+const LOAD_TIMEOUT = 8000;
 
 export function loadGuideData(src: string): Promise<ClientPayload> {
   let p = cache.get(src);
   if (!p) {
-    p = fetch(src, { credentials: "same-origin" }).then((res) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), LOAD_TIMEOUT);
+    p = fetch(src, { credentials: "same-origin", signal: controller.signal }).then((res) => {
       if (!res.ok) throw new Error(`Failed to load ${src}: ${res.status}`);
       return res.json() as Promise<ClientPayload>;
-    });
+    }).finally(() => clearTimeout(timer));
     const current = p;
     current.catch(() => {
       if (cache.get(src) === current) cache.delete(src);

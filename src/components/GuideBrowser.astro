@@ -132,6 +132,7 @@ const sortOptions = [
   </div>
   <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-live></p>
 
+  <p class="browser-loading" role="status">{t("browser.loadingData")}</p>
   <div class="card-grid" id="guide-results" data-grid aria-busy="false" set:html={cardsHtml} />
 
   <div class="load-error" role="alert" data-load-error hidden>

@@ -125,9 +125,13 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
             const root = document.documentElement;
             if (location.search) root.classList.add("has-query");
             // 詳細から戻るときは、機種名を描いてから画面をつなぐ。初回はヘッダーを先に見せる。
-            const from = document.referrer && new URL(document.referrer);
+            let back = false;
+            try {
+              back = sessionStorage.getItem("return-to-list") === location.href;
+              sessionStorage.removeItem("return-to-list");
+            } catch { /* 履歴からの復元はストレージなしでもできる */ }
             const resume = history.state?.browser && performance.getEntriesByType("navigation")[0]?.type !== "navigate";
-            if (resume || (from && from.origin === location.origin && /^\/(en\/)?guides\/[^/]+\/$/.test(from.pathname))) {
+            if (resume || back) {
               root.dataset.restoreList = "1";
             } else {
               document.getElementById("browser-script").removeAttribute("blocking");
@@ -138,11 +142,11 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
               link.href = document.currentScript.dataset.src;
               document.head.append(link);
             }
-            // 起動できなければ静的な一覧を残し、後から表示を置き換えない。
+            // 条件付きなら静的な一覧を見せずに起動を待つ。条件なしなら静的な並びを保つ。
             setTimeout(() => {
               if (!root.dataset.browserInit) {
                 document.getElementById("browser-script").removeAttribute("blocking");
-                root.classList.add("browser-static");
+                root.classList.add(root.classList.contains("has-query") ? "browser-waiting" : "browser-static");
               }
             }, 4000);
           })();

@@ -67,31 +67,100 @@ for (const [lang, path] of [["ja", "/"], ["en", "/en/"]]) {
     expect(await ids(page)).toEqual(second);
   });
 
-  test(`${lang} 2 ページ目の詳細から元の位置へ戻る`, async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    // 一方ではセッションストレージなしでも再取得してスクロール位置を復元できることを確かめる。
-    if (lang === "en") await page.addInitScript(() => {
-      Object.defineProperty(window, "sessionStorage", { get() { throw new DOMException("Blocked", "SecurityError"); } });
+  for (const route of ["ブラウザの戻る", "一覧へ戻る", "形状タグ", "ロゴ"]) {
+    test(`${lang} 詳細から一覧へ移動したときの並び、位置、絞り込み（${route}）`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      // 履歴ならストレージなしでも再取得して元の位置に戻れる。
+      if (route === "ブラウザの戻る" && lang === "en") await page.addInitScript(() => {
+        Object.defineProperty(window, "sessionStorage", { get() { throw new DOMException("Blocked", "SecurityError"); } });
+      });
+      await page.goto(path);
+      await ready(page);
+      const toggle = page.locator("[data-filters-toggle]");
+      const group = page.locator("[data-group=form]");
+      const split = page.locator("[data-facet=form][data-value=split]");
+      await toggle.click();
+      await group.click();
+      // ロゴだけは元の一覧と遷移先の URL を同じにする。
+      if (route !== "ロゴ") {
+        await split.click();
+        await page.locator('a[rel="next"]').click();
+      }
+      const url = page.url();
+      const before = await ids(page);
+      const card = page.locator(".guide-card__title a:not([aria-describedby])").nth(15);
+      await card.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      const position = await page.evaluate(() => scrollY);
+      expect(position).toBeGreaterThan(0);
+      await card.click();
+      await expect(page.locator("#detail-title")).toBeVisible();
+
+      if (route === "ブラウザの戻る" || route === "一覧へ戻る") {
+        if (route === "ブラウザの戻る") await page.goBack();
+        else await page.locator("[data-back]").click();
+        await ready(page);
+        await expect(page).toHaveURL(url);
+        expect(await ids(page)).toEqual(before);
+        await expect(toggle).toHaveAttribute("aria-expanded", "true");
+        await expect(group).toHaveAttribute("aria-expanded", "true");
+        await expect.poll(() => page.evaluate(() => scrollY)).toBe(position);
+      } else {
+        const destination = route === "ロゴ" ? path : path + "?form=split";
+        await page.locator(route === "ロゴ" ? ".site-header .logo" : `dd a[href="${destination}"]`).first().click();
+        await ready(page);
+        await expect(page).toHaveURL(destination);
+        await expect(split).toHaveAttribute("aria-pressed", String(route === "形状タグ"));
+        await expect(toggle).toHaveAttribute("aria-expanded", "false");
+        await expect(group).toHaveAttribute("aria-expanded", "false");
+        expect(await page.evaluate(() => scrollY)).toBe(0);
+      }
     });
+  }
+
+  for (const action of ["リロード", "詳細から戻る"]) {
+    test(`${lang} スキップリンクを使った後も並びを保つ（${action}）`, async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const before = await ids(page);
+      await page.keyboard.press("Tab");
+      await expect(page.locator(".skip-link")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(path + "#main");
+      if (action === "リロード") await page.reload();
+      else {
+        await page.locator("[data-group=form]").click();
+        const card = page.locator(".guide-card__title a").nth(15);
+        await card.evaluate((el) => el.scrollIntoView({ block: "center" }));
+        const position = await page.evaluate(() => scrollY);
+        expect(position).toBeGreaterThan(0);
+        await card.click();
+        await expect(page.locator("#detail-title")).toBeVisible();
+        await page.goBack();
+        await ready(page);
+        await expect(page.locator("[data-group=form]")).toHaveAttribute("aria-expanded", "true");
+        await expect.poll(() => page.evaluate(() => scrollY)).toBe(position);
+      }
+      await ready(page);
+      await expect(page).toHaveURL(path + "#main");
+      expect(await ids(page)).toEqual(before);
+    });
+  }
+
+  test(`${lang} 候補が 1 件か 0 件なら入れ替えられない`, async ({ page }) => {
     await page.goto(path);
     await ready(page);
-    await page.locator("[data-filters-toggle]").click();
-    await page.locator("[data-group=form]").click();
-    await page.locator("[data-facet=form][data-value=split]").click();
-    await page.locator('a[rel="next"]').click();
-    const before = await ids(page);
-    const card = page.locator(".guide-card__title a").nth(15);
-    await card.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    const position = await page.evaluate(() => scrollY);
-    expect(position).toBeGreaterThan(0);
-    await card.click();
-    await expect(page.locator("#detail-title")).toBeVisible();
-    await page.goBack();
-    await ready(page);
-    expect(await ids(page)).toEqual(before);
-    await expect(page.locator("[data-group=form]")).toHaveAttribute("aria-expanded", "true");
-    await expect.poll(() => page.evaluate(() => scrollY)).toBe(position);
+    const button = page.locator("[data-shuffle]");
+    await expect(button).toBeEnabled();
+    await page.locator("[data-search-input]").fill("corne-classic");
+    await expect(page.locator("[data-grid] article")).toHaveCount(1);
+    await page.locator("[data-sort]").selectOption("random");
+    await expect(button).toBeVisible();
+    await expect(button).toBeDisabled();
+    await page.locator("[data-search-input]").fill("no-matching-guide-12345");
+    await expect(page.locator("[data-grid] article")).toHaveCount(0);
+    await expect(button).toBeVisible();
+    await expect(button).toBeDisabled();
   });
 
   test(`${lang} JavaScript 無効時は静的な更新日順と全機種の索引が読める`, async ({ browser, baseURL, request }) => {
@@ -161,7 +230,7 @@ for (const [lang, path] of [["ja", "/"], ["en", "/en/"]]) {
       const result = await page.evaluate(() =>
         (window as unknown as { report(): { cls: number; frames: string[] } }).report());
       expect(result.frames).toEqual([(await ids(page)).join()]);
-      expect(result.cls).toBeLessThan(0.01);
+      expect(result.cls).toBe(0);
     });
   }
 }

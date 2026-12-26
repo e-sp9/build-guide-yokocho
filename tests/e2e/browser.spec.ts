@@ -493,6 +493,82 @@ test.describe("回帰: URL とヘッダーのリンク", () => {
 });
 
 test.describe("回帰: 検索用データの読み込み失敗", () => {
+  test("応答がなければ読み込みを打ち切り、再試行で一覧を表示する", async ({ page }) => {
+    const held = Promise.withResolvers<void>();
+    await page.route("**/data/guides-ja.json", async (route) => {
+      await held.promise;
+      await route.abort();
+    }, { times: 1 });
+    await page.clock.install();
+    try {
+      await page.goto("/");
+      const grid = page.locator("[data-grid]");
+      await expect(grid).toHaveAttribute("aria-busy", "true");
+      await page.clock.fastForward(8100);
+      const alert = page.getByRole("alert");
+      await expect(alert).toBeVisible();
+      await expect(grid).toHaveAttribute("aria-busy", "false");
+      await alert.getByRole("button", { name: "再試行する" }).click();
+      await expect(alert).toBeHidden();
+      await expect(page.locator("[data-shuffle]")).toBeEnabled();
+      await expect(grid).toBeVisible();
+      await expect(cards(page)).toHaveCount(shown(payload.guides.length));
+    } finally {
+      held.resolve();
+    }
+  });
+
+  test("詳細から戻るとき、保存したデータの版が違えば最新の一覧を取得する", async ({ page }) => {
+    await page.goto("/");
+    await ready(page);
+    const before = await cards(page).evaluateAll((els) => els.map((el) => el.getAttribute("data-guide-id")));
+    await cards(page).first().locator(".guide-card__title a").click();
+    await expect(page.locator("#detail-title")).toBeVisible();
+    await page.evaluate(() => {
+      const saved = JSON.parse(sessionStorage.getItem("last-list")!);
+      saved.revision = "old";
+      saved.payload.guides = [];
+      sessionStorage.setItem("last-list", JSON.stringify(saved));
+    });
+    const requests: string[] = [];
+    page.on("request", (request) => requests.push(new URL(request.url()).pathname));
+    await page.goBack();
+    await ready(page);
+    expect(await cards(page).evaluateAll((els) => els.map((el) => el.getAttribute("data-guide-id")))).toEqual(before);
+    expect(requests).toContain("/data/guides-ja.json");
+  });
+
+  for (const [query, filters] of [
+    ["q=corne", { q: "corne" }], ["native=1", { native: true }],
+    ["shop=1", { shop: true }], ["form=split", { form: ["split"] }],
+  ] satisfies [string, Partial<BrowserState>][]) {
+    test(`JS の起動に 4 秒以上かかっても ${query} の結果だけを見せる`, async ({ page }) => {
+      const scripts = Promise.withResolvers<void>();
+      await page.route("**/_astro/*.js", async (route) => {
+        await scripts.promise;
+        await route.continue();
+      });
+      await page.clock.install();
+      try {
+        await page.goto("/?" + query, { waitUntil: "commit" });
+        await expect(page.locator("[data-browser-config]")).toBeAttached();
+        await page.clock.fastForward(4600);
+        await expect(page.locator(".browser-loading")).toBeVisible();
+        await expect(page.locator("[data-grid]")).toBeHidden();
+        await expect(page.locator("[data-pager]")).toBeHidden();
+      } finally {
+        scripts.resolve();
+      }
+      await ready(page);
+      await expect(page.locator(".browser-loading")).toBeHidden();
+      const seed = await page.evaluate(() => history.state.seed);
+      const matches = expected({ ...filters, seed });
+      await expect(page.locator("[data-grid]")).toBeVisible();
+      expect(await cards(page).evaluateAll((els) => els.map((el) => el.getAttribute("data-guide-id"))))
+        .toEqual(matches.slice(0, PAGE_SIZE).map((x) => x.guide.id));
+    });
+  }
+
   test("条件付きの URL で失敗したら、絞り込まれていない一覧を見せずにエラーと再試行を出し、再試行で復旧する", async ({ page }) => {
     let fail = true;
     await page.route("**/data/guides-ja.json", (route) => (fail ? route.abort() : route.continue()));
