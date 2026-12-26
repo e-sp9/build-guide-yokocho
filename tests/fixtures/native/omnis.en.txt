@@ -1,6 +1,6 @@
 図 fig-01-hero.webp 1920x1200
   Front view from above of the 50° split pair in solid black. A horizontal dial and three keys face the matching dark 55 mm trackball in its octagonal bezel.
-  Figure 1. The scroll drum is on the left and the 55 mm trackball on the right. This earlier model has a different left corner layout.
+  Figure 1. The scroll drum is on the left and the 55 mm trackball on the right. This picture shows an earlier model. In REV.0, 2 click keys are stacked in front of the drum on the left corner, and a 1.75u voice key sits above the drum.
 
 ## sourcing | - | Sourcing
 
@@ -28,11 +28,36 @@
 | 03c_battery_parts.3mf | Battery lids, cradles and leaf springs | 6 |
 | 04a_left_corner_module.3mf | Left control module | 1 |
 | 04b_left_corner_bezel.3mf | Left octagonal frame | 1 |
-| 04c_small_parts.3mf | Drum, retainers, stepped keys and sliders | 12 |
+| 04c_small_parts.3mf | Drum, bearing, retainers, stepped keys and sliders | 13 |
 | 05_right_trackball.3mf | Cup and bezel | 2 |
 | 06_keycaps.3mf | Keycaps | 39 |
 
+表 2
+| Plate | Print time | Filament |
+| 01a Left upper shell | 03:21:29 | 63.78 g |
+| 01b Right upper shell | 03:03:47 | 60.69 g |
+| 02a Left plate | 01:03:26 | 22.36 g |
+| 02b Right plate | 01:03:32 | 22.36 g |
+| 03a Left lower base | 02:02:21 | 63.76 g |
+| 03b Right lower base | 02:16:47 | 69.18 g |
+| 03c Battery parts | 01:07:07 | 21.59 g |
+| 04a Left control module | 01:01:06 | 21.21 g |
+| 04b Left octagonal frame | 00:25:12 | 4.49 g |
+| 04c Small parts | 00:54:03 | 14.77 g |
+| 05 Right cup and bezel | 00:57:23 | 16.42 g |
+| 06 Keycaps | 15:17:18 | 60.94 g |
+| Total | 32:33:31 | 441.55 g |
+
 ### keycaps | - | Keycaps and support removal
+
+表 3
+| STL | Count | Where it goes | Shape |
+| keycap_1u.stl | 30 | 28 letter and modifier keys other than F and J, plus the 2 click keys on the left corner | 16.50 × 16.50 mm, dished. The rim is 0.76 mm above the center |
+| keycap_home.stl | 2 | Left F and right J | The same dish with a raised bar |
+| keycap_thumb_main.stl | 2 | Left Space, right Enter | 1.25u (20.66 × 16.50 mm), convex, sloping down toward you |
+| keycap_thumb_sub.stl | 4 | Left Shift and Cmd, right Nav and Option | 1u (16.50 × 16.50 mm), convex, sloping down toward you |
+| keycap_voice.stl | 1 | Voice key on the left corner | 1.75u (29.25 × 16.50 mm), with both shoulders beveled and the low side toward the drum |
+| Total | 39 |  |  |
 
 1. Keep the caps tilted on their rear edges and retain the painted seams on the underside. Use 0.08 mm regular layers.
 2. Snip the breakaway tabs inside the 0.30 mm recess under each cap. No heavy sanding is needed.
@@ -48,7 +73,7 @@
 3. Before fitting boards, run an M2 screw through each of the 32 inserts once. Turn by hand to check that melted plastic has not blocked the far end. Do not tighten against the bottom of the hole.
 4. If the screw binds or the insert lifts or turns, stop here and check the bore and seat.
 
-表 2
+表 4
 | Part with inserts | Left | Right | Used for, and screw |
 | Upper shell | 5 | 3 | 3 for each base (M2×6). 2 more on the left for the window-frame clamps (M2×6) |
 | Plate | 6 | 6 | 4 for each main board (M2×5), 2 for fixing each plate to the upper shell (M2×6) |
@@ -72,27 +97,27 @@
 
 図 fig-02-case-exploded.webp 1600x1000
   Exploded case with plates 02a and 02b outside upper shells 01a and 01b. Bases 03a and 03b and battery parts 03c sit below. The inset shows a brass insert.
-  Figure 2. Seat all 32 inserts flush. For the shape of the left controls, see the mounting diagram in the 35° corner section.
+  Figure 2. Seat all 32 inserts flush. The left controls (04a, 04b and 04c) are drawn in their earlier shape. In REV.0, the 2 click keys are stacked at the front and 04c also includes a bearing. See Figure 9 for the current shape.
 
 ### chapter-3-2 | - | Boards
 
-表 3
+表 5
 | Board | Marking | Marked side | Per keyboard | You fit (per board) | Orientation | Role |
 | Left main board | 01L MAIN | Front and back | 1 | SK1–SK18, D23, battery J1, corner J4 | 180° (5) Q R B G T | 18 left keys, FFC J3, reset SW2 |
 | Right main board | 02R MAIN | Front and back | 1 | SK1–SK18, D23, battery J1 | 180° (7) / P O K I M Option (thumb3, pinky side) | 18 right keys, FFC J3, optical J5, reset SW2 |
 | Rear USB board | 03L·R USB | Back | 2 | 4 shell tabs on J1 | — | USB-C J1, FFC J2, power SW1 |
-| Left corner board | 04L CORNER | Front and back | 1 | SK1–SK3, leads J1 and J2 | Left click +90°, right click −90°, voice 0° | 3 corner keys and the encoder connection |
+| Left corner board | 04L CORNER | Front and back | 1 | SK1–SK3, leads J1 and J2 | 180° (1) right click SK2 | 3 corner keys and the encoder connection |
 | Left encoder board | 05L ENC | Back | 1 | ENC1, jumpers J1 | — | Scroll drum rotation |
 | Right optical board | 06R OPT | Front and back | 1 | Sensor U1, leads J1 | — | Trackball tracking |
 | Battery lug board | 07L·R LUG | Back | 2 | Fuse F1, leads J1 and J2 | — | Fuse on the positive side |
 
 図 fig-05-pcb-overview-7boards.webp 1600x1000
   Backs of the seven board types. 01L MAIN and 02R MAIN are at the top with enlarged markings between them. Below are 03L·R USB, 04L CORNER, 05L ENC, 06R OPT and 07L·R LUG, each with its quantity.
-  Figure 3. Use this view to identify the 7 types and count the 9 boards. Do not wire by the connector and pad positions on these earlier boards.
+  Figure 3. Use this view to identify the 7 types and count the 9 boards. The outlines of 04L CORNER and 05L ENC and the connector and pad positions are from an earlier design. Do not wire by them. Use Figures 7 and 8 instead.
 
 ### chapter-3-3 | - | Parts to solder by hand
 
-表 4
+表 6
 | Part | Part number or size | Per keyboard | Location | Side the part sits on |
 | Kailh Choc V2 socket | CPG135001S30 | 39 | 18 on 01L MAIN, 18 on 02R MAIN, 3 on 04L CORNER | Back |
 | Warm white status LED | 1608 / D23 | 2 | D23 (1 each in left Space and right Enter openings) | Front |
@@ -102,7 +127,7 @@
 
 ### chapter-3-4 | - | Screws and inserts
 
-表 5
+表 7
 | Screw | WILCO part number | Left | Right | Total |
 | M2×5 | UC-0205 | 14 | 12 | 26 |
 | M2×6 | UC-0206 | 9 | 5 | 14 |
@@ -110,12 +135,12 @@
 
 図 fig-03a-screw-map.webp 1600x1000
   Screw locations by length. Dark gray marks the 26 M2×5 screws and yellow marks the 14 M2×6 screws. The left encoder retainer is at bottom right.
-  Figure 4. Drive 32 of the 40 screws into inserts. Only the 8 battery cradle screws go directly into plastic. Use 2 M2×6 screws for the encoder retainer. Some photos show white connectors from an earlier design. Follow the v10 instructions and wiring diagram (Figure 8) for the actual connections.
+  Figure 4. Drive 32 of the 40 screws into inserts. Only the 8 battery cradle screws go directly into plastic. Use 2 M2×6 screws for the encoder retainer. The left corner parts are drawn in their earlier shape, but the screw types and counts are the same in REV.0. See Figure 9 for the positions. Some photos show white connectors from an earlier design. Follow the v10 instructions and wiring diagram (Figure 8) for the actual connections.
 
-表 6
+表 8
 | Joint | Screw | Left | Right | Threads into | Phase and section |
-| Left encoder board 05L ENC ears | M2×5 | 2 | 0 | Installed inserts in the left encoder retainer | Phase 2, "Left encoder board" |
 | Main boards 01L MAIN and 02R MAIN to plate | M2×5 | 4 | 4 | Installed inserts in the plate | Phase 4, "Main boards and plates" |
+| Left encoder board 05L ENC ears | M2×5 | 2 | 0 | Installed inserts in the left encoder retainer | Phase 4, "Left 35° corner and drum" |
 | Left corner board 04L CORNER retainers | M2×5 | 2 | 0 | Installed inserts in the left control module | Phase 4, "Left 35° corner and drum" |
 | Left encoder retainer | M2×6 | 2 | 0 | Installed inserts in the left control module | Phase 4, "Left 35° corner and drum" |
 | Left window-frame clamps | M2×6 | 2 | 0 | Installed inserts in the upper shell | Phase 4, "Left window-frame clamps and octagonal frame" |
@@ -127,7 +152,7 @@
 
 ### chapter-3-5 | - | Other parts
 
-表 7
+表 9
 | Part | Per keyboard | Specification |
 | Switches | 39 | Kailh Choc V2 |
 | Trackball | 1 | 55 mm diameter |
@@ -208,12 +233,12 @@
 ### phase-2-2 | 2.02 | Where to solder
 
 図 fig-06-pcb-handsolder-map.webp 1600x1000
-  The top row shows the main boards from behind. There are 5 red sockets on the left and 7 on the right, including Option on the pinky side. Below are the opposing click sockets, encoder, USB tabs, optical board, fuse and front D23 LEDs.
-  Figure 7. Rotate the red sockets on the main boards 180°. The left click appears on the right in this rear view of the corner. Fit D23 on the front.
+  The top row shows the main boards from behind. There are 5 red sockets on the left and 7 on the right, including Option on the pinky side. Below is the back of the left corner board, where only the lower right click socket SK2 is red, followed by the upper and lower encoder tabs, USB tabs, optical board, fuse and front D23 LEDs.
+  Figure 7. Rotate the red sockets 180°. On the left corner, only the lower one, SK2, is rotated. In this rear view, the 2 click keys at the front of the keyboard appear on the right. Fit D23 on the front.
 
 ### phase-2-3 | 2.03 | Reversed main board sockets
 
-表 8
+表 10
 | Board | Rotated 180° | Positions |
 | 01L MAIN | 5 | Q, R, B, G, T |
 | 02R MAIN | 7 | /, P, O, K, I, M, Option (thumb3, pinky side) |
@@ -230,7 +255,7 @@
 ### phase-2-6 | 2.06 | Left encoder board
 
 1. Seat the Alps Alpine EC12E2420301 hollow-shaft encoder at ENC1 on the front of 05L ENC. On the back, solder the 2 snap-in tabs and 3 signal pins.
-2. Check that the retainer inserts sit flush and keep 05L ENC level. Tighten the mounting ears alternately using M2×5 (UC-0205), 2 in total.
+2. Measure the solder height and check that the encoder body does not tilt or rattle. You will fix the board to its retainer in Phase 4.
 
 ### phase-2-7 | 2.07 | Rear USB boards
 
@@ -264,7 +289,7 @@
 
 ### phase-3-1 | - | Build test and normal images
 
-表 9
+表 11
 | Target | Test | Normal |
 | 01L MAIN | omnis-bringup-left | omnis-left |
 | 02R MAIN | omnis-bringup-right | omnis-right |
@@ -290,8 +315,6 @@
 
 1. Cut 8 strands of fine stranded wire, 46.2 mm each, with insulated OD up to 0.65 mm. The corner board has no FFC connector.
 2. Solder the 8 wires to J1 (1.27 mm pitch) on the back (B.Cu). Keep any wire and solder on the switch side at or below 0.60 mm. Connect the free ends after securing the plate.
-3. Support the encoder retainer from below. Align the drum with the flat on the shaft and press it on.
-4. Match the numbers on the 2.54 mm pitch rear pads of 05L ENC J1 and 04L CORNER J2. Solder 3 wires (6.7 / 10.8 / 15.0 mm, insulated OD up to 0.56 mm) and check continuity.
 
 ### phase-4-10 | 3.02 | Rear USB FFCs on both halves
 
@@ -301,7 +324,7 @@
 
 ### phase-2-10 | 3.03 | Check wire destinations
 
-表 10
+表 12
 | Destination | Main board back | Other end |
 | Rear USB and power | Both J3 | 03L·R USB J2, same-side FFC |
 | Left corner | Left J4 | 04L CORNER J1, 8 soldered wires |
@@ -323,29 +346,40 @@
 
 ### phase-4-2 | 4.02 | Left 35° corner and drum
 
-表 11
+表 13
 | Part to fix | Screw | Quantity | When to tighten |
-| 05L ENC ears | M2×5 (UC-0205) | 2 | Already tightened in Phase 2 |
-| 04L CORNER tubular retainers | M2×5 (UC-0205) | 2 | Step 4 of this section |
-| Encoder retainer | M2×6 (UC-0206) | 2 | Step 5 of this section |
+| 05L ENC ears | M2×5 (UC-0205) | 2 | Step 1 of this section |
+| 04L CORNER tubular retainers | M2×5 (UC-0205) | 2 | Step 6 of this section |
+| Encoder retainer | M2×6 (UC-0206) | 2 | Step 6 of this section |
 | Window-frame clamps | M2×6 (UC-0206) | 2 | Step 2 of the next section |
 
-1. Look at the 05L ENC you fixed to the retainer in Phase 2 and check that the 2 M2×5 screws in its ears are both tight.
-2. Move the 8 leads aside and hold both boards and the retainer together. Keep slack in the jumper wires.
-3. Slide 05L ENC, the drum and 04L CORNER together 32 mm into the back of the module, perpendicular to the window.
-4. Fit the tubular washers over the holes in 04L CORNER and secure with 2 M2×5 screws.
-5. Fasten the encoder retainer with M2×6 (UC-0206), 2 in total and check that the drum spins without rubbing.
-6. Brace each socket from behind with a finger as you fit the 3 click and voice switches. Without support, a socket can tear the pads off the board.
+1. Check that the 2 inserts in the encoder retainer do not protrude from their seats. Lower 05L ENC straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten 2 M2×5 screws alternately. You can retighten these screws even after fitting the drum.
+2. Support the retainer from below, line up the flat on the shaft and slide the drum on. Insert the 4.20 mm diameter axle of the bearing into the 4.30 mm diameter hole on the opposite side. The axle goes 0.60 mm into the hole. Use no shims or locating pins.
+3. Match the numbers on the 2.54 mm pitch rear pads of 05L ENC J1 and 04L CORNER J2. Pin 1 is A, pin 2 is B and pin 3 is GND. Solder 3 thin wires (6.7 / 10.8 / 15.0 mm, insulated OD up to 0.56 mm), check continuity and secure the insulation.
+4. Before inserting the switches, bring 04L CORNER to the bearing from the front and insert the tab on the board into the notch in the bearing. If the fit is tight because of board tolerance, lightly sand about 0.15 mm off the end face of the tab.
+5. Hold the retainer, the 2 boards, the drum and the bearing together and line up the bearing with the groove on the back of 04a. Move both ends of the 3 wires together and slide everything in 32 mm, perpendicular to the window.
+6. Check that the parts are fully seated and that the drum turns a full revolution. Put the tubular retainers over the large holes in 04L CORNER and secure them with 2 M2×5 screws. Secure the encoder retainer with 2 M2×6 screws. Then check again that the encoder body does not tilt or rattle.
+7. Check that no terminals or wires are pinched. Support 04L CORNER from behind with a finger and insert the 3 switches. SK1 and SK3 face the same way, and only SK2 is rotated 180°. Without support, a socket can tear the pads off the board.
 
 図 fig-07-left-encoder-mount.webp 1600x1000
-  The rear view at left shows the board and retainer screws. The side view from outside in shows frame 04b, shell 01a, module 04a, boards, drum and retainer 04c.
-  Figure 9. REV.0 left corner. Use 2 M2×5 screws each for the encoder board ears and corner board, and 2 M2×6 each for the encoder retainer and window clamps.
+  Upper left, the left corner seen from inside, with the retainer screws, the bearing in red and SK2 rotated 180°. Upper right, a section through the drum axle: the bearing axle enters the hole in the drum and the board tab enters the notch in the bearing. Below, 6 stages from joining the parts on the bench to fitting the keycaps.
+  Figure 9. REV.0 left corner. Use 2 M2×5 screws each for the encoder board ears and corner board, and 2 M2×6 each for the encoder retainer and window clamps. The section at upper right shows how the front bearing meets the drum.
 
 ### phase-4-3 | 4.03 | Left window-frame clamps and octagonal frame
 
-1. With the corner caps off, fit the module into the window from inside the left upper shell.
+1. With the octagonal frame (04b) off, fit the module into the window from inside the left upper shell.
 2. Hook the 2 window-frame clamps over the flange and tighten 1 M2×6 screw in each through the bottom opening.
-3. Insert the octagonal frame from outside with the voice key window up. Check that all 4 clips engage and the frame sits flush with the rim. Use no glue.
+3. Insert the octagonal frame from outside with the voice key window up. Check that all 4 clips engage and the frame sits flush with the rim. Use no tape or glue.
+4. At the front, fit keycap_1u.stl caps to the upper key (left click) and the lower key (right click). Above the drum, fit keycap_voice.stl with its low side toward the drum.
+5. Press all 3 keys fully and check that none touches the frame and that the drum turns a full revolution. The drum stands 6.80 mm above the face of the frame and 2.57 mm above the highest edge of the click keys.
+
+1. Remove the plate and move the 8 leads aside.
+2. From inside, spread each clip of the octagonal frame outward by about 0.56 mm and pull the frame straight out to the front.
+3. Remove the window-frame clamps. Draw the module inward, lower end first, and take it out through the bottom opening.
+4. Place the module on the bench. Before anything else, remove the keycaps and pull out all 3 switches.
+5. Remove the encoder retainer screws, the 04L CORNER screws and the tubular retainers. Leave the screws in the 05L ENC ears.
+6. Support the 2 boards so that you do not pull on the 3 wires. Draw them straight out 32 mm together with the retainer, drum and bearing.
+7. Only if you are removing 05L ENC itself, continue as follows. Release the fixing that holds the insulation of the 3 wires, desolder the wires and move them aside. Slide 04L CORNER toward the front to free its tab from the notch in the bearing, then remove the front bearing, left_wheel_journal. Support the retainer and pull the drum, left_wheel, off along the shaft. Remove the 2 M2×5 screws from the ears, then lift 05L ENC straight up 25 mm toward the tip end of the shaft without tilting it.
 
 ### phase-4-4 | 4.04 | Placing the right cup
 
@@ -369,8 +403,8 @@
 3. After inserting 18 on each side, check from the back that no terminal has folded and missed its hole.
 
 図 fig-11-switches-and-thumb.webp 1600x1000
-  The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. Below are 18 keys per side and 3 in the left corner, with voice above the drum and a click key on each side.
-  Figure 10. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 7 and the outlines on the actual board. Some photos show white connectors from an earlier design. Follow the v10 instructions and wiring diagram (Figure 8) for the actual connections.
+  The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. Below are 18 keys per side and 3 in the left corner, with left click above right click to the left of the drum and the 1.75u voice key above it.
+  Figure 10. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 7 and the outlines on the actual board. The left corner is seen from outside, with the front of the keyboard on the left. Point the low side of the voice key toward the drum.
 
 ### phase-4-7 | 4.07 | Rear USB boards and right optical board
 
@@ -403,7 +437,7 @@
 
 ### phase-4-9 | 4.10 | Weights (optional)
 
-表 12
+表 14
 | Compartment center (x, y) | Left | Right |
 | (41.5, 9.4) mm | 9 | 8 |
 | (59.75, 13.1) mm | 9 | No compartment |
@@ -421,11 +455,11 @@
 
 図 fig-10-base-closure-screws.webp 1600x1000
   Both cases seen from below. On the left, the base is separated to show three M2×6 screws and six circled recesses. On the right, the closed case has its three screws and six rubber feet in place.
-  Figure 12. Use 3 counterbores per base. Use the 6 recesses per side to position the feet, regardless of the old part label.
+  Figure 12. Use 3 counterbores per base. Use the 6 recesses per side to position the feet, regardless of the old part label. The corner keys visible in the left picture show the earlier layout.
 
 ### phase-4-14 | 4.13 | Screw length summary
 
-表 13
+表 15
 | Length | Used for | Quantity |
 | M2×5 | 8 on 01L MAIN and 02R MAIN, 4 on 03L·R USB, 8 on the battery cradles, 2 on the 04L CORNER retainers, 2 on the 05L ENC ears, 2 on 06R OPT | 26 |
 | M2×6 | 6 on the base, 4 between the plates and upper shells, 2 on the left window-frame clamps, 2 on the left encoder retainer | 14 |
@@ -434,7 +468,7 @@
 
 ### phase-5-1 | 5.01 | Keycaps and rubber feet
 
-1. Fit the caps for all 39 keys (21 left, 18 right). Use raised bars on F and J and 1.25u caps on left Space and right Enter. Check that each returns freely.
+1. Fit the caps for all 39 keys (21 left, 18 right). The 3 caps on the left corner are already in place from fitting the octagonal frame. Use raised bars on F and J and 1.25u caps on left Space and right Enter. Check that each returns freely.
 2. Clean the 0.60 mm recesses and stick on the Ø7.90 × 2.20 mm feet, 6 per side for 12 total. Check that the keyboard sits level.
 
 ### phase-5-2 | 5.02 | Ball and bezel
@@ -459,14 +493,14 @@
 
 ### phase-5-5 | 5.05 | Testing the keyboard and exploring the Omnis Studio demo
 
-1. If you removed the cells for testing, refit them and switch on. Pair with Omnis 39 on the left over Bluetooth. Test keys on both sides and turn the drum.
-2. Before using USB, stop the right side by holding Y, P and Enter for 5 seconds. Switch off and remove real cells. If building from scratch, complete the D+ fixture test before connecting the left half to a computer. Use a load-tested port and cable.
+1. If you removed the cells for testing, refit them and switch on. Pair with Omnis 39 on the left over Bluetooth. Test keys on both sides and turn the drum. Pull the drum toward you to scroll down and push it away to scroll up. With Nav held, pulling lowers the volume and pushing raises it.
+2. Before using USB, stop the right side by holding Y, P and Enter for 5 seconds. Switch off and remove real cells. With the official kit, you can connect with an ordinary USB-C cable that supports data. If building from scratch, complete the D+ fixture test before connecting the left half to a computer, and use a load-tested port and cable.
 
 ### phase-5-6 | 5.06 | Cleaning
 
 ### phase-5-7 | 5.07 | Troubleshooting
 
-表 14
+表 16
 | Symptom | What to check |
 | Only 1 key does not respond | Bent switch terminals, socket solder joints, a missed 180° turn |
 | No key on the right hand works | Right-hand power, distance between the hands, another Omnis nearby. Press a right-hand key 1 time and wait for the connection |
@@ -478,13 +512,13 @@
 | The base does not close | Pinched harnesses, position of the cup and posts, FFC on 03L·R USB |
 | The lid does not close | Whether both ends of the leaf spring are in the cradle slots, and whether you hooked the clips on the dimple side first |
 | The status light stays off at power-on | The default firmware does not light it. This is not a fault |
-| Left corner unresponsive | With power off, check the 8 wires at J4 and the 3 encoder wires |
+| Left corner unresponsive | With power off, check the 8 wires at J4, the 3 encoder wires and that only SK2 is rotated 180° |
 
 ## acoustic-foam | - | Acoustic foam (optional)
 
 ### foam-templates | - | Materials and full-size templates
 
-表 15
+表 17
 | Location | Recommended grade | Thickness | Pieces |
 | A. Between the plate and main board | SR-S-24P | 0.9 mm (11.1% nominal compression) | 4 per hand |
 | A. Between the plate and main board | SS-24P | 1.0 mm (20% nominal compression) | 4 per hand |
@@ -513,7 +547,7 @@
 
 ### foam-drop-check | - | Drop check (required)
 
-1. With the cells removed, hold the weights in place by hand and turn the lower base upside down.
+1. With the cells removed, hold any installed weights in place by hand and turn the lower base upside down.
 2. Check that no sheet moves and that no edge peels.
 3. Remove any sheet that moves or peels before you close the case. Do not fit a sheet that you cannot secure with double-sided tape or a similar method.
 
