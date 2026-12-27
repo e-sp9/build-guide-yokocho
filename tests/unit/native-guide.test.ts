@@ -35,14 +35,14 @@ const rowsOf = (table: MdNode) => table.children!.map((r) => r.children!.map(lin
 
 describe("Omnis の移行", () => {
   /**
-   * 見本は REV.0 / v10 の原稿から書き出した。
+   * 見本は REV.0 の原稿から書き出した。
    * 表の全セル・図・手順・見出しの ID のどれかが変わると、ここで差分が出る。意図した変更なら pnpm test -u で更新する。
    */
-  it.each(["ja", "en"] as const)("%s の17表・14図・39の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
+  it.each(["ja", "en"] as const)("%s の18表・15図・40の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
     const { guide, tree, outline } = expand(OMNIS, lang);
-    expect(find(tree, "table")).toHaveLength(17);
-    expect(outline.figures).toHaveLength(14);
-    expect(outline.sections.filter((s) => s.step)).toHaveLength(39);
+    expect(find(tree, "table")).toHaveLength(18);
+    expect(outline.figures).toHaveLength(15);
+    expect(outline.sections.filter((s) => s.step)).toHaveLength(40);
 
     const out: string[] = [];
     let table = 0;
@@ -105,7 +105,7 @@ describe("Omnis の移行", () => {
   });
 
   it("しおりと進捗の保存先は、対象の版が変わらない限り同じ", () => {
-    expect(guideOf(OMNIS).hardware).toBe("REV.0 / v10");
+    expect(guideOf(OMNIS).hardware).toBe("REV.0");
   });
 });
 
@@ -154,7 +154,7 @@ describe("ネジと図の位置", () => {
     const { tree } = expand(OMNIS, "ja");
     const found = spots(tree);
     expect(found.length).toBeGreaterThanOrEqual(20);
-    expect(found).toContainEqual({ text: "電池受け", spot: "4 0.496 0.341", label: "電池受け（図4で位置を見る）" });
+    expect(found).toContainEqual({ text: "電池受け", spot: "4 0.5 0.333", label: "電池受け（図4で位置を見る）" });
     expect(find(tree, "figure").map((f) => f.data!.hProperties!.id)).toContain("figure-screw-map");
   });
 
@@ -173,7 +173,7 @@ describe("ネジと図の位置", () => {
     expect(spots(tree)).toEqual([]);
     const map = find(tree, "figure").find((f) => f.data!.hProperties!.id === "figure-screw-map")!;
     expect(find(map, "button")[0].data!.hProperties).not.toHaveProperty("data-focus");
-    expect(find(tree, "table")).toHaveLength(17);
+    expect(find(tree, "table")).toHaveLength(18);
   });
 });
 

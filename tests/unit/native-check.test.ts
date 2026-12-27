@@ -34,7 +34,7 @@ const MUTATIONS: Mutation[] = [
   ["data/duplicate", "手順 ID の重複", Y, swap(Y, "  - id: case", "  - id: kit")],
   ["route/chapter", "開始する章を省略している", Y, (g) => { edit(g, Y, "start: phase-1", "start: swd"); }],
   ["route/chapter", "前工程に章以外を指定", Y, (g) => { edit(g, Y, "include: [ print, inserts ]", "include: [ print, keycaps ]"); }],
-  ["yaml/syntax", "引用符の閉じ忘れ", Y, swap(Y, 'fit: { ja: SK1〜SK18、D23、電池線J1, en: "SK1–SK18, D23, battery J1" }', 'fit: { ja: SK1〜SK18、D23、電池線J1, en: "SK1–SK18, D23, battery J1 }')],
+  ["yaml/syntax", "引用符の閉じ忘れ", Y, swap(Y, 'fit: { ja: SK1〜SK18、D23, en: "SK1–SK18, D23" }', 'fit: { ja: SK1〜SK18、D23, en: "SK1–SK18, D23 }')],
   ["yaml/alias", "エイリアスの書き間違い", Y, swap(Y, "    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *parts", "    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *part")],
   ["yaml/alias", "自分自身を含むエイリアス", Y, swap(Y, "status: prototype", "status: &loop [ *loop ]")],
   ["data/unknown-key", "項目名の書き間違い", Y, swap(Y, "screwMaker: WILCO", "screwMakr: WILCO")],
@@ -48,9 +48,9 @@ const MUTATIONS: Mutation[] = [
   ["screw/unused", "使う場所のないネジ", Y, swap(Y, "  M2x6:\n    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *parts", "  M2x6:\n    part: UC-0206\n    recount: [ base, plates, window-clamps, enc-retainer ]\n    source: *parts\n  M2x8: { source: *parts }")],
   ["screw/recount", "再確認表の書き漏れ", Y, swap(Y, "recount: [ base, plates, window-clamps, enc-retainer ]", "recount: [ base, plates ]")],
   ["keys/boards", "基板ごとのキー数との食い違い", Y, swap(Y, "  right: 18\n  source", "  right: 17\n  source")],
-  ["figure/focus", "拡大位置が画像の外", Y, swap(Y, "focus: [ 790, 680 ]", "focus: [ 790, 1001 ]")],
-  ["figure/spot", "座標が画像の外", Y, swap(Y, "main-boards: [ 173, 326 ]", "main-boards: [ 1730, 326 ]")],
-  ["figure/spot", "座標の締結箇所の書き間違い", Y, swap(Y, "      main-boards: [ 173, 326 ]", "      main-board: [ 173, 326 ]")],
+  ["figure/focus", "拡大位置が画像の外", Y, swap(Y, "focus: [ 910, 770 ]", "focus: [ 910, 1001 ]")],
+  ["figure/spot", "座標が画像の外", Y, swap(Y, "main-boards: [ 192, 333 ]", "main-boards: [ 1920, 333 ]")],
+  ["figure/spot", "座標の締結箇所の書き間違い", Y, swap(Y, "      main-boards: [ 192, 333 ]", "      main-board: [ 192, 333 ]")],
   ["data/parity", "表の説明の日英で数が違う", Y, swap(Y, "19.0 × 11.6 × 3.8 mm, 5 g each", "19.0 × 11.6 × 3.3 mm, 5 g each")],
   ["data/unverified", "公開中のガイドに残った unverified", Y, swap(Y, "  right: 18\n  source: *readme", "  right: 18\n  source: unverified")],
   ["data/unverified", "公開中のガイドに残った未確認の一覧", Y, (g) => void (g.texts[Y] += "unverified:\n  - ダイヤルの重さ\n")],
@@ -58,7 +58,7 @@ const MUTATIONS: Mutation[] = [
   ["data/parity", "表の説明の英語だけに、単語で書いたネジの本数がある", Y, swap(Y, "spec: { ja: Kailh Choc V2, en: Kailh Choc V2 }", 'spec: { ja: "M2×5 で固定", en: "Fixed with four M2×5 screws" }')],
   ["data/parity", "表の説明の日英でネジの本数が入れ替わる", Y, swap(Y, "spec: { ja: Kailh Choc V2, en: Kailh Choc V2 }", 'spec: { ja: "M2×5 が4本、M2×6 が2本", en: "2 M2×5 and 4 M2×6" }')],
   ["listing/keys", "一覧の説明とのキー数の違い", Y, (g) => void (g.listing = { description: "42キーの分割無線キーボード。", descriptionEn: "A 42-key wireless split keyboard." })],
-  ["section/unknown", "目次の近道の行き先がない", Y, swap(Y, "troubleshooting: phase-5-7", "troubleshooting: phase-5-8")],
+  ["section/unknown", "目次の近道の行き先がない", Y, swap(Y, "troubleshooting: phase-5-7", "troubleshooting: phase-5-9")],
   ["silk/mismatch", "表の説明の刻印の書き間違い", Y, swap(Y, "place: { ja: \"`06R OPT`\"", "place: { ja: \"`06L OPT`\"")],
 
   // ---- 図と画像 ----
@@ -79,7 +79,7 @@ const MUTATIONS: Mutation[] = [
   ["figure/unknown", "図の ID の書き間違い", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="screw-mpa"')],
   ["figure/duplicate", "同じ図の 2 回掲載", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="boards"')],
   ["figure/markdown", "Markdown で貼った画像", JA, swap(JA, "\n\n## 作業の流れ", "\n\n![完成図](./images/fig-01-hero.webp)\n\n## 作業の流れ")],
-  ["figure/ref", "ない図への参照", JA, swap(JA, "閉じる前に図4と見比べて", "閉じる前に図15と見比べて")],
+  ["figure/ref", "ない図への参照", JA, swap(JA, "閉じる前に図4と見比べて", "閉じる前に図16と見比べて")],
 
   // ---- 部品と組版 ----
   ["component/unknown", "許可していない部品", JA, swap(JA, "\n\n## 作業の流れ", "\n\n<Callout>注意</Callout>\n\n## 作業の流れ")],
