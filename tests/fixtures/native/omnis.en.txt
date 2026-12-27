@@ -14,6 +14,7 @@
 2. Use Textured PEI Plate at 65 °C for every plate. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
 4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. In the preview, check that the first layer has no isolated lines outside the slot for the switch clip at G on 02a and at H on 02b, and that layer 5 closes over the foam recesses. Leave the bridge angle on 02a at 90°. It supports both ends of the bridges near the locating hole on the little finger side.
+5. Print the left_wheel_journal bearing on 04c with its pin facing up, as laid out. Do not turn it over, because this layout keeps the bevel on the first-layer edges.
 
 ### chapter-3-1 | - | All 12 plates
 
@@ -237,7 +238,7 @@
 ### phase-2-2 | 2.02 | Where to solder
 
 図 fig-06-pcb-handsolder-map.webp 1600x1000
-  The top row shows the main boards from behind. There are 5 red sockets on the left and 7 on the right, including Option on the pinky side. Below is the back of the left corner board, where only the lower right click socket SK2 is red, with 8 leads at J1 and 3 at J2. The upper and lower encoder tabs, USB tabs, optical board, fuse with red wires and front D23 LEDs follow.
+  The top row shows the main boards from behind. There are 5 red sockets on the left and 7 on the right, including Option on the pinky side. Below is the back of the left corner board, where only the lower right click socket SK2 is red, with 8 leads at J1 and 3 at J2. The upper and lower encoder tabs, USB tabs, a side view of the optical board, fuse with red wires and front D23 LEDs follow. On the optical board, the U1 body sits on side F at the top and the J1 wires enter from side B at the bottom.
   Figure 7. Rotate the red sockets 180°. On the left corner, only the lower one, SK2, is rotated. In this rear view, the 2 click keys at the front of the keyboard appear on the right. Fit D23 on the front.
 
 ### phase-2-3 | 2.03 | Reversed main board sockets
@@ -270,17 +271,17 @@
 ### phase-2-8 | 2.08 | Right optical board
 
 1. Cover the opening and body of the U1 (PMW3610DM-SUDU) with polyimide tape.
-2. On the front of 06R OPT, the side marked F, align pin 1 of the sensor with the square pad at the top right.
-3. Quickly solder the 16 terminals that come through to the back, using no-clean flux. Do not wash the board.
-4. 06R OPT J1 has through holes at 1.27 mm pitch. Take the 6 leads on the JST SH 6-pin plug (0.40–0.45 mm insulated OD, bundled section 86 mm). Feed their free ends through from the back (B) and solder on the front (F). Match pins 1–6 by number.
-5. Keep wire and solder protrusion on the cup side (F) at or below 0.30 mm. Remove the tape and check the LM18-LSI lens sits flush against the sensor. Leave the optical board disconnected from the main board.
+2. The sensor body sits on side F. Insert the terminals from side F and align pin 1 with the square pad. Both sides have the square pad and the 1 marking. Seen from the front of side F, they are at the right end of the upper row, and seen from the front of side B, at the left end of the upper row.
+3. Quickly solder the 16 terminals that come through to side B, using no-clean flux. Do not wash the board.
+4. 06R OPT J1 has through holes at 1.27 mm pitch. Take the 6 leads on the JST SH 6-pin plug (0.40–0.45 mm insulated OD, bundled section 86 mm). Feed their free ends through from side B and solder them on side F. Match pins 1–6 by number.
+5. Keep the combined height of the bare wires and solder at J1 on side F, the sensor body side, at or below 0.30 mm. Remove the tape, pass the LM18-LSI lens through the rectangular window in the middle of the board from side B and check that it sits flush against the sensor. Leave the optical board disconnected from the main board.
 
 ### phase-2-9 | 2.09 | Battery lug boards and contacts
 
 1. Solder 1 protection fuse (1206, 0.75 A) to F1 on the front of each 07L·R LUG.
 2. With no cell or USB connected, plug the red and black leads on the JST PH 2-pin plug into J1 on the back of each main board as a trial. Compare them with the 1, + and − markings on the board. Red must be at pin 1 (+) and black at pin 2 (−).
 3. If they are reversed, swap the terminals in the plug and repeat the trial fit. If they are correct, unplug the leads from J1 and go on.
-4. Wire the positive Takachi IT-3SP to front pad J1 on the lug board with red heat-resistant wire (1.20 mm OD, 7.99 mm left, 8.99 mm right).
+4. Solder the ends of the red heat-resistant wire (1.20 mm OD, 7.99 mm left, 8.99 mm right) to the positive Takachi IT-3SP and front pad J1 on the lug board.
 5. Solder the red lead of the plug (79 mm left, 65 mm right) to J2 on the lug board and the black lead (117 mm left, 116 mm right) to the negative IT-3SM. Use stranded AWG24 wire with an insulated OD of 0.90–1.20 mm. The lengths run from the solder joint to the exit of the plug.
 6. Insulate the joints with heat-shrink tubing. Cover the entire wire between the positive contact and fuse as well.
 7. Check continuity from the positive contact through the fuse to pin 1 of the plug, and from the negative contact to pin 2. Pins 1 and 2 must be isolated from each other.
@@ -358,18 +359,19 @@
 表 13
 | Part to fix | Screw | Quantity | When to tighten |
 | 05L ENC ears | M2×5 (UC-0205) | 2 | Step 1 of this section |
-| 04L CORNER tubular retainers | M2×5 (UC-0205) | 2 | Step 7 of this section |
-| Encoder retainer | M2×6 (UC-0206) | 2 | Step 7 of this section |
+| 04L CORNER tubular retainers | M2×5 (UC-0205) | 2 | Step 8 of this section |
+| Encoder retainer | M2×6 (UC-0206) | 2 | Step 8 of this section |
 | Window-frame clamps | M2×6 (UC-0206) | 2 | Step 3 of the next section |
 
 1. Check that the 2 inserts in the encoder retainer sit no higher than their seats. Lower 05L ENC straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten 2 M2×5 screws alternately. You can retighten these screws even after fitting the drum.
 2. Support the retainer from below, line up the flat on the shaft and slide the drum on. Insert the 4.04 mm diameter pin of the bearing into the 4.30 mm diameter hole on the opposite side. The pin goes 0.44 mm into the hole, and the 6.50 mm diameter shoulder faces the side of the drum. Use no shims or locating pins.
-3. Match the numbers on the 2.54 mm pitch rear pads of 05L ENC J1 and 04L CORNER J2. Pin 1 is A, pin 2 is B and pin 3 is GND. Solder 3 thin wires (4.68 / 9.53 / 13.72 mm from pin 1, insulated OD up to 0.56 mm), check continuity and secure the insulation.
+3. Solder 3 thin wires (4.68 / 9.53 / 13.72 mm from pin 1, insulated OD up to 0.56 mm) to the 2.54 mm pitch rear pads of 05L ENC J1 and 04L CORNER J2, matching the numbers. Pin 1 is A, pin 2 is B and pin 3 is GND. Check continuity, then secure the insulation.
 4. Before inserting the switches, bring 04L CORNER to the bearing from the front and insert the tab on the board into the notch in the bearing. If it does not go in by hand, do not force it. Check the groove and the notch for printing burrs.
 5. Hold the retainer, the 2 boards, the drum and the bearing together and line up the side of the bearing with the cut corners with the groove on the back of 04a. Move both ends of the 3 wires together and slide everything in 32 mm, perpendicular to the window.
 6. Push the bearing toward the tab on the board. Check that the back of the bearing is within 0.25 mm of the groove wall and that the drum turns lightly.
-7. Put the tubular retainers over the large holes in 04L CORNER and secure them with 2 M2×5 screws. Secure the encoder retainer with 2 M2×6 screws. Then check again that the drum turns lightly through a full revolution and that the encoder body does not tilt or rattle.
-8. Check that no terminals or wires are pinched. Support 04L CORNER from behind with a finger and insert the 3 switches. SK1 and SK3 face the same way, and only SK2 is rotated 180°. Without support, a socket can tear the pads off the board.
+7. Only if the back of the bearing is more than 0.25 mm from the wall, adjust it before you tighten any screws. This can happen when the outline of 04L CORNER is at the small end of its tolerance, and it leaves the drum pin with too little engagement. Draw out everything you slid in at step 5 together and free the tab on 04L CORNER from the notch in the bearing. Stick 1 layer of polyimide tape, 0.05–0.06 mm thick, to the end face of the tab, then reassemble from step 4 and measure again. If that is not enough, add 1 layer at a time, up to 3 layers. If the gap is still over 0.25 mm with 3 layers, or if the pin still rattles or comes out, do not use it in that state.
+8. Put the tubular retainers over the large holes in 04L CORNER and secure them with 2 M2×5 screws. Secure the encoder retainer with 2 M2×6 screws. Then check again that the drum turns lightly through a full revolution and that the encoder body does not tilt or rattle.
+9. Check that no terminals or wires are pinched. Support 04L CORNER from behind with a finger and insert the 3 switches. SK1 and SK3 face the same way, and only SK2 is rotated 180°. Without support, a socket can tear the pads off the board.
 
 図 fig-07-left-encoder-mount.webp 1600x1000
   Upper left, the left corner seen from inside, with the retainer screws, the bearing in red, SK2 rotated 180° and arrows for pulling the window clamps down. Upper right, a section through the drum axle: the bearing pin enters the hole in the drum and the board tab enters the notch in the bearing. Below, 6 stages from joining the parts on the bench to fitting the keycaps.
@@ -425,11 +427,11 @@
 3. Tighten 2 M2×5 screws per board. Check that solder on the back is not lifting the board.
 4. With USB-C and cells disconnected, check that rear_switch_slider engages SW1. Test both positions, then return it to OFF.
 5. Rest the edges of the LM18-LSI lens on the left and right steps of the right optical mount, with its lower end against the stop.
-6. Press the sensor on 06R OPT flat against the lens, fit the board holes over the locating pins and tighten 2 M2×5 screws. If the lens moves, or if the parts only meet when the screws pull them together, stop tightening and check the seats for burrs and the height of the solder.
+6. Turn side B of 06R OPT toward the optical mount and press the sensor flat against the lens. Fit the board holes over the locating pins and tighten 2 M2×5 screws from side F. If the lens moves, or if the parts only meet when the screws pull them together, stop tightening and check the seats for burrs and the height of the solder.
 
 図 fig-08-right-sensor-and-cup.webp 1600x1000
-  At left, the lens and right optical board line up with the optical mount. The upper right shows the rear USB screw locations and J2, and the lower right shows the cup from plate 05 over the mount.
-  Figure 11. Use 2 M2×5 screws per rear USB or optical board. J2 is the only connector for wiring on the rear board and takes 1 FFC.
+  At left, the lens and right optical board line up with the optical mount, with the lens on side B of the board and the sensor body and screw heads on side F. The upper right shows the rear USB screw locations and J2, and the lower right shows the cup from plate 05 over the mount.
+  Figure 11. Use 2 M2×5 screws per rear USB or optical board. The rear board has 1 connector for the wiring inside the case, J2, which takes an 8-pin FFC.
 
 ### phase-4-8 | 4.08 | Battery bay and battery wires
 

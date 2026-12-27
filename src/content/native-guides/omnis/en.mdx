@@ -22,6 +22,7 @@ To reprint just the kit case, select the parts you need from the [3MF set](https
 2. Use Textured PEI Plate at 65 °C for every plate. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
 4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. In the preview, check that the first layer has no isolated lines outside the slot for the switch clip at G on 02a and at H on 02b, and that layer 5 closes over the foam recesses. Leave the bridge angle on 02a at 90°. It supports both ends of the bridges near the locating hole on the little finger side.
+5. Print the `left_wheel_journal` bearing on 04c with its pin facing up, as laid out. Do not turn it over, because this layout keeps the bevel on the first-layer edges.
 
 ### All 12 plates {/* #chapter-3-1 */}
 
@@ -173,9 +174,13 @@ Set rear `SW1` to OFF on both halves and remove USB-C cables and cells. Once you
 
 The kit case is printed with all 32 inserts installed. Leave the 8 plastic holes for the battery cradles empty.
 
+The 8-pin (left corner) and 2-pin (battery) leads in the kit have a plug crimped on one end, and the other end is not soldered. Whichever way you build, you solder that end at the bench ([the 8 left corner wires](#corner-wires), [battery lug boards and contacts](#phase-2-9)).
+
 Both kit main boards ship with `omnis-left` and `omnis-right` installed. Initial SWD flashing, voltage calibration, USB path testing and shutdown checks are complete. Skip flashing and calibration for the kit.
 
 **Do not solder temporary test leads to official kit boards.** Doing so risks solder bridges and pad damage. Tests using temporary leads, a battery simulator or an oscilloscope are for builds from scratch only.
+
+If you print only the case and use the kit boards, the checks before power-up are the same as for the official kit.
 
 ### Check boards and parts {/* #phase-1-1 */}
 
@@ -246,7 +251,7 @@ Check for lifted parts and solder bridges under magnification. See the [hand-sol
 
 ### Where to solder {/* #phase-2-2 */}
 
-<Figure id="handsolder-map" alt="The top row shows the main boards from behind. There are 5 red sockets on the left and 7 on the right, including Option on the pinky side. Below is the back of the left corner board, where only the lower right click socket SK2 is red, with 8 leads at J1 and 3 at J2. The upper and lower encoder tabs, USB tabs, optical board, fuse with red wires and front D23 LEDs follow.">
+<Figure id="handsolder-map" alt="The top row shows the main boards from behind. There are 5 red sockets on the left and 7 on the right, including Option on the pinky side. Below is the back of the left corner board, where only the lower right click socket SK2 is red, with 8 leads at J1 and 3 at J2. The upper and lower encoder tabs, USB tabs, a side view of the optical board, fuse with red wires and front D23 LEDs follow. On the optical board, the U1 body sits on side F at the top and the J1 wires enter from side B at the bottom.">
 Rotate the red sockets 180°. On the left corner, only the lower one, `SK2`, is rotated. In this rear view, the 2 click keys at the front of the keyboard appear on the right. Fit D23 on the front.
 </Figure>
 
@@ -295,11 +300,13 @@ The 2 `03L·R USB` boards are identical, and each fits either hand.
 
 **Do not look into the optical opening or connect a cell to the exposed board.** Discharge static and keep oil and dust off the opening and lens.
 
+On `06R OPT`, the side marked `B` faces the cup and lens. The side marked `F` carries the sensor body and the screw heads.
+
 1. Cover the opening and body of the `U1` (PMW3610DM-SUDU) with polyimide tape.
-2. On the front of `06R OPT`, the side marked `F`, align pin 1 of the sensor with the square pad at the top right.
-3. Quickly solder the 16 terminals that come through to the back, using no-clean flux. Do not wash the board.
-4. `06R OPT J1` has through holes at 1.27 mm pitch. Take the 6 leads on the JST SH 6-pin plug (0.40–0.45 mm insulated OD, bundled section 86 mm). Feed their free ends through from the back (`B`) and solder on the front (`F`). Match pins 1–6 by number.
-5. **Keep wire and solder protrusion on the cup side (F) at or below 0.30 mm.** Remove the tape and check the LM18-LSI lens sits flush against the sensor. Leave the optical board disconnected from the main board.
+2. The sensor body sits on side `F`. Insert the terminals from side `F` and align pin 1 with the square pad. Both sides have the square pad and the `1` marking. Seen from the front of side `F`, they are at the right end of the upper row, and seen from the front of side `B`, at the left end of the upper row.
+3. Quickly solder the 16 terminals that come through to side `B`, using no-clean flux. Do not wash the board.
+4. `06R OPT J1` has through holes at 1.27 mm pitch. Take the 6 leads on the JST SH 6-pin plug (0.40–0.45 mm insulated OD, bundled section 86 mm). Feed their free ends through from side `B` and solder them on side `F`. Match pins 1–6 by number.
+5. **Keep the combined height of the bare wires and solder at `J1` on side `F`, the sensor body side, at or below 0.30 mm.** Remove the tape, pass the LM18-LSI lens through the rectangular window in the middle of the board from side `B` and check that it sits flush against the sensor. Leave the optical board disconnected from the main board.
 
 ### Battery lug boards and contacts {/* #phase-2-9 */}
 
@@ -308,14 +315,14 @@ The 2 `03L·R USB` boards are identical, and each fits either hand.
 1. Solder 1 protection fuse (1206, 0.75 A) to `F1` on the front of each `07L·R LUG`.
 2. With no cell or USB connected, plug the red and black leads on the JST PH 2-pin plug into `J1` on the back of each main board as a trial. Compare them with the `1`, `+` and `−` markings on the board. Red must be at pin 1 (+) and black at pin 2 (−).
 3. If they are reversed, swap the terminals in the plug and repeat the trial fit. If they are correct, **unplug the leads from `J1`** and go on.
-4. Wire the positive Takachi IT-3SP to front pad `J1` on the lug board with red heat-resistant wire (1.20 mm OD, 7.99 mm left, 8.99 mm right).
+4. Solder the ends of the red heat-resistant wire (1.20 mm OD, 7.99 mm left, 8.99 mm right) to the positive Takachi IT-3SP and front pad `J1` on the lug board.
 5. Solder the red lead of the plug (79 mm left, 65 mm right) to `J2` on the lug board and the black lead (117 mm left, 116 mm right) to the negative IT-3SM. Use stranded AWG24 wire with an insulated OD of 0.90–1.20 mm. The lengths run from the solder joint to the exit of the plug.
 6. Insulate the joints with heat-shrink tubing. Cover the entire wire between the positive contact and fuse as well.
 7. Check continuity from the positive contact through the fuse to pin 1 of the plug, and from the negative contact to pin 2. Pins 1 and 2 must be isolated from each other.
 
 ### Resistance checks before power-up {/* #phase-2-11 */}
 
-**Remove the cells, unplug USB and set rear `SW1` to OFF.** These checks are required for the official kit as well. Use a multimeter to check adjacent solder joints for shorts, then work through the following checks. Do not power up if a check fails.
+**Remove the cells, unplug USB and set rear `SW1` to OFF.** These checks are required for the official kit boards as well. Use a multimeter to check adjacent solder joints for shorts, then work through the following checks. Do not power up if a check fails.
 
 1. On each `07L·R LUG`, check continuity between `J1` and `J2` through fuse `F1`. Verify that pin 1 of the battery plug goes to the positive contact and pin 2 to the negative contact.
 2. Check for a short between pins 1 (+) and 2 (−) of `J1` on each main board.
@@ -364,7 +371,7 @@ Set rear `SW1` to OFF. Disconnect USB-C and cells and leave power off while wiri
 
 ### The 8 left corner wires {/* #corner-wires */}
 
-Use leads with a JST SH 8-pin plug on one end. **At the bench, solder the other ends to `04L CORNER J1`.** [After inserting the switches](#phase-4-6), you plug them into `01L MAIN J4` through the bottom opening.
+Use leads with a JST SH 8-pin plug crimped on one end. **At the bench, solder the other ends to `04L CORNER J1`.** [After inserting the switches](#phase-4-6), you plug them into `01L MAIN J4` through the bottom opening.
 
 1. Trim the 8 wires, with an insulated OD of up to 0.65 mm, to 53 mm each from the solder joint to the exit of the plug. Add the length you need for soldering when you cut them.
 2. Solder the wires to `J1` (1.27 mm pitch) on the back (`B.Cu`), matching pins 1–8 by number. Keep any wire and solder on the switch side at or below 0.60 mm.
@@ -411,25 +418,24 @@ The drum, `left_wheel`, is 30.40 mm in diameter and 8.40 mm wide. It rolls verti
 
 Get 04a and the following parts from 04c: the drum, the bearing, the encoder retainer `left_encoder_retainer` and 2 tubular board retainers `left_corner_washer`. Solder the [8 leads](#corner-wires) to `04L CORNER J1` first.
 
-**Do not insert the 3 switches yet.** They go in at step 8.
+**Do not insert the 3 switches yet.** They go in at step 9.
 
 | Part to fix | Screw | Quantity | When to tighten |
 | --- | --- | ---: | --- |
 | `05L ENC` ears | M2×5 (UC-0205) | 2 | Step 1 of this section |
-| `04L CORNER` tubular retainers | M2×5 (UC-0205) | 2 | Step 7 of this section |
-| Encoder retainer | M2×6 (UC-0206) | 2 | Step 7 of this section |
+| `04L CORNER` tubular retainers | M2×5 (UC-0205) | 2 | Step 8 of this section |
+| Encoder retainer | M2×6 (UC-0206) | 2 | Step 8 of this section |
 | Window-frame clamps | M2×6 (UC-0206) | 2 | Step 3 of the next section |
 
 1. Check that the 2 inserts in the encoder retainer sit no higher than their seats. Lower `05L ENC` straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten <Screws joint="enc-ears" short /> alternately. You can retighten these screws even after fitting the drum.
 2. Support the retainer from below, line up the flat on the shaft and slide the drum on. Insert the 4.04 mm diameter pin of the bearing into the 4.30 mm diameter hole on the opposite side. The pin goes 0.44 mm into the hole, and the 6.50 mm diameter shoulder faces the side of the drum. Use no shims or locating pins.
-3. Match the numbers on the 2.54 mm pitch rear pads of `05L ENC J1` and `04L CORNER J2`. Pin 1 is A, pin 2 is B and pin 3 is GND. Solder 3 thin wires (4.68 / 9.53 / 13.72 mm from pin 1, insulated OD up to 0.56 mm), check continuity and secure the insulation.
+3. Solder 3 thin wires (4.68 / 9.53 / 13.72 mm from pin 1, insulated OD up to 0.56 mm) to the 2.54 mm pitch rear pads of `05L ENC J1` and `04L CORNER J2`, matching the numbers. Pin 1 is A, pin 2 is B and pin 3 is GND. Check continuity, then secure the insulation.
 4. Before inserting the switches, bring `04L CORNER` to the bearing from the front and insert the tab on the board into the notch in the bearing. If it does not go in by hand, do not force it. Check the groove and the notch for printing burrs.
 5. Hold the retainer, the 2 boards, the drum and the bearing together and line up the side of the bearing with the cut corners with the groove on the back of 04a. Move both ends of the 3 wires together and slide everything in 32 mm, perpendicular to the window.
 6. Push the bearing toward the tab on the board. Check that the back of the bearing is within 0.25 mm of the groove wall and that the drum turns lightly.
-7. Put the tubular retainers over the large holes in `04L CORNER` and secure them with <Screws joint="corner-retainers" short />. Secure the encoder retainer with <Screws joint="enc-retainer" short />. Then check again that the drum turns lightly through a full revolution and that the encoder body does not tilt or rattle.
-8. Check that no terminals or wires are pinched. Support `04L CORNER` from behind with a finger and insert the 3 switches. `SK1` and `SK3` face the same way, and only `SK2` is rotated 180°. Without support, a socket can tear the pads off the board.
-
-If the outline of `04L CORNER` is at the small end of its tolerance, the back of the bearing can sit more than 0.25 mm from the groove wall, which leaves the drum pin with too little engagement. **Only in that case**, stick polyimide tape, 0.05–0.06 mm thick, to the end face of the tab on `04L CORNER`. Add 1 layer at a time and check again, up to 3 layers. If the gap is still over 0.25 mm with 3 layers, or if the pin still rattles or comes out, do not use it in that state.
+7. **Only if the back of the bearing is more than 0.25 mm from the wall**, adjust it before you tighten any screws. This can happen when the outline of `04L CORNER` is at the small end of its tolerance, and it leaves the drum pin with too little engagement. Draw out everything you slid in at step 5 together and free the tab on `04L CORNER` from the notch in the bearing. Stick 1 layer of polyimide tape, 0.05–0.06 mm thick, to the end face of the tab, then reassemble from step 4 and measure again. If that is not enough, add 1 layer at a time, up to 3 layers. If the gap is still over 0.25 mm with 3 layers, or if the pin still rattles or comes out, do not use it in that state.
+8. Put the tubular retainers over the large holes in `04L CORNER` and secure them with <Screws joint="corner-retainers" short />. Secure the encoder retainer with <Screws joint="enc-retainer" short />. Then check again that the drum turns lightly through a full revolution and that the encoder body does not tilt or rattle.
+9. Check that no terminals or wires are pinched. Support `04L CORNER` from behind with a finger and insert the 3 switches. `SK1` and `SK3` face the same way, and only `SK2` is rotated 180°. Without support, a socket can tear the pads off the board.
 
 A little movement of the drum along its axle is normal. By design, the clearances between the drum and the supports on its two sides add up to 0.46 mm, with 0.10 mm at the rear and 0.36 mm at the front.
 
@@ -499,10 +505,10 @@ Screws: <Screws joint="usb-boards optical-board" />. The rear USB boards `03L·R
 3. Tighten 2 M2×5 screws per board. Check that solder on the back is not lifting the board.
 4. With USB-C and cells disconnected, check that `rear_switch_slider` engages `SW1`. Test both positions, then return it to OFF.
 5. Rest the edges of the LM18-LSI lens on the left and right steps of the right optical mount, with its lower end against the stop.
-6. Press the sensor on `06R OPT` flat against the lens, fit the board holes over the locating pins and tighten 2 M2×5 screws. If the lens moves, or if the parts only meet when the screws pull them together, stop tightening and check the seats for burrs and the height of the solder.
+6. Turn side `B` of `06R OPT` toward the optical mount and press the sensor flat against the lens. Fit the board holes over the locating pins and tighten 2 M2×5 screws from side `F`. If the lens moves, or if the parts only meet when the screws pull them together, stop tightening and check the seats for burrs and the height of the solder.
 
-<Figure id="rear-and-optical" alt="At left, the lens and right optical board line up with the optical mount. The upper right shows the rear USB screw locations and J2, and the lower right shows the cup from plate 05 over the mount.">
-Use 2 M2×5 screws per rear USB or optical board. `J2` is the only connector for wiring on the rear board and takes 1 FFC.
+<Figure id="rear-and-optical" alt="At left, the lens and right optical board line up with the optical mount, with the lens on side B of the board and the sensor body and screw heads on side F. The upper right shows the rear USB screw locations and J2, and the lower right shows the cup from plate 05 over the mount.">
+Use 2 M2×5 screws per rear USB or optical board. The rear board has 1 connector for the wiring inside the case, `J2`, which takes an 8-pin FFC.
 </Figure>
 
 ### Battery bay and battery wires {/* #phase-4-8 */}
@@ -546,7 +552,7 @@ Keep wires away from the screw bosses and rim. Check battery wire insulation and
 
 **All tests and measurements in this paragraph are for builds from scratch only.** Complete battery wire fixture tests before plugging into `J1`. Finish powered tests of the right main board before connecting the optical board. Verify TP1, TP2, TP6, TP7 and TP12 are each below 0.3 V relative to TP3.
 
-With the official kit, skip these checks and start from step 1 below.
+With the official kit boards, skip these checks and start from step 1 below.
 
 **Keep `SW1` OFF and the USB-C cables and cells disconnected.** The gap is the distance you lift the upper shell straight up from the closed position, with both case halves parallel. Work through Figure 12 from right to left. If a wire goes taut or its insulation rubs, do not go any further.
 
@@ -603,7 +609,7 @@ Insert the ball from outside. Turn the bezel 18° counterclockwise to lock it. T
 
 ### Conditions for inserting AA cells {/* #phase-5-3 */}
 
-**For the official kit**, confirm that you [checked for shorts and fuse continuity](#phase-2-11), [checked the polarity of the battery plug](#phase-2-9), [verified LED polarity before inserting the switches](#phase-2-4) and [fully seated and locked the FFCs](#phase-4-11). On the right, keep cells and USB disconnected until you close the lower base, fit the 55 mm ball and turn the octagonal bezel 18° counterclockwise to lock it. Never power the right half with the ball removed or look into the optics. Once these checks pass, go to [inserting the cells](#phase-5-4).
+**If you are using the official kit boards**, confirm that you [checked for shorts and fuse continuity](#phase-2-11), [checked the polarity of the battery plug](#phase-2-9), [verified LED polarity before inserting the switches](#phase-2-4) and [fully seated and locked the FFCs](#phase-4-11). On the right, keep cells and USB disconnected until you close the lower base, fit the 55 mm ball and turn the octagonal bezel 18° counterclockwise to lock it. Never power the right half with the ball removed or look into the optics. Once these checks pass, go to [inserting the cells](#phase-5-4).
 
 **The following tests are for builds from scratch only.** Do not fit real cells if test results are unknown. Verify board protection and temperature tests, wiring insulation, strain relief, pull and clearance checks, reverse current and assembled operation on a battery simulator.
 

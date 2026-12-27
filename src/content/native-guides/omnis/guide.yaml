@@ -231,7 +231,7 @@ handsolder:
     qty: 1
     place: { ja: "`06R OPT`", en: "`06R OPT`" }
     side: front
-    source: *solder
+    source: doc:設計者提供の確定仕様（2026-12-27、06R OPT の F 面と B 面、U1 と J1 のはんだ面）
 
 parts:
   - name: { ja: スイッチ, en: Switches }
@@ -376,7 +376,7 @@ figures:
     file: fig-05-pcb-overview-7boards.webp
     width: 1600
     height: 1000
-    sha256: 16b1b73f0c893d9383d937c6cbaf56b264abe475f475a530fb30584428967f86
+    sha256: 94add1640bfbd3cf745444efa911124bb7831805ef6d485c06a4f910ae0ab36a
     focus: [ 300, 285 ]
   screw-map:
     file: fig-03a-screw-map.webp
@@ -411,7 +411,7 @@ figures:
     file: fig-06-pcb-handsolder-map.webp
     width: 1600
     height: 1000
-    sha256: c8443f963ec9bd45ab7924e67f52879b9292939c94d94bad5ff4e784820e5a59
+    sha256: 3d4d02f65b3fefb6ede3e59cc10950cc34f87b2c2ba9c7ab18acb282673c7b72
     focus: [ 330, 790 ]
   left-module:
     file: fig-07-left-encoder-mount.webp
@@ -429,7 +429,7 @@ figures:
     file: fig-08-right-sensor-and-cup.webp
     width: 1600
     height: 1000
-    sha256: 3dee9c240c2b297599b868c0e419c7bfb0dc438efbfcb4408828788865499183
+    sha256: cbb5cd317b2a8cff2dae349dbcf5b54260794b042793f0144a14716a19e4490f
     focus: [ 400, 480 ]
   harnesses:
     file: fig-09-internal-wiring-harness.webp
@@ -441,7 +441,7 @@ figures:
     file: fig-14-case-opening.webp
     width: 1600
     height: 1000
-    sha256: e9e3b12dd5ebc1711259809308e8fb7fb95df97290f2a737b8dffa1fc8e5e6b8
+    sha256: 470fe652b2a05518932b5b620615bb74096b3226c67135f892dcde9cd6a75531
     focus: [ 300, 540 ]
   base-screws:
     file: fig-10-base-closure-screws.webp
