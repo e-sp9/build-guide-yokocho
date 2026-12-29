@@ -280,7 +280,7 @@ parts:
     source: &wiring doc:omnis-keyboard@55761e5f case/README.md「用意する部品」と「配線の長さと曲げ方」
   - name: { ja: 左コーナー配線, en: Left corner wires }
     qty: 8
-    spec: { ja: JST SH 8極プラグ付き（プラグ1個）。CORNER J1とMAIN J4、外径0.65 mm以下・各53 mm, en: "On 1 JST SH 8-pin plug. CORNER J1 to MAIN J4, up to 0.65 mm OD, 53 mm each" }
+    spec: { ja: JST SH 8極プラグ付き（プラグ1個、1.0 mmピッチ）。CORNER J1（1.27 mmピッチ）とMAIN J4、外径0.65 mm以下・各53 mm, en: "On 1 JST SH 8-pin plug (1.0 mm pitch). CORNER J1 (1.27 mm pitch) to MAIN J4, up to 0.65 mm OD, 53 mm each" }
     source: *wiring
   - name: { ja: 光学ハーネス, en: Optical harness }
     qty: 1
@@ -292,7 +292,7 @@ parts:
     source: *wiring
   - name: { ja: 正極端子と電池小基板をつなぐ線, en: Positive contact wires }
     qty: 2
-    spec: { ja: 赤い耐熱被覆線、外径1.20 mm。左7.99 mm・右8.99 mm, en: "Red heat-resistant wire, 1.20 mm OD. 7.99 mm left, 8.99 mm right" }
+    spec: { ja: 赤い耐熱被覆線、AWG24・外径1.20 mm。左7.99 mm・右8.99 mm, en: "Red heat-resistant wire, AWG24, 1.20 mm OD. 7.99 mm left, 8.99 mm right" }
     source: *wiring
   - name: { ja: 渡り線, en: Jumper wires }
     qty: 3
@@ -377,7 +377,7 @@ figures:
     file: fig-05-pcb-overview-7boards.webp
     width: 1600
     height: 1000
-    sha256: 982a0332e005ec14b2dc7549d7022c8bff99868eaf3de71ba5af520fc4d4b2ae
+    sha256: be321d17c48c745565880d029da177e2ebd30ec3b0cdc1e8652218bdd6b1cb6b
     focus: [ 300, 285 ]
   screw-map:
     file: fig-03a-screw-map.webp

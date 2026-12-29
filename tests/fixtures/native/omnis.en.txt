@@ -90,11 +90,18 @@
 
 ### barebone | - | Starting from a finished barebone unit
 
-1. Insert the switches. If you cannot support the sockets from behind, open the case first, then connect the plugs while closing it once the switches are in. On the left corner, only SK2 (right click) is rotated 180°.
+1. Insert the 40 switches from the front. The 4 on the left corner also fit through the key windows with the octagonal frame in place.
 2. Fit the keycaps. For the 4 caps on the left corner, follow steps 5 and 6 of the octagonal frame section to check their orientation and travel.
-3. Fit the ball and bezel. Keep the right half unpowered until the bezel is locked.
+3. Turn the right bezel 18° clockwise to remove it, then insert the ball and refit the bezel. Keep the right half unpowered until the bezel is locked.
 4. Insert the AA cells.
 5. Test the keyboard. The same section introduces the Omnis Studio demo.
+
+### front-switches | - | Inserting switches from the front
+
+1. Match the orientation. The sockets are rotated 180° at 13 positions: 5 on the left main board (Q, R, T, G and B), 7 on the right main board (/, P, O, K, I, M and Option, the thumb key on the little finger side) and 1 on the left corner (the lower key, right click, SK2). Shine a light into the hole from the front to find the terminal holes in the socket, or check Figure 7 for the rotated positions and Figure 10 for the key layout. Figure 7 shows the boards from behind, so left and right are swapped when you look from the front.
+2. Check the terminals, then press slowly. Every time, check that the 2 metal terminals on the back of the switch are straight. Set the switch level in the hole in the plate and press it square to the plate from directly above.
+3. Never apply force if you feel a hard catch or resistance. It means that a terminal has missed its hole in the socket. Pull the switch straight out at once and check again for bent terminals and the 180° orientation. Forcing it can tear the socket on the back off together with its pads.
+4. Test every key once all 40 switches are in. Do this after you have fitted the ball and bezel and inserted the cells. If a key does not respond, set SW1 to OFF, disconnect USB-C and the cells, then pull the switch out and look for a folded terminal. The macro key types nothing by default, so check that pressing it stops scrolling that is still running on.
 
 ### chapter-1-1 | - | When to stop
 
@@ -187,10 +194,10 @@
 | Rubber feet | 12 | Ø7.90 × 2.20 mm |
 | Keycaps | 40 | 6 custom profiles |
 | Same-side FFC | 2 | 8 pins, 1.0 mm pitch, 120 mm overall, each MAIN J3 to USB J2 |
-| Left corner wires | 8 | On 1 JST SH 8-pin plug. CORNER J1 to MAIN J4, up to 0.65 mm OD, 53 mm each |
+| Left corner wires | 8 | On 1 JST SH 8-pin plug (1.0 mm pitch). CORNER J1 (1.27 mm pitch) to MAIN J4, up to 0.65 mm OD, 53 mm each |
 | Optical harness | 1 | With a JST SH 6-pin plug. OPT J1 to MAIN J5, 0.40–0.45 mm OD, bundled section 86 mm |
 | Battery wire sets | 2 | Red and black stranded AWG24 on a JST PH 2-pin plug, 0.90–1.20 mm OD. Red 79 mm left, 65 mm right; black 117 mm left, 116 mm right |
-| Positive contact wires | 2 | Red heat-resistant wire, 1.20 mm OD. 7.99 mm left, 8.99 mm right |
+| Positive contact wires | 2 | Red heat-resistant wire, AWG24, 1.20 mm OD. 7.99 mm left, 8.99 mm right |
 | Jumper wires | 3 | ENC J1 to CORNER J2, up to 0.56 mm OD, 6.75 / 10.83 / 15.04 mm |
 | Threaded inserts | 32 | M2, 3.0 mm long, 3.5 mm OD, installed in kit |
 
@@ -300,8 +307,8 @@
 1. Solder 1 protection fuse (1206, 0.75 A) to F1 on the front of each 07L·R LUG.
 2. With no cell or USB connected, plug the red and black leads on the JST PH 2-pin plug into J1 on the back of each main board as a trial. Compare them with the 1, + and − markings on the board. Red must be at pin 1 (+) and black at pin 2 (−).
 3. If they are reversed, swap the terminals in the plug and repeat the trial fit. If they are correct, unplug the leads from J1 and go on.
-4. Solder the ends of the red heat-resistant wire (1.20 mm OD, 7.99 mm left, 8.99 mm right) to the positive Takachi IT-3SP and front pad J1 on the lug board.
-5. Solder the red lead of the plug (79 mm left, 65 mm right) to J2 on the lug board and the black lead (117 mm left, 116 mm right) to the negative IT-3SM. Use stranded AWG24 wire with an insulated OD of 0.90–1.20 mm. The lengths run from the solder joint to the exit of the plug.
+4. Solder the ends of the red heat-resistant wire (AWG24, 1.20 mm OD, 7.99 mm left, 8.99 mm right) to the positive Takachi IT-3SP and front pad J1 on the lug board. With the board turned as in Figure 7, J1 is the large pad on the left and J2 is the small pad at the upper right.
+5. Solder the red lead of the plug (79 mm left, 65 mm right) to front pad J2 on the lug board and the black lead (117 mm left, 116 mm right) to the negative IT-3SM. Use stranded AWG24 wire with an insulated OD of 0.90–1.20 mm. The lengths run from the solder joint to the exit of the plug.
 6. Insulate the joints with heat-shrink tubing. Cover the entire wire between the positive contact and fuse as well.
 7. Check continuity from the positive contact through the fuse to pin 1 of the plug, and from the negative contact to pin 2. Pins 1 and 2 must be isolated from each other.
 
@@ -323,17 +330,20 @@
 
 ### phase-3-6 | - | Back up and flash each half separately
 
-1. Pass the rear board protection and cable acceptance tests. Remove the cells and 06R OPT, and power off the board and probe.
-2. On the back of the main board, connect TP11 to probe GND first. Connect TP7 (VSYS) to the VTref input, TP8 to SWDIO and TP9 (SWDCLK) to SWCLK. Connect TP10 to nRESET if supported. Disable probe power and stop signal output while the board is unpowered.
-3. Use a 5 V supply limited to 100 mA. Do not power from a computer USB port. Switch off if the limit trips.
-4. Save Flash and UICR, then flash and verify the test ELF for that side. Avoid mass erase.
+1. On the left, solder the 8 leads to 04L CORNER J1 at the bench before applying any power, and check their continuity and insulation. Do not plug them into 01L MAIN J4 yet.
+2. Pass the rear board protection and cable acceptance tests. Remove the cells and 06R OPT, and power off the board and probe.
+3. On the back of the main board, connect TP11 to probe GND first. Connect TP7 (VSYS) to the VTref input, TP8 to SWDIO and TP9 (SWDCLK) to SWCLK. Connect TP10 to nRESET if supported. Disable probe power and stop signal output while the board is unpowered.
+4. Use a 5 V supply limited to 100 mA. Do not power from a computer USB port. Switch off if the limit trips.
+5. Save Flash and UICR, then flash and verify the test ELF for that side. Avoid mass erase.
 
 ### phase-3-7 | - | Calibration and protection tests
 
 1. Calibrate system and USB voltages temporarily using the test image. On the right, check shutdown, discharge and lockout with an oscilloscope before measuring TP12. Leave the optical board disconnected.
 2. Follow the README to switch to a current-limited battery simulator and measure the battery side. Use a probe that tracks the target voltage.
 3. Return to the test supply, save calibration and recheck voltages and protection. The left must also pass the USB path load test.
-4. Insert the switches and check the continuity of every key, 1 at a time. There are 22 on the left and 18 on the right. On the left, first connect 04L CORNER with the 8 leads. The macro key sends nothing with the normal image, so check its continuity here.
+4. Turn off the 5 V supply and the SWD probe output. Check that the AA cells and right 06R OPT are disconnected, so that the board has no power at all.
+5. Insert the switches for the side under test temporarily, supporting each socket with a finger from behind the board. There are 22 on the left and 18 on the right. Check Figure 7 for the positions rotated 180°. On the left, also plug the 8 leads into 01L MAIN J4 temporarily, with pin 1 at the 1 marking.
+6. Switch on the current-limited 5 V supply and check the continuity of every key, 1 at a time. On the left, also check SK18 (Cmd) and SK4 (macro) pressed together. The macro key sends nothing with the normal image, so check its continuity here.
 
 ### phase-3-10 | - | Flash the normal image
 
@@ -386,16 +396,16 @@
 1. Check that the 2 inserts in the encoder retainer sit no higher than their seats. Lower 05L ENC straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten 2 M2×5 screws alternately. You can retighten these screws even after fitting the drum.
 2. Support the retainer from below, line up the flat on the shaft and slide the drum on. Insert the 4.04 mm diameter pin of the bearing into the 4.30 mm diameter hole on the opposite side. The pin goes 0.44 mm into the hole, and the 6.50 mm diameter shoulder faces the side of the drum. Use no shims or locating pins.
 3. Solder 3 thin wires (6.75 / 10.83 / 15.04 mm from pin 1, insulated OD up to 0.56 mm) to the 2.54 mm pitch rear pads of 05L ENC J1 and 04L CORNER J2, matching the numbers. Pin 1 is A, pin 2 is B and pin 3 is GND. Check continuity, then secure the insulation.
-4. Before inserting the switches, bring 04L CORNER to the bearing from the front and insert the tab on the board into the notch in the bearing. If it does not go in by hand, do not force it. Check the groove and the notch for printing burrs.
+4. Before inserting the switches, bring 04L CORNER to the bearing from the front and insert the tab on the board into the notch in the bearing. If it does not go in by hand, do not force it. Check the groove and the notch for printing burrs. The outline of 04L CORNER is already adjusted, so there is no need to file it.
 5. Hold the retainer, the 2 boards, the drum and the bearing together and line up the side of the bearing with the cut corners with the groove on the back of 04a. Move both ends of the 3 wires together and slide everything in 32 mm, perpendicular to the window.
-6. Push the bearing toward the tab on the board, away from the drum. Check that it moves no more than 0.09 mm from its design position and that the drum turns lightly. With the bearing held there, slide a 0.15 mm feeler gauge between the back of the bearing and the groove wall. If it fits, the movement calculated from the design dimensions is within 0.09 mm.
-7. Only if the bearing moves more than 0.09 mm, adjust it before tightening the screws in step 8. This can happen when the outline of 04L CORNER is at the small end of its tolerance. The bearing then moves too far and leaves the drum pin with too little engagement. Draw out everything you slid in at step 5 together and free the tab on 04L CORNER from the notch in the bearing. Stick 1 layer of polyimide tape, 0.05–0.06 mm thick, to the end face of the tab, then reassemble from step 4 and measure again. If that is not enough, add 1 layer at a time, up to 3 layers. If the movement is still over 0.09 mm with 3 layers, or if the pin still rattles or comes out, do not use it in that state.
-8. Put the tubular retainers over the large holes in 04L CORNER and secure them with 2 M2×5 screws. Secure the encoder retainer with 2 M2×6 screws. Then check again that the drum turns lightly through a full revolution and that the encoder body does not tilt or rattle.
+6. Push the bearing lightly toward the tab on the board, away from the drum. Rock the drum gently back and forth and check by eye and fingertip that the pin does not come out or rattle badly, and that the drum turns lightly through a full revolution. You need no measuring tool. The design allows the bearing to move no more than 0.09 mm (0.08 mm nominal) from its design position away from the drum, with the 4.04 mm diameter pin still at least 0.15 mm into the hole in the drum.
+7. Only if there is a lot of play away from the drum and the pin engagement is shallow, adjust it before tightening the screws in step 8. This can happen when the outline of 04L CORNER is at the small end of its tolerance. Draw out everything you slid in at step 5 together and free the tab on 04L CORNER from the notch in the bearing. Stick 1 layer of polyimide tape, 0.05–0.06 mm thick, to the end face of the tab, then reassemble from step 4 and repeat the check in step 6. If that is not enough, add 1 layer at a time, up to 3 layers. If the drum becomes harder to turn, there is too much tape, so remove a layer. If the pin still comes out or rattles with 3 layers, do not use that combination of parts.
+8. Put the tubular retainers over the large holes in 04L CORNER and secure them with 2 M2×5 screws. Secure the encoder retainer with 2 M2×6 screws. Then check again as in step 6. Rock the drum gently back and forth to see that the pin does not come out or rattle badly, and check that nothing is pinched and the drum still turns lightly through a full revolution. Also check that the encoder body does not tilt or rattle.
 9. Check that no terminals or wires are pinched. Support 04L CORNER from behind with a finger and insert the 4 switches. SK1, SK3 and SK4 face the same way, and only SK2 is rotated 180°. Without support, a socket can tear the pads off the board.
 
 図 fig-07-left-encoder-mount.webp 1600x1000
   Upper left, the left corner seen from inside, with the retainer screws, the bearing in red, SK2 rotated 180° and arrows for pulling the window clamps down. Upper right, a section through the drum axle: the bearing pin enters the hole in the drum and the board tab enters the notch in the bearing. A note limits the forward movement to 0.09 mm. Below, 6 stages from joining the parts on the bench to fitting the 4 keycaps.
-  Figure 9. Use 2 M2×5 screws each for the encoder board ears and corner board, and 2 M2×6 each for the encoder retainer and window clamps. The section at upper right shows how the front bearing meets the drum. The dimensions are design values, and the 0.09 mm in red is the limit you check in step 6.
+  Figure 9. Use 2 M2×5 screws each for the encoder board ears and corner board, and 2 M2×6 each for the encoder retainer and window clamps. The section at upper right shows how the front bearing meets the drum. The dimensions are design values. The 0.09 mm in red is also a design limit, so you do not measure it. Check by eye and fingertip as in steps 6 and 8.
 
 ### phase-4-3 | 4.03 | Left window-frame clamps and octagonal frame
 
@@ -456,7 +466,7 @@
 
 1. Turn the two contacts to face each other. Lower the positive IT-3SP into the rear slot and the negative IT-3SM into the front slot from directly above. Point the solder tongues to the left on the left hand and to the right on the right hand.
 2. Turn 07L·R LUG with the fuse up and its back, the side with the name, facing down. On the left hand, J1 (LUG+) is at the front left and J2 at the rear right. On the right hand, J1 is at the rear right and J2 at the front left.
-3. Place 07L·R LUG in the pocket behind the positive contact and fix its back to the seat with insulating double-sided tape.
+3. Place 07L·R LUG in the pocket behind the positive contact and fix its back to the seat with 0.20 mm thick insulating double-sided tape.
 4. Set the leaf spring on its seat. The seat is on the right side of the bay on the left hand and on the left side on the right hand. The hump faces the cell and the bent ends point up.
 5. Move the 2 wires for the main board clear of the battery bay, turn the taller end of the cradle to the negative side and lower the cradle straight down.
 6. From the inside, tighten 4 M2×5 screws a little at a time in a diagonal pattern. If a plastic hole strips, stop there.
@@ -534,7 +544,7 @@
 
 ### phase-5-5 | 5.05 | Testing the keyboard and exploring the Omnis Studio demo
 
-1. If you removed the cells for testing, refit them and switch on. Pair with Omnis 40 on the left over Bluetooth and test the keys on both sides. It is normal that the macro key on the left corner types nothing.
+1. If you removed the cells for testing, refit them and switch on. Pair with Omnis 40 on the left over Bluetooth and test the keys on both sides. If a key does not respond, switch off, disconnect USB-C and the cells, and refit the switch from the front. It is normal that the macro key on the left corner types nothing.
 2. Turn the drum and roll the ball, and check that they behave as listed in Scrolling.
 3. Before using USB, stop the right side by holding Y, P and Enter for 5 seconds. Switch off and remove real cells. With the official kit, you can connect with an ordinary USB-C cable that supports data. If building from scratch, complete the D+ fixture test before connecting the left half to a computer, and use a load-tested port and cable.
 
@@ -544,8 +554,9 @@
 | What you do | What happens |
 | Turn the left drum slowly, or by up to 3 notches | Scrolls 1 step per notch. Pull toward you for down, push away for up |
 | Flick the drum quickly by 4 notches or more | Keeps scrolling, slows down and stops within 1.4 seconds |
-| Turn back 1 notch or press a key or click key while it is still scrolling | Stops at once. The key you pressed is still sent |
+| Turn back 1 notch or press a key or click key while it is still scrolling | Stops at once. The key you pressed is still sent. The macro key (SK4) also stops it but types nothing by default |
 | Turn the drum with Shift held | Scrolls sideways |
+| Turn the drum with any key other than Shift held | Does not keep going on its own, even if you flick the drum quickly |
 | Turn the drum with Nav held | Changes the volume 1 notch at a time. Pull to lower, push to raise. It never keeps going on its own |
 | Roll the right ball with Nav held | Scrolls vertically and horizontally. The pointer stays still |
 
@@ -585,7 +596,7 @@
 | The status light stays off at power-on | The default firmware does not light it. This is not a fault |
 | Nothing happens when you press the macro key | It has no assignment by default. This is not a fault |
 | Left corner unresponsive | With power off, check that the J4 plug is fully in with pin 1 the right way round, the 3 encoder wires and that only SK2 is rotated 180° |
-| The drum is hard to turn | Burrs on the bearing and groove, the position of the bearing, pinched wires |
+| The drum is hard to turn | Burrs on the bearing and groove, the position of the bearing and too much tape, pinched wires |
 
 ## acoustic-foam | - | Acoustic foam (optional)
 
