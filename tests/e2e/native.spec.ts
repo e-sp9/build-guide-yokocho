@@ -123,12 +123,12 @@ for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
   });
 }
 
-test("Omnis: 20表・15図・41の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
+test("Omnis: 26表・15図・42の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
   for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
     await page.goto(path);
-    await expect(page.locator("#guide table")).toHaveCount(20);
+    await expect(page.locator("#guide table")).toHaveCount(26);
     await expect(page.locator("#guide figure")).toHaveCount(15);
-    await expect(page.locator("#guide h3[data-step]")).toHaveCount(41);
+    await expect(page.locator("#guide h3[data-step]")).toHaveCount(42);
     await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
     await expect(page.locator(".fasteners a").first()).toHaveAttribute("href", "#chapter-3-4");
     await expect(page.locator("#guide tr").filter({ hasText: /^\s*(合計|Total)\s*23\s*17\s*40\s*$/ })).toHaveCount(1);
@@ -456,7 +456,7 @@ test.describe("組み立て中の操作", () => {
   test("組立済みの節は、読み込み直しても、日英を切り替えても残る", async ({ page }) => {
     await page.goto("/guides/omnis/#phase-1-2");
     const box = (id: string) => page.locator(`.done input[value="${id}"]`);
-    await expect(page.locator(".done input")).toHaveCount(41);
+    await expect(page.locator(".done input")).toHaveCount(42);
     await box("phase-1-1").check();
     await box("phase-1-2").check();
     await box("phase-1-1").uncheck();
@@ -517,7 +517,7 @@ test.describe("JavaScript が使えないとき", () => {
     await page.goto("/guides/omnis/");
     await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
     await expect(page.locator(".fasteners")).toBeVisible();
-    await expect(page.locator("#guide table:visible")).toHaveCount(20);
+    await expect(page.locator("#guide table:visible")).toHaveCount(26);
     await expect(page.locator(".done:visible, .reader-bar:visible, .nav-search:visible")).toHaveCount(0);
     await page.locator('.manual-body tr[data-joint="cradles"] .spot').click();
     await expect(page.locator("#figure-screw-map")).toBeInViewport();

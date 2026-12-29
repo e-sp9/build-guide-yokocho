@@ -1,17 +1,17 @@
 図 fig-01-hero.webp 1920x1200
-  Front view from above of the 50° split pair in dark gray. The inner corners of both halves have octagonal frames of the same size. The left frame holds an upright drum, two stacked click keys in front of it, a tall macro key behind it and a voice key with beveled shoulders above. The matching dark 55 mm ball sits in the right frame.
+  Front view from above of the 50° split pair in dark gray. The letter keys are deeply dished in the middle. The inner corners of both halves have octagonal frames of the same size. The left frame holds an upright drum, two stacked click keys in front of it, a tall macro key behind it and a voice key with beveled shoulders above. The matching dark 55 mm ball sits in the right frame.
   Figure 1. The scroll drum is on the left and the 55 mm trackball on the right. The left corner has 4 keys. The left and right click keys are stacked in front of the drum, the tall macro key is behind it and the voice key sits above it.
 
 ## sourcing | - | Sourcing
 
 1. Check the board list for 9 boards of 7 types. Get 5 factory-assembled boards and 4 bare boards for hand soldering, which come with no parts fitted.
 2. Gather the hand-soldered parts, screws, hardware and cables. Weights and acoustic foam are optional.
-3. A blank controller needs an initial SWD flash. Do not power it until you have the test equipment and the board protection test procedure.
+3. A blank controller needs an initial SWD flash and tests. Do not power it until you have the 4 pieces of equipment and have read the procedure to the end.
 
 ## print | - | 3D printing
 
 1. Open each file as a project in Bambu Studio to retain part orientation and support settings.
-2. Use Textured PEI Plate at 65 °C for every plate. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic.
+2. For the 11 plates 01a–05, select Textured PEI Plate and set the bed to 65 °C. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic. Only the keycaps on 06 use a different build plate, filament and bed temperature. Switch to the settings for 06 before you print them.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
 4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. In the preview, check that the first layer has no isolated lines outside the slot for the switch clip at G on 02a and at H on 02b, and that layer 5 closes over the foam recesses. Leave the bridge angle on 02a at 90°. It supports both ends of the bridges near the locating hole on the little finger side.
 5. Print the left_wheel_journal bearing on 04c with its pin facing up, as laid out. Do not turn it over, because this layout keeps the bevel on the first-layer edges.
@@ -46,14 +46,14 @@
 | 04b Left octagonal frame | 00:22:45 | 3.29 g |
 | 04c Small parts | 00:54:16 | 14.66 g |
 | 05 Right cup and bezel | 00:57:23 | 16.42 g |
-| 06 Keycaps | 15:51:09 | 63.49 g |
-| Total | 33:05:07 | 440.70 g |
+| 06 Keycaps | 07:47:50 | 67.38 g |
+| Total | 25:01:48 | 444.59 g |
 
 ### keycaps | - | Keycaps and support removal
 
 表 3
 | STL | Count | Where it goes | Shape |
-| keycap_1u.stl | 30 | Letter and modifier keys other than F and J (14 per hand), and the 2 click keys on the left corner | 16.50 mm square, dished. The rim is 0.76 mm above the center |
+| keycap_1u.stl | 30 | Letter and modifier keys other than F and J (14 per hand), and the 2 click keys on the left corner | 16.34 × 16.27 mm (width × depth), deeply dished. The dish is 1.18 mm deep with a radius of 15.30 mm at the center, which is 8.52 mm high |
 | keycap_home.stl | 2 | Left F and right J | The same dish with a raised bar, 0.34 mm high |
 | keycap_thumb_main.stl | 2 | Left Space, right Enter | 1.25u (20.66 × 16.50 mm), convex with symmetrical bevels. The skirt is 0.36 mm shorter |
 | keycap_thumb_sub.stl | 4 | Left Shift and Cmd, right Nav and Option | 1u (16.50 mm square), convex, sloping down toward you |
@@ -61,7 +61,16 @@
 | keycap_macro.stl | 1 | Macro key on the left corner | 34.66 × 16.50 mm (height × width). The upper and lower rear corners are cut 6.20 mm at 45° |
 | Total | 40 |  |  |
 
-1. Keep the caps tilted on their rear edges and retain the painted seams on the underside. Use 0.08 mm regular layers.
+表 4
+| Item | Setting for 06 |
+| Build plate | ANTINSKY Cold PEI (black) or BIQU CryoGrip Pro Glacier. For either one, select Smooth PEI Plate / High Temp Plate in Bambu Studio |
+| Bed | 45 °C from the first layer to the last |
+| Filament | Polymaker Panchroma Matte PLA, with the PolyTerra PLA @BBL A1M preset and a maximum volumetric speed of 22 mm³/s |
+| Nozzle | 220 °C |
+| Layer height | 0.12 mm for the first layer and the flat parts. 0.08 mm for the curve of the dish, the cross-shaped hole and the links to the supports |
+| Automatic supports, brim | Both off |
+
+1. Keep all 40 caps standing on their rear side faces, and retain the painted seams on the underside and the layer heights set for each range.
 2. Let the build plate cool before you take off the keycaps. Flex it slightly and lift them off together with their base plates.
 3. Hold a cap by its left and right sides and slowly tip the end of the base plate toward the side that was on the build plate, so that the support snaps off. If it is stiff, slip thin flush cutters between the support and the cap and cut the links. Twisting with pliers damages the top of the cap.
 4. Remove burrs from the skirt and strings from the cross-shaped hole. Check that anything left on the underside of the top is no higher than 0.25 mm. Push the cap straight onto a switch, and if it is tight, take it off instead of forcing it.
@@ -77,7 +86,7 @@
 3. Before fitting boards, run an M2 screw through each of the 32 inserts once. Turn by hand to check that melted plastic has not blocked the far end. Do not tighten against the bottom of the hole.
 4. If the screw binds or the insert lifts or turns, stop here and check the bore and seat.
 
-表 4
+表 5
 | Part with inserts | Left | Right | Used for, and screw |
 | Upper shell | 5 | 3 | 3 for each base (M2×6). 2 more on the left for the window-frame clamps (M2×6) |
 | Plate | 6 | 6 | 4 for each main board (M2×5), 2 for fixing each plate to the upper shell (M2×6) |
@@ -107,10 +116,11 @@
 
 ## chapter-2 | - | Safety rules
 
-1. Set rear SW1 to OFF and remove both USB-C cables and AA cells before soldering, wiring, opening or closing the case. Do not connect USB-C and a real cell at the same time until the first power-up and short checks are done.
+1. Set rear SW1 to OFF and remove both USB-C cables and AA cells before soldering, wiring, opening or closing the case. Do not connect a cell and USB at the same time, even after the keyboard is finished.
 2. If you see smoke or fire, move away without touching the keyboard and call the fire service.
 3. Do not look into the optics. Once 06R OPT is wired in, keep USB and cells disconnected until the base is closed, the 55 mm ball is in place and the octagonal bezel is locked with an 18° turn.
 4. If you notice an unusual smell, heat or no response to input, immediately set SW1 to OFF, remove the cells and disconnect USB.
+5. If you are building from scratch, connect the Debug Probe only while the cells are out, SW1 is OFF and the rear USB-C supplies 5 V. Do not connect it to a board that has no power or runs from a cell. Read why, and in what order to connect it, first.
 
 ## chapter-3 | - | Parts list
 
@@ -120,7 +130,7 @@
 
 ### chapter-3-2 | - | Boards
 
-表 5
+表 6
 | Marking | Quantity | Color | Surface finish | As delivered |
 | 01L MAIN | 1 | Black | ENIG | Parts fitted on the back |
 | 02R MAIN | 1 | Black | ENIG | Parts fitted on the back |
@@ -130,11 +140,11 @@
 | 06R OPT | 1 | Black | Lead-free HASL | Only the chip parts fitted, on the front |
 | 07L·R LUG | 2 | Black | Lead-free HASL | Bare board, 8.00 × 6.35 mm |
 
-表 6
+表 7
 | Board | Marking | Marked side | Per keyboard | You fit (per board) | Orientation | Role |
 | Left main board | 01L MAIN | Front and back | 1 | SK1–SK18, D23 | 180° (5) Q R B G T | 18 left keys, battery J1, FFC J3, corner J4, reset SW2 |
 | Right main board | 02R MAIN | Front and back | 1 | SK1–SK18, D23 | 180° (7) / P O K I M Option (thumb3, pinky side) | 18 right keys, battery J1, FFC J3, optical J5, reset SW2 |
-| Rear USB board | 03L·R USB | Back | 2 | 4 shell tabs on J1 | — | USB-C J1, FFC J2, power SW1 |
+| Rear USB board | 03L·R USB | Back | 2 | 4 shell tabs on J1 (from the back, up to 0.60 mm high) | — | USB-C J1, FFC J2, power SW1 |
 | Left corner board | 04L CORNER | Front and back | 1 | SK1–SK4, leads J1 and J2 | 180° (1) right click SK2 | 4 corner keys and the encoder connection |
 | Left encoder board | 05L ENC | Back | 1 | ENC1, jumpers J1 | — | Scroll drum rotation |
 | Right optical board | 06R OPT | Front and back | 1 | Sensor U1, leads J1 | — | Trackball tracking |
@@ -146,7 +156,7 @@
 
 ### chapter-3-3 | - | Parts to solder by hand
 
-表 7
+表 8
 | Part | Part number or size | Per keyboard | Location | Side the part sits on |
 | Kailh Choc V2 socket | CPG135001S30 | 40 | 18 on 01L MAIN, 18 on 02R MAIN, 4 on 04L CORNER | Back |
 | Warm white status LED (optional) | 1608 / D23 | 2 | D23 (1 each in left Space and right Enter openings) | Front |
@@ -156,7 +166,7 @@
 
 ### chapter-3-4 | - | Screws and inserts
 
-表 8
+表 9
 | Screw | WILCO part number | Left | Right | Total |
 | M2×5 | UC-0205 | 14 | 12 | 26 |
 | M2×6 | UC-0206 | 9 | 5 | 14 |
@@ -166,7 +176,7 @@
   Screw locations by length. Dark blue marks the 26 M2×5 screws and yellow marks the 14 M2×6 screws. The 10 panels below show one location each, with the screws circled. The left encoder retainer is at bottom right.
   Figure 4. Drive 32 of the 40 screws into inserts. Only the 8 battery cradle screws go directly into plastic. The colors of the labels and circles tell M2×5 (dark blue) from M2×6 (yellow).
 
-表 9
+表 10
 | Joint | Screw | Left | Right | Threads into | Phase and section |
 | Main boards 01L MAIN and 02R MAIN to plate | M2×5 | 4 | 4 | Installed inserts in the plate | Phase 4, "Main boards and plates" |
 | Left encoder board 05L ENC ears | M2×5 | 2 | 0 | Installed inserts in the left encoder retainer | Phase 4, "Left 35° corner and drum" |
@@ -181,7 +191,7 @@
 
 ### chapter-3-5 | - | Other parts
 
-表 10
+表 11
 | Part | Per keyboard | Specification |
 | Switches | 40 | Kailh Choc V2 |
 | Trackball | 1 | 55 mm diameter |
@@ -192,7 +202,7 @@
 | AA cells | 2 | Alkaline or NiMH |
 | Weights (optional maximum) | 55 | 19.0 × 11.6 × 3.8 mm, 5 g each |
 | Rubber feet | 12 | Ø7.90 × 2.20 mm |
-| Keycaps | 40 | 6 custom profiles |
+| Keycaps | 40 | 6 custom profiles. The 1u caps are 16.34 × 16.27 mm with a 1.18 mm deep dish |
 | Same-side FFC | 2 | 8 pins, 1.0 mm pitch, 120 mm overall, each MAIN J3 to USB J2 |
 | Left corner wires | 8 | On 1 JST SH 8-pin plug (1.0 mm pitch). CORNER J1 (1.27 mm pitch) to MAIN J4, up to 0.65 mm OD, 53 mm each |
 | Optical harness | 1 | With a JST SH 6-pin plug. OPT J1 to MAIN J5, 0.40–0.45 mm OD, bundled section 86 mm |
@@ -263,12 +273,12 @@
 ### phase-2-2 | 2.02 | Where to solder
 
 図 fig-06-pcb-handsolder-map.webp 1600x1000
-  The top row shows the main boards from behind. There are 5 red sockets on the left and 7 on the right, including Option on the pinky side. Below is the back of the left corner board, where only the lower right click socket SK2 is red out of 4 sockets, with 8 leads at J1 and 3 at J2. The upper and lower encoder tabs, USB tabs, a side view of the optical board, fuse with red wires and front D23 LEDs follow. On the optical board, the U1 body sits on side F at the top and the J1 wires enter from side B at the bottom.
+  The top row shows the main boards from behind. There are 5 red sockets on the left and 7 on the right, including Option on the pinky side. Below is the back of the left corner board, where only the lower right click socket SK2 is red out of 4 sockets, with 8 leads at J1 and 3 at J2. The upper and lower encoder tabs, the 4 shell tabs of the rear USB board with a section view, a side view of the optical board, fuse with red wires and front D23 LEDs follow. In the USB section, solder fills the slot from the back and stands no more than 0.60 mm high. On the optical board, the U1 body sits on side F at the top and the J1 wires enter from side B at the bottom. On side F, only the 6 joints at J1 are kept to 0.30 mm. The 16 pins of U1 are not trimmed.
   Figure 7. Rotate the red sockets 180°. On the left corner, only the lower one, SK2, is rotated. In this rear view, the 2 click keys at the front of the keyboard appear on the right and the macro key at the rear appears on the left. The optional D23 goes on the front.
 
 ### phase-2-3 | 2.03 | Reversed main board sockets
 
-表 11
+表 12
 | Board | Rotated 180° | Positions |
 | 01L MAIN | 5 | Q (SK11), R (SK14), T (SK15), G (SK10), B (SK5) |
 | 02R MAIN | 7 | P (SK11), / (SK1), O (SK12), I (SK13), K (SK8), M (SK4), Option on the pinky side (SK18, thumb3) |
@@ -280,6 +290,11 @@
 
 ### phase-2-4 | 2.04 | Status LEDs (optional)
 
+1. On the front (F.Cu), fit 1 warm white 1608 surface-mount LED at D23 in each SK17 switch opening for left Space and right Enter. Point the green cathode mark toward the front silkscreen line.
+2. Before you apply power for the first time, check the polarity with a multimeter in diode mode. With red on the anode and black on the cathode, the meter shows a voltage or the LED glows faintly. With red and black swapped, neither happens. If the LED is reversed, resolder it.
+3. If your meter shows no change either way, check the mark under magnification. If you still cannot tell, lift one end of the LED and measure again. Do not apply power until you are sure of the polarity.
+4. Check that the switch does not touch the LED.
+
 ### phase-2-5 | 2.05 | Left 35° corner sockets
 
 ### phase-2-6 | 2.06 | Left encoder board
@@ -290,17 +305,20 @@
 
 ### phase-2-7 | 2.07 | Rear USB boards
 
-1. Check that the 4 shell tabs of the USB-C connector J1 are soldered. If they are not, solder them from the back.
-2. Measure the height of the solder and tabs on the back. If it is more than 0.60 mm, reduce it.
-3. Check that the 4 tabs have continuity to GND and that the connector does not rattle when moved back and forth.
+1. Look at the 4 slots on the back. The tabs are shorter than the board is thick and do not come through to the back. If the slots already have solder in them, start from step 3.
+2. From the back, flow solder into all 4 slots until they are filled.
+3. Measure how far the solder stands above the back at all 4 slots, and keep it at or below 0.60 mm. If it is higher, wick some away. Otherwise the board will not sit flat on its seat in the case.
+4. Hold one meter probe on the GND pad on the back. Touch the other probe to the solder on each of the 4 tabs and to the shell on the front. Check that all of them have continuity and that the connector does not rattle when moved back and forth.
+5. Check that the VBUS_P pad and the GND pad on the back are not shorted. Do not power a board that fails any check in step 4 or 5.
 
 ### phase-2-8 | 2.08 | Right optical board
 
 1. Cover the opening and body of the U1 (PMW3610DM-SUDU) with polyimide tape.
 2. The sensor body sits on side F. Insert the terminals from side F and align pin 1 with the square pad. Both sides have the square pad and the 1 marking. Seen from the front of side F, they are at the right end of the upper row, and seen from the front of side B, at the left end of the upper row.
-3. Quickly solder the 16 terminals that come through to side B, using no-clean flux. Do not wash the board.
+3. Quickly solder the 16 terminals that come through to side B, using no-clean flux. Do not wash the board. These 16 do not need trimming. The optical seat in the case has a relief for each terminal, 1.70 mm square and 1.20 mm deep. Only check that there are no bridges to neighboring terminals and no blobs too large to fit the relief.
 4. 06R OPT J1 has through holes at 1.27 mm pitch. Take the 6 leads on the JST SH 6-pin plug (0.40–0.45 mm insulated OD, bundled section 86 mm). Feed their free ends through from side B and solder them on side F. Match pins 1–6 by number.
-5. Keep the combined height of the bare wires and solder at J1 on side F, the sensor body side, at or below 0.30 mm. Remove the tape, pass the LM18-LSI lens through the rectangular window in the middle of the board from side B and check that it sits flush against the sensor. Leave the optical board disconnected from the main board.
+5. Trim only the 6 joints at J1. Cut the bare wires that come out on side F, the sensor body side, and keep the height at or below 0.30 mm including the solder. Measure all 6. Side F faces the parts on the main board inside the case, so anything higher will touch them.
+6. Remove the tape, pass the LM18-LSI lens through the rectangular window in the middle of the board from side B and check that it sits flush against the sensor. Leave the optical board disconnected from the main board.
 
 ### phase-2-9 | 2.09 | Battery lug boards and contacts
 
@@ -318,34 +336,101 @@
 2. Check for a short between pins 1 (+) and 2 (−) of J1 on each main board.
 3. Place one meter probe on TP3 (marked G), the GND reference pad for power measurements. Touch the other probe to TP1, TP4 and TP7 in turn. Verify that none is shorted to GND.
 4. On the right half, also check for a short between pins 1 (power) and 2 (GND) of 06R OPT J1.
+5. For both 03L·R USB boards, make sure you have checked continuity between the shell and GND, and isolation between VBUS_P and GND.
 
 ## swd | - | Initial SWD
 
+### swd-tools | - | Equipment and power order
+
+表 13
+| Equipment | Use and requirements |
+| Raspberry Pi Debug Probe (SC0889) | Flashing and testing over SWD. Use only the 3 wires of the D port. Its signal voltage is fixed at 3.3 V |
+| 5 V supply to the rear USB-C | An ordinary USB charger or a USB port on a computer. It brings the system voltage (VSYS) of the main board to about 3.3 V without a cell |
+| Digital multimeter | DC voltage accuracy within ±(1% of reading + 3 digits). It must show 1.9 V in 1 mV steps and 3.3 V and 5 V in steps of 10 mV or finer, and test continuity and diodes |
+| 2 new AA alkaline cells | Only for the final check, after the SWD wires are off |
+
+1. Check that SW1 is OFF and that no AA cell is fitted.
+2. Supply 5 V to the rear USB-C.
+3. With a multimeter, check that TP7 reads 3.15–3.39 V relative to TP3 (G).
+4. Plug the USB cable of the Debug Probe into your computer.
+
+### to-battery | - | Moving on to battery power
+
+1. Unplug the Debug Probe from the computer first.
+2. Unplug the rear USB-C.
+3. Desolder the 3 SWD wires at TP8, TP9 and TP11 and check that no bridges remain.
+4. Only then insert an AA cell for the first time and set SW1 to ON.
+
+### swd-flow | - | Order of work
+
+表 14
+| Order | Work | Cell | Rear USB-C | Debug Probe |
+| 1 | Checks before power-up and SWD wires | None | Unplugged | Unplugged |
+| 2 | Voltage check | None | Powered | Unplugged |
+| 3 | Backup and test image | None | Powered | Connected |
+| 4 | Key, light and voltage checks, calibration | None | Powered | Connected |
+| 5 | Normal image | None | Powered | Connected |
+| 6 | Removing the SWD wires | None | Unplugged | Unplugged |
+| 7 | Case assembly | None | Unplugged | Unplugged |
+| 8 | Checks on battery power | Fitted | Unplugged | Never connected |
+
 ### phase-3-1 | - | Build test and normal images
 
-表 12
+表 15
 | Target | Test | Normal |
 | 01L MAIN | omnis-bringup-left | omnis-left |
 | 02R MAIN | omnis-bringup-right | omnis-right |
 
-### phase-3-6 | - | Back up and flash each half separately
+### swd-precheck | - | Checks before power-up and SWD wires
 
-1. On the left, solder the 8 leads to 04L CORNER J1 at the bench before applying any power, and check their continuity and insulation. Do not plug them into 01L MAIN J4 yet.
-2. Pass the rear board protection and cable acceptance tests. Remove the cells and 06R OPT, and power off the board and probe.
-3. On the back of the main board, connect TP11 to probe GND first. Connect TP7 (VSYS) to the VTref input, TP8 to SWDIO and TP9 (SWDCLK) to SWCLK. Connect TP10 to nRESET if supported. Disable probe power and stop signal output while the board is unpowered.
-4. Use a 5 V supply limited to 100 mA. Do not power from a computer USB port. Switch off if the limit trips.
-5. Save Flash and UICR, then flash and verify the test ELF for that side. Avoid mass erase.
-
-### phase-3-7 | - | Calibration and protection tests
-
-1. Calibrate system and USB voltages temporarily using the test image. On the right, check shutdown, discharge and lockout with an oscilloscope before measuring TP12. Leave the optical board disconnected.
-2. Follow the README to switch to a current-limited battery simulator and measure the battery side. Use a probe that tracks the target voltage.
-3. Return to the test supply, save calibration and recheck voltages and protection. The left must also pass the USB path load test.
-4. Turn off the 5 V supply and the SWD probe output. Check that the AA cells and right 06R OPT are disconnected, so that the board has no power at all.
+1. On the left, solder the 8 leads to 04L CORNER J1 at the bench and check their continuity and insulation.
+2. Look for solder bridges under magnification. Then measure between TP3 and each of TP1, TP2, TP4, TP5, TP6 and TP7. On the right, measure TP12 as well. A short beep at first is normal. If the beep continues, there is a short.
+3. Check the shell and GND of the rear USB board, the fuse and battery plug polarity and, if fitted, the polarity of D23. Leave the battery plug out of J1.
+4. Connect J3 on the main board to J2 on the rear board with the 8-pin same-side FFC. Check that main pin 1 has continuity to rear pin 8 and main pin 8 to rear pin 1, and that no neighboring pins are shorted.
 5. Insert the switches for the side under test temporarily, supporting each socket with a finger from behind the board. There are 22 on the left and 18 on the right. Check Figure 7 for the positions rotated 180°. On the left, also plug the 8 leads into 01L MAIN J4 temporarily, with pin 1 at the 1 marking.
-6. Switch on the current-limited 5 V supply and check the continuity of every key, 1 at a time. On the left, also check SK18 (Cmd) and SK4 (macro) pressed together. The macro key sends nothing with the normal image, so check its continuity here.
+6. Repeat the measurements in step 2 relative to TP3.
+7. Tack these 3 wires to the back of the main board. Leave TP7 and TP10 without wires. The Debug Probe does not power the board.
+
+表 16
+| Pad | Signal | D port of the Debug Probe |
+| TP11 | GND | GND (black). Attach this one first |
+| TP9 | SWDCLK | SC (orange) |
+| TP8 | SWDIO | SD (yellow) |
+
+### phase-3-6 | - | Measure the voltages and flash the test image
+
+表 17
+| Test point | Pass range (meter reading) |
+| TP4 (USB) | 4.63–5.33 V |
+| TP5 (V1) | 3.15–3.39 V |
+| TP7 (SYS) | 3.15–3.39 V |
+| TP6 (VN) | 4.60–5.20 V |
+| TP1 (B+) | Below 0.3 V |
+| TP12 (1V9, right only) | Below 0.1 V |
+
+1. When every reading passes, keep the power on and plug the Debug Probe into the computer.
+2. Follow the backup steps to save UICR (4,096 bytes) and Flash (1,048,576 bytes). The files hold data unique to your board, so do not publish them.
+3. Flash and verify the test image for that side. For normal flashing, do not use --allow-erase-all or --chip-erase, which lead to a mass erase.
+
+### phase-3-7 | - | Check the keys, light and voltages
+
+1. Keys: Check the continuity of every key, 1 at a time, and make sure that only the key you press responds. On the left, also check SK18 (Cmd) and SK4 (macro) pressed together. The combined result after pressing every key can hide a short between neighbors, so do not rely on it alone. The macro key sends nothing with the normal image, so check its continuity here.
+2. Status light: On a board with D23, run the light test and raise the brightness through 1%, 10%, 50% and 100%. Check that the light goes off by itself after 4.6 seconds and that it goes off at once when told to. If it does not light, stop the test, remove power and check the polarity and solder joints. Skip this step on a board without D23.
+3. Voltage calibration: Following the calibration steps, measure TP6 relative to TP3 with the multimeter and write the reading. Do this while the chip is at 18–28 °C. No cell is used.
+4. Protection on the right hand: Send the test command. Check that power to the optics shuts off by itself, that TP12 falls back below 100 mV and that the optics stay off after a reset. If you cannot confirm this, do not go on.
+5. TP12 on the right hand: Lock the meter to a range that shows 1.9 V in 1 mV steps and read TP12 while it is powered for about 3 seconds. A reading of 1.818–1.981 V passes.
+6. Save the calibration and check that it is still valid after a reset. On the right, run the protection test once more after saving, then release the lockout to return to standby.
 
 ### phase-3-10 | - | Flash the normal image
+
+### swd-remove | - | Remove the SWD wires
+
+1. Unplug the Debug Probe from the computer.
+2. Unplug the rear USB-C.
+3. Measure TP1, TP2, TP4, TP6 and TP7 relative to TP3, plus TP12 on the right. Wait until all of them are below 0.3 V.
+4. Remove the 3 SWD wires from TP8, TP9 and TP11. Clean off the leftover solder and check, both under magnification and with the multimeter, that nothing is shorted to neighboring pads or parts.
+5. On the left, still without a cell, connect the rear USB-C to a computer, check that the letter keys type, then unplug it. If the computer does not recognize the keyboard, try another port or a shorter cable.
+6. Pull out all the temporary switches and, on the left, unplug 01L MAIN J4 before you go back to assembly. Leave the 8 leads soldered to 04L CORNER. You insert the switches and J4 again at step 9 of the left corner section and after fitting the plates.
 
 ## phase-3 | - | Phase 3: Wiring
 
@@ -364,7 +449,7 @@
 
 ### phase-2-10 | 3.03 | Check wire destinations
 
-表 13
+表 18
 | Destination | Main board back | Other end |
 | Rear USB and power | Both J3 | 03L·R USB J2, same-side FFC |
 | Left corner | Left J4, JST SH 8-pin | 04L CORNER J1, 8 leads |
@@ -386,7 +471,7 @@
 
 ### phase-4-2 | 4.02 | Left 35° corner and drum
 
-表 14
+表 19
 | Part to fix | Screw | Quantity | When to tighten |
 | 05L ENC ears | M2×5 (UC-0205) | 2 | Step 1 of this section |
 | 04L CORNER tubular retainers | M2×5 (UC-0205) | 2 | Step 8 of this section |
@@ -414,7 +499,7 @@
 3. Tighten 1 M2×6 screw in each through the bottom opening. Hold the clamp straight as you tighten so that it does not turn clockwise with the screw.
 4. Insert the octagonal frame from outside, square to the window, with the voice key window up. Check that all 4 clips engage and the frame sits flush with the rim. Use no tape or glue. The frame is 60.82 mm wide and 1.60 mm thick.
 5. At the front, fit keycap_1u.stl caps to the upper key (left click) and the lower key (right click). Above the drum, fit keycap_voice.stl with its beveled shoulders along the octagonal frame and its low side toward the drum. Behind the drum, fit keycap_macro.stl with its cut corners along the rear side of the frame.
-6. Press all 4 keys fully and check that none touches the frame and that the drum turns a full revolution. The drum stands 6.80 mm above the face of the frame and 2.57 mm above the highest edge of the click keys.
+6. Press all 4 keys fully and check that none touches the frame and that the drum turns a full revolution. The drum stands 6.80 mm above the face of the frame and 1.90 mm above the highest edge of the click keys.
 
 1. Remove the plate and move the 8 leads aside.
 2. From inside, spread each clip of the octagonal frame outward by about 0.56 mm and pull the frame straight out to the front. You can leave the 4 caps on.
@@ -446,7 +531,7 @@
 4. Turn the left upper shell over. Through the bottom opening, match pin 1 of the 8-pin plug to the 1 marking at 01L MAIN J4 and plug it in square to the board. Check that the wires are not taut.
 
 図 fig-11-switches-and-thumb.webp 1600x1000
-  The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. Below are 18 keys per side and 4 in the left corner. Left click sits above right click, each 16.50 mm square, to the left of the drum. The 34.66 mm tall macro key is to the right and the 29.25 mm wide voice key is above. The octagonal frame is 60.82 mm wide.
+  The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. The cap is shown in section, with a 1.18 mm deep dish on the 1u cap. Below are 18 keys per side and 4 in the left corner. Left click sits above right click, each 16.34 × 16.27 mm, to the left of the drum. The 34.66 mm tall macro key is to the right and the 29.25 mm wide voice key is above. The octagonal frame is 60.82 mm wide.
   Figure 10. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 7 and the outlines on the actual board. The left corner is seen from outside, with the front of the keyboard on the left. Point the low side of the voice key toward the drum and the cut corners of the macro key toward the rear.
 
 ### phase-4-7 | 4.07 | Rear USB boards and right optical board
@@ -475,7 +560,7 @@
 
 ### phase-4-9 | 4.09 | Weights (optional)
 
-表 15
+表 20
 | Compartment center (x, y) | Left | Right |
 | (41.5, 9.4) mm | 9 | 8 |
 | (59.75, 13.1) mm | 9 | No compartment |
@@ -510,7 +595,7 @@
 
 ### phase-4-14 | 4.13 | Screw length summary
 
-表 16
+表 21
 | Length | Used for | Quantity |
 | M2×5 | 8 on 01L MAIN and 02R MAIN, 4 on 03L·R USB, 8 on the battery cradles, 2 on the 04L CORNER retainers, 2 on the 05L ENC ears, 2 on 06R OPT | 26 |
 | M2×6 | 6 on the base, 4 between the plates and upper shells, 2 on the left window-frame clamps, 2 on the left encoder retainer | 14 |
@@ -535,6 +620,11 @@
 
 ### phase-5-3 | 5.03 | Conditions for inserting AA cells
 
+1. The Debug Probe was unplugged from the computer first.
+2. The rear USB-C was unplugged.
+3. The 3 SWD wires at TP8, TP9 and TP11 were desoldered and checked for bridges.
+4. Now insert an AA cell for the first time and set SW1 to ON.
+
 ### phase-5-4 | 5.04 | Inserting the AA cells
 
 1. If the right half is running, hold Y, P and Enter for 5 seconds to stop it. Switch off and unplug USB-C.
@@ -544,13 +634,24 @@
 
 ### phase-5-5 | 5.05 | Testing the keyboard and exploring the Omnis Studio demo
 
-1. If you removed the cells for testing, refit them and switch on. Pair with Omnis 40 on the left over Bluetooth and test the keys on both sides. If a key does not respond, switch off, disconnect USB-C and the cells, and refit the switch from the front. It is normal that the macro key on the left corner types nothing.
+1. Switch on with the cells in place. Pair with Omnis 40 on the left over Bluetooth and test the keys on both sides. If a key does not respond, switch off, disconnect USB-C and the cells, and refit the switch from the front. It is normal that the macro key on the left corner types nothing.
 2. Turn the drum and roll the ball, and check that they behave as listed in Scrolling.
-3. Before using USB, stop the right side by holding Y, P and Enter for 5 seconds. Switch off and remove real cells. With the official kit, you can connect with an ordinary USB-C cable that supports data. If building from scratch, complete the D+ fixture test before connecting the left half to a computer, and use a load-tested port and cable.
+3. Before using USB, stop the right side by holding Y, P and Enter for 5 seconds. Set SW1 to OFF and remove the cells. Connect the left half to a computer with an ordinary USB-C cable that supports data. USB on the right half only supplies power, and the trackball stops while it is connected.
 
-### scrolling | 5.06 | Scrolling
+### status-light | 5.06 | What the status lights show
 
-表 17
+表 22
+| When | Which side | How it lights |
+| Power is switched on | Both | Once, about 2 seconds later. Fades out within 1.5 seconds |
+| Waiting for a Bluetooth connection | Left | 3 soft pulses, cut short when it connects |
+| The Bluetooth profile is switched | Left | As many short flashes as the profile number (1–3) |
+| The preferred output is switched | Left | 1 longer flash for USB, 2 for Bluetooth |
+| A cell is running low | Both | 2 dim flashes on the side with the low cell |
+| The right-hand cell is running low | Left | 3 dim flashes |
+
+### scrolling | 5.07 | Scrolling
+
+表 23
 | What you do | What happens |
 | Turn the left drum slowly, or by up to 3 notches | Scrolls 1 step per notch. Pull toward you for down, push away for up |
 | Flick the drum quickly by 4 notches or more | Keeps scrolling, slows down and stops within 1.4 seconds |
@@ -560,9 +661,9 @@
 | Turn the drum with Nav held | Changes the volume 1 notch at a time. Pull to lower, push to raise. It never keeps going on its own |
 | Roll the right ball with Nav held | Scrolls vertically and horizontally. The pointer stays still |
 
-### phase-5-6 | 5.07 | Cleaning
+### phase-5-6 | 5.08 | Cleaning
 
-### phase-5-8 | 5.08 | Opening the case
+### phase-5-8 | 5.09 | Opening the case
 
 1. Set SW1 to OFF and remove the USB-C cable and cell. On the right, also take off the bezel and ball and support the cup. Remove the M2×6 screws from the base, 3 per hand.
 2. Open the case 4 mm, check that no wire is taut, then open it to 8 mm. Do not go beyond 8 mm until the FFC is out.
@@ -571,7 +672,7 @@
 5. On the right, open to 48 mm, unplug J5 square to the board and take off the lower base. Move the cup 8 mm inward from the window and take it out at an angle through the bottom opening.
 6. On the left, take off the lower base first, then pull the J4 plug 3.2 mm, square to the board, to unplug it.
 
-表 18
+表 24
 | FFC drawn out by | Angle to the rear board |
 | 0.5 mm | 0° |
 | 1 mm | 0° |
@@ -580,20 +681,20 @@
 | 2.5 mm | 16° |
 | 3 mm | 24° |
 
-### phase-5-7 | 5.09 | Troubleshooting
+### phase-5-7 | 5.10 | Troubleshooting
 
-表 19
+表 25
 | Symptom | What to check |
 | Only 1 key does not respond | Bent switch terminals, socket solder joints, a missed 180° turn |
 | No key on the right hand works | Right-hand power, distance between the hands, another Omnis nearby. Press a right-hand key 1 time and wait for the connection |
-| The trackball does not work | Did you unplug USB, switch to battery-side power, wait at least 2 seconds and press a right-hand key? Has the right hand been calibrated? |
+| The trackball does not work | Did you unplug USB, switch to battery-side power, wait at least 2 seconds and press a right-hand key? Has the right hand been calibrated? It does not start if the chip is more than 8 °C away from its temperature at calibration, so press a key again when the room is closer to that temperature |
 | The ball feels heavy or catches | Whether all 3 support balls are fully seated, the cup version, fibers on the clips, bezel orientation |
 | The ball falls out | Whether the sides of the bezel line up with the window |
 | The bezel does not go in | Whether its short side is up and it is turned 18° clockwise |
 | USB-C moves when plugging in or out | 2 M2×5 screws on 03L·R USB, solder on the shell tabs |
 | The base does not close | Pinched harnesses, position of the cup and posts, FFC on 03L·R USB |
 | The lid does not close | Whether both ends of the leaf spring are in the cradle slots, and whether you hooked the clips on the dimple side first |
-| The status light stays off at power-on | The default firmware does not light it. This is not a fault |
+| The status light stays off at power-on | It stays off on a board without the LED, with the build that keeps the light off, and while USB supplies power. None of these is a fault. Otherwise, fit a new cell. If it still stays off, check the LED polarity and solder joints |
 | Nothing happens when you press the macro key | It has no assignment by default. This is not a fault |
 | Left corner unresponsive | With power off, check that the J4 plug is fully in with pin 1 the right way round, the 3 encoder wires and that only SK2 is rotated 180° |
 | The drum is hard to turn | Burrs on the bearing and groove, the position of the bearing and too much tape, pinched wires |
@@ -602,7 +703,7 @@
 
 ### foam-templates | - | Materials and full-size templates
 
-表 20
+表 26
 | Location | Recommended grade | Thickness | Pieces |
 | A. Between the plate and main board | SR-S-24P | 0.9 mm (11.1% nominal compression) | 4 per hand |
 | A. Between the plate and main board | SS-24P | 1.0 mm (20% nominal compression) | 4 per hand |
