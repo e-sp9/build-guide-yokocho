@@ -38,11 +38,11 @@ describe("Omnis の移行", () => {
    * 見本は REV.0 の原稿から書き出した。
    * 表の全セル・図・手順・見出しの ID のどれかが変わると、ここで差分が出る。意図した変更なら pnpm test -u で更新する。
    */
-  it.each(["ja", "en"] as const)("%s の18表・15図・40の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
+  it.each(["ja", "en"] as const)("%s の20表・15図・41の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
     const { guide, tree, outline } = expand(OMNIS, lang);
-    expect(find(tree, "table")).toHaveLength(18);
+    expect(find(tree, "table")).toHaveLength(20);
     expect(outline.figures).toHaveLength(15);
-    expect(outline.sections.filter((s) => s.step)).toHaveLength(40);
+    expect(outline.sections.filter((s) => s.step)).toHaveLength(41);
 
     const out: string[] = [];
     let table = 0;
@@ -84,7 +84,7 @@ describe("Omnis の移行", () => {
   it("REV.0 の造形・インサート・基板・手はんだ部品を内訳から照合する", () => {
     const { guide, contents } = expand(OMNIS, "ja");
     expect(guide.prints).toHaveLength(12);
-    expect(guide.prints.reduce((sum, p) => sum + p.qty, 0)).toBe(68);
+    expect(guide.prints.reduce((sum, p) => sum + p.qty, 0)).toBe(69);
     expect(contents.inserts).toEqual({ slug: "inserts", total: 32 });
     expect(guide.parts.find((p) => p.name.en === "Threaded inserts")?.qty).toBe(contents.inserts?.total);
     expect(guide.boards.map((b) => [b.silk, b.qty])).toEqual([
@@ -94,7 +94,7 @@ describe("Omnis の移行", () => {
     expect(guide.boards.slice(0, 2).map((b) => b.orientation?.en)).toEqual(["180° (5) Q R B G T", "180° (7) / P O K I M Option (thumb3, pinky side)"]);
     expect(guide.parts.find((p) => p.name.en === "Same-side FFC")).toMatchObject({ qty: 2, spec: { en: expect.stringContaining("MAIN J3 to USB J2") } });
     expect(guide.handsolder.find((p) => p.part.includes("D23"))).toMatchObject({ side: "front", qty: 2 });
-    expect(guide.handsolder.find((p) => p.name.en.includes("socket"))?.qty).toBe(39);
+    expect(guide.handsolder.find((p) => p.name.en.includes("socket"))?.qty).toBe(40);
   });
 
   it.each(["ja", "en"] as const)("%s でスイッチ、光学配線、底面、球の固定、電池の順を守る", (lang) => {
@@ -173,7 +173,7 @@ describe("ネジと図の位置", () => {
     expect(spots(tree)).toEqual([]);
     const map = find(tree, "figure").find((f) => f.data!.hProperties!.id === "figure-screw-map")!;
     expect(find(map, "button")[0].data!.hProperties).not.toHaveProperty("data-focus");
-    expect(find(tree, "table")).toHaveLength(18);
+    expect(find(tree, "table")).toHaveLength(20);
   });
 });
 

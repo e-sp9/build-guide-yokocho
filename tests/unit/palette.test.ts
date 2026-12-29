@@ -61,7 +61,7 @@ describe("探す範囲", () => {
   });
 
   it("最初の見出しより前の概要も、ガイドの先頭を指す節として探せる", () => {
-    for (const [lang, base, words] of [["ja", "/guides/", "無線 39"], ["en", "/en/guides/", "wireless 39"]] as const) {
+    for (const [lang, base, words] of [["ja", "/guides/", "Omnis 無線 40"], ["en", "/en/guides/", "Omnis wireless 40"]] as const) {
       for (const query of ["Kailh Choc V2", "RMK 0.9.0", words]) expect(hrefs(query, lang), `${lang} ${query}`).toContain(`${base}omnis/#guide`);
     }
     expect(searchPalette(entries.ja, "RMK 0.9.0", "ja").hits[0]).toMatchObject({ title: "概要", meta: "Omnis" });
@@ -71,7 +71,7 @@ describe("探す範囲", () => {
   it("本文の節は、日英とも概要と見出しの数だけあり、同じ ID を指す", () => {
     const anchors = (lang: "ja" | "en") => index(lang).sections.map((s) => s[1]);
     expect(anchors("ja")).toEqual(anchors("en"));
-    expect(anchors("ja")).toHaveLength(1 + 70);
+    expect(anchors("ja")).toHaveLength(1 + 72);
     expect(anchors("ja")[0]).toBe("guide");
   });
 
