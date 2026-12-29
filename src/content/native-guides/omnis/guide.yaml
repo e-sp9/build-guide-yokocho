@@ -22,9 +22,9 @@ routes:
 
 versions:
   - value: REV.0
-    source: &readme doc:omnis-keyboard@55761e5f case/README.md と設計者提供の確定仕様（2026-12-29）
+    source: &readme doc:omnis-keyboard@07ce7a74 case/README.md と設計者提供の確定仕様（2026-12-29）
   - value: 0.9.0
-    source: doc:omnis-keyboard@55761e5f firmware/README.md（初回通電検査、SWDの接続と電圧測定）
+    source: doc:omnis-keyboard@07ce7a74 firmware/README.md（冒頭、使う機材と電源の順序、初回通電検査、ステータスライト）
 
 keys:
   left: 22
@@ -44,7 +44,7 @@ screws:
   M2x5:
     part: UC-0205
     recount: [ main-boards, usb-boards, cradles, corner-retainers, enc-ears, optical-board ]
-    source: &parts doc:omnis-keyboard@55761e5f case/README.md「ネジと熱圧入インサート」
+    source: &parts doc:omnis-keyboard@07ce7a74 case/README.md「ネジと熱圧入インサート」
   M2x6:
     part: UC-0206
     recount: [ base, plates, window-clamps, enc-retainer ]
@@ -60,7 +60,7 @@ joints:
     insert: true
     into: { ja: プレートの圧入済みインサート, en: Installed inserts in the plate }
     recount: { ja: "`01L MAIN` と `02R MAIN`", en: on `01L MAIN` and `02R MAIN` }
-    source: &joints doc:omnis-keyboard@55761e5f case/README.md「ネジと熱圧入インサート」
+    source: &joints doc:omnis-keyboard@07ce7a74 case/README.md「ネジと熱圧入インサート」
   - id: enc-ears
     screw: M2x5
     left: 2
@@ -166,7 +166,7 @@ boards:
     name: { ja: 背面USB基板, en: Rear USB board }
     faces: back
     qty: 2
-    fit: { ja: J1のシェル脚4か所, en: 4 shell tabs on J1 }
+    fit: { ja: J1のシェル脚4本（裏面から。盛り上がり0.60 mm以下）, en: "4 shell tabs on J1 (from the back, up to 0.60 mm high)" }
     role: { ja: USB-C J1、FFC J2、電源SW1, en: "USB-C J1, FFC J2, power SW1" }
     source: *boards
   # 左35°コーナー（REV.0）
@@ -178,7 +178,7 @@ boards:
     keys: 4
     fit: { ja: SK1〜SK4、配線J1・J2, en: "SK1–SK4, leads J1 and J2" }
     role: { ja: 角の4キーとエンコーダーの中継, en: 4 corner keys and the encoder connection }
-    source: doc:設計者提供の確定仕様（2026-12-29）と omnis-keyboard@55761e5f case/README.md「組み立てる」
+    source: doc:設計者提供の確定仕様（2026-12-29）と omnis-keyboard@07ce7a74 case/README.md「組み立てる」
   - silk: 05L ENC
     name: { ja: 左エンコーダー小基板, en: Left encoder board }
     faces: back
@@ -272,12 +272,12 @@ parts:
     source: *readme
   - name: { ja: キーキャップ, en: Keycaps }
     qty: 40
-    spec: { ja: 専用6形状, en: 6 custom profiles }
+    spec: { ja: 専用6形状。1uは幅16.34 × 奥行き16.27 mm、深さ1.18 mmの深皿, en: "6 custom profiles. The 1u caps are 16.34 × 16.27 mm with a 1.18 mm deep dish" }
     source: *readme
   - name: { ja: 同面FFC, en: Same-side FFC }
     qty: 2
     spec: { ja: 8極・1.0 mmピッチ・全長120 mm、各MAIN J3とUSB J2, en: "8 pins, 1.0 mm pitch, 120 mm overall, each MAIN J3 to USB J2" }
-    source: &wiring doc:omnis-keyboard@55761e5f case/README.md「用意する部品」と「配線の長さと曲げ方」
+    source: &wiring doc:omnis-keyboard@07ce7a74 case/README.md「用意する部品」と「配線の長さと曲げ方」
   - name: { ja: 左コーナー配線, en: Left corner wires }
     qty: 8
     spec: { ja: JST SH 8極プラグ付き（プラグ1個、1.0 mmピッチ）。CORNER J1（1.27 mmピッチ）とMAIN J4、外径0.65 mm以下・各53 mm, en: "On 1 JST SH 8-pin plug (1.0 mm pitch). CORNER J1 (1.27 mm pitch) to MAIN J4, up to 0.65 mm OD, 53 mm each" }
@@ -309,7 +309,7 @@ prints:
   - file: 01a_left_case.3mf
     name: { ja: 左アッパーケース, en: "Left upper shell" }
     qty: 1
-    source: &prints cad:omnis-keyboard@55761e5f case/3mf/ と case/README.md「STLの一覧」（29種類、一式の指紋 4c75a6360b3b）
+    source: &prints cad:omnis-keyboard@07ce7a74 case/3mf/ と case/README.md「STLの一覧」（29種類、一式の指紋 0837df419892）
   - file: 01b_right_case.3mf
     name: { ja: 右アッパーケース, en: "Right upper shell" }
     qty: 1
@@ -358,14 +358,14 @@ prints:
 # spots は、図の中で締結箇所を拡大するときの中心（元画像のピクセル）。
 # 画像を差し替えたら width・height・sha256 を直す前に、座標も図で確かめ直す。
 figures:
-  # 線画と hero は omnis-keyboard@55761e5f の公開STLとケースの生成コードから描いた。メイン基板のコネクタの位置は模式図。
-  # support-balls、battery-bay、bezel-and-battery、acoustic-foam に写る部品の形は、一つ前の版から変わっていない。
-  # battery-bay だけは、電池小基板のランドを HASL の銀色に直した。
+  # 線画と hero は omnis-keyboard@07ce7a74 の公開STLとケースの生成コードから描いた。メイン基板のコネクタの位置は模式図。
+  # 07ce7a74 で形が変わった部品はキーキャップだけ。hero は全体を、left-module と base-screws はクリックキーを描き直した。
+  # plates-and-switches は 1u の断面と寸法を、handsolder-map は 03L·R USB と 06R OPT のはんだの高さを直した。ほかの10点に写る形は変わっていない。
   hero:
     file: fig-01-hero.webp
     width: 1920
     height: 1200
-    sha256: abef6920eb1cbd203e57df29d6b2490fab0d95d23b388156c82d523f44e81b42
+    sha256: 8b1cba01458857add6c7257dbad4404123e5926728601c5f17fe8480e4254a58
     focus: [ 705, 690 ]
   case-exploded:
     file: fig-02-case-exploded.webp
@@ -412,19 +412,19 @@ figures:
     file: fig-06-pcb-handsolder-map.webp
     width: 1600
     height: 1000
-    sha256: b25ac19da2ae2fd8d554a40c01e30839465d0885023e826b49e7dbb422a10eac
+    sha256: 696565d891be144302d5ba98c6a705164137c81a8f09806e03d39a614ef6ee26
     focus: [ 345, 760 ]
   left-module:
     file: fig-07-left-encoder-mount.webp
     width: 1600
     height: 1000
-    sha256: b7e90731c15fadd6fef3a69004345e619f34faa287fa7ef81a8d34bd4695e8be
+    sha256: 3734c97f48737ded7592a20f4e46da6e0b125f77119188b46251b5ca056efb07
     focus: [ 1461, 205 ]
   plates-and-switches:
     file: fig-11-switches-and-thumb.webp
     width: 1600
     height: 1000
-    sha256: 3b5f1e177eb1440dfdab86eba2a937a44adb5a428a6263e1b1592c609165e34d
+    sha256: 551f093b5cf63243668bf248f0608ef82cf6f46dacfbe79938238aac8a7f430a
     focus: [ 800, 742 ]
   rear-and-optical:
     file: fig-08-right-sensor-and-cup.webp
@@ -448,7 +448,7 @@ figures:
     file: fig-10-base-closure-screws.webp
     width: 1600
     height: 1000
-    sha256: 581e8a6215f73ecf530154d7c0bf8a3b5a23a9cccb6bfac29ca8dd9f6f2e80da
+    sha256: 736caa3c060a927a155d96ca1eef11e5dd8fb1e12b951043bf58cac6b6456ba7
     focus: [ 302, 190 ]
   bezel-and-battery:
     file: fig-12-ball-bezel-and-aa-install.webp
@@ -456,7 +456,7 @@ figures:
     height: 1000
     sha256: 408dc6efc5518db0b437908eda0d107572423f9a7eaf55439f4fc9ee0c6b11bc
     focus: [ 1208, 400 ]
-  # フォーム、キー穴、ウエイトの区画、ネジ穴は omnis-keyboard@55761e5f case/foam/ の型紙4枚、
+  # フォーム、キー穴、ウエイトの区画、ネジ穴は omnis-keyboard@07ce7a74 case/foam/ の型紙4枚、
   # プレートと下ベースの外形とリブは同じコミットの公開STLから描いた。
   acoustic-foam:
     file: fig-13-acoustic-foam.webp
