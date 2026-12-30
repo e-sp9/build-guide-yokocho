@@ -1,8 +1,8 @@
 {
   "name": "New On the 15",
   "designer": "Taro Hayashi",
-  "description": "一体型と分割型のどちらかを選んで組み立てる格子配列のキーボードと、充電用ドックのキット。有線と無線の両方で使え、MX互換スイッチをホットスワップで差し替えられる。一部のキーは横長の2Uにでき、LEDもオプションで追加できる。",
-  "descriptionEn": "An ortholinear keyboard that can be built as either a unibody or a split, sold as a kit with a charging dock. It works both wired and wirelessly and takes hotswap MX-compatible switches. Some keys can be built as wider 2u keys, and LEDs are optional.",
+  "description": "一体型と分割型のどちらかを選んで組み立てる格子配列のキーボードと、無線接続時に給電するドックのキット。有線と無線の両方で使え、MX互換スイッチをホットスワップで差し替えられる。一部のキーは横長の2Uにでき、LEDもオプションで追加できる。",
+  "descriptionEn": "An ortholinear keyboard that can be built as either a unibody or a split, sold as a kit with a dock that powers it during wireless use. It works both wired and wirelessly and takes hotswap MX-compatible switches. Some keys can be built as wider 2u keys, and LEDs are optional.",
   "url": "https://github.com/Taro-Hayashi/New-On-the-15",
   "tags": ["一体型", "分割", "オーソリニア", "MX互換", "ホットスワップ", "無線"],
   "shopLinks": [
