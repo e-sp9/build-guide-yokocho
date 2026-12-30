@@ -1,0 +1,10 @@
+{
+  "name": "Split Hacking Keyboard",
+  "designer": "YusukeKBD",
+  "description": "60%配列をもとにした62キーの無線分割キーボード。右手側に19mmトラックボールを備える。はんだ付けが済んだ半完成キットで、バッテリー、Choc v2のスイッチ、キーキャップを取り付けると完成する。スイッチはホットスワップで差し替えられる。",
+  "descriptionEn": "A 62-key wireless split keyboard based on a 60% layout, with a 19 mm trackball on the right half. It is a semi-finished kit that needs no soldering: fit the batteries, Choc v2 switches, and caps to complete it. The switches are hotswappable.",
+  "url": "https://note.com/yusukekbd/n/n179ea11fd6bd",
+  "tags": ["分割", "60%", "ロウスタッガード", "Choc互換", "ホットスワップ", "ロープロファイル", "無線", "トラックボール", "ポインティングデバイス"],
+  "shopLinks": [],
+  "addedAt": "2026-12-31"
+}

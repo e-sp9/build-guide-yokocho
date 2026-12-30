@@ -1,0 +1,10 @@
+{
+  "name": "LiNEA40",
+  "designer": "kay / keyFreaks",
+  "description": "1Uサイズの14mmトラックボールを載せた、格子配列の40%無線分割キーボード。ロータリーエンコーダはキースイッチに置き換えることもできる。2本足のChoc v2スイッチにホットスワップで対応し、XIAO nRF52840などのはんだ付けから組み立てる。",
+  "descriptionEn": "A 40% wireless split keyboard with an ortholinear layout and a 1u trackball that uses a 14 mm ball. The rotary encoder can be swapped for a key switch. It takes two-pin Choc v2 switches in hotswap sockets, and the build starts with soldering the XIAO nRF52840 and other parts.",
+  "url": "https://note.com/i_love_diy/n/n838893337942",
+  "tags": ["分割", "40%", "オーソリニア", "Choc互換", "ホットスワップ", "ロープロファイル", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ"],
+  "shopLinks": [],
+  "addedAt": "2026-12-31"
+}

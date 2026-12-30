@@ -1,0 +1,12 @@
+{
+  "name": "uollp",
+  "designer": "skubmdi",
+  "description": "Kailhの超薄型スイッチCPG1316Sを基板に直接はんだ付けする、薄型の無線分割キーボード。19.05mmピッチの格子配列で、40・48・60キーの3サイズから選べる。XIAO nRF52840とZMKを使い、ケースは3Dプリントで作る。",
+  "descriptionEn": "A thin wireless split keyboard with Kailh CPG1316S ultra-low-profile switches soldered directly to the PCB. The ortholinear layout has a 19.05 mm pitch and comes in 40, 48, and 60-key sizes. It runs ZMK on the XIAO nRF52840 and uses a 3D-printed case.",
+  "url": "https://github.com/skubmdi/uollp",
+  "tags": ["分割", "オーソリニア", "ロープロファイル", "無線", "3Dプリント"],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/8899550" }
+  ],
+  "addedAt": "2026-12-31"
+}

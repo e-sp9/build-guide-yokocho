@@ -386,7 +386,7 @@ test.describe("入力の反映（最後の入力から 50 ミリ秒）", () => {
       return history.length;
     });
     await search(page).fill("key");
-    await expect(summary(page)).toContainText(`${expected({ q: "key" }).length} 件`);
+    await expect(summary(page)).toHaveText(`${expected({ q: "key" }).length} 件`);
     await expect(page).toHaveURL("/");
     await search(page).fill("keyball");
     await expect(page).toHaveURL("/?q=keyball");
