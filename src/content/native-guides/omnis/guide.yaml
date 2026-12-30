@@ -7,11 +7,11 @@ title: { ja: Omnis ビルドガイド, en: Omnis Build Guide }
 routes:
   - id: kit
     label: { ja: 公式キット, en: Official kit }
-    summary: { ja: ケースは印刷済み。32か所に圧入済み, en: Printed case with all 32 inserts fitted }
+    summary: { ja: ケースは印刷済み。33か所に圧入済み, en: Printed case with all 33 inserts fitted }
     start: phase-1
   - id: case
     label: { ja: ケースだけ印刷, en: Print the case }
-    summary: { ja: 12プレートの印刷と32か所の熱圧入, en: Print 12 plates and fit 32 inserts }
+    summary: { ja: 12プレートの印刷と33か所の熱圧入, en: Print 12 plates and fit 33 inserts }
     start: print
     include: [ print, inserts ]
   - id: scratch
@@ -22,9 +22,9 @@ routes:
 
 versions:
   - value: REV.0
-    source: &readme doc:omnis-keyboard@07ce7a74 case/README.md と設計者提供の確定仕様（2026-12-29）
+    source: &readme doc:omnis-keyboard@4f52d5ee case/README.md と設計者提供の確定仕様（2026-12-29）
   - value: 0.9.0
-    source: doc:omnis-keyboard@07ce7a74 firmware/README.md（冒頭、使う機材と電源の順序、初回通電検査、ステータスライト）
+    source: doc:omnis-keyboard@4f52d5ee firmware/README.md（冒頭、使う機材と電源の順序、初回通電検査、ステータスライト）
 
 keys:
   left: 22
@@ -44,10 +44,10 @@ screws:
   M2x5:
     part: UC-0205
     recount: [ main-boards, usb-boards, cradles, corner-retainers, enc-ears, optical-board ]
-    source: &parts doc:omnis-keyboard@07ce7a74 case/README.md「ネジと熱圧入インサート」
+    source: &parts doc:omnis-keyboard@4f52d5ee case/README.md「ネジと熱圧入インサート」
   M2x6:
     part: UC-0206
-    recount: [ base, plates, window-clamps, enc-retainer ]
+    recount: [ base, plates, window-clamps, enc-retainer, corner-latch ]
     source: *parts
 
 # ネジで固定する場所。作業する順に並べる。
@@ -60,7 +60,7 @@ joints:
     insert: true
     into: { ja: プレートの圧入済みインサート, en: Installed inserts in the plate }
     recount: { ja: "`01L MAIN` と `02R MAIN`", en: on `01L MAIN` and `02R MAIN` }
-    source: &joints doc:omnis-keyboard@07ce7a74 case/README.md「ネジと熱圧入インサート」
+    source: &joints doc:omnis-keyboard@4f52d5ee case/README.md「ネジと熱圧入インサート」
   - id: enc-ears
     screw: M2x5
     left: 2
@@ -74,10 +74,10 @@ joints:
     screw: M2x5
     left: 2
     right: 0
-    name: { ja: 左コーナー基板 `04L CORNER` の押さえ, en: Left corner board `04L CORNER` retainers }
+    name: { ja: 左コーナー基板 `04L CORNER` の背当て板, en: Left corner board `04L CORNER` backing plate }
     insert: true
     into: { ja: 左の操作モジュールの圧入済みインサート, en: Installed inserts in the left control module }
-    recount: { ja: "`04L CORNER` の押さえ", en: on the `04L CORNER` retainers }
+    recount: { ja: "`04L CORNER` の背当て板", en: on the `04L CORNER` backing plate }
     source: *joints
   # 左35°コーナーの押さえ（left_encoder_retainer）
   - id: enc-retainer
@@ -97,6 +97,16 @@ joints:
     insert: true
     into: { ja: 上ケースの圧入済みインサート, en: Installed inserts in the upper shell }
     recount: { ja: 左の窓枠押さえ, en: on the left window-frame clamps }
+    source: *joints
+  # 八角枠（04b）の裏の舌を留める。スイッチプレートを付ける前に締める。
+  - id: corner-latch
+    screw: M2x6
+    left: 1
+    right: 0
+    name: { ja: 左上部のかんぬき, en: Left upper sliding latch }
+    insert: true
+    into: { ja: 背当て板の中央の圧入済みインサート, en: Installed insert in the center of the backing plate }
+    recount: { ja: 左上部のかんぬき, en: on the left upper sliding latch }
     source: *joints
   - id: plates
     screw: M2x6
@@ -178,7 +188,7 @@ boards:
     keys: 4
     fit: { ja: SK1〜SK4、配線J1・J2, en: "SK1–SK4, leads J1 and J2" }
     role: { ja: 角の4キーとエンコーダーの中継, en: 4 corner keys and the encoder connection }
-    source: doc:設計者提供の確定仕様（2026-12-29）と omnis-keyboard@07ce7a74 case/README.md「組み立てる」
+    source: doc:設計者提供の確定仕様（2026-12-29）と omnis-keyboard@4f52d5ee case/README.md「組み立てる」
   - silk: 05L ENC
     name: { ja: 左エンコーダー小基板, en: Left encoder board }
     faces: back
@@ -277,7 +287,7 @@ parts:
   - name: { ja: 同面FFC, en: Same-side FFC }
     qty: 2
     spec: { ja: 8極・1.0 mmピッチ・全長120 mm、各MAIN J3とUSB J2, en: "8 pins, 1.0 mm pitch, 120 mm overall, each MAIN J3 to USB J2" }
-    source: &wiring doc:omnis-keyboard@07ce7a74 case/README.md「用意する部品」と「配線の長さと曲げ方」
+    source: &wiring doc:omnis-keyboard@4f52d5ee case/README.md「用意する部品」と「配線の長さと曲げ方」
   - name: { ja: 左コーナー配線, en: Left corner wires }
     qty: 8
     spec: { ja: JST SH 8極プラグ付き（プラグ1個、1.0 mmピッチ）。CORNER J1（1.27 mmピッチ）とMAIN J4、外径0.65 mm以下・各53 mm, en: "On 1 JST SH 8-pin plug (1.0 mm pitch). CORNER J1 (1.27 mm pitch) to MAIN J4, up to 0.65 mm OD, 53 mm each" }
@@ -299,17 +309,17 @@ parts:
     spec: { ja: ENC J1とCORNER J2、外径0.56 mm以下・6.75 / 10.83 / 15.04 mm, en: "ENC J1 to CORNER J2, up to 0.56 mm OD, 6.75 / 10.83 / 15.04 mm" }
     source: *wiring
   - name: { ja: インサートナット, en: Threaded inserts }
-    qty: 32
+    qty: 33
     insert: true
     spec: { ja: M2・長さ3.0 mm・外径3.5 mm・キットは圧入済み, en: "M2, 3.0 mm long, 3.5 mm OD, installed in kit" }
     source: *readme
 
-# 04c の予備を除いた使用数
+# 04c の予備を除いた使用数。任意の保管プレート（07_keycap_tray.3mf）はケースの部品ではないので、本文だけに書く。
 prints:
   - file: 01a_left_case.3mf
     name: { ja: 左アッパーケース, en: "Left upper shell" }
     qty: 1
-    source: &prints cad:omnis-keyboard@07ce7a74 case/3mf/ と case/README.md「STLの一覧」（29種類、一式の指紋 0837df419892）
+    source: &prints cad:omnis-keyboard@4f52d5ee case/3mf/ と case/README.md「STLの一覧」（本体30種類、一式の指紋 d460e90dc738）
   - file: 01b_right_case.3mf
     name: { ja: 右アッパーケース, en: "Right upper shell" }
     qty: 1
@@ -343,7 +353,7 @@ prints:
     qty: 1
     source: *prints
   - file: 04c_small_parts.3mf
-    name: { ja: ドラム・軸受・押さえ・段付きキー・スライダー, en: "Drum, bearing, retainers, stepped keys and sliders" }
+    name: { ja: ドラム・軸受・押さえ・背当て板・かんぬき・段付きキー・スライダー, en: "Drum, bearing, retainers, backing plate, latch, stepped keys and sliders" }
     qty: 13
     source: *prints
   - file: 05_right_trackball.3mf
@@ -358,9 +368,10 @@ prints:
 # spots は、図の中で締結箇所を拡大するときの中心（元画像のピクセル）。
 # 画像を差し替えたら width・height・sha256 を直す前に、座標も図で確かめ直す。
 figures:
-  # 線画と hero は omnis-keyboard@07ce7a74 の公開STLとケースの生成コードから描いた。メイン基板のコネクタの位置は模式図。
-  # 07ce7a74 で形が変わった部品はキーキャップだけ。hero は全体を、left-module と base-screws はクリックキーを描き直した。
-  # plates-and-switches は 1u の断面と寸法を、handsolder-map は 03L·R USB と 06R OPT のはんだの高さを直した。ほかの10点に写る形は変わっていない。
+  # 線画と hero は omnis-keyboard の公開STLとケースの生成コードから描いた。メイン基板のコネクタの位置は模式図。
+  # 4f52d5ee で形が変わった左操作モジュール、八角枠、背当て板、かんぬき、エンコーダー押さえ、段付きキーに合わせ、
+  # case-exploded、screw-map、left-module、case-opening を描き直した。
+  # base-screws は同じ視点で新しいSTLを描き、見える形が変わらないことを確かめた。ほかの10点に写る形も変わっていない。
   hero:
     file: fig-01-hero.webp
     width: 1920
@@ -371,8 +382,8 @@ figures:
     file: fig-02-case-exploded.webp
     width: 1600
     height: 1000
-    sha256: f80daab6eb966d1daeacf7fed52fc65554cf65eb8f10782d7556b1387a3f02f7
-    focus: [ 910, 770 ]
+    sha256: ad53e64cc4bffc6fab60a0430e2644220afc709189277e91fb309437df3b17fe
+    focus: [ 820, 180 ]
   boards:
     file: fig-05-pcb-overview-7boards.webp
     width: 1600
@@ -382,20 +393,21 @@ figures:
   screw-map:
     file: fig-03a-screw-map.webp
     width: 1600
-    height: 1000
-    sha256: 1fc2d72790cf5c5a753534348eb18a3e4b44612ca619f8ed96b3670750c326c7
-    focus: [ 1408, 723 ]
+    height: 1452
+    sha256: d71158d5f1d584d0d5761c2cd591350aa9aa7724f12b908c0273fae88be52f6d
+    focus: [ 990, 752 ]
     spots:
-      main-boards: [ 192, 333 ]
-      usb-boards: [ 496, 333 ]
-      cradles: [ 800, 333 ]
-      corner-retainers: [ 1104, 333 ]
-      enc-ears: [ 1408, 333 ]
-      optical-board: [ 192, 723 ]
-      base: [ 496, 723 ]
-      plates: [ 800, 723 ]
-      window-clamps: [ 1104, 723 ]
-      enc-retainer: [ 1408, 723 ]
+      main-boards: [ 230, 340 ]
+      usb-boards: [ 610, 340 ]
+      cradles: [ 990, 340 ]
+      optical-board: [ 1370, 340 ]
+      corner-retainers: [ 230, 752 ]
+      enc-ears: [ 610, 752 ]
+      corner-latch: [ 990, 752 ]
+      enc-retainer: [ 1370, 752 ]
+      window-clamps: [ 230, 1164 ]
+      plates: [ 610, 1164 ]
+      base: [ 990, 1164 ]
   support-balls:
     file: fig-03b-ceramic-bearings.webp
     width: 1600
@@ -417,9 +429,9 @@ figures:
   left-module:
     file: fig-07-left-encoder-mount.webp
     width: 1600
-    height: 1000
-    sha256: 3734c97f48737ded7592a20f4e46da6e0b125f77119188b46251b5ca056efb07
-    focus: [ 1461, 205 ]
+    height: 1904
+    sha256: 7489d979b4c20fc54f6871e137401079005d8ff87c47c1803552d59451b4c562
+    focus: [ 434, 360 ]
   plates-and-switches:
     file: fig-11-switches-and-thumb.webp
     width: 1600
@@ -441,9 +453,9 @@ figures:
   case-opening:
     file: fig-14-case-opening.webp
     width: 1600
-    height: 1000
-    sha256: e85973aa4b6696c946c20faf51ea1ce61faa01f3e150431407c4e9bfc2f03110
-    focus: [ 367, 470 ]
+    height: 1446
+    sha256: 19530f790469ec1d293e74c4c36112b1fac27d6a7f634c3eef9b871197a608fc
+    focus: [ 960, 1250 ]
   base-screws:
     file: fig-10-base-closure-screws.webp
     width: 1600
@@ -456,7 +468,7 @@ figures:
     height: 1000
     sha256: 408dc6efc5518db0b437908eda0d107572423f9a7eaf55439f4fc9ee0c6b11bc
     focus: [ 1208, 400 ]
-  # フォーム、キー穴、ウエイトの区画、ネジ穴は omnis-keyboard@07ce7a74 case/foam/ の型紙4枚、
+  # フォーム、キー穴、ウエイトの区画、ネジ穴は omnis-keyboard@4f52d5ee case/foam/ の型紙4枚、
   # プレートと下ベースの外形とリブは同じコミットの公開STLから描いた。
   acoustic-foam:
     file: fig-13-acoustic-foam.webp

@@ -19,10 +19,10 @@ async function checkVisible(page: Page, route: Route, width: number) {
   expect(await page.locator(`${nav}[data-prep]:visible`).evaluateAll((els) => els.map((a) => a.getAttribute("data-prep")))).toEqual(visible);
   expect(await page.locator(".outline nav a").evaluateAll((els) => els.filter((a) => getComputedStyle(a).display !== "none").slice(1).map((a) => a.getAttribute("href"))))
     .toEqual(await page.locator(".manual-body :is(h2,h3):not(#manual-title):visible").evaluateAll((els) => els.map((h) => "#" + h.id)));
-  await expect(page.locator(".rail .inserts b")).toHaveText("32");
+  await expect(page.locator(".rail .inserts b")).toHaveText("33");
   await expect(page.locator(".rail .inserts")).toBeVisible({ visible: width > 960 && route !== "kit" });
-  await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
-  await expect(page.locator(".manual-body table:visible")).toHaveCount({ kit: 16, case: 21, scratch: 26 }[route]);
+  await expect(page.locator(".fasteners b")).toHaveText(["26", "15", "41"]);
+  await expect(page.locator(".manual-body table:visible")).toHaveCount({ kit: 16, case: 23, scratch: 28 }[route]);
 }
 
 async function checkRoute(page: Page, route: Route, width: number) {
@@ -127,7 +127,7 @@ test("印刷ではキットの選択を変えずに前工程も読める", async
   await page.goto(base);
   await expect(page.locator("#print")).toBeHidden();
   await page.emulateMedia({ media: "print" });
-  await expect(page.locator(".manual-body table:visible")).toHaveCount(26);
+  await expect(page.locator(".manual-body table:visible")).toHaveCount(28);
   await expect(page.locator(".manual-body h2[data-prep]:visible")).toHaveCount(4);
   await page.emulateMedia({ media: "screen" });
   await expect(page.locator("#print")).toBeHidden();
@@ -138,7 +138,7 @@ test("JavaScript がなくても各手順へのリンクと前工程の表が使
   await page.goto(base);
   await page.locator('[data-route="case"]').click();
   await expect(page.locator("#print")).toBeInViewport();
-  await expect(page.locator(".manual-body table:visible")).toHaveCount(26);
+  await expect(page.locator(".manual-body table:visible")).toHaveCount(28);
   await expect(page.locator("#swd")).toBeVisible();
   await page.close();
 });
@@ -165,7 +165,7 @@ for (const [prefix, width] of [["", 1440], ["", 390], ["/en", 1440], ["/en", 390
     }
     const templates = await page.locator('.manual-body a[href$=".svg"]').evaluateAll((els) => (els as HTMLAnchorElement[]).map((a) => a.href));
     expect(templates).toEqual(["left_plate", "right_plate", "left_floor", "right_floor"].map((name) =>
-      `https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/case/foam/${name}.svg`));
+      `https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/foam/${name}.svg`));
     await page.locator("#figure-acoustic-foam button").click();
     await page.locator('#viewer [data-zoom="2"]').click();
     await expect(page.locator('#viewer [data-zoom="2"]')).toHaveAttribute("aria-pressed", "true");

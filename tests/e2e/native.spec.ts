@@ -123,15 +123,15 @@ for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
   });
 }
 
-test("Omnis: 26表・15図・42の工程と、左23・右17・計40本のネジを保つ", async ({ page }) => {
+test("Omnis: 28表・15図・42の工程と、左24・右17・計41本のネジを保つ", async ({ page }) => {
   for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
     await page.goto(path);
-    await expect(page.locator("#guide table")).toHaveCount(26);
+    await expect(page.locator("#guide table")).toHaveCount(28);
     await expect(page.locator("#guide figure")).toHaveCount(15);
     await expect(page.locator("#guide h3[data-step]")).toHaveCount(42);
-    await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
+    await expect(page.locator(".fasteners b")).toHaveText(["26", "15", "41"]);
     await expect(page.locator(".fasteners a").first()).toHaveAttribute("href", "#chapter-3-4");
-    await expect(page.locator("#guide tr").filter({ hasText: /^\s*(合計|Total)\s*23\s*17\s*40\s*$/ })).toHaveCount(1);
+    await expect(page.locator("#guide tr").filter({ hasText: /^\s*(合計|Total)\s*24\s*17\s*41\s*$/ })).toHaveCount(1);
   }
 });
 
@@ -356,7 +356,9 @@ test.describe("組み立て中の操作", () => {
     await page.locator('.fasteners a[data-screw="M2x6"]').hover();
     await expect(hot(page)).toHaveCount(await page.locator('#guide [data-screw="M2x6"]').count());
     await expect(page.locator('.manual-body tr[data-joint="enc-retainer"]')).toHaveAttribute("data-hot");
-    await expect(page.locator('.manual-body .screws[data-joint="enc-retainer"]')).toHaveAttribute("data-hot");
+    // 仮止めと本締めの2か所が、どちらも光る
+    await expect(page.locator('.manual-body .screws[data-joint="enc-retainer"]')).toHaveCount(2);
+    await expect(page.locator('.manual-body .screws[data-joint="enc-retainer"][data-hot]')).toHaveCount(2);
     await page.locator("#manual-title").hover();
     await expect(hot(page)).toHaveCount(0);
 
@@ -515,9 +517,9 @@ test.describe("JavaScript が使えないとき", () => {
 
   test("ネジの早見表・すべての表・図への案内を読め、動かない操作は出さない", async ({ page }) => {
     await page.goto("/guides/omnis/");
-    await expect(page.locator(".fasteners b")).toHaveText(["26", "14", "40"]);
+    await expect(page.locator(".fasteners b")).toHaveText(["26", "15", "41"]);
     await expect(page.locator(".fasteners")).toBeVisible();
-    await expect(page.locator("#guide table:visible")).toHaveCount(26);
+    await expect(page.locator("#guide table:visible")).toHaveCount(28);
     await expect(page.locator(".done:visible, .reader-bar:visible, .nav-search:visible")).toHaveCount(0);
     await page.locator('.manual-body tr[data-joint="cradles"] .spot').click();
     await expect(page.locator("#figure-screw-map")).toBeInViewport();
