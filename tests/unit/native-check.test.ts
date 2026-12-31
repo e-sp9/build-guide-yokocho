@@ -58,7 +58,7 @@ const MUTATIONS: Mutation[] = [
   ["data/parity", "表の説明の英語だけに、単語で書いたネジの本数がある", Y, swap(Y, "spec: { ja: Kailh Choc V2, en: Kailh Choc V2 }", 'spec: { ja: "M2×5 で固定", en: "Fixed with four M2×5 screws" }')],
   ["data/parity", "表の説明の日英でネジの本数が入れ替わる", Y, swap(Y, "spec: { ja: Kailh Choc V2, en: Kailh Choc V2 }", 'spec: { ja: "M2×5 が4本、M2×6 が2本", en: "2 M2×5 and 4 M2×6" }')],
   ["listing/keys", "一覧の説明とのキー数の違い", Y, (g) => void (g.listing = { description: "42キーの分割無線キーボード。", descriptionEn: "A 42-key wireless split keyboard." })],
-  ["section/unknown", "目次の近道の行き先がない", Y, swap(Y, "troubleshooting: phase-5-7", "troubleshooting: phase-5-9")],
+  ["section/unknown", "目次の近道の行き先がない", Y, swap(Y, "troubleshooting: phase-5-7", "troubleshooting: phase-5-10")],
   ["silk/mismatch", "表の説明の刻印の書き間違い", Y, swap(Y, "place: { ja: \"`06R OPT`\"", "place: { ja: \"`06L OPT`\"")],
 
   // ---- 図と画像 ----
@@ -79,7 +79,7 @@ const MUTATIONS: Mutation[] = [
   ["figure/unknown", "図の ID の書き間違い", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="screw-mpa"')],
   ["figure/duplicate", "同じ図の 2 回掲載", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="boards"')],
   ["figure/markdown", "Markdown で貼った画像", JA, swap(JA, "\n\n## 作業の流れ", "\n\n![完成図](./images/fig-01-hero.webp)\n\n## 作業の流れ")],
-  ["figure/ref", "ない図への参照", JA, swap(JA, "閉じる前に図4と見比べて", "閉じる前に図16と見比べて")],
+  ["figure/ref", "ない図への参照", JA, swap(JA, "閉じる前に図4と見比べて", "閉じる前に図18と見比べて")],
 
   // ---- 部品と組版 ----
   ["component/unknown", "許可していない部品", JA, swap(JA, "\n\n## 作業の流れ", "\n\n<Callout>注意</Callout>\n\n## 作業の流れ")],
