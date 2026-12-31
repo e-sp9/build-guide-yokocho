@@ -18,13 +18,13 @@ PCB files are scheduled for release in the [public repository](https://github.co
 
 ## 3D printing {/* #print */}
 
-To reprint just the kit case, select the parts you need from the [3MF set](https://github.com/e-sp9/omnis-keyboard/tree/07ce7a74927765c8280fd834c155538f16c24fe3/case/3mf). The full set uses 69 parts from 29 STL files across 12 plates.
+To reprint just the kit case, select the parts you need from the [3MF set](https://github.com/e-sp9/omnis-keyboard/tree/4f52d5ee817df707ec616d21e366585a609e9e81/case/3mf). The keyboard itself uses 69 parts, 40 for the left hand and 29 for the right, from 30 STL files across 12 plates. With the optional [keycap storage plate](#keycap-tray), the published set has 13 3MF files and 31 STL files.
 
 1. Open each file as a project in Bambu Studio to retain part orientation and support settings.
-2. For the 11 plates 01a–05, select Textured PEI Plate and set the bed to 65 °C. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic. **Only the keycaps on 06 use a different build plate, filament and bed temperature.** Switch to the [settings for 06](#keycaps) before you print them.
+2. For the 11 plates 01a–05, select Textured PEI Plate and set the bed to 65 °C. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic. **The keycaps on 06 and the optional plate 07 use a different build plate, filament and bed temperature from 01a–05.** Switch to the [settings for 06](#keycaps) or the [settings for 07](#keycap-tray) before you print them.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
 4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. In the preview, check that the first layer has no isolated lines outside the slot for the switch clip at G on 02a and at H on 02b, and that layer 5 closes over the foam recesses. Leave the bridge angle on 02a at 90°. It supports both ends of the bridges near the locating hole on the little finger side.
-5. Print the `left_wheel_journal` bearing on 04c with its pin facing up, as laid out. Do not turn it over, because this layout keeps the bevel on the first-layer edges.
+5. Print the `left_wheel_journal` bearing on 04c with its pin facing up, as laid out. Do not turn it over, because this layout keeps the bevel on the first-layer edges. Keep the backing plate `left_corner_bridge` with its flat back down, and the sliding latch `left_corner_latch` standing on its tab. Remove the 3 mm brim on the latch before assembly.
 
 ### All 12 plates {/* #chapter-3-1 */}
 
@@ -32,7 +32,7 @@ The table lists parts used. Plate 04c also prints 2 spares each for the stepped 
 
 <FactsTable of="prints" />
 
-Bambu Studio 02.09.02.65 estimates 25:01:48 (h:min:s) and 444.59 g for all 12 plates, with the bed at 65 °C for 01a–05 and 45 °C for 06. The breakdown matches the [public table](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/case/README.md#bambustudioで印刷する).
+Bambu Studio 02.09.02.65 estimates 25:12:37 (h:min:s) and 447.15 g for all 12 plates, with the bed at 65 °C for 01a–05 and 45 °C for 06. The breakdown matches the [public table](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/README.md#bambustudioで印刷する).
 
 | Plate | Print time | Filament |
 | --- | ---: | ---: |
@@ -43,22 +43,41 @@ Bambu Studio 02.09.02.65 estimates 25:01:48 (h:min:s) and 444.59 g for all 12 pl
 | 03a Left lower base | 02:02:21 | 63.76 g |
 | 03b Right lower base | 02:16:47 | 69.18 g |
 | 03c Battery parts | 01:07:07 | 21.59 g |
-| 04a Left control module | 01:01:05 | 19.12 g |
-| 04b Left octagonal frame | 00:22:45 | 3.29 g |
-| 04c Small parts | 00:54:16 | 14.66 g |
+| 04a Left control module | 01:00:44 | 18.92 g |
+| 04b Left octagonal frame | 00:26:04 | 3.58 g |
+| 04c Small parts | 01:02:01 | 17.13 g |
 | 05 Right cup and bezel | 00:57:23 | 16.42 g |
-| 06 Keycaps | 07:47:50 | 67.38 g |
-| Total | 25:01:48 | 444.59 g |
+| 06 Keycaps | 07:47:56 | 67.38 g |
+| Total | 25:12:37 | 447.15 g |
 
-The assembled halves weigh an estimated 421.88 g (left) and 430.44 g (right). This includes the boards, keycaps, switches, weights and right ball. It excludes the cells and battery hardware, fasteners, rubber feet and foam.
+The assembled halves weigh an estimated 424.40 g (left) and 430.42 g (right). This includes the boards, keycaps, switches, weights and right ball. It excludes the cells and battery hardware, fasteners, rubber feet and foam.
 
-You can also remake only the voice key and the front bearing. Prepare the Python environment as described in the [build and check steps](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/case/README.md#生成と検査の手順) (in Japanese), then run this command in the `case` folder.
+### Remaking only some of the parts {/* #reprints */}
+
+You can remake these parts without printing the 12 plates again. Their times and weights are not in the 12-plate total.
+
+| Parts to remake | When to use it | Print time | Filament |
+| --- | --- | ---: | ---: |
+| 6 stepped keys (4 used, 2 spare) | They are too tight for the recesses in the plates | 00:08:38 | 0.20 g |
+| 04a, 04b, backing plate and sliding latch, 4 parts | You are replacing the earlier version with round board retainers | 01:40:51 | 27.56 g |
+| 04a only | You already have the new 04b, backing plate and sliding latch | 01:09:08 | 20.75 g |
+| 1 voice key and 1 front bearing | You are remaking only these 2 parts | 00:46:52 | 2.46 g |
+
+Prepare the Python environment as described in the [build and check steps](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/README.md#生成と検査の手順) (in Japanese), then run only the line you need in the `case` folder. The lines are in the same order as the table.
 
 ```sh
+python build_3mf.py --plate-keys "$OMNIS_SCRATCH/plate_keys.3mf"
+python build_3mf.py --left-upper-latch-45c "$OMNIS_SCRATCH/left_upper_latch_4parts_45C.3mf"
+python build_3mf.py --left-corner-45c "$OMNIS_SCRATCH/04a_left_corner_module_45C.3mf"
 python build_3mf.py --voice-journal "$OMNIS_SCRATCH/voice_and_journal.3mf"
 ```
 
-This makes an unsliced 3MF with 1 voice key and 1 bearing. The estimate is 46 min 52 s and 2.46 g. Unlike 06, print this 3MF on a Textured PEI Plate at 65 °C. Open it as a project in Bambu Studio and leave the layout and settings unchanged. Keep automatic supports off.
+Open the 3MF as a project in Bambu Studio and leave the layout and settings unchanged. Keep automatic supports off for all of them.
+
+- **For the first 3 rows**, select `Smooth PEI Plate / High Temp Plate` and the `PolyTerra PLA @BBL A1M` filament preset. Keep the bed at 45 °C from the first layer to the last and the nozzle at 220 °C. The prime tower printed at the back is not used in the assembly.
+- **For the voice key and bearing**, use a Textured PEI Plate at 65 °C. This line makes an unsliced 3MF.
+
+To replace the earlier version with round board retainers, get all 4 parts: 04a, 04b, the backing plate and the sliding latch. The bosses that carry the backing plate are a different height on the earlier 04a. A prototype 04b can stay in use if the tongue on its back has the same shape. The case, plates, drum and bearing of the 40-key version do not need replacing either.
 
 ### Keycaps and support removal {/* #keycaps */}
 
@@ -85,7 +104,7 @@ Check these settings before you print 06. Both the build plate and the filament 
 | Layer height | 0.12 mm for the first layer and the flat parts. 0.08 mm for the curve of the dish, the cross-shaped hole and the links to the supports |
 | Automatic supports, brim | Both off |
 
-The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/case/README.md#キーキャップの印刷と支えの外し方) (in Japanese) lists the full settings, including walls and speeds.
+The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/README.md#キーキャップの印刷と支えの外し方) (in Japanese) lists the full settings, including walls and speeds.
 
 1. Keep all 40 caps standing on their rear side faces, and retain the painted seams on the underside and the layer heights set for each range.
 2. Let the build plate cool before you take off the keycaps. Flex it slightly and lift them off together with their base plates.
@@ -96,13 +115,38 @@ The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74
 7. Cut away the brim left at the rear, then remove the 3 trunks and the contact layers above them while holding the case. Do not pry against the top edge of the window.
 8. Look for chips and sagging on the roof and window frame. Test-fit the lower base and check that the rear seams line up and the power slider moves left and right. Remove burrs from the screw holes, tongues and clip roots before fitting any parts together.
 
+### Keycap storage plate (optional) {/* #keycap-tray */}
+
+`07_keycap_tray.3mf` is a plate that holds the 40 keycaps for storage or shipping. It is not part of the keyboard. It measures 111.0 × 129.2 × 6.56 mm and holds the caps in 6 columns and 7 rows. The estimate is 02:18:02 and 51.59 g, which is not in the 12-plate total. Whether the caps stay on in transit has not been checked on real parts.
+
+For 07 and the test piece below, select `Smooth PEI Plate / High Temp Plate` and the `PolyTerra PLA @BBL A1M` filament preset. Keep the bed at 45 °C from the first layer to the last, the nozzle at 220 °C and the layer height at 0.16 mm. Use no supports and no brim.
+
+Print the test piece first to choose the thickness of the cross-shaped posts. Prepare the Python environment as described in the [build and check steps](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/README.md#生成と検査の手順) (in Japanese), then run this command in the `case` folder.
+
+```sh
+python build_3mf.py --keycap-tray-fit
+```
+
+1. Open `$OMNIS_SCRATCH/out/keycap_tray_fit_test.3mf` as a project and print it. The estimate is 13 min 32 s and 1.47 g.
+2. The markings give the width of the vertical arm of the cross in 3 steps: 1.24, 1.26 and 1.28 mm. Each horizontal arm is 0.02 mm wider. The underlined 1.26 mm (1.28 mm horizontal) is the size used on the published 07. Starting from the thinnest, press a cap on lightly from straight above. If it is tight, stop instead of forcing it.
+3. Turn the piece upside down just above a soft cloth. Choose the width that holds the cap against its own weight and still lets it pull straight off easily when you pinch both sides.
+4. If 1.26 mm fits, print 07. For another width, change the post width and rebuild the plate as described in the [public instructions](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/README.md#キーキャップの保管プレート任意) (in Japanese).
+
+| Position | Keycaps |
+| --- | --- |
+| Upper 5 rows | Left 3 columns for the left hand, right 3 for the right hand. `keycap_home.stl`, with the bar, goes at F and J in the middle |
+| Lower 2 rows, left and right | Thumb keys, left hand on the left and right hand on the right. Point the triangle at the low side of the cap top |
+| Lower 2 rows, center | Voice key at `VOICE`, at the back. Macro key at `MACRO`, at the front, turned 180° so that its cut corners face outward. Left click at `CLICK 1` and right click at `CLICK 2`, on the two sides |
+
+To take the caps off, start from the outer ones. Pinch both sides of each cap and pull it straight up without twisting.
+
 ## Heat-set inserts {/* #inserts */}
 
-Use 32 knurled brass through inserts (M2, 3.0 mm long, 3.5 mm outer diameter). Do not fit inserts in the 8 plastic holes for the battery cradles.
+Use 33 knurled brass through inserts (M2, 3.0 mm long, 3.5 mm outer diameter). Do not fit inserts in the 8 plastic holes for the battery cradles.
 
 1. Check for a Ø3.22 mm bore with a Ø3.74 mm tapered entrance, 0.70 mm deep. The shoulder provides room for displaced plastic.
-2. Support the part and heat-set the insert square to the hole. Remove heat when flush and let it cool undisturbed. Turn the right base on its side for the optical board inserts.
-3. **Before fitting boards, run an M2 screw through each of the 32 inserts once.** Turn by hand to check that melted plastic has not blocked the far end. Do not tighten against the bottom of the hole.
+2. Support the part and heat-set the insert square to the hole. Remove heat when flush and let it cool undisturbed. The backing plate `left_corner_bridge` takes 1 insert in its center hole, pressed in from the flat back. Turn the right base on its side for the optical board inserts.
+3. **Before fitting boards, run an M2 screw through each of the 33 inserts once.** Turn by hand to check that melted plastic has not blocked the far end. Do not tighten against the bottom of the hole.
 4. If the screw binds or the insert lifts or turns, stop here and check the bore and seat.
 
 | Part with inserts | Left | Right | Used for, and screw |
@@ -110,9 +154,10 @@ Use 32 knurled brass through inserts (M2, 3.0 mm long, 3.5 mm outer diameter). D
 | Upper shell | 5 | 3 | 3 for each base (M2×6). 2 more on the left for the window-frame clamps (M2×6) |
 | Plate | 6 | 6 | 4 for each main board (M2×5), 2 for fixing each plate to the upper shell (M2×6) |
 | Lower base | 2 | 4 | 2 for each rear USB board (M2×5). 2 more on the right for the optical board (M2×5) |
-| Left control module | 4 | 0 | 2 for the corner board retainers (M2×5), 2 for the encoder retainer (M2×6) |
+| Left control module | 4 | 0 | 2 for the backing plate (M2×5), 2 for the encoder retainer (M2×6) |
 | Left encoder retainer | 2 | 0 | 2 for the encoder board ears (M2×5) |
-| Total | 19 | 13 | 32 per keyboard |
+| Center of the backing plate | 1 | 0 | 1 for the sliding latch (M2×6) |
+| Total | 20 | 13 | 33 per keyboard |
 
 [Continue with the kit assembly steps](#phase-1)
 
@@ -127,7 +172,7 @@ A finished barebone unit arrives soldered, assembled, flashed and tested, with i
 You supply 40 each of switches and keycaps, 1 ball 55 mm in diameter and 2 AA cells. All of them go in from outside, so you do not need to open the case or touch the rear FFCs or the wiring inside. Keep USB-C and the cells disconnected and work in this order.
 
 1. [Insert the 40 switches from the front](#front-switches). The 4 on the left corner also fit through the key windows with the octagonal frame in place.
-2. [Fit the keycaps](#phase-5-1). For the 4 caps on the left corner, follow steps 5 and 6 of the [octagonal frame section](#phase-4-3) to check their orientation and travel.
+2. [Fit the keycaps](#phase-5-1). For the 4 caps on the left corner, follow steps 6 and 7 of the [octagonal frame section](#phase-4-3) to check their orientation and travel.
 3. Turn the right bezel 18° clockwise to remove it, then [insert the ball and refit the bezel](#phase-5-2). Keep the right half unpowered until the bezel is locked.
 4. [Insert the AA cells](#phase-5-4).
 5. [Test the keyboard](#phase-5-5). The same section introduces the Omnis Studio demo.
@@ -157,8 +202,8 @@ Stop here if a board marking or orientation differs, if there is a short or if a
 
 ## Parts list {/* #chapter-3 */}
 
-<Figure id="case-exploded" alt="Exploded view of both halves. Plates 02a and 02b are outside upper shells 01a and 01b. Control module 04a and octagonal frame 04b, and the cup and bezel from plate 05, are on the inner sides. Lower bases 03a and 03b and battery parts 03c sit below. The small parts from 04c are at the top center, with only the bearing in red. The inset below shows a brass insert in section.">
-Seat all 32 inserts flush. Do not use a part with an insert standing above its seat. Figure 9 shows how the left controls go together.
+<Figure id="case-exploded" alt="Exploded view of both halves. Plates 02a and 02b are outside upper shells 01a and 01b. Control module 04a and octagonal frame 04b, and the cup and bezel from plate 05, are on the inner sides. Lower bases 03a and 03b and battery parts 03c sit below. A tongue for the sliding latch extends from the upper edge on the back of 04b. The small parts from 04c are at the top center. From left to right, they are the drum, encoder retainer, bearing in red, backing plate, sliding latch in yellow, window clamps, sliders and stepped keys. The inset below shows a brass insert in section.">
+Seat all 33 inserts flush. Do not use a part with an insert standing above its seat. Figure 9 shows how the left controls go together.
 </Figure>
 
 ### Boards {/* #chapter-3-2 */}
@@ -195,14 +240,14 @@ Use this view to check the names and colors of the 7 types and count the 9 board
 
 ### Screws and inserts {/* #chapter-3-4 */}
 
-Use stainless steel M2 socket head cap screws. There are 2 lengths and 40 screws per keyboard. Each has a 3.8 mm head diameter, a 2.0 mm head height and a 1.5 mm hex socket. Use no flat washers. The left corner board has its own tubular retainers.
+Use stainless steel M2 socket head cap screws. There are 2 lengths and 41 screws per keyboard. Each has a 3.8 mm head diameter, a 2.0 mm head height and a 1.5 mm hex socket. Use no flat washers. A printed backing plate holds the left corner board.
 
 <FactsTable of="screws" />
 
 M2×5 and M2×6 differ by only 1 mm in length, measured from under the head. Sort them with calipers before you start, and write the length on each bag.
 
-<Figure id="screw-map" alt="Screw locations by length. Dark blue marks the 26 M2×5 screws and yellow marks the 14 M2×6 screws. The 10 panels below show one location each, with the screws circled. The left encoder retainer is at bottom right.">
-Drive 32 of the 40 screws into inserts. Only the 8 battery cradle screws go directly into plastic. The colors of the labels and circles tell M2×5 (dark blue) from M2×6 (yellow).
+<Figure id="screw-map" alt="Screw locations by length. Dark blue marks the 26 M2×5 screws and yellow marks the 15 M2×6 screws. The 11 panels below show one location each, with the screws circled. The 4 in the middle row are the left corner: backing plate, encoder board ears, upper sliding latch and encoder retainer. The panel at bottom right breaks down the 33 inserts, 20 left and 13 right.">
+Drive 33 of the 41 screws into inserts. Only the 8 battery cradle screws go directly into plastic. The colors of the labels and circles tell M2×5 (dark blue) from M2×6 (yellow).
 </Figure>
 
 <FactsTable of="joints" />
@@ -227,7 +272,7 @@ If you are building from scratch, the initial SWD flash and tests take only 4 th
 
 Set rear `SW1` to OFF on both halves and remove USB-C cables and cells. Once you connect the optical board, keep the right half unpowered until the base is closed and the ball and bezel are locked in place.
 
-The kit case is printed with all 32 inserts installed. Leave the 8 plastic holes for the battery cradles empty.
+The kit case is printed with all 33 inserts installed. This number does not include spares. Leave the 8 plastic holes for the battery cradles empty.
 
 The 8-pin (left corner) and 2-pin (battery) leads in the kit have a plug crimped on one end, and the other end is not soldered. Whichever way you build, you solder that end at the bench ([the 8 left corner wires](#corner-wires), [battery lug boards and contacts](#phase-2-9)).
 
@@ -241,15 +286,15 @@ If you print only the case and use the kit boards, the checks before power-up ar
 
 1. Sort the boards by their markings. You should have 1 each of `01L MAIN`, `02R MAIN`, `04L CORNER`, `05L ENC` and `06R OPT`, and 2 each of `03L·R USB` and `07L·R LUG`, which fit either hand. That makes 9 boards of 7 types. Check that `04L CORNER` has 4 socket positions, `SK1`–`SK4`. A board with only 3 is from the earlier version and cannot be used.
 2. Check that you can read the name and `REV.0` on the back of every board, and that no white print covers a pad.
-3. Check the [parts list](#chapter-3) and sort by side. Separate the 26 M2×5 and 14 M2×6 screws.
+3. Check the [parts list](#chapter-3) and sort by side. Separate the 26 M2×5 and 15 M2×6 screws. If the keycaps arrive on a storage plate, pull them straight off, starting from the outer ones, as described in the [storage plate section](#keycap-tray).
 4. Check the 12 continuous faces from upper shell to lower base for chips or warping.
 
 ### Checking the installed inserts {/* #phase-1-2 */}
 
-Look for 5 on the left upper shell and 3 on the right, 6 on each plate, 2 on the left lower base and 4 on the right. The left control module has 4 and the encoder retainer has 2.
+Look for 5 on the left upper shell and 3 on the right, 6 on each plate, 2 on the left lower base and 4 on the right. The left control module has 4, the encoder retainer has 2 and the backing plate has 1 in its center.
 
-1. Check that the end of each nut is level with the seat and that the nut is straight. A nut that stands above the seat lifts the board or retainer that sits on it.
-2. Turn an M2×5 screw in by hand, only a few turns, and check that it does not catch and that the nut does not turn with it. The pilot holes are 4.85 mm or 5.85 mm deep. With no part under the screw head, an M2×5 screw driven all the way in hits the bottom of some holes.
+1. Check that the end of each nut is level with the seat and that the nut is straight. On the backing plate, check that the nut is level with the flat back. A nut that stands above the seat lifts the board or retainer that sits on it.
+2. Turn an M2×5 screw in by hand, only a few turns, and check that it does not catch and that the nut does not turn with it. The pilot holes are 4.85 mm or 5.85 mm deep, except the center hole in the backing plate, which is 3.90 mm deep. With no part under the screw head, an M2×5 screw driven all the way in hits the bottom of some holes.
 3. The 2 nuts for the optical board in the right lower base are in horizontal holes. Turn the lower base on its side so that you do not miss them.
 4. If a nut is missing, tilted, loose or standing above the seat, fix it before you go on.
 
@@ -404,7 +449,7 @@ If you are building from scratch, you check the other test points next, in [Chec
 
 The public REV.0 firmware uses no bootloader. Flash the test image and then the normal image directly over SWD. Do not flash earlier circuits.
 
-This chapter gives the order of work and the conditions for moving on. For the commands and result tables, keep the [first power-up section](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#初回通電検査) of the public documentation (in Japanese) open. Stop on any error or out-of-range measurement.
+This chapter gives the order of work and the conditions for moving on. For the commands and result tables, keep the [first power-up section](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#初回通電検査) of the public documentation (in Japanese) open. Stop on any error or out-of-range measurement.
 
 ### Equipment and power order {/* #swd-tools */}
 
@@ -456,7 +501,7 @@ Work on one hand at a time. Finish the left hand completely, then start the righ
 
 ### Build test and normal images {/* #phase-3-1 */}
 
-On macOS, set up Rust, Arm GNU Toolchain, probe-rs and pyOCD. In the same terminal, enter this directory and follow the [build and test commands](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#ビルドとテスト) in the documentation.
+On macOS, set up Rust, Arm GNU Toolchain, probe-rs and pyOCD. In the same terminal, enter this directory and follow the [build and test commands](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#ビルドとテスト) in the documentation.
 
 ```sh
 cd omnis-keyboard/firmware
@@ -505,19 +550,19 @@ With `SW1` OFF and the cells and `06R OPT` disconnected, supply 5 V to the rear 
 **If a reading is out of range or you notice heat or a smell, unplug USB-C and stop.**
 
 1. When every reading passes, keep the power on and plug the Debug Probe into the computer.
-2. Follow the [backup steps](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#flash-と-uicr-を保管する) to save UICR (4,096 bytes) and Flash (1,048,576 bytes). The files hold data unique to your board, so do not publish them.
+2. Follow the [backup steps](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#flash-と-uicr-を保管する) to save UICR (4,096 bytes) and Flash (1,048,576 bytes). The files hold data unique to your board, so do not publish them.
 3. Flash and verify the test image for that side. For normal flashing, do not use `--allow-erase-all` or `--chip-erase`, which lead to a mass erase.
 
 ### Check the keys, light and voltages {/* #phase-3-7 */}
 
 Leave the power and SWD wires as they are. Keep the cells and `06R OPT` disconnected.
 
-1. **Keys:** Check the [continuity of every key](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#全キーの導通を調べる), 1 at a time, and make sure that only the key you press responds. On the left, also check `SK18` (Cmd) and `SK4` (macro) pressed together. The combined result after pressing every key can hide a short between neighbors, so do not rely on it alone. The macro key sends nothing with the normal image, so check its continuity here.
-2. **Status light:** On a board with `D23`, run the [light test](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#ステータスライトを確かめる) and raise the brightness through 1%, 10%, 50% and 100%. Check that the light goes off by itself after 4.6 seconds and that it goes off at once when told to. If it does not light, stop the test, remove power and check the polarity and solder joints. Skip this step on a board without `D23`.
-3. **Voltage calibration:** Following the [calibration steps](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#電圧の校正を始める), measure TP6 relative to TP3 with the multimeter and write the reading. Do this while the chip is at 18–28 °C. No cell is used.
-4. **Protection on the right hand:** Send the [test command](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#右手で保護動作を試す). Check that power to the optics shuts off by itself, that TP12 falls back below 100 mV and that the optics stay off after a reset. If you cannot confirm this, do not go on.
-5. **TP12 on the right hand:** Lock the meter to a range that shows 1.9 V in 1 mV steps and read TP12 while it is [powered for about 3 seconds](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#右手の-tp12-を校正用に測る). A reading of 1.818–1.981 V passes.
-6. [Save the calibration](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#校正値を保存する) and check that it is still valid after a reset. On the right, run the protection test once more after saving, then release the lockout to return to standby.
+1. **Keys:** Check the [continuity of every key](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#全キーの導通を調べる), 1 at a time, and make sure that only the key you press responds. On the left, also check `SK18` (Cmd) and `SK4` (macro) pressed together. The combined result after pressing every key can hide a short between neighbors, so do not rely on it alone. The macro key sends nothing with the normal image, so check its continuity here.
+2. **Status light:** On a board with `D23`, run the [light test](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#ステータスライトを確かめる) and raise the brightness through 1%, 10%, 50% and 100%. Check that the light goes off by itself after 4.6 seconds and that it goes off at once when told to. If it does not light, stop the test, remove power and check the polarity and solder joints. Skip this step on a board without `D23`.
+3. **Voltage calibration:** Following the [calibration steps](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#電圧の校正を始める), measure TP6 relative to TP3 with the multimeter and write the reading. Do this while the chip is at 18–28 °C. No cell is used.
+4. **Protection on the right hand:** Send the [test command](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#右手で保護動作を試す). Check that power to the optics shuts off by itself, that TP12 falls back below 100 mV and that the optics stay off after a reset. If you cannot confirm this, do not go on.
+5. **TP12 on the right hand:** Lock the meter to a range that shows 1.9 V in 1 mV steps and read TP12 while it is [powered for about 3 seconds](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#右手の-tp12-を校正用に測る). A reading of 1.818–1.981 V passes.
+6. [Save the calibration](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#校正値を保存する) and check that it is still valid after a reset. On the right, run the protection test once more after saving, then release the lockout to return to standby.
 
 The trackball starts only while the chip is within ±8 °C of the temperature at calibration. Calibrate when the room is close to the temperature you normally work in.
 
@@ -530,7 +575,7 @@ When a side meets all these conditions, flash it with the SWD wires and USB-C po
 - On a board with `D23`, the light turned on and off as told. For a board whose light does not work, use the [normal image with the light off](#phase-3-1) until you fix it.
 - On the right, the protection test after calibration has passed, the lockout is released and `06R OPT` is still disconnected.
 
-[Flashing the normal image](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#通常用を書き込む) replaces and verifies only the application area. On the right, before you remove the SWD wires, follow the documentation to check that the normal image accepts the calibration and shutdown record.
+[Flashing the normal image](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#通常用を書き込む) replaces and verifies only the application area. On the right, before you remove the SWD wires, follow the documentation to check that the normal image accepts the calibration and shutdown record.
 
 ### Remove the SWD wires {/* #swd-remove */}
 
@@ -541,7 +586,7 @@ When a side meets all these conditions, flash it with the SWD wires and USB-C po
 3. Measure TP1, TP2, TP4, TP6 and TP7 relative to TP3, plus TP12 on the right. Wait until all of them are below 0.3 V.
 4. Remove the 3 SWD wires from TP8, TP9 and TP11. Clean off the leftover solder and check, both under magnification and with the multimeter, that nothing is shorted to neighboring pads or parts.
 5. On the left, still without a cell, connect the rear USB-C to a computer, check that the letter keys type, then unplug it. If the computer does not recognize the keyboard, try another port or a shorter cable.
-6. **Pull out all the temporary switches and, on the left, unplug `01L MAIN J4` before you go back to assembly.** Leave the 8 leads soldered to `04L CORNER`. You insert the switches and `J4` again at [step 9 of the left corner section](#phase-4-2) and [after fitting the plates](#phase-4-6).
+6. **Pull out all the temporary switches and, on the left, unplug `01L MAIN J4` before you go back to assembly.** Leave the 8 leads soldered to `04L CORNER`. You insert the switches and `J4` again at [step 10 of the left corner section](#phase-4-2) and [after fitting the plates](#phase-4-6).
 
 When the left is done, start the right from [Checks before power-up](#swd-precheck).
 
@@ -589,7 +634,7 @@ Plug in at white squares and solder at black dots at the bench. Wires join like 
 
 This section uses `01L MAIN` and `02R MAIN`. Screws: <Screws joint="main-boards" />. Each plate also has 2 inserts for M2×6, but leave those empty in this section.
 
-1. Turn the plate upside down and insert 2 stepped keys per hand into the recesses on the back, thick end first. They are seated when the step sits 0.20 mm below the back of the plate. If you are using [acoustic foam](#acoustic-foam) (optional), do [Step A](#foam-plate) now. Otherwise, leave the 4 rectangular recesses empty.
+1. Turn the plate upside down and insert 2 stepped keys, `plate_key`, per hand into the recesses on the back, thick head first. The head is 2.47 mm in diameter, the flat face that meets the bottom of the recess is 2.22 mm and the shaft is 1.59 mm, with its tip tapered over 0.48 mm. They are seated when the step sits 0.20 mm below the back of the plate. If they do not go in by hand, do not push them in with the screws. Remove the burrs on the edge of the head and inside the hole. If you are using [acoustic foam](#acoustic-foam) (optional), do [Step A](#foam-plate) now. Otherwise, leave the 4 rectangular recesses empty.
 2. `01L MAIN` goes on the left plate and `02R MAIN` on the right plate. Pass the thin ends of the keys through the locating holes in the board and lay the board on the back of the plate. If it does not sit flat, do not pull it down with the screws. Remove the burrs at the edges of the recesses.
 3. From the back of the board, tighten 4 M2×5 screws per hand in a diagonal pattern.
 4. From the front, check that all 18 holes line up with the sockets.
@@ -598,54 +643,62 @@ This section uses `01L MAIN` and `02R MAIN`. Screws: <Screws joint="main-boards"
 
 The drum, `left_wheel`, is 30.40 mm in diameter and 8.40 mm wide. It rolls vertically on a horizontal axle supported at both ends. The encoder shaft on `05L ENC` carries the rear end, and the `left_wheel_journal` bearing carries the front end.
 
-Get 04a and the following parts from 04c: the drum, the bearing, the encoder retainer `left_encoder_retainer` and 2 tubular board retainers `left_corner_washer`. Solder the [8 leads](#corner-wires) to `04L CORNER J1` first.
+Get 04a and the following parts from 04c: the drum, the bearing, the encoder retainer `left_encoder_retainer`, the backing plate `left_corner_bridge` and the sliding latch `left_corner_latch`. The backing plate holds `04L CORNER` from behind, and the sliding latch locks the octagonal frame in the next section. Solder the [8 leads](#corner-wires) to `04L CORNER J1` first.
 
-**Do not insert the 4 switches yet.** They go in at step 9. If any switches or the `J4` plug are still in place from the [initial SWD checks](#swd-remove), remove them first.
+**Do not insert the 4 switches yet.** They go in at step 10. If any switches or the `J4` plug are still in place from the [initial SWD checks](#swd-remove), remove them first.
 
 | Part to fix | Screw | Quantity | When to tighten |
 | --- | --- | ---: | --- |
 | `05L ENC` ears | M2×5 (UC-0205) | 2 | Step 1 of this section |
-| `04L CORNER` tubular retainers | M2×5 (UC-0205) | 2 | Step 8 of this section |
-| Encoder retainer | M2×6 (UC-0206) | 2 | Step 8 of this section |
+| `04L CORNER` backing plate | M2×5 (UC-0205) | 2 | Loosely at step 9, tight at step 11 |
+| Encoder retainer | M2×6 (UC-0206) | 2 | Loosely at step 9, tight at step 11 |
 | Window-frame clamps | M2×6 (UC-0206) | 2 | Step 3 of the next section |
+| Upper sliding latch | M2×6 (UC-0206) | 1 | Loosely at step 12, tight at step 5 of the next section |
 
-1. Check that the 2 inserts in the encoder retainer sit no higher than their seats. Lower `05L ENC` straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten <Screws joint="enc-ears" short /> alternately. You can retighten these screws even after fitting the drum.
+1. Check that the 2 inserts in the encoder retainer and the 1 in the center of the backing plate sit no higher than their seats. Lower `05L ENC` straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten <Screws joint="enc-ears" short /> alternately. You can retighten these screws even after fitting the drum.
 2. Support the retainer from below, line up the flat on the shaft and slide the drum on. Insert the 4.04 mm diameter pin of the bearing into the 4.30 mm diameter hole on the opposite side. The pin goes 0.44 mm into the hole, and the 6.50 mm diameter shoulder faces the side of the drum. Use no shims or locating pins.
 3. Solder 3 thin wires (6.75 / 10.83 / 15.04 mm from pin 1, insulated OD up to 0.56 mm) to the 2.54 mm pitch rear pads of `05L ENC J1` and `04L CORNER J2`, matching the numbers. Pin 1 is A, pin 2 is B and pin 3 is GND. Check continuity, then secure the insulation.
 4. Before inserting the switches, bring `04L CORNER` to the bearing from the front and insert the tab on the board into the notch in the bearing. If it does not go in by hand, do not force it. Check the groove and the notch for printing burrs. The outline of `04L CORNER` is [already adjusted](#chapter-3-2), so there is no need to file it.
 5. Hold the retainer, the 2 boards, the drum and the bearing together and line up the side of the bearing with the cut corners with the groove on the back of 04a. Move both ends of the 3 wires together and slide everything in 32 mm, perpendicular to the window.
 6. Push the bearing lightly toward the tab on the board, away from the drum. Rock the drum gently back and forth and check by eye and fingertip that the pin does not come out or rattle badly, and that the drum turns lightly through a full revolution. You need no measuring tool. The design allows the bearing to move no more than 0.09 mm (0.08 mm nominal) from its design position away from the drum, with the 4.04 mm diameter pin still at least 0.15 mm into the hole in the drum.
-7. **Only if there is a lot of play away from the drum and the pin engagement is shallow**, adjust it before tightening the screws in step 8. This can happen when the outline of `04L CORNER` is at the small end of its tolerance. Draw out everything you slid in at step 5 together and free the tab on `04L CORNER` from the notch in the bearing. Stick 1 layer of polyimide tape, 0.05–0.06 mm thick, to the end face of the tab, then reassemble from step 4 and repeat the check in step 6. If that is not enough, add 1 layer at a time, up to 3 layers. If the drum becomes harder to turn, there is too much tape, so remove a layer. If the pin still comes out or rattles with 3 layers, do not use that combination of parts.
-8. Put the tubular retainers over the large holes in `04L CORNER` and secure them with <Screws joint="corner-retainers" short />. Secure the encoder retainer with <Screws joint="enc-retainer" short />. Then check again as in step 6. Rock the drum gently back and forth to see that the pin does not come out or rattle badly, and check that nothing is pinched and the drum still turns lightly through a full revolution. Also check that the encoder body does not tilt or rattle.
-9. Check that no terminals or wires are pinched. Support `04L CORNER` from behind with a finger and insert the 4 switches. `SK1`, `SK3` and `SK4` face the same way, and only `SK2` is rotated 180°. Without support, a socket can tear the pads off the board.
+7. **Only if there is a lot of play away from the drum and the pin engagement is shallow**, adjust it before putting in the screws at step 9. This can happen when the outline of `04L CORNER` is at the small end of its tolerance. Draw out everything you slid in at step 5 together and free the tab on `04L CORNER` from the notch in the bearing. Stick 1 layer of polyimide tape, 0.05–0.06 mm thick, to the end face of the tab, then reassemble from step 4 and repeat the check in step 6. If that is not enough, add 1 layer at a time, up to 3 layers. If the drum becomes harder to turn, there is too much tape, so remove a layer. If the pin still comes out or rattles with 3 layers, do not use that combination of parts.
+8. Hold `04L CORNER` parallel to the window and fit its 2 small holes over the 2 locating pins on 04a at the same time. The bosses on 04a go through the large holes. The pins are 46.857 mm apart, center to center, with an oval section of 1.28 × 1.32 mm and a tip tapered over 0.60 mm. **If both pins do not go in together or the board tilts, do not pull it down with the screws.** Draw the board back and check the pins and holes for burrs.
+9. Place the backing plate with its bumps toward the board and fit <Screws joint="corner-retainers" trial short /> loosely, 1 on each side. Fit <Screws joint="enc-retainer" trial short /> loosely in the encoder retainer as well. The through holes in the retainer are 2.40 mm in diameter. The guide for `05L ENC` has 0.28 mm of clearance on each side, so follow the front bearing and move `05L ENC` by hand to where the drum turns lightly.
+10. Check that no terminals or wires are pinched. Support `04L CORNER` from behind with a finger and insert the 4 switches. `SK1`, `SK3` and `SK4` face the same way, and only `SK2` is rotated 180°. Without support, a socket can tear the pads off the board.
+11. Check that all 4 switches sit in their square seats in 04a and that `04L CORNER` is not lifted. Tighten <Screws joint="corner-retainers" short /> on the backing plate and <Screws joint="enc-retainer" short /> on the encoder retainer, alternating left and right on each. Then check again as in step 6. Rock the drum gently back and forth to see that the pin does not come out or rattle badly, and check that nothing is pinched and the drum still turns lightly through a full revolution. Also check that the encoder body does not tilt or rattle.
+12. Turn the thin tip of the sliding latch toward the voice key. Pass <Screws joint="corner-latch" trial short /> through its slot and fit it loosely into the insert in the center of the backing plate. Leave the tab all the way down. Do not tighten the screw yet.
 
 A little movement of the drum along its axle is normal. By design, the clearances between the drum and the supports on its two sides add up to 0.46 mm, with 0.10 mm at the rear and 0.36 mm at the front.
 
-<Figure id="left-module" alt="Upper left, the left corner seen from inside, with the retainer screws, the bearing in red, SK2 rotated 180° and arrows for pulling the window clamps down. Upper right, a section through the drum axle: the bearing pin enters the hole in the drum and the board tab enters the notch in the bearing. A note limits the forward movement to 0.09 mm. Below, 6 stages from joining the parts on the bench to fitting the 4 keycaps.">
-Use 2 M2×5 screws each for the encoder board ears and corner board, and 2 M2×6 each for the encoder retainer and window clamps. The section at upper right shows how the front bearing meets the drum. The dimensions are design values. The 0.09 mm in red is also a design limit, so you do not measure it. Check by eye and fingertip as in steps 6 and 8.
+<Figure id="left-module" alt="Upper left, the left corner seen from inside, with the screws of the backing plate, the yellow sliding latch and the encoder retainer, the bearing in red, SK2 rotated 180° and arrows for pulling the window clamps down. Upper right, a section through the drum axle: the bearing pin enters the hole in the drum and the board tab enters the notch in the bearing. A note limits the forward movement to 0.09 mm. In the middle row, 2 sections at the top compare the sliding latch all the way down with the latch raised into the window in the tongue of the seated 04b and held by its M2×6 screw. Below, 8 stages from joining the parts on the bench to fitting the 4 keycaps, with the latch on 04b tightened at stage 7.">
+Use 2 M2×5 screws each for the encoder board ears and backing plate, 2 M2×6 each for the encoder retainer and window clamps, and 1 M2×6 for the sliding latch. Raise the latch after 04b is seated and tighten it before you fit the switch plate. The section at upper right shows how the front bearing meets the drum. The dimensions are design values. The 0.09 mm in red is also a design limit, so you do not measure it. Check by eye and fingertip as in steps 6 and 11.
 </Figure>
 
 ### Left window-frame clamps and octagonal frame {/* #phase-4-3 */}
 
-Screws: <Screws joint="window-clamps" />. They go into the installed inserts in the left upper shell.
+Screws for the window-frame clamps: <Screws joint="window-clamps" />. They go into the installed inserts in the left upper shell. Screw for the upper sliding latch: <Screws joint="corner-latch" />. It goes into the installed insert in the center of the backing plate.
 
-1. With the octagonal frame (04b) off, fit the module into the window from inside the left upper shell.
+The octagonal frame (04b) is not fixed when its 4 rear clips engage. **Raise and tighten the sliding latch before you [fit the switch plate](#phase-4-5).**
+
+1. With the octagonal frame off, check that the tab of the sliding latch is all the way down and fit the module into the window from inside the left upper shell.
 2. The 2 window-frame clamps are identical. Turn the beveled face toward the module and hook the wide tip over the flange.
 3. Tighten 1 M2×6 screw in each through the bottom opening. Hold the clamp straight as you tighten so that it does not turn clockwise with the screw.
-4. Insert the octagonal frame from outside, square to the window, with the voice key window up. Check that all 4 clips engage and the frame sits flush with the rim. Use no tape or glue. The frame is 60.82 mm wide and 1.60 mm thick.
-5. At the front, fit `keycap_1u.stl` caps to the upper key (left click) and the lower key (right click). Above the drum, fit `keycap_voice.stl` with its beveled shoulders along the octagonal frame and its low side toward the drum. Behind the drum, fit `keycap_macro.stl` with its cut corners along the rear side of the frame.
-6. Press all 4 keys fully and check that none touches the frame and that the drum turns a full revolution. The drum stands 6.80 mm above the face of the frame and 1.90 mm above the highest edge of the click keys.
+4. Insert the octagonal frame from outside, square to the window, with the voice key window up. Check that all 4 rear clips engage the shoulders of the module and the frame sits flush with the rim. Use no tape or glue. The frame is 60.82 mm wide and 1.60 mm thick.
+5. Hold the frame from outside and raise the tab of the sliding latch from inside with a finger. The wedge at its tip, about 8°, goes into the window in the tongue that extends from the upper edge on the back of the frame. When the play in the frame disappears, tighten the M2×6 screw in the center. Do not force the latch up or pry it with a tool. If the frame lifts, lower the latch and insert it again.
+6. At the front, fit `keycap_1u.stl` caps to the upper key (left click) and the lower key (right click). Above the drum, fit `keycap_voice.stl` with its beveled shoulders along the octagonal frame and its low side toward the drum. Behind the drum, fit `keycap_macro.stl` with its cut corners along the rear side of the frame.
+7. Press all 4 keys fully and check that none touches the frame and that the drum turns a full revolution. The drum stands 6.80 mm above the face of the frame and 1.90 mm above the highest edge of the click keys.
 
 To take the corner apart, [open the case](#phase-5-8) and remove the parts in this order.
 
-1. [Remove the plate](#phase-4-5) and move the 8 leads aside.
-2. From inside, spread each clip of the octagonal frame outward by about 0.56 mm and pull the frame straight out to the front. You can leave the 4 caps on.
-3. Remove the screws from the window-frame clamps and pull the clamps toward the bottom opening of the case (down).
-4. Draw the lower end of the module inward first. Tilt it 4.1° while pulling it 9.8 mm square to the window, then lower it at 34° from straight down toward the rear and take it out through the bottom opening.
-5. Place the module on the bench and pull out all 4 switches.
-6. Remove the encoder retainer screws, the `04L CORNER` screws and the tubular retainers. Leave the screws in the `05L ENC` ears.
-7. Support the 2 boards to keep strain off the 3 wires. Draw them straight out 32 mm together with the retainer, drum and bearing.
-8. **Only if you are removing `05L ENC` itself**, continue as follows. Release the fixing that holds the insulation of the 3 wires, desolder the wires and move them aside. Slide `04L CORNER` toward the front to free its tab from the notch in the bearing, then remove the front bearing, `left_wheel_journal`. Support the retainer and pull the drum, `left_wheel`, off along the shaft. Remove the 2 M2×5 screws from the ears, then lift `05L ENC` straight up 25 mm toward the tip end of the shaft without tilting it.
+1. **First [remove the switch plate together with the main board](#phase-4-5) and move the 8 leads aside.** The octagonal frame does not come off by working from the outside only.
+2. Loosen the M2×6 screw in the center of the backing plate and lower the tab all the way, so that the sliding latch leaves the window in the tongue.
+3. From inside, spread each clip of the octagonal frame outward by about 0.56 mm and pull the frame straight out to the front. You can leave the 4 caps on.
+4. Remove the screws from the window-frame clamps and pull the clamps toward the bottom opening of the case (down).
+5. Draw the lower end of the module inward first. Tilt it 4.1° while pulling it 9.8 mm square to the window, then lower it at 34° from straight down toward the rear and take it out through the bottom opening.
+6. Place the module on the bench and pull out all 4 switches.
+7. Remove the 2 M2×6 screws from the encoder retainer and the 2 M2×5 screws from the backing plate, then take off the backing plate and sliding latch together. Leave the screws in the `05L ENC` ears.
+8. Support the 2 boards to keep strain off the 3 wires. Draw them straight out 32 mm together with the retainer, drum and bearing.
+9. **Only if you are removing `05L ENC` itself**, continue as follows. Release the fixing that holds the insulation of the 3 wires, desolder the wires and move them aside. Slide `04L CORNER` toward the front to free its tab from the notch in the bearing, then remove the front bearing, `left_wheel_journal`. Support the retainer and pull the drum, `left_wheel`, off along the shaft. Remove the 2 M2×5 screws from the ears, then lift `05L ENC` straight up 25 mm toward the tip end of the shaft without tilting it.
 
 ### Placing the right cup {/* #phase-4-4 */}
 
@@ -657,10 +710,11 @@ To take the corner apart, [open the case](#phase-5-8) and remove the parts in th
 
 Screws: <Screws joint="plates" />. They are 1 mm longer than the M2×5 screws that hold the main boards, so do not mix them.
 
-1. Check that the [8 left corner wires](#corner-wires) have no tension or kinks and stay clear of the 3 encoder leads.
-2. From the key side, raise the low side of the plate by about 6° and slide the 2 tongues on the high side into the slots in the upper shell.
-3. Lower the low side while pushing the plate toward the high side. On the left, look from below to check that the harness is not pinched.
-4. Through the bottom opening, hold the driver perpendicular to the plate and tighten 1 M2×6 screw each into the front and rear inserts on the low side. That makes 4 for both hands.
+1. On the left, check that the M2×6 screw on the [sliding latch that holds the octagonal frame](#phase-4-3) is tight. Tighten or loosen the latch only while the plate and main board are out.
+2. Check that the [8 left corner wires](#corner-wires) have no tension or kinks and stay clear of the 3 encoder leads.
+3. From the key side, raise the low side of the plate by about 6° and slide the 2 tongues on the high side into the slots in the upper shell.
+4. Lower the low side while pushing the plate toward the high side. On the left, look from below to check that the harness is not pinched.
+5. Through the bottom opening, hold the driver perpendicular to the plate and tighten 1 M2×6 screw each into the front and rear inserts on the low side. That makes 4 for both hands.
 
 For disassembly, [open the case](#phase-5-8), and on the left unplug `J4` first. Take out the M2×6 screws on the low side. Raise the low side by about 6° while sliding the plate about 0.6 mm toward the low side, then pull it about 1.5 mm more at the same angle. When the tongues on the high side are free, lift the plate out with its board without bending the tongues. The second half of the [octagonal frame section](#phase-4-3) explains how to remove the left corner.
 
@@ -725,9 +779,9 @@ The weights are metal, so check that they do not touch the battery wires or scre
 
 If you are fitting acoustic foam (optional) to the floor, complete [Step B](#foam-base) and the [drop check](#foam-drop-check) now.
 
-Keep wires away from the screw bosses and rim. Check battery wire insulation and isolation between the poles. Do not apply power yet.
+Keep wires away from the screw bosses and rim. Check battery wire insulation and isolation between the poles. Push and pull the left octagonal frame lightly from outside to check that it does not rattle. If it does, [insert the sliding latch again](#phase-4-3) before you close the case. Do not apply power yet.
 
-**For builds from scratch only**, also check that no SWD wires remain at TP8, TP9 and TP11 and that there are no bridges around them. The public documentation has the same check under [assembly without power](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#無通電で組み込む) (in Japanese).
+**For builds from scratch only**, also check that no SWD wires remain at TP8, TP9 and TP11 and that there are no bridges around them. The public documentation has the same check under [assembly without power](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#無通電で組み込む) (in Japanese).
 
 ### Connect the plugs while closing the case {/* #phase-4-11 */}
 
@@ -746,8 +800,8 @@ When you close a case that you have opened before, first [put the right cup back
 
 **On the right, keep USB and cells disconnected until you close the base, fit the 55 mm ball and turn the bezel 18° counterclockwise to lock it.**
 
-<Figure id="case-opening" alt="Cutaways showing the three stages of opening the case, from left to right. At 8 mm, the FFC comes out of J2 on the rear board. At 16 mm, the battery plug comes out of J1. At 48 mm, on the right half only, J5 is unplugged. Below are the J2 lock and FFC angle, how to grip the J1 plug, and J5 and J4 pulled square to the board.">
-Work from left to right to open the case and from right to left to close it. Connector positions are schematic. Plug and unplug `J4` on the left with the lower base removed.
+<Figure id="case-opening" alt="Cutaways showing the three stages of opening the case, from left to right. At 8 mm, the FFC comes out of J2 on the rear board. At 16 mm, the battery plug comes out of J1. At 48 mm, on the right half only, J5 is unplugged. Below are the J2 lock and FFC angle, how to grip the J1 plug, and J5 and J4 pulled square to the board. At the bottom, 4 stages for removing the left controls: the switch plate with the main board, the sliding latch, the octagonal frame 04b, then the module.">
+Work from left to right to open the case and from right to left to close it. Connector positions are schematic. Plug and unplug `J4` on the left with the lower base removed. Follow the 4 stages at the bottom only when you remove the left controls as well.
 </Figure>
 
 ### Base screws {/* #phase-4-13 */}
@@ -764,7 +818,7 @@ Use 3 counterbores per base. Fit the feet in the 6 recesses per side.
 
 ### Screw length summary {/* #phase-4-14 */}
 
-Check that you used all 26 M2×5, 14 M2×6 and no other screws. Of the shorter ones, 18 go into inserts and 8 into the plastic battery cradle mounts.
+Check that you used all 26 M2×5, 15 M2×6 and no other screws. Of the shorter ones, 18 go into inserts and 8 into the plastic battery cradle mounts.
 
 <FactsTable of="recount" />
 
@@ -801,7 +855,7 @@ With the official kit boards, go to [inserting the cells](#phase-5-4) once these
 3. The 3 SWD wires at TP8, TP9 and TP11 were desoldered and checked for bridges.
 4. Now [insert an AA cell](#phase-5-4) for the first time and set `SW1` to ON.
 
-Use new AA alkaline cells the first time. Before you insert them, check with a multimeter that each reads at least 1.5 V. The public documentation lists the checks in detail under [first use on battery power](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#電池を入れて動作を確かめる) (in Japanese).
+Use new AA alkaline cells the first time. Before you insert them, check with a multimeter that each reads at least 1.5 V. The public documentation lists the checks in detail under [first use on battery power](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#電池を入れて動作を確かめる) (in Japanese).
 
 ### Inserting the AA cells {/* #phase-5-4 */}
 
@@ -837,7 +891,7 @@ On a board with [`D23` fitted](#phase-2-4) and the default build, the lights wor
 | A cell is running low | Both | 2 dim flashes on the side with the low cell |
 | The right-hand cell is running low | Left | 3 dim flashes |
 
-The lights may be skipped when the cell voltage is low. The right half does not show the startup light when a key press wakes it from sleep. The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md#ステータスライト) (in Japanese) has the detailed conditions.
+The lights may be skipped when the cell voltage is low. The right half does not show the startup light when a key press wakes it from sleep. The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#ステータスライト) (in Japanese) has the detailed conditions.
 
 ### Scrolling {/* #scrolling */}
 
@@ -855,7 +909,7 @@ Nav is a thumb key on the right hand.
 
 If natural scrolling is on in macOS, the screen moves the opposite way.
 
-The macro key has no assignment on any layer by default. Omnis Studio cannot assign it on a real keyboard yet, so to use it you change the [firmware settings](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md) and rebuild.
+The macro key has no assignment on any layer by default. Omnis Studio cannot assign it on a real keyboard yet, so to use it you change the [firmware settings](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md) and rebuild.
 
 ### Cleaning {/* #phase-5-6 */}
 
@@ -871,6 +925,7 @@ All wiring uses plugs and FFCs, so you can open and close the case without a sol
 4. Open to 12 mm and check the slack in the battery wires. At 16 mm, unplug the battery plug from `J1`. Do not pull on the wires. Grip both sides of the plug housing and pull 5 mm, square to the board.
 5. On the right, open to 48 mm, unplug `J5` square to the board and take off the lower base. Move the cup 8 mm inward from the window and take it out at an angle through the bottom opening.
 6. On the left, take off the lower base first, then pull the `J4` plug 3.2 mm, square to the board, to unplug it.
+7. To remove the left octagonal frame or controls as well, take out the [switch plate and main board](#phase-4-5) first. Then [lower the sliding latch and pull the frame out to the front](#phase-4-3).
 
 | FFC drawn out by | Angle to the rear board |
 | ---: | ---: |
@@ -899,6 +954,9 @@ The angles are calculated so that a 120 mm FFC clears the inner wall of the case
 | The status light stays off at power-on | It stays off on a board without the LED, with the build that keeps the light off, and while USB supplies power. None of these is a fault. Otherwise, fit a new cell. If it still stays off, [check the LED polarity and solder joints](#phase-2-4) |
 | Nothing happens when you press the macro key | It has [no assignment](#scrolling) by default. This is not a fault |
 | Left corner unresponsive | With power off, check that the `J4` plug is fully in with pin 1 the right way round, the 3 encoder wires and that only `SK2` is rotated 180° |
+| The left octagonal frame lifts or rattles | Switch off, open the case, take out the plate and main board, then [lower the sliding latch and insert it again](#phase-4-3) |
+| The left octagonal frame does not come off | Whether the sliding latch is still in the tongue on the frame. [Take out the plate and main board first, then lower the latch all the way](#phase-4-3) |
+| A stepped key does not go into its recess | Burrs on the edge of the head and inside the hole. If it still does not fit, [remake only the stepped keys](#reprints) |
 | The drum is hard to turn | Burrs on the bearing and groove, the [position of the bearing and too much tape](#phase-4-2), pinched wires |
 
 ## Acoustic foam (optional) {/* #acoustic-foam */}
@@ -922,7 +980,7 @@ Choose either grade for A and either grade for B. `SR-S-24P` in 0.8 mm only fill
 
 A needs no tape. **Always secure B with thin removable double-sided tape.** Choose tape no thicker than 0.10 mm and keep the actual thickness of the sheet and tape together at or below 3.10 mm.
 
-1. Save the 4 SVG templates and print them on A4 at 100% (actual size): [left plate](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/case/foam/left_plate.svg), [right plate](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/case/foam/right_plate.svg), [left floor](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/case/foam/left_floor.svg) and [right floor](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/case/foam/right_floor.svg).
+1. Save the 4 SVG templates and print them on A4 at 100% (actual size): [left plate](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/foam/left_plate.svg), [right plate](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/foam/right_plate.svg), [left floor](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/foam/left_floor.svg) and [right floor](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/foam/right_floor.svg).
 2. Measure the scale line with a ruler or calipers and check that its ends are 100.0 mm apart. If they are not, correct the scale and print again.
 3. Cut the sheets along the center of the red lines (the `cut` group in the SVG).
 4. Check the sizes and count the pieces. The plates take 4 per hand (12.8 × 8.8 mm, 27.6 × 2.4 mm, 6.8 × 6.4 mm and 2.2 × 5.6 mm, 234.72 mm² in total). The floors take 2 on the left (730.45 mm² in total) and 1 on the right (1,558.58 mm²).
@@ -963,6 +1021,6 @@ When the check is complete, return to [Before closing](#phase-4-12).
 ## Links {/* #chapter-10 */}
 
 - [e-sp9.dev/omnis](https://e-sp9.dev/omnis)
-- [Omnis REV.0](https://github.com/e-sp9/omnis-keyboard/tree/07ce7a74927765c8280fd834c155538f16c24fe3)
-- [Case and printing](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/case/README.md)
-- [Firmware and first power-up](https://github.com/e-sp9/omnis-keyboard/blob/07ce7a74927765c8280fd834c155538f16c24fe3/firmware/README.md)
+- [Omnis REV.0](https://github.com/e-sp9/omnis-keyboard/tree/4f52d5ee817df707ec616d21e366585a609e9e81)
+- [Case and printing](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/README.md)
+- [Firmware and first power-up](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md)

@@ -38,9 +38,9 @@ describe("Omnis の移行", () => {
    * 見本は REV.0 の原稿から書き出した。
    * 表の全セル・図・手順・見出しの ID のどれかが変わると、ここで差分が出る。意図した変更なら pnpm test -u で更新する。
    */
-  it.each(["ja", "en"] as const)("%s の26表・15図・42の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
+  it.each(["ja", "en"] as const)("%s の28表・15図・42の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
     const { guide, tree, outline } = expand(OMNIS, lang);
-    expect(find(tree, "table")).toHaveLength(26);
+    expect(find(tree, "table")).toHaveLength(28);
     expect(outline.figures).toHaveLength(15);
     expect(outline.sections.filter((s) => s.step)).toHaveLength(42);
 
@@ -63,29 +63,29 @@ describe("Omnis の移行", () => {
     await expect(`${out.join("\n").trim()}\n`).toMatchFileSnapshot(`../fixtures/native/omnis.${lang}.txt`);
   });
 
-  it("ネジは左23・右17・計40本で、長さ別の本数が日英の表と早見表で同じ", () => {
+  it("ネジは左24・右17・計41本で、長さ別の本数が日英の表と早見表で同じ", () => {
     for (const lang of ["ja", "en"] as const) {
       const { guide, tree, contents } = expand(OMNIS, lang);
       const totals = screwTotals(guide).map((s) => [s.label, s.left, s.right, s.total]);
-      expect(totals).toEqual([["M2×5", 14, 12, 26], ["M2×6", 9, 5, 14]]);
+      expect(totals).toEqual([["M2×5", 14, 12, 26], ["M2×6", 10, 5, 15]]);
       const summary = find(tree, "table").map(rowsOf).find((t) => t[0][0] === (lang === "ja" ? "ネジ" : "Screw"))!;
-      expect(summary.at(-1)!.slice(-3)).toEqual(["23", "17", "40"]);
-      expect(contents.fasteners).toMatchObject({ slug: "chapter-3-4", total: 40, rows: [{ total: 26 }, { total: 14 }] });
+      expect(summary.at(-1)!.slice(-3)).toEqual(["24", "17", "41"]);
+      expect(contents.fasteners).toMatchObject({ slug: "chapter-3-4", total: 41, rows: [{ total: 26 }, { total: 15 }] });
     }
   });
 
   it("部品表のインサート数と締結箇所の合計が違えば検査に失敗する", () => {
-    const yaml = read(OMNIS, "guide.yaml").replace("qty: 32", "qty: 31");
+    const yaml = read(OMNIS, "guide.yaml").replace("qty: 33", "qty: 32");
     const { findings } = parseGuideYaml(yaml);
-    expect(findings).toMatchObject([{ code: "parts/inserts", expected: 32, actual: 31 }]);
-    expect(yaml.split("\n")[findings[0].line - 1].trim()).toBe("qty: 31");
+    expect(findings).toMatchObject([{ code: "parts/inserts", expected: 33, actual: 32 }]);
+    expect(yaml.split("\n")[findings[0].line - 1].trim()).toBe("qty: 32");
   });
 
   it("REV.0 の造形・インサート・基板・手はんだ部品を内訳から照合する", () => {
     const { guide, contents } = expand(OMNIS, "ja");
     expect(guide.prints).toHaveLength(12);
     expect(guide.prints.reduce((sum, p) => sum + p.qty, 0)).toBe(69);
-    expect(contents.inserts).toEqual({ slug: "inserts", total: 32 });
+    expect(contents.inserts).toEqual({ slug: "inserts", total: 33 });
     expect(guide.parts.find((p) => p.name.en === "Threaded inserts")?.qty).toBe(contents.inserts?.total);
     expect(guide.boards.map((b) => [b.silk, b.qty])).toEqual([
       ["01L MAIN", 1], ["02R MAIN", 1], ["03L·R USB", 2], ["04L CORNER", 1],
@@ -95,6 +95,50 @@ describe("Omnis の移行", () => {
     expect(guide.parts.find((p) => p.name.en === "Same-side FFC")).toMatchObject({ qty: 2, spec: { en: expect.stringContaining("MAIN J3 to USB J2") } });
     expect(guide.handsolder.find((p) => p.part.includes("D23"))).toMatchObject({ side: "front", qty: 2 });
     expect(guide.handsolder.find((p) => p.name.en.includes("socket"))?.qty).toBe(40);
+  });
+
+  it.each(["ja", "en"] as const)("%s のインサートは左20・右13・計33個で、左の合計に背当て板の1個を含む", (lang) => {
+    const { tree } = expand(OMNIS, lang);
+    const rows = find(tree, "table").map(rowsOf).find((t) => t[0][0] === (lang === "ja" ? "圧入済みの部品" : "Part with inserts"))!;
+    const count = (row: string[]) => row.slice(1, 3).map(Number);
+    const parts = rows.slice(1, -1).map(count);
+    expect(parts).toEqual([[5, 3], [6, 6], [2, 4], [4, 0], [2, 0], [1, 0]]);
+    expect([0, 1].map((side) => parts.reduce((sum, row) => sum + row[side], 0))).toEqual([20, 13]);
+    expect(count(rows.at(-1)!)).toEqual([20, 13]);
+    expect(rows.at(-1)![3]).toContain("33");
+  });
+
+  it("かんぬきは、仮止め、八角枠の着座、本締め、スイッチプレートの順に進め、外すときはプレート、かんぬき、八角枠の順にする", () => {
+    const words = {
+      ja: { loose: "仮止め", seated: "着座したこと", tighten: "M2×6 を締めます", plate: "プレートをメイン基板ごと外し", release: "つまみを下げ切って", pull: "枠を表へまっすぐ抜きます", clamps: "窓枠押さえのネジを外し", module: "モジュールの下端" },
+      en: { loose: "loosely", seated: "sits flush", tighten: "tighten the M2×6 screw", plate: "remove the switch plate together with the main board", release: "lower the tab all the way", pull: "pull the frame straight out", clamps: "Remove the screws from the window-frame clamps", module: "Draw the lower end of the module" },
+    };
+    for (const lang of ["ja", "en"] as const) {
+      const { guide, tree, outline } = expand(OMNIS, lang);
+      const w = words[lang];
+      expect(guide.joints.find((j) => j.id === "corner-latch")).toMatchObject({ screw: "M2x6", left: 1, right: 0, insert: true });
+      const lists = (id: string) => {
+        const at = tree.children!.findIndex((n) => n.type === "heading" && n.data!.hProperties!.id === id);
+        const rest = tree.children!.slice(at + 1);
+        const end = rest.findIndex((n) => n.type === "heading");
+        return rest.slice(0, end).filter((n) => n.type === "list" && n.ordered).map((n) => n.children!.map(line));
+      };
+      const step = (steps: string[], text: string) => {
+        const found = steps.flatMap((s, i) => (s.includes(text) ? [i] : []));
+        expect(found, `${lang} ${text}`).toHaveLength(1);
+        return found[0];
+      };
+
+      // モジュールの仮組みの最後に仮止めし、八角枠を付けたあとで締める
+      expect(lists("phase-4-2")[0].at(-1)).toContain(w.loose);
+      const [fit, remove] = lists("phase-4-3");
+      expect(step(fit, w.seated)).toBeLessThan(step(fit, w.tighten));
+      const order = outline.sections.map((s) => s.id);
+      expect(order.indexOf("phase-4-3")).toBeLessThan(order.indexOf("phase-4-5"));
+
+      const release = [w.plate, w.release, w.pull, w.clamps, w.module].map((text) => step(remove, text));
+      expect(release).toEqual([0, 1, 2, 3, 4]);
+    }
   });
 
   it.each(["ja", "en"] as const)("%s でスイッチ、光学配線、底面、球の固定、電池の順を守る", (lang) => {
@@ -154,7 +198,7 @@ describe("ネジと図の位置", () => {
     const { tree } = expand(OMNIS, "ja");
     const found = spots(tree);
     expect(found.length).toBeGreaterThanOrEqual(20);
-    expect(found).toContainEqual({ text: "電池受け", spot: "4 0.5 0.333", label: "電池受け（図4で位置を見る）" });
+    expect(found).toContainEqual({ text: "電池受け", spot: "4 0.619 0.234", label: "電池受け（図4で位置を見る）" });
     expect(find(tree, "figure").map((f) => f.data!.hProperties!.id)).toContain("figure-screw-map");
   });
 
@@ -173,7 +217,7 @@ describe("ネジと図の位置", () => {
     expect(spots(tree)).toEqual([]);
     const map = find(tree, "figure").find((f) => f.data!.hProperties!.id === "figure-screw-map")!;
     expect(find(map, "button")[0].data!.hProperties).not.toHaveProperty("data-focus");
-    expect(find(tree, "table")).toHaveLength(26);
+    expect(find(tree, "table")).toHaveLength(28);
   });
 });
 
