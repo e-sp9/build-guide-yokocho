@@ -1,6 +1,6 @@
-図 fig-01-hero.webp 1920x1200
-  Front view from above of the 50° split pair in dark gray. The letter keys are deeply dished in the middle. The inner corners of both halves have octagonal frames of the same size. The left frame holds an upright drum, two stacked click keys in front of it, a tall macro key behind it and a voice key with beveled shoulders above. The matching dark 55 mm ball sits in the right frame.
-  Figure 1. The scroll drum is on the left and the 55 mm trackball on the right. The left corner has 4 keys. The left and right click keys are stacked in front of the drum, the tall macro key is behind it and the voice key sits above it.
+図 fig-01-hero.webp 1920x1400
+  Front view from above of the 50° split pair, in black at the top and in cotton white below. Both have the same shape. The letter keys are deeply dished in the middle. The inner corners of both halves have octagonal frames of the same size. The left frame holds an upright drum, two stacked click keys in front of it, a tall macro key behind it and a voice key with beveled shoulders above. The right frame holds the 55 mm ball, which is black on the black keyboard and gray on the cotton white one.
+  Figure 1. There are 2 colors, black and cotton white. The scroll drum is on the left and the 55 mm trackball on the right. The left corner has 4 keys. The left and right click keys are stacked in front of the drum, the tall macro key is behind it and the voice key sits above it.
 
 ## sourcing | - | Sourcing
 
@@ -14,7 +14,8 @@
 2. For the 11 plates 01a–05, select Textured PEI Plate and set the bed to 65 °C. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic. The keycaps on 06 and the optional plate 07 use a different build plate, filament and bed temperature from 01a–05. Switch to the settings for 06 or the settings for 07 before you print them.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
 4. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. In the preview, check that the first layer has no isolated lines outside the slot for the switch clip at G on 02a and at H on 02b, and that layer 5 closes over the foam recesses. Leave the bridge angle on 02a at 90°. It supports both ends of the bridges near the locating hole on the little finger side.
-5. Print the left_wheel_journal bearing on 04c with its pin facing up, as laid out. Do not turn it over, because this layout keeps the bevel on the first-layer edges. Keep the backing plate left_corner_bridge with its flat back down, and the sliding latch left_corner_latch standing on its tab. Remove the 3 mm brim on the latch before assembly.
+5. Print the left battery lid on 03c, left_battery_cap, as laid out, with its outer face down. That face is engraved with OMNIS. The I is 3.70 mm tall and the engraving is 0.20 mm deep. The right battery lid, right_battery_cap, is plain, so you can tell the two lids apart. The prime tower printed at the back is not used in the assembly.
+6. Print the left_wheel_journal bearing on 04c with its pin facing up, as laid out. Do not turn it over, because this layout keeps the bevel on the first-layer edges. Keep the backing plate left_corner_bridge with its flat back down, and the sliding latch left_corner_latch standing on its tab. Remove the 3 mm brim on the latch before assembly.
 
 ### chapter-3-1 | - | All 12 plates
 
@@ -41,20 +42,21 @@
 | 02b Right plate | 01:03:32 | 22.36 g |
 | 03a Left lower base | 02:02:21 | 63.76 g |
 | 03b Right lower base | 02:16:47 | 69.18 g |
-| 03c Battery parts | 01:07:07 | 21.59 g |
-| 04a Left control module | 01:00:44 | 18.92 g |
+| 03c Battery parts | 01:15:49 | 25.15 g |
+| 04a Left control module | 01:00:42 | 18.83 g |
 | 04b Left octagonal frame | 00:26:04 | 3.58 g |
 | 04c Small parts | 01:02:01 | 17.13 g |
-| 05 Right cup and bezel | 00:57:23 | 16.42 g |
-| 06 Keycaps | 07:47:56 | 67.38 g |
-| Total | 25:12:37 | 447.15 g |
+| 05 Right cup and bezel | 01:14:44 | 19.45 g |
+| 06 Keycaps | 07:51:02 | 66.87 g |
+| Total | 25:41:44 | 453.14 g |
 
 ### reprints | - | Reprinting only some of the parts
 
 表 3
 | Parts to reprint | When to use it | Print time | Filament |
 | 6 stepped keys (4 used, 2 spare) | They are too tight for the recesses in the plates, or one breaks | 00:08:38 | 0.20 g |
-| 1 voice key and 1 front bearing | Either one fails to print or breaks | 00:46:52 | 2.46 g |
+| 1 left battery lid | The first layer of the OMNIS letters comes out rough, the print fails or a clip breaks | 00:14:01 | 3.38 g |
+| 1 voice key and 1 front bearing | Either one fails to print or breaks | 00:44:21 | 2.21 g |
 
 ### keycaps | - | Keycaps and support removal
 
@@ -64,8 +66,8 @@
 | keycap_home.stl | 2 | Left F and right J | The same dish with a raised bar, 0.34 mm high |
 | keycap_thumb_main.stl | 2 | Left Space, right Enter | 1.25u (20.66 × 16.50 mm), convex with symmetrical bevels, sloping down toward you |
 | keycap_thumb_sub.stl | 4 | Left Shift and Cmd, right Nav and Option | 1u (16.50 mm square), convex, sloping down toward you |
-| keycap_voice.stl | 1 | Voice key on the left corner | 1.75u (29.25 × 16.50 mm), convex, with both shoulders beveled and the low side toward the drum |
-| keycap_macro.stl | 1 | Macro key on the left corner | 34.66 × 16.50 mm (height × width). The upper and lower rear corners are cut 6.20 mm at 45° |
+| keycap_voice.stl | 1 | Voice key on the left corner | 1.75u (28.25 × 15.50 mm), convex, with both shoulders beveled and the low side toward the drum |
+| keycap_macro.stl | 1 | Macro key on the left corner | 33.72 × 15.56 mm (height × width). The upper and lower rear corners are cut about 5.92 mm at 45° |
 | Total | 40 |  |  |
 
 表 5
@@ -121,7 +123,7 @@
 ### barebone | - | Starting from a finished barebone unit
 
 1. Insert the 40 switches from the front. The 4 on the left corner also fit through the key windows with the octagonal frame in place.
-2. Fit the keycaps. For the 4 caps on the left corner, follow steps 6 and 7 of the octagonal frame section to check their orientation and travel.
+2. Fit the keycaps. For the 4 caps on the left corner, see the octagonal frame section: steps 4 and 7 for their orientation and step 8 for their travel.
 3. Turn the right bezel 18° clockwise to remove it, then insert the ball and refit the bezel. Keep the right half unpowered until the bezel is locked.
 4. Insert the AA cells.
 5. Test the keyboard. The same section introduces the Omnis Studio demo.
@@ -222,7 +224,7 @@
 | Positive contacts | 2 | Takachi IT-3SP |
 | Negative contacts | 2 | Takachi IT-3SM |
 | AA cells | 2 | Alkaline or NiMH |
-| Weights (optional maximum) | 55 | 19.0 × 11.6 × 3.8 mm, 5 g each |
+| Weights (optional maximum) | 55 | Adhesive, 19.0 × 11.6 × 3.8 mm, 5 g each |
 | Rubber feet | 12 | Ø7.90 × 2.20 mm |
 | Keycaps | 40 | 6 custom profiles. The 1u caps are 16.34 × 16.27 mm with a 1.18 mm deep dish |
 | Same-side FFC | 2 | 8 pins, 1.0 mm pitch, 120 mm overall, each MAIN J3 to USB J2 |
@@ -253,16 +255,22 @@
 
 ### phase-1-3 | 1.03 | Support balls
 
-1. Remove the cup's brim and take off the bezel. Set the cup with the octagonal opening down and the face that goes inside the upper shell up.
-2. Check the center and side clips for stringing and cracks.
-3. From inside the recess for the large ball, place a support ball between the left and right clips. Push it horizontally along the floor, from the center of the cup outward. Pushing from above drives it against the stop face, and it will not go in.
-4. Stop when the ball touches the left and right stop faces at the back. If it catches partway, or a clip discolors or cracks, stop working.
-5. From the side, check that all 3 balls sit on the floor and are held by the clips on both sides.
-6. Turn the cup over gently above the tray. If any ball falls out or rattles, do not use that cup.
+表 14
+| Support ball position | Ball center (x, y, z) | Direction to push |
+| Lower center | (0, −28.88, 15.10) mm | Horizontally along the floor, from the center outward |
+| Rear left and right | (±18.87, −1.01, 34.50) mm | From the center side outward, about 41° upward from horizontal |
 
-図 fig-03b-ceramic-bearings.webp 1600x1000
-  Clips inside the right cup hold white ceramic balls. The red arrow in the section at upper right points from the center toward the rim. The detail below shows the clips around a ball.
-  Figure 5. Fit 3 support balls, each 3.000 mm in diameter, in the cup from plate 05. Press horizontally from the center toward the rim until the clips hold each ball on both sides.
+1. Remove the cup's brim and take off the bezel. Set the cup with the octagonal opening down and the face that goes inside the upper shell up.
+2. Check the clips at the lower center and at the rear left and right for stringing and cracks.
+3. At the lower center, hold a support ball between the left and right clips from inside the cup and push it horizontally outward along the floor.
+4. At the rear left and right, hold a support ball between the clips from the center side of the cup and push it outward, about 41° upward from horizontal.
+5. If a ball stops partway, or a clip turns white or cracks, stop there.
+6. Check that all 3 balls sit on the floor and are held by the clips on both sides. Touch each one lightly to check that it has no play.
+7. Turn the cup over gently above the tray. If any ball falls out or rattles, do not use that cup.
+
+図 fig-03b-ceramic-bearings.webp 1600x1200
+  At left, the right cup seen from above with its octagonal opening down. There is 1 support ball in the lower center and 2 at the rear, and red arrows show each one pushed in from the center side. The 2 sections at upper right show pressing in: horizontally outward along the floor at the lower center, and outward about 41° upward at the rear left and right. The 2 sections at lower right show replacement: a 0.60 mm pin stands behind the ball and moves about 1.2 mm, horizontally toward the center at the lower center and about 41° downward toward the center at the rear left and right.
+  Figure 5. In the figure, 1 is the lower center and 2 is the rear left and right. The upper right shows pressing in, and the lower right shows the direction for replacing a support ball.
 
 ### phase-1-4 | 1.04 | Right octagonal bezel and ball
 
@@ -277,15 +285,15 @@
 
 1. Align the outer rib of the left lower base with the bottom opening of the left upper shell. Check that the seam has no gap and that the edge of the lower base sits about 0.15 mm inside the upper shell.
 2. Lightly tighten 3 M2×6 screws from the bottom. Check that the seams at the bottom and rear line up.
-3. On the right, put the cup in first, with its bezel and ball removed. Turn the support ball side down and bring the cup in at an angle from the bottom of the upper shell. Move the last 8 mm straight toward the window, and hold the cup where its flange meets the slope behind the window.
-4. Align the posts of the right lower base behind the cup, close it and lightly tighten 3 M2×6 screws.
-5. Fit the bezel through the right window and check that the octagon's sides line up with the window when locked. Repeat the check with the ball in place.
+3. On the right, put the cup in first, with its bezel and ball removed. With the lower center support ball at the bottom, bring the cup in at an angle from the bottom of the upper shell. Move it the last 8 mm square to the window, and hold it where its flange meets the slope behind the window.
+4. Align the 4 posts of the right lower base with the back of the cup, close it and lightly tighten 3 M2×6 screws. The posts touch the back of the cup in 4 places. The design gap is 0.000 mm.
+5. Fit the bezel through the right window and check that the octagon's sides line up with the window when locked. Repeat the check with the ball in place. Then roll the ball upward while pressing it toward the back, and check that the cup does not move toward the window and the ball does not lift.
 6. After checking, remove the right bezel and ball first, then take out the base screws while holding the cup. Store both hands disassembled.
 
 ### phase-1-7 | 1.06 | Check the battery bay
 
 図 fig-04-battery-door-assembly.webp 1600x1000
-  Cutaway of the left lower base. From the top: four M2×5 screws, cradle, both contacts, base and lid. At upper right, the contacts, leaf spring and 07L·R LUG from above, with the red wire going to pin 1 of the main board J1 and the black wire to pin 2. At lower right, the dimple in the lid.
+  Cutaway of the left lower base. From the top: four M2×5 screws, cradle, both contacts, base and lid. At upper right, the contacts, leaf spring and 07L·R LUG from above, with the red wire going to pin 1 of the main board J1 and the black wire to pin 2. At lower right, the left half from below. The outer face of the lid is engraved with OMNIS, and a red circle marks the dimple to press.
   Figure 6. Check contact and leaf spring orientation. Leave the 4 screws per hand out of the plastic holes until the wiring is in place.
 
 ## phase-2 | - | Phase 2: Soldering
@@ -300,7 +308,7 @@
 
 ### phase-2-3 | 2.03 | Reversed main board sockets
 
-表 14
+表 15
 | Board | Rotated 180° | Positions |
 | 01L MAIN | 5 | Q (SK11), R (SK14), T (SK15), G (SK10), B (SK5) |
 | 02R MAIN | 7 | P (SK11), / (SK1), O (SK12), I (SK13), K (SK8), M (SK4), Option on the pinky side (SK18, thumb3) |
@@ -364,7 +372,7 @@
 
 ### swd-tools | - | Equipment and power order
 
-表 15
+表 16
 | Equipment | Use and requirements |
 | Raspberry Pi Debug Probe (SC0889) | Flashing and testing over SWD. Use only the 3 wires of the D port. Its signal voltage is fixed at 3.3 V |
 | 5 V supply to the rear USB-C | An ordinary USB charger or a USB port on a computer. It brings the system voltage (VSYS) of the main board to about 3.3 V without a cell |
@@ -385,7 +393,7 @@
 
 ### swd-flow | - | Order of work
 
-表 16
+表 17
 | Order | Work | Cell | Rear USB-C | Debug Probe |
 | 1 | Checks before power-up and SWD wires | None | Unplugged | Unplugged |
 | 2 | Voltage check | None | Powered | Unplugged |
@@ -398,7 +406,7 @@
 
 ### phase-3-1 | - | Build test and normal images
 
-表 17
+表 18
 | Target | Test | Normal |
 | 01L MAIN | omnis-bringup-left | omnis-left |
 | 02R MAIN | omnis-bringup-right | omnis-right |
@@ -413,7 +421,7 @@
 6. Repeat the measurements in step 2 relative to TP3.
 7. Tack these 3 wires to the back of the main board. Leave TP7 and TP10 without wires. The Debug Probe does not power the board.
 
-表 18
+表 19
 | Pad | Signal | D port of the Debug Probe |
 | TP11 | GND | GND (black). Attach this one first |
 | TP9 | SWDCLK | SC (orange) |
@@ -421,7 +429,7 @@
 
 ### phase-3-6 | - | Measure the voltages and flash the test image
 
-表 19
+表 20
 | Test point | Pass range (meter reading) |
 | TP4 (USB) | 4.63–5.33 V |
 | TP5 (V1) | 3.15–3.39 V |
@@ -471,7 +479,7 @@
 
 ### phase-2-10 | 3.03 | Check wire destinations
 
-表 20
+表 21
 | Destination | Main board back | Other end |
 | Rear USB and power | Both J3 | 03L·R USB J2, same-side FFC |
 | Left corner | Left J4, JST SH 8-pin | 04L CORNER J1, 8 leads |
@@ -493,13 +501,13 @@
 
 ### phase-4-2 | 4.02 | Left 35° corner and drum
 
-表 21
+表 22
 | Part to fix | Screw | Quantity | When to tighten |
 | 05L ENC ears | M2×5 (UC-0205) | 2 | Step 1 of this section |
 | 04L CORNER backing plate | M2×5 (UC-0205) | 2 | Loosely at step 9, tight at step 11 |
 | Encoder retainer | M2×6 (UC-0206) | 2 | Loosely at step 9, tight at step 11 |
 | Window-frame clamps | M2×6 (UC-0206) | 2 | Step 3 of the next section |
-| Upper sliding latch | M2×6 (UC-0206) | 1 | Loosely at step 12, tight at step 5 of the next section |
+| Upper sliding latch | M2×6 (UC-0206) | 1 | Loosely at step 12, tight at step 6 of the next section |
 
 1. Check that the 2 inserts in the encoder retainer and the 1 in the center of the backing plate sit no higher than their seats. Lower 05L ENC straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten 2 M2×5 screws alternately. You can retighten these screws even after fitting the drum.
 2. Support the retainer from below, line up the flat on the shaft and slide the drum on. Insert the 4.04 mm diameter pin of the bearing into the 4.30 mm diameter hole on the opposite side. The pin goes 0.44 mm into the hole, and the 6.50 mm diameter shoulder faces the side of the drum. Use no shims or locating pins.
@@ -523,10 +531,11 @@
 1. With the octagonal frame off, check that the tab of the sliding latch is all the way down and fit the module into the window from inside the left upper shell.
 2. The 2 window-frame clamps are identical. Turn the beveled face toward the module and hook the wide tip over the flange.
 3. Tighten 1 M2×6 screw in each through the bottom opening. Hold the clamp straight as you tighten so that it does not turn clockwise with the screw.
-4. Insert the octagonal frame from outside, square to the window, with the voice key window up. Check that all 4 rear clips engage the shoulders of the module and the frame sits flush with the rim. Use no tape or glue. The frame is 60.82 mm wide and 1.60 mm thick.
-5. Hold the frame from outside and raise the tab of the sliding latch from inside with a finger. The wedge at its tip, about 8°, goes into the window in the tongue that extends from the upper edge on the back of the frame. When the play in the frame disappears, tighten the M2×6 screw in the center. Do not force the latch up or pry it with a tool. If the frame lifts, lower the latch and insert it again.
-6. At the front, fit keycap_1u.stl caps to the upper key (left click) and the lower key (right click). Above the drum, fit keycap_voice.stl with its beveled shoulders along the octagonal frame and its low side toward the drum. Behind the drum, fit keycap_macro.stl with its cut corners along the rear side of the frame.
-7. Press all 4 keys fully and check that none touches the frame and that the drum turns a full revolution. The drum stands 6.80 mm above the face of the frame and 1.90 mm above the highest edge of the click keys.
+4. Check the 2 large keys before you fit the octagonal frame. Above the drum, fit keycap_voice.stl with its beveled shoulders up and its low side toward the drum. Behind the drum, fit keycap_macro.stl with its cut corners toward the rear. Press each key fully at one end and then the other, and check that it does not touch 04a. If it does, remove the burrs on the cap and 04a.
+5. With those 2 caps still on, insert the octagonal frame from outside, square to the window, with the voice key window up. Check that all 4 rear clips engage the shoulders of the module and the frame sits flush with the rim. Use no tape or glue. The frame is 60.82 mm wide and 1.60 mm thick.
+6. Center the frame between left and right, hold it from outside and raise the tab of the sliding latch from inside with a finger. The wedge at its tip, about 8°, goes into the window in the tongue that extends from the upper edge on the back of the frame. When the play in the frame disappears, tighten the M2×6 screw in the center. Do not force the latch up or pry it with a tool. If the frame lifts, lower the latch and insert it again.
+7. At the front, fit keycap_1u.stl caps to the upper key (left click) and the lower key (right click).
+8. Press the 4 keys fully, 1 at a time. Check that each returns lightly without touching the frame and that the drum turns a full revolution. If a key returns slowly, lower the latch and center the frame again. The drum stands 6.80 mm above the face of the frame and 1.90 mm above the highest edge of the click keys.
 
 1. First remove the switch plate together with the main board and move the 8 leads aside. The octagonal frame does not come off by working from the outside only.
 2. Loosen the M2×6 screw in the center of the backing plate and lower the tab all the way, so that the sliding latch leaves the window in the tongue.
@@ -540,9 +549,9 @@
 
 ### phase-4-4 | 4.04 | Placing the right cup
 
-1. Bring the cup in at an angle from the bottom of the right upper shell, with its bezel and ball removed.
-2. When it reaches the back of the window, move it the last 8 mm straight toward the window.
-3. Support it where its flange meets the slope behind the window. The posts of the lower base hold the cup, so keep it in place by hand or with tape until the case is closed.
+1. With the bezel and ball removed and the lower center support ball at the bottom, bring the cup in at an angle from the bottom of the right upper shell.
+2. When it reaches the back of the window, move it the last 8 mm square to the window.
+3. Support it where its flange meets the slope behind the window. The 4 posts of the lower base hold the cup by touching its back in 4 places, so keep it in place by hand or with tape until the case is closed.
 
 ### phase-4-5 | 4.05 | Fitting the plates
 
@@ -560,7 +569,7 @@
 4. Turn the left upper shell over. Through the bottom opening, match pin 1 of the 8-pin plug to the 1 marking at 01L MAIN J4 and plug it in square to the board. Check that the wires are not taut.
 
 図 fig-11-switches-and-thumb.webp 1600x1000
-  The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. The cap is shown in section, with a 1.18 mm deep dish on the 1u cap. Below are 18 keys per side and 4 in the left corner. Left click sits above right click, each 16.34 × 16.27 mm, to the left of the drum. The 34.66 mm tall macro key is to the right and the 29.25 mm wide voice key is above. The octagonal frame is 60.82 mm wide.
+  The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. The cap is shown in section, with a 1.18 mm deep dish on the 1u cap. Below are 18 keys per side and 4 in the left corner. Left click sits above right click, each 16.34 × 16.27 mm, to the left of the drum. The 33.72 mm tall macro key is to the right and the 28.25 mm wide voice key is above. The octagonal frame is 60.82 mm wide.
   Figure 10. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 7 and the outlines on the actual board. The left corner is seen from outside, with the front of the keyboard on the left. Point the low side of the voice key toward the drum and the cut corners of the macro key toward the rear.
 
 ### phase-4-7 | 4.07 | Rear USB boards and right optical board
@@ -573,8 +582,8 @@
 6. Turn side B of 06R OPT toward the optical mount and press the sensor flat against the lens. Fit the board holes over the locating pins and tighten 2 M2×5 screws from side F. If the lens moves, or if the parts only meet when the screws pull them together, stop tightening and check the seats for burrs and the height of the solder.
 
 図 fig-08-right-sensor-and-cup.webp 1600x1000
-  At left, the lens and right optical board line up with the optical mount, with the lens on side B of the board and the sensor body and screw heads on side F. The upper right shows the rear USB screw locations and J2, and the lower right shows the cup from plate 05 over the mount.
-  Figure 11. Use 2 M2×5 screws per rear USB or optical board. The rear board has 1 connector for the wiring inside the case, J2, which takes an 8-pin FFC.
+  At left, the lens and right optical board line up with the optical mount, with the lens on side B of the board and the sensor body and screw heads on side F. The upper right shows the rear USB screw locations and J2, and the lower right shows the back of the cup from plate 05, with red circles at the 4 places where the 4 posts of the lower base touch it.
+  Figure 11. Use 2 M2×5 screws per rear USB or optical board. The rear board has 1 connector for the wiring inside the case, J2, which takes an 8-pin FFC. The cup from plate 05 stays on the upper shell, and the 4 posts of the lower base touch its back when the case is closed.
 
 ### phase-4-8 | 4.08 | Battery bay and battery wires
 
@@ -589,13 +598,38 @@
 
 ### phase-4-9 | 4.09 | Weights (optional)
 
-表 22
-| Compartment center (x, y) | Left | Right |
-| (41.5, 9.4) mm | 9 | 8 |
-| (59.75, 13.1) mm | 9 | No compartment |
-| (77, 31) mm | 9 | 8 |
-| (58, −5) mm | 8 | 4 |
-| Total | 35 weights, 175 g | 20 weights, 100 g |
+表 23
+| Pocket | Center (x, y) | Orientation | Weights | Stack height | Height limit | Part above at the limit |
+| L1 | (41.5, 9.4) mm | Lengthwise | 9, 45 g | 34.2 mm | 39.3 mm | Sockets on the main board |
+| L2 | (59.75, 13.1) mm | Sideways | 9, 45 g | 34.2 mm | 56.6 mm | Sockets on the main board |
+| L3 | (77.0, 31.0) mm | Lengthwise | 9, 45 g | 34.2 mm | 36.8 mm | Upper shell |
+| L4 | (58.0, −5.0) mm | Lengthwise | 8, 40 g | 30.4 mm | 55.2 mm | Main board |
+| R1 | (41.5, 9.4) mm | Lengthwise | 8, 40 g | 30.4 mm | 33.1 mm | Right optical board |
+| R2 | (77.0, 31.0) mm | Lengthwise | 8, 40 g | 30.4 mm | 36.8 mm | Upper shell |
+| R3 | (58.0, −5.0) mm | Lengthwise | 4, 20 g | 15.2 mm | 17.9 mm | 55 mm ball |
+
+図 fig-15-weight-map.webp 1600x1420
+  At the top, both lower bases seen from straight above with the rear at the top. On the left, L1 is next to the battery cradle, L2 lies sideways on its inner side, L4 is in front of L2 and L3 is next to the rear board. On the right, R1 is next to the battery cradle, R2 is next to the rear board and R3 is in front of the optical board. Each pocket is marked with its number of weights. Below, the 7 stacks are compared by height. The pocket walls reach 64% of the stack height and metal stands above them. A line above each stack marks where it touches a part. The lines for L3 at 36.8 mm, R1 at 33.1 mm and R3 at 17.9 mm are red because less than 3 mm is left.
+  Figure 12. Check the position and orientation of each pocket at the top and the height limit below. Take extra care to stack straight at the 3 red lines.
+
+1. First fix the rear USB board and right optical board, then the battery cradle, to the lower base. Fit the battery contacts and leaf spring before you tighten the 4 M2×5 cradle screws per hand. Do not insert the cells.
+2. Stick 1 weight in each of the 7 pockets for the first layer. Follow the figure and table below and build up all the stacks 1 layer at a time. Line each weight up directly over the one below without tilting it. At L3, the gap between the rear corner and the upper shell is only 0.72 mm at its smallest, so do not let the stack shift to the rear.
+3. When the stacks are complete, measure the height from the pocket floor to the top. If a stack is over the limit or about to touch the part above, remove the top weight. If 1 weight with its adhesive tape is thicker than 3.8 mm, the stack is taller than in the table. L3 touches the upper shell when the average layer is thicker than 4.09 mm.
+4. Check that no battery wire, rear harness or board terminal touches the weights. The pocket walls reach only 64% of the stack height, so 5.5–12.3 mm of metal stands above them.
+5. Check that there is no metal in the screw holes, in the wire paths or around the antenna of the wireless module. The pockets are at least 30 mm away from the antenna.
+6. Only if you are using acoustic foam, stick it to the floor now.
+7. With a hand on the weights, turn the lower base upside down and check that nothing peels off or falls.
+
+図 fig-16-weight-steps.webp 1600x1120
+  The 4 stages of stacking the weights, with both lower bases seen from above the rear inner corner. The weights added at each stage are red. Layer 1 puts 1 weight in each of the 7 pockets, 4 on the left and 3 on the right. Layers 2–4 add 12 on the left and 9 on the right, and R3 is complete at 4. Layers 5–8 add 16 on the left and 8 on the right. L4, R1 and R2 are complete at 8, which brings the right to 20. Layer 9 adds 1 each to L1, L2 and L3, which brings the left to 35.
+  Figure 13. Red marks the weights added at each stage. The pocket walls are drawn lower than they are so that you can count the layers.
+
+表 24
+| Layer | Added on the left | Left total | Added on the right | Right total | Pockets completed |
+| Layer 1 | 4 | 4 | 3 | 3 | None |
+| Layers 2–4 | 12 | 16 | 9 | 12 | R3 |
+| Layers 5–8 | 16 | 32 | 8 | 20 | L4, R1, R2 |
+| Layer 9 | 3 | 35 | 0 | 20 | L1, L2, L3 |
 
 ### phase-4-12 | 4.10 | Before closing
 
@@ -610,21 +644,21 @@
 
 図 fig-14-case-opening.webp 1600x1446
   Cutaways showing the three stages of opening the case, from left to right. At 8 mm, the FFC comes out of J2 on the rear board. At 16 mm, the battery plug comes out of J1. At 48 mm, on the right half only, J5 is unplugged. Below are the J2 lock and FFC angle, how to grip the J1 plug, and J5 and J4 pulled square to the board. At the bottom, 4 stages for removing the left controls: the switch plate with the main board, the sliding latch, the octagonal frame 04b, then the module.
-  Figure 12. Work from left to right to open the case and from right to left to close it. Connector positions are schematic. Plug and unplug J4 on the left with the lower base removed. Follow the 4 stages at the bottom only when you remove the left controls as well.
+  Figure 14. Work from left to right to open the case and from right to left to close it. Connector positions are schematic. Plug and unplug J4 on the left with the lower base removed. Follow the 4 stages at the bottom only when you remove the left controls as well.
 
 ### phase-4-13 | 4.12 | Base screws
 
-1. On the right, remove the ball and bezel and support the cup. Move the harnesses clear of the screw holes and weights, and align the outer rib of the lower base with the opening of the upper shell. On the right, make sure the posts end up behind the cup.
+1. On the right, remove the ball and bezel and support the cup. Move the harnesses clear of the screw holes and weights, and align the outer rib of the lower base with the opening of the upper shell. On the right, make sure the 4 posts end up at the 4 places on the back of the cup.
 2. Check without screws that the case closes with no gap. If it does not, a wire is pinched. Do not force it. Open the case and fix the wire.
 3. Insert 3 M2×6 screws per hand from the bottom. Start all 3 loosely, then tighten them in turn. Do not use washers.
 
 図 fig-10-base-closure-screws.webp 1600x1000
-  Both cases seen from below. On the left, the base is separated to show three M2×6 screws and six recesses for the feet. On the right, the closed case has its three screws and six rubber feet in place.
-  Figure 13. Use 3 counterbores per base. Fit the feet in the 6 recesses per side.
+  Both cases seen from below. On the left, the base is separated to show three M2×6 screws and six recesses for the feet. On the right, the closed case has its three screws and six rubber feet in place. The left battery lid is engraved with OMNIS and the right one is plain.
+  Figure 15. Use 3 counterbores per base. Fit the feet in the 6 recesses per side. The OMNIS engraving marks the left battery lid.
 
 ### phase-4-14 | 4.13 | Screw length summary
 
-表 23
+表 25
 | Length | Used for | Quantity |
 | M2×5 | 8 on 01L MAIN and 02R MAIN, 4 on 03L·R USB, 8 on the battery cradles, 2 on the 04L CORNER backing plate, 2 on the 05L ENC ears, 2 on 06R OPT | 26 |
 | M2×6 | 6 on the base, 4 between the plates and upper shells, 2 on the left window-frame clamps, 2 on the left encoder retainer, 1 on the left upper sliding latch | 15 |
@@ -644,8 +678,8 @@
 4. With a hand ready to catch the ball, check that it turns easily and does not fall out when tilted.
 
 図 fig-12-ball-bezel-and-aa-install.webp 1600x1000
-  Bezel, dark 55 mm ball and right cup in a column, with an arrow for the 18° counterclockwise turn. At right, a circle marks where to press the lid, and an AA cell goes in negative end first.
-  Figure 14. Insert the ball from outside. Turn the bezel 18° counterclockwise to lock it. The circle at upper right marks the lid release.
+  At left, the octagonal bezel, 55 mm ball and right cup in a column, with a red arrow for the 18° counterclockwise turn. The 2 views on the right show the left hand. At upper right, the battery lid engraved with OMNIS has its dimple pressed and the opposite edge raised. A red circle marks the dimple. At lower right, the negative end of an AA cell rests against the spring with the positive end still raised.
+  Figure 16. Insert the ball from outside. Turn the bezel 18° counterclockwise to lock it. The 2 views on the right show the left hand. The red circle marks the dimple you press to open the lid. The cell goes in negative end first.
 
 ### phase-5-3 | 5.03 | Conditions for inserting AA cells
 
@@ -657,9 +691,12 @@
 ### phase-5-4 | 5.04 | Inserting the AA cells
 
 1. If the right half is running, hold Y, P and Enter for 5 seconds to stop it. Switch off and unplug USB-C.
-2. Use the 2-stage rocker action. Press the lid dimple and lift the opposite edge. For replacement, slide the cell toward the spring and press near the negative end to raise the positive end.
-3. Match polarity. Push the negative end against the spring, then lower the positive end. Hook the lid clips and close flush.
-4. Wait at least 1 second before switching on. On the right, wait at least 2 seconds and press a key. Roll the trackball along both axes to check tracking.
+2. Turn the bottom up. On the right half, hold the ball in place as you turn it over. Leave the 3 base screws and the rubber feet in place.
+3. Press the round dimple in the lid. The opposite edge rises, so lift it and take the lid off.
+4. To replace a cell, slide the AA cell toward the spring at the negative end and press near that end with your fingertip. When the positive end rises, push lightly toward the spring and pull the cell out at an angle.
+5. Match the + and − marks in the cradle and insert the new cell at an angle, negative end first. Lower the positive end while pushing against the spring, and check that its tip sits in the hole.
+6. Hook the 2 clips on the dimple side of the lid at an angle, then press the opposite side until the lid is flush with the bottom.
+7. Wait at least 1 second before switching on. On the right, wait at least 2 seconds and press a key. Roll the trackball along both axes to check tracking.
 
 ### phase-5-5 | 5.05 | Testing the keyboard and exploring the Omnis Studio demo
 
@@ -669,7 +706,7 @@
 
 ### status-light | 5.06 | What the status lights show
 
-表 24
+表 26
 | When | Which side | How it lights |
 | Power is switched on | Both | Once, about 2 seconds later. Fades out within 1.5 seconds |
 | Waiting for a Bluetooth connection | Left | 3 soft pulses, cut short when it connects |
@@ -680,7 +717,7 @@
 
 ### scrolling | 5.07 | Scrolling
 
-表 25
+表 27
 | What you do | What happens |
 | Turn the left drum slowly, or by up to 3 notches | Scrolls 1 step per notch. Pull toward you for down, push away for up |
 | Flick the drum quickly by 4 notches or more | Keeps scrolling, slows down and stops within 1.4 seconds |
@@ -692,6 +729,11 @@
 
 ### phase-5-6 | 5.08 | Cleaning
 
+1. Turn the bezel 18° clockwise without pushing it in, then pull it toward you to remove it. Keep a hand ready to catch the ball.
+2. Lightly wipe the ball and the optical window at the back of the cup with a soft, dry cloth. Leave the 3 support balls in place. Wipe only their surface, without catching the cloth on the clips.
+3. Put the ball back, insert the 3 clips of the bezel into the slots and turn it 18° counterclockwise to lock it.
+4. Check that the ball turns easily and does not fall out when tilted, then insert the cell.
+
 ### phase-5-8 | 5.09 | Opening the case
 
 1. Set SW1 to OFF and remove the USB-C cable and cell. On the right, also take off the bezel and ball and support the cup. Remove the M2×6 screws from the base, 3 per hand.
@@ -702,7 +744,7 @@
 6. On the left, take off the lower base first, then pull the J4 plug 3.2 mm, square to the board, to unplug it.
 7. To remove the left octagonal frame or controls as well, take out the switch plate and main board first. Then lower the sliding latch and pull the frame out to the front.
 
-表 26
+表 28
 | FFC drawn out by | Angle to the rear board |
 | 0.5 mm | 0° |
 | 1 mm | 0° |
@@ -711,18 +753,36 @@
 | 2.5 mm | 16° |
 | 3 mm | 24° |
 
-### phase-5-7 | 5.10 | Troubleshooting
+1. Put the cup in through the bottom opening with the lower center support ball at the bottom. Move it the last 8 mm square to the window and support it in place.
+2. Connect the plugs as you lower the upper shell to 48 mm, 16 mm and 8 mm.
+3. Check that the 4 posts of the lower base are at the 4 places on the back of the cup, then tighten the base screws.
+4. Insert the ball and lock the bezel. Until then, keep USB and the cells disconnected.
 
-表 27
+### phase-5-9 | 5.10 | Replacing a support ball
+
+1. Open the case and take out the right cup. Do not push a ball out while the cup is in the case.
+2. Wear eye protection. Place the cup on the tray with the octagonal opening down.
+3. Grip the pin with tweezers within 5 mm of its tip. Insert it straight down into the groove between the left and right stop faces.
+4. Set the tip of the pin against the back of the ball, about 1 mm above the center of the ball.
+5. Keep the pin upright and move it about 1.2 mm in the opposite direction to pressing in, until the ball comes out. Push the lower center ball horizontally toward the center, and the rear left and right balls toward the center, about 41° downward.
+6. If the pin bends or slips, stop. Do not pry the clips.
+7. Check that the clips have no cracks or white marks, then press in a new support ball. If a clip is damaged, do not use that cup.
+8. Check the rotation and the lock, put the cup back and close the case.
+
+### phase-5-7 | 5.11 | Troubleshooting
+
+表 29
 | Symptom | What to check |
 | Only 1 key does not respond | Bent switch terminals, socket solder joints, a missed 180° turn |
 | No key on the right hand works | Right-hand power, distance between the hands, another Omnis nearby. Press a right-hand key 1 time and wait for the connection |
 | The trackball does not work | Did you unplug USB, switch to battery-side power, wait at least 2 seconds and press a right-hand key? Has the right hand been calibrated? It does not start if the chip is more than 8 °C away from its temperature at calibration, so press a key again when the room is closer to that temperature |
 | The ball feels heavy or catches | Whether all 3 support balls are fully seated, fibers on the clips, bezel orientation |
+| A support ball is worn or damaged | Replace the support ball |
 | The ball falls out | Whether the sides of the bezel line up with the window |
 | The bezel does not go in | Whether its short side is up and it is turned 18° clockwise |
 | USB-C moves when plugging in or out | 2 M2×5 screws on 03L·R USB, solder on the shell tabs |
 | The base does not close | Pinched harnesses, position of the cup and posts, FFC on 03L·R USB |
+| The base does not close with the weights in | Whether the stacks are within their height limits |
 | The lid does not close | Whether both ends of the leaf spring are in the cradle slots, and whether you hooked the clips on the dimple side first |
 | The status light stays off at power-on | It stays off on a board without the LED, with the build that keeps the light off, and while USB supplies power. None of these is a fault. Otherwise, fit a new cell. If it still stays off, check the LED polarity and solder joints |
 | Nothing happens when you press the macro key | It has no assignment by default. This is not a fault |
@@ -730,13 +790,14 @@
 | The left octagonal frame lifts or rattles | Switch off, open the case, take out the plate and main board, then lower the sliding latch and insert it again |
 | The left octagonal frame does not come off | Whether the sliding latch is still in the tongue on the frame. Take out the plate and main board first, then lower the latch all the way |
 | A stepped key does not go into its recess | Burrs on the edge of the head and inside the hole. If it still does not fit, reprint only the stepped keys |
+| The voice key or macro key returns slowly | Whether the octagonal frame is off center, and burrs on the cap and 04a. Switch off, open the case, take out the plate and main board, then check the ends of the key and center the frame again |
 | The drum is hard to turn | Burrs on the bearing and groove, the position of the bearing and too much tape, pinched wires |
 
 ## acoustic-foam | - | Acoustic foam (optional)
 
 ### foam-templates | - | Materials and full-size templates
 
-表 28
+表 30
 | Location | Recommended grade | Thickness | Pieces |
 | A. Between the plate and main board | SR-S-24P | 0.9 mm (11.1% nominal compression) | 4 per hand |
 | A. Between the plate and main board | SS-24P | 1.0 mm (20% nominal compression) | 4 per hand |
@@ -755,12 +816,12 @@
 
 図 fig-13-acoustic-foam.webp 1600x1000
   At the top, both plates are turned over. Red hatching marks foam in 4 recesses, and the section between them shows a depth of 0.80 mm. Below are the insides of the lower bases, with 2 foam pieces toward the right of the left base and 1 toward the left of the right base. The section between them shows tape up to 0.10 mm thick.
-  Figure 15. Red hatching marks the foam. Step A at the top appears mirrored compared with the templates, and Step B below matches them. Dark gray marks the weight compartments and open circles mark the screw holes.
+  Figure 17. Red hatching marks the foam. Step A at the top appears mirrored compared with the templates, and Step B below matches them. Dark gray marks the weight pockets and open circles mark the screw holes.
 
 ### foam-base | - | Step B: Floor of the lower base
 
 1. Remove the cells and unplug USB-C. Place the lower base with its inside up and its rear away from you. Move the battery plug and its wires clear of the floor.
-2. Match the gray rectangles on the template to the weight compartments and the circles to the case screw holes. Check where the red outline falls on the floor.
+2. Match the gray rectangles on the template to the weight pockets and the circles to the case screw holes. Check where the red outline falls on the floor.
 3. Stick the sheet to the floor at the red outline with thin removable double-sided tape. Check that it does not cover any ribs or wires.
 
 ### foam-drop-check | - | Drop check (required)
