@@ -50,12 +50,13 @@ const history = [
   /\b(?:3|three)-key\b|\b(?:39|40)-key version\b|\b(?:3|three) keys on the left corner\b|\bcup version\b/iu,
   /\bincompatible with\b|\b(?:upgrad|migrat)(?:e|ing) from\b/iu,
   /--left-(?:upper-latch|corner)-45c/u,
+  /0\.36\s*mm\s*(?:短|shorter\b)/iu,
 ];
 const historyIn = (text: string) => history.flatMap((pattern) => text.match(pattern)?.[0] ?? []);
-/** alt などの属性も読むために元の文字列を残し、太字やタグで区切られた語句は続けて読む。検索索引は全機種ぶんなので、Omnis の行だけを取り出す。 */
+/** alt などの属性も読むために元の文字列を残し、太字やタグで区切られた語句は続けて読む。隣のセルや段落の語とつながると語末を見落とすので、その終わりでは改行する。検索索引は全機種ぶんなので、Omnis の行だけを取り出す。 */
 function omnisText(file: string) {
   const text = readFileSync(file, "utf8");
-  if (!file.startsWith("dist/data/")) return `${text}\n${text.replace(/<[^>]*>|[*`]/g, "")}`;
+  if (!file.startsWith("dist/data/")) return `${text}\n${text.replace(/<\/(?:h\d|li|p|t[dh])>/g, "\n").replace(/<[^>]*>|[*`]/g, "")}`;
   const { guides, sections } = JSON.parse(text) as Record<"guides" | "sections", [string, ...unknown[]][]>;
   const rows = [guides, sections].map((list) => list.filter(([id]) => id === "omnis"));
   expect(rows.map((list) => list.length > 0)).toEqual([true, true]);
@@ -69,6 +70,7 @@ it.each([
   "新しい04b、背当て板、かんぬきがそろっているとき", "40キー版のケース", "カップのバージョン",
   "older version", "previous version", "legacy version", "old 3-key", "three-key corner", "the earlier version, which had 3 keys on the left corner",
   "Do not flash earlier circuits", "on the earlier 04a", "the new 04b", "the 40-key version", "the cup version", "--left-corner-45c",
+  "裾が0.36 mm短く", "The skirt is 0.36 mm shorter",
 ])("過去の版の言い回しとして見つける: %s", (text) => {
   expect(historyIn(text)).not.toEqual([]);
 });
@@ -76,6 +78,7 @@ it.each([
   "組み立てたあとにスイッチを交換するとき", "それ以外は電池を新品に替える", "先に外した部品", "軸の幅を変えて作り直します", "キーの割り当てを変更する",
   "イノアックスリムフレックス（旧ロジャースイノアック）の SlimFlex（旧PORON）", "左右18個ずつの3キー",
   "whenever you replace a switch", "2 new AA alkaline cells", "the previous step", "SlimFlex (formerly PORON)", "The public web version", "a 40-key wireless split keyboard",
+  "奥の0.10 mmと手前の0.36 mmを合わせて0.46 mm", "0.10 mm at the rear and 0.36 mm at the front",
 ])("組立や保守のふつうの言葉は見逃す: %s", (text) => {
   expect(historyIn(text)).toEqual([]);
 });
