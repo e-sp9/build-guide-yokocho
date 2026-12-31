@@ -1,0 +1,12 @@
+{
+  "name": "Tws-lp-jis60",
+  "designer": "B-SKY Lab",
+  "description": "60%サイズのJIS配列を左右に分けた70キーの無線分割キーボード。矢印キーと縦長のEnterキーを備え、PCとの間も左右の間もBluetoothでつながる。Choc v2のスイッチをホットスワップで差し替えられ、ファームウェアにはZMKを使う。",
+  "descriptionEn": "A 70-key wireless split keyboard with a 60% JIS layout. It has arrow keys and a tall Enter key, and both the computer and the two halves connect over Bluetooth. Choc v2 switches are hotswappable, and the firmware is ZMK.",
+  "url": "https://b-sky-lab.github.io/tws_lp_jis60/",
+  "tags": ["分割", "60%", "ロウスタッガード", "Choc互換", "ホットスワップ", "ロープロファイル", "無線"],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/8638940" }
+  ],
+  "addedAt": "2026-12-31"
+}

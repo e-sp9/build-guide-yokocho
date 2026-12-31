@@ -1,0 +1,10 @@
+{
+  "name": "Mokulate",
+  "designer": "black-trooper / Kinoya",
+  "description": "無垢材を削り出したトップケースを使う、格子配列の無線分割キーボード。キー2個分のスペースを使い、19mmトラックボールを好きな位置に取り付けられる。Choc v2のスイッチをホットスワップで差し替えられ、単4電池2本で動く。",
+  "descriptionEn": "An ortholinear wireless split keyboard with top cases milled from solid wood. A 19 mm trackball can be mounted wherever you like, taking up the space of two keys. Choc v2 switches are hotswappable, and it runs on two AAA batteries.",
+  "url": "https://black-trooper.github.io/Mokulate/build-guide/v2/",
+  "tags": ["分割", "オーソリニア", "Choc互換", "ホットスワップ", "ロープロファイル", "無線", "トラックボール", "ポインティングデバイス"],
+  "shopLinks": [],
+  "addedAt": "2026-12-31"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "LiTom",
+  "designer": "pukuhei",
+  "description": "17mmピッチ・48キーの無線分割キーボード。19mmトラックボール、3つのロータリーエンコーダ、左右のOLEDを内蔵し、単4電池で動く。Choc v2のスイッチをホットスワップで差し替えられ、ファームウェアにはZMKを使う。",
+  "descriptionEn": "A 48-key wireless split keyboard with a 17 mm pitch. It has a built-in 19 mm trackball, three rotary encoders, and an OLED on both halves, and runs on AAA batteries. Choc v2 switches are hotswappable, and the firmware is ZMK.",
+  "url": "https://frequent-breeze-833.notion.site/LiTom-3a9e518048a380ecada2e51e6f0aa088",
+  "tags": ["分割", "50%", "オーソリニア", "Choc互換", "ホットスワップ", "ロープロファイル", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ", "OLED"],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/8595629" }
+  ],
+  "addedAt": "2026-12-31"
+}

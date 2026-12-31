@@ -1,0 +1,12 @@
+{
+  "name": "Nickey44",
+  "designer": "Nix",
+  "description": "17mmピッチ・44キーの40%無線分割キーボード。格子配列の左端に、Tab、Ctrl、Shiftなどの修飾キーを縦に並べている。薄型のケースに収まり、Choc v2のスイッチをホットスワップで差し替えられる。ファームウェアにはZMKを使う。",
+  "descriptionEn": "A 44-key 40% wireless split keyboard with a 17 mm pitch. Its ortholinear layout lines up modifiers such as Tab, Ctrl, and Shift along the left edge. The case is thin, Choc v2 switches are hotswappable, and the firmware is ZMK.",
+  "url": "https://nixiy.github.io/nickey-docs/nickey44/",
+  "tags": ["分割", "40%", "オーソリニア", "Choc互換", "ホットスワップ", "ロープロファイル", "無線"],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/8178906" }
+  ],
+  "addedAt": "2026-12-31"
+}

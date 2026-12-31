@@ -1,0 +1,10 @@
+{
+  "name": "LisM",
+  "designer": "4mple",
+  "description": "17mmピッチの格子配列を採用した40%無線分割キーボード。親指部には、別売りのトラックボールやロータリーエンコーダなどのモジュールを付け替えられる。Choc v1とv2のスイッチにホットスワップで対応し、ファームウェアにはZMKを使う。",
+  "descriptionEn": "A 40% wireless split keyboard with an ortholinear layout and a 17 mm pitch. The thumb area takes interchangeable modules sold separately, such as a trackball or rotary encoder. Choc v1 and v2 switches are hotswappable, and the firmware is ZMK.",
+  "url": "https://4mplelab.github.io/LisM/build_guides/",
+  "tags": ["分割", "40%", "オーソリニア", "Choc互換", "ホットスワップ", "ロープロファイル", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ"],
+  "shopLinks": [],
+  "addedAt": "2026-12-31"
+}

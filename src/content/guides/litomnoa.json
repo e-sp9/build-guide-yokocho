@@ -1,0 +1,12 @@
+{
+  "name": "LiTomNoa",
+  "designer": "pukuhei",
+  "description": "40キーの無線分割キーボード。すべてのキーに磁気式スイッチのKailh PG1353Cを使い、反応する深さをブラウザで調整できる。右手側に19mmトラックボール、左手側に十字キーを備え、左右の両方にロータリーエンコーダとOLEDが載る。",
+  "descriptionEn": "A 40-key wireless split keyboard. Every key uses a Kailh PG1353C magnetic switch, and the actuation depth can be adjusted in a browser. It has a 19 mm trackball on the right, a D-pad on the left, and a rotary encoder and OLED on both halves.",
+  "url": "https://sonickobo.com/build-guide/litomnoa/",
+  "tags": ["分割", "40%", "オーソリニア", "磁気式", "ロープロファイル", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ", "OLED"],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/9206950" }
+  ],
+  "addedAt": "2026-12-31"
+}

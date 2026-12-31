@@ -1,0 +1,10 @@
+{
+  "name": "FrostOrtho",
+  "designer": "muino",
+  "description": "17mmピッチ・41キーの40%無線分割キーボード。格子配列で、右手側に19mmトラックボールを載せ、ロータリーエンコーダも備える。3ピンのChoc v2スイッチをホットスワップで差し替えられ、Bluetoothと有線の両方で使える。",
+  "descriptionEn": "A 41-key 40% wireless split keyboard with a 17 mm pitch. It has an ortholinear layout, a 19 mm trackball on the right half, and a rotary encoder. Three-pin Choc v2 switches are hotswappable, and it works over both Bluetooth and a wired connection.",
+  "url": "https://github.com/imo00o/zmk-config-FrostOrtho/blob/main/doc/%E8%87%AA%E4%BD%9C%E3%82%AD%E3%83%83%E3%83%88%E3%83%93%E3%83%AB%E3%83%89%E3%82%AC%E3%82%A4%E3%83%89.md",
+  "tags": ["分割", "40%", "オーソリニア", "Choc互換", "ホットスワップ", "ロープロファイル", "無線", "トラックボール", "ポインティングデバイス", "ロータリーエンコーダ"],
+  "shopLinks": [],
+  "addedAt": "2026-12-31"
+}

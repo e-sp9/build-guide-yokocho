@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { guideSchema } from "../../src/lib/guide-schema";
 import { paletteSections } from "../../src/lib/native-guide/sections";
 import { parseGuideYaml } from "../../src/lib/native-guide/yaml";
 import { buildPaletteIndex, excerpt, openPaletteIndex, searchPalette, type PaletteGuide } from "../../src/lib/palette";
@@ -9,7 +10,7 @@ import { compactText, normalizeText } from "../../src/lib/search";
 
 const CONTENT = join(import.meta.dirname, "../../src/content");
 const guides: PaletteGuide[] = readdirSync(join(CONTENT, "guides")).filter((f) => f.endsWith(".json"))
-  .map((f) => ({ id: f.replace(".json", ""), shopLinks: [], ...JSON.parse(readFileSync(join(CONTENT, "guides", f), "utf8")) }));
+  .map((f) => ({ id: f.replace(".json", ""), ...guideSchema.parse(JSON.parse(readFileSync(join(CONTENT, "guides", f), "utf8"))) }));
 const omnis = (name: string) => readFileSync(join(CONTENT, "native-guides/omnis", name), "utf8");
 const guide = parseGuideYaml(omnis("guide.yaml")).data!;
 const texts = { ja: omnis("ja.mdx"), en: omnis("en.mdx") };

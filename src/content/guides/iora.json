@@ -1,0 +1,12 @@
+{
+  "name": "iOra",
+  "designer": "A'sKey",
+  "description": "列を扇状に並べた17mmピッチ・48キーの無線分割キーボード。19mmトラックボールを左右の両方に備え、単3電池2本で動く。Choc v2用のホットスワップソケットとXIAO nRF52840 Plusをはんだ付けし、電池ボックスと一緒にケースへ組み込む。",
+  "descriptionEn": "A 48-key wireless split keyboard with a 17 mm pitch and fanned columns. It has a 19 mm trackball on both halves and runs on two AA batteries. You solder Choc v2 hotswap sockets and a XIAO nRF52840 Plus, then fit them into the case with the battery boxes.",
+  "url": "https://github.com/alektor-diy/keyboard-buildguide/blob/main/keyboards/iOra/iOra_BuildGuide.md",
+  "tags": ["分割", "40%", "Choc互換", "ホットスワップ", "ロープロファイル", "無線", "トラックボール", "ポインティングデバイス"],
+  "shopLinks": [
+    { "name": "BOOTH", "url": "https://booth.pm/ja/items/9272995" }
+  ],
+  "addedAt": "2026-12-31"
+}
