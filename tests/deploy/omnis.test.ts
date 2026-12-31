@@ -39,6 +39,47 @@ it.each(pages)("前の版の値と部品名を残さない %s", (file) => {
   expect(stale.filter((word) => text.includes(word))).toEqual([]);
 });
 
+// Omnis のガイドは REV.0 だけを案内する。過去の版との比較、旧基板との混用の注意、版の差し替えの案内を残さない。
+// 吸音材のメーカーと商品の旧称は、部品を探す手がかりなので対象から外す。
+// 図の画素内に印刷された文字は別途目視で確認する。
+const history = [
+  /旧(?!(?:<[^>]*>)*(?:ロジャースイノアック|PORON))/u,
+  /前の版|以前の(?:版|基板|ケース|プレート|設計|回路|04)|従来の|新しい(?:版|基板|ケース|プレート|設計|回路|STL|0\d)/u,
+  /3\s*キー(?:版|だった|の(?:版|基板|コーナー))|(?:39|40)\s*キー版|非互換|カップのバージョン/u,
+  /\b(?:old|older|earlier|previous|prior|former|legacy|new)\s+(?:[\w-]+\s+)?(?:versions?|revisions?|designs?|circuits?|boards?|cases?|plates?|cups?|0\d[a-z]?)\b/iu,
+  /\b(?:3|three)-key\b|\b(?:39|40)-key version\b|\b(?:3|three) keys on the left corner\b|\bcup version\b/iu,
+  /\bincompatible with\b|\b(?:upgrad|migrat)(?:e|ing) from\b/iu,
+  /--left-(?:upper-latch|corner)-45c/u,
+];
+const historyIn = (text: string) => history.flatMap((pattern) => text.match(pattern)?.[0] ?? []);
+/** alt などの属性も読むために元の文字列を残し、太字やタグで区切られた語句は続けて読む。検索索引は全機種ぶんなので、Omnis の行だけを取り出す。 */
+function omnisText(file: string) {
+  const text = readFileSync(file, "utf8");
+  if (!file.startsWith("dist/data/")) return `${text}\n${text.replace(/<[^>]*>|[*`]/g, "")}`;
+  const { guides, sections } = JSON.parse(text) as Record<"guides" | "sections", [string, ...unknown[]][]>;
+  const rows = [guides, sections].map((list) => list.filter(([id]) => id === "omnis"));
+  expect(rows.map((list) => list.length > 0)).toEqual([true, true]);
+  return JSON.stringify(rows);
+}
+it.each(["src/content/guides/omnis.json", ...pages])("過去の版との比較や差し替えの案内を残さない %s", (file) => {
+  expect(historyIn(omnisText(file))).toEqual([]);
+});
+it.each([
+  "旧版", "旧 3 キー", "旧3キー", "前の版", "旧回路の基板には書き込まないでください", "左コーナーが3キーだった", "丸い基板押さえを使う以前の版",
+  "新しい04b、背当て板、かんぬきがそろっているとき", "40キー版のケース", "カップのバージョン",
+  "older version", "previous version", "legacy version", "old 3-key", "three-key corner", "the earlier version, which had 3 keys on the left corner",
+  "Do not flash earlier circuits", "on the earlier 04a", "the new 04b", "the 40-key version", "the cup version", "--left-corner-45c",
+])("過去の版の言い回しとして見つける: %s", (text) => {
+  expect(historyIn(text)).not.toEqual([]);
+});
+it.each([
+  "組み立てたあとにスイッチを交換するとき", "それ以外は電池を新品に替える", "先に外した部品", "軸の幅を変えて作り直します", "キーの割り当てを変更する",
+  "イノアックスリムフレックス（旧ロジャースイノアック）の SlimFlex（旧PORON）", "左右18個ずつの3キー",
+  "whenever you replace a switch", "2 new AA alkaline cells", "the previous step", "SlimFlex (formerly PORON)", "The public web version", "a 40-key wireless split keyboard",
+])("組立や保守のふつうの言葉は見逃す: %s", (text) => {
+  expect(historyIn(text)).toEqual([]);
+});
+
 it.each([
   ["dist/guides/omnis/index.html", "合計", "1台で33個"],
   ["dist/en/guides/omnis/index.html", "Total", "33 per keyboard"],

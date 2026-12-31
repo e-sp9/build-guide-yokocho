@@ -18,7 +18,7 @@ PCB files are scheduled for release in the [public repository](https://github.co
 
 ## 3D printing {/* #print */}
 
-To reprint just the kit case, select the parts you need from the [3MF set](https://github.com/e-sp9/omnis-keyboard/tree/4f52d5ee817df707ec616d21e366585a609e9e81/case/3mf). The keyboard itself uses 69 parts, 40 for the left hand and 29 for the right, from 30 STL files across 12 plates. With the optional [keycap storage plate](#keycap-tray), the published set has 13 3MF files and 31 STL files.
+If you print the case for an official kit yourself, select the parts you need from the [3MF set](https://github.com/e-sp9/omnis-keyboard/tree/4f52d5ee817df707ec616d21e366585a609e9e81/case/3mf). The keyboard itself uses 69 parts, 40 for the left hand and 29 for the right, from 30 STL files across 12 plates. With the optional [keycap storage plate](#keycap-tray), the published set has 13 3MF files and 31 STL files.
 
 1. Open each file as a project in Bambu Studio to retain part orientation and support settings.
 2. For the 11 plates 01a–05, select Textured PEI Plate and set the bed to 65 °C. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic. **The keycaps on 06 and the optional plate 07 use a different build plate, filament and bed temperature from 01a–05.** Switch to the [settings for 06](#keycaps) or the [settings for 07](#keycap-tray) before you print them.
@@ -52,32 +52,26 @@ Bambu Studio 02.09.02.65 estimates 25:12:37 (h:min:s) and 447.15 g for all 12 pl
 
 The assembled halves weigh an estimated 424.40 g (left) and 430.42 g (right). This includes the boards, keycaps, switches, weights and right ball. It excludes the cells and battery hardware, fasteners, rubber feet and foam.
 
-### Remaking only some of the parts {/* #reprints */}
+### Reprinting only some of the parts {/* #reprints */}
 
-You can remake these parts without printing the 12 plates again. Their times and weights are not in the 12-plate total.
+If a part fails to print or breaks, reprint only the 3MF for the plate it is on. For the parts in this table, you can make a small separate 3MF instead of printing a whole plate. Their times and weights are not in the 12-plate total.
 
-| Parts to remake | When to use it | Print time | Filament |
+| Parts to reprint | When to use it | Print time | Filament |
 | --- | --- | ---: | ---: |
-| 6 stepped keys (4 used, 2 spare) | They are too tight for the recesses in the plates | 00:08:38 | 0.20 g |
-| 04a, 04b, backing plate and sliding latch, 4 parts | You are replacing the earlier version with round board retainers | 01:40:51 | 27.56 g |
-| 04a only | You already have the new 04b, backing plate and sliding latch | 01:09:08 | 20.75 g |
-| 1 voice key and 1 front bearing | You are remaking only these 2 parts | 00:46:52 | 2.46 g |
+| 6 stepped keys (4 used, 2 spare) | They are too tight for the recesses in the plates, or one breaks | 00:08:38 | 0.20 g |
+| 1 voice key and 1 front bearing | Either one fails to print or breaks | 00:46:52 | 2.46 g |
 
 Prepare the Python environment as described in the [build and check steps](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/case/README.md#生成と検査の手順) (in Japanese), then run only the line you need in the `case` folder. The lines are in the same order as the table.
 
 ```sh
 python build_3mf.py --plate-keys "$OMNIS_SCRATCH/plate_keys.3mf"
-python build_3mf.py --left-upper-latch-45c "$OMNIS_SCRATCH/left_upper_latch_4parts_45C.3mf"
-python build_3mf.py --left-corner-45c "$OMNIS_SCRATCH/04a_left_corner_module_45C.3mf"
 python build_3mf.py --voice-journal "$OMNIS_SCRATCH/voice_and_journal.3mf"
 ```
 
-Open the 3MF as a project in Bambu Studio and leave the layout and settings unchanged. Keep automatic supports off for all of them.
+Open the 3MF as a project in Bambu Studio and print it without changing the layout or settings. Keep automatic supports off for both.
 
-- **For the first 3 rows**, select `Smooth PEI Plate / High Temp Plate` and the `PolyTerra PLA @BBL A1M` filament preset. Keep the bed at 45 °C from the first layer to the last and the nozzle at 220 °C. The prime tower printed at the back is not used in the assembly.
-- **For the voice key and bearing**, use a Textured PEI Plate at 65 °C. This line makes an unsliced 3MF.
-
-To replace the earlier version with round board retainers, get all 4 parts: 04a, 04b, the backing plate and the sliding latch. The bosses that carry the backing plate are a different height on the earlier 04a. A prototype 04b can stay in use if the tongue on its back has the same shape. The case, plates, drum and bearing of the 40-key version do not need replacing either.
+- **For the stepped keys**, select `Smooth PEI Plate / High Temp Plate` and the `PolyTerra PLA @BBL A1M` filament preset. Keep the bed at 45 °C from the first layer to the last and the nozzle at 220 °C. The prime tower printed at the back is not used in the assembly.
+- **For the voice key and bearing**, use a Textured PEI Plate and PLA Basic with the bed at 65 °C, as for 01a–05.
 
 ### Keycaps and support removal {/* #keycaps */}
 
@@ -222,9 +216,7 @@ There are 9 boards of 7 types. All of them have 2 layers and are 1.60 mm thick. 
 
 A bare board has no parts on it yet. For the surface finish, ENIG is gold plating and HASL is a standard finish that coats the copper with solder. The pads look gold with ENIG and silver with HASL. The rows of small holes on the edges of the main boards are where they were separated from the production panel.
 
-`04L CORNER` is made with the 22 edges that follow the support walls of the case already set 0.10 mm inward. The size of 50.58 × 52.50 mm includes this, so there is no need to file the board to fit the walls.
-
-**Do not mix these boards with `01L MAIN` or `04L CORNER` from the earlier version, which had 3 keys on the left corner.** The circuit that reads the keys and the role of `J4` pin 1 are different.
+The outline of `04L CORNER` (50.58 × 52.50 mm) is designed with the 22 edges along the support walls of the case set 0.10 mm inward. There is no need to file the board to fit the walls.
 
 The power circuitry, wireless controllers, USB-C and FFC connectors are fitted at the factory. So are `J1` (battery), `J4` (left corner) and `J5` (optical) on the backs of the main boards. The factory-fitted `SW2` on the back of each main board resets the controller.
 
@@ -284,7 +276,7 @@ If you print only the case and use the kit boards, the checks before power-up ar
 
 ### Check boards and parts {/* #phase-1-1 */}
 
-1. Sort the boards by their markings. You should have 1 each of `01L MAIN`, `02R MAIN`, `04L CORNER`, `05L ENC` and `06R OPT`, and 2 each of `03L·R USB` and `07L·R LUG`, which fit either hand. That makes 9 boards of 7 types. Check that `04L CORNER` has 4 socket positions, `SK1`–`SK4`. A board with only 3 is from the earlier version and cannot be used.
+1. Sort the boards by their markings. You should have 1 each of `01L MAIN`, `02R MAIN`, `04L CORNER`, `05L ENC` and `06R OPT`, and 2 each of `03L·R USB` and `07L·R LUG`, which fit either hand. That makes 9 boards of 7 types.
 2. Check that you can read the name and `REV.0` on the back of every board, and that no white print covers a pad.
 3. Check the [parts list](#chapter-3) and sort by side. Separate the 26 M2×5 and 15 M2×6 screws. If the keycaps arrive on a storage plate, pull them straight off, starting from the outer ones, as described in the [storage plate section](#keycap-tray).
 4. Check the 12 continuous faces from upper shell to lower base for chips or warping.
@@ -447,7 +439,7 @@ If you are building from scratch, you check the other test points next, in [Chec
 
 **Only follow this chapter if building from scratch with a blank controller.** Official kit boards and finished barebone units do not need it, so go on to [Phase 3: Wiring](#phase-3).
 
-The public REV.0 firmware uses no bootloader. Flash the test image and then the normal image directly over SWD. Do not flash earlier circuits.
+The public REV.0 firmware uses no bootloader. Flash the test image and then the normal image directly over SWD.
 
 This chapter gives the order of work and the conditions for moving on. For the commands and result tables, keep the [first power-up section](https://github.com/e-sp9/omnis-keyboard/blob/4f52d5ee817df707ec616d21e366585a609e9e81/firmware/README.md#初回通電検査) of the public documentation (in Japanese) open. Stop on any error or out-of-range measurement.
 
@@ -658,7 +650,7 @@ Get 04a and the following parts from 04c: the drum, the bearing, the encoder ret
 1. Check that the 2 inserts in the encoder retainer and the 1 in the center of the backing plate sit no higher than their seats. Lower `05L ENC` straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten <Screws joint="enc-ears" short /> alternately. You can retighten these screws even after fitting the drum.
 2. Support the retainer from below, line up the flat on the shaft and slide the drum on. Insert the 4.04 mm diameter pin of the bearing into the 4.30 mm diameter hole on the opposite side. The pin goes 0.44 mm into the hole, and the 6.50 mm diameter shoulder faces the side of the drum. Use no shims or locating pins.
 3. Solder 3 thin wires (6.75 / 10.83 / 15.04 mm from pin 1, insulated OD up to 0.56 mm) to the 2.54 mm pitch rear pads of `05L ENC J1` and `04L CORNER J2`, matching the numbers. Pin 1 is A, pin 2 is B and pin 3 is GND. Check continuity, then secure the insulation.
-4. Before inserting the switches, bring `04L CORNER` to the bearing from the front and insert the tab on the board into the notch in the bearing. If it does not go in by hand, do not force it. Check the groove and the notch for printing burrs. The outline of `04L CORNER` is [already adjusted](#chapter-3-2), so there is no need to file it.
+4. Before inserting the switches, bring `04L CORNER` to the bearing from the front and insert the tab on the board into the notch in the bearing. If it does not go in by hand, do not force it. Check the groove and the notch for printing burrs. The outline of `04L CORNER` is [designed to fit the support walls](#chapter-3-2), so there is no need to file it.
 5. Hold the retainer, the 2 boards, the drum and the bearing together and line up the side of the bearing with the cut corners with the groove on the back of 04a. Move both ends of the 3 wires together and slide everything in 32 mm, perpendicular to the window.
 6. Push the bearing lightly toward the tab on the board, away from the drum. Rock the drum gently back and forth and check by eye and fingertip that the pin does not come out or rattle badly, and that the drum turns lightly through a full revolution. You need no measuring tool. The design allows the bearing to move no more than 0.09 mm (0.08 mm nominal) from its design position away from the drum, with the 4.04 mm diameter pin still at least 0.15 mm into the hole in the drum.
 7. **Only if there is a lot of play away from the drum and the pin engagement is shallow**, adjust it before putting in the screws at step 9. This can happen when the outline of `04L CORNER` is at the small end of its tolerance. Draw out everything you slid in at step 5 together and free the tab on `04L CORNER` from the notch in the bearing. Stick 1 layer of polyimide tape, 0.05–0.06 mm thick, to the end face of the tab, then reassemble from step 4 and repeat the check in step 6. If that is not enough, add 1 layer at a time, up to 3 layers. If the drum becomes harder to turn, there is too much tape, so remove a layer. If the pin still comes out or rattles with 3 layers, do not use that combination of parts.
@@ -945,7 +937,7 @@ The angles are calculated so that a 120 mm FFC clears the inner wall of the case
 | Only 1 key does not respond | Bent switch terminals, socket solder joints, a missed 180° turn |
 | No key on the right hand works | Right-hand power, distance between the hands, another Omnis nearby. Press a right-hand key 1 time and wait for the connection |
 | The trackball does not work | Did you unplug USB, switch to battery-side power, wait at least 2 seconds and press a right-hand key? Has the right hand been calibrated? It does not start if the chip is more than 8 °C away from its temperature at calibration, so press a key again when the room is closer to that temperature |
-| The ball feels heavy or catches | Whether all 3 support balls are fully seated, the cup version, fibers on the clips, bezel orientation |
+| The ball feels heavy or catches | Whether all 3 support balls are fully seated, fibers on the clips, bezel orientation |
 | The ball falls out | Whether the sides of the bezel line up with the window |
 | The bezel does not go in | Whether its short side is up and it is turned 18° clockwise |
 | USB-C moves when plugging in or out | 2 M2×5 screws on `03L·R USB`, solder on the shell tabs |
@@ -956,7 +948,7 @@ The angles are calculated so that a 120 mm FFC clears the inner wall of the case
 | Left corner unresponsive | With power off, check that the `J4` plug is fully in with pin 1 the right way round, the 3 encoder wires and that only `SK2` is rotated 180° |
 | The left octagonal frame lifts or rattles | Switch off, open the case, take out the plate and main board, then [lower the sliding latch and insert it again](#phase-4-3) |
 | The left octagonal frame does not come off | Whether the sliding latch is still in the tongue on the frame. [Take out the plate and main board first, then lower the latch all the way](#phase-4-3) |
-| A stepped key does not go into its recess | Burrs on the edge of the head and inside the hole. If it still does not fit, [remake only the stepped keys](#reprints) |
+| A stepped key does not go into its recess | Burrs on the edge of the head and inside the hole. If it still does not fit, [reprint only the stepped keys](#reprints) |
 | The drum is hard to turn | Burrs on the bearing and groove, the [position of the bearing and too much tape](#phase-4-2), pinched wires |
 
 ## Acoustic foam (optional) {/* #acoustic-foam */}

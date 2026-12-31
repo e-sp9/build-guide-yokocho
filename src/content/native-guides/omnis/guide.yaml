@@ -368,10 +368,7 @@ prints:
 # spots は、図の中で締結箇所を拡大するときの中心（元画像のピクセル）。
 # 画像を差し替えたら width・height・sha256 を直す前に、座標も図で確かめ直す。
 figures:
-  # 線画と hero は omnis-keyboard の公開STLとケースの生成コードから描いた。メイン基板のコネクタの位置は模式図。
-  # 4f52d5ee で形が変わった左操作モジュール、八角枠、背当て板、かんぬき、エンコーダー押さえ、段付きキーに合わせ、
-  # case-exploded、screw-map、left-module、case-opening を描き直した。
-  # base-screws は同じ視点で新しいSTLを描き、見える形が変わらないことを確かめた。ほかの10点に写る形も変わっていない。
+  # 線画と hero の形は、omnis-keyboard@4f52d5ee の公開STLとケースの生成コードに合わせてある。メイン基板のコネクタの位置は模式図。
   hero:
     file: fig-01-hero.webp
     width: 1920
@@ -388,7 +385,7 @@ figures:
     file: fig-05-pcb-overview-7boards.webp
     width: 1600
     height: 1000
-    sha256: be321d17c48c745565880d029da177e2ebd30ec3b0cdc1e8652218bdd6b1cb6b
+    sha256: c9f7cd89400bc6142e37f92b2980da09fe8d2aa1664e8eaa1a353fbc384c9d24
     focus: [ 300, 285 ]
   screw-map:
     file: fig-03a-screw-map.webp
