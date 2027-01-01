@@ -1,6 +1,7 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
+import { parseGuideYaml } from "../../src/lib/native-guide/yaml";
 
 // D-025。一覧の登録・原稿・画像の埋め込み文字列・公開 HTML・検索索引に、非公開の型番、回路定数、基板リポジトリ名、内部の決定番号、上流の PR 番号を含めない。
 // 図の画素内に印刷された文字は別途目視で確認する。
@@ -113,6 +114,11 @@ function htmlOf(file: string, id: string) {
   return body.split(/<h[23][ >]/)[0];
 }
 const sectionOf = (file: string, id: string) => plain(htmlOf(file, id));
+/** 図の ID、配信する画像、代替文、寸法、説明。 */
+const figuresOf = (file: string) => [...readFileSync(file, "utf8").matchAll(/<figure[^>]* id="figure-([^"]+)"[\s\S]*?<\/figure>/g)].map(([figure, id]) => {
+  const attr = (name: string) => figure.match(new RegExp(`<img [^>]*\\b${name}="([^"]*)"`))?.[1] ?? "";
+  return { id, src: attr("src"), alt: attr("alt"), width: Number(attr("width")), height: Number(attr("height")), caption: plain(figure.match(/<figcaption[\s\S]*<\/figcaption>/)?.[0] ?? "") };
+});
 /** 節の最初の番号付きの手順。 */
 const stepsOf = (file: string, id: string) => [...htmlOf(file, id).split("</ol>")[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(([, step]) => plain(step));
 
@@ -226,4 +232,22 @@ it.each([JA, EN])("ウエイトは7区画の個数・高さ・上限と、4段�
   expect(rows.filter(([layer]) => /^(?:Layers? \d|\d(?:〜\d)?段目)/.test(layer)).map((row) => row.slice(1, 5).map((cell) => parseInt(cell))))
     .toEqual([[4, 4, 3, 3], [12, 16, 9, 12], [16, 32, 8, 20], [3, 35, 0, 20]]);
   for (const figure of ["weight-map", "weight-steps"]) expect(readFileSync(file, "utf8")).toContain(`id="figure-${figure}"`);
+});
+
+it("登録した図・画像ファイル・日英の公開 HTML が過不足なく対応する", () => {
+  const registered = Object.entries(parseGuideYaml(readFileSync(`${source}/guide.yaml`, "utf8")).data!.figures)
+    .map(([id, { file, width, height }]) => ({ id, file, width, height }));
+  const [ja, en] = [JA, EN].map(figuresOf);
+  expect(ja.length).toBeGreaterThanOrEqual(40);
+  expect(en.map(({ id, src }) => [id, src])).toEqual(ja.map(({ id, src }) => [id, src]));
+  const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
+  expect(ja.map(({ id, src, width, height }) => ({ id, file: src.replace(/^\/_astro\/([^.]+)\..+\.webp$/, "$1.webp"), width, height })).sort(byId)).toEqual(registered.sort(byId));
+  expect(readdirSync(`${source}/images`).sort()).toEqual(registered.map(({ file }) => file).sort());
+  for (const { src } of ja) expect(existsSync(`dist${src}`), src).toBe(true);
+});
+
+it.each([JA, EN])("どの図にも代替文と説明があり、ほかの図と重ならない %s", (file) => {
+  const figures = figuresOf(file);
+  for (const { id, alt, caption } of figures) expect([alt.trim(), caption], id).not.toContain("");
+  for (const key of ["alt", "caption"] as const) expect(new Set(figures.map((figure) => figure[key])).size, key).toBe(figures.length);
 });

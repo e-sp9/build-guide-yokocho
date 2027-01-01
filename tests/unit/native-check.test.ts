@@ -79,7 +79,7 @@ const MUTATIONS: Mutation[] = [
   ["figure/unknown", "図の ID の書き間違い", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="screw-mpa"')],
   ["figure/duplicate", "同じ図の 2 回掲載", JA, swap(JA, '<Figure id="screw-map"', '<Figure id="boards"')],
   ["figure/markdown", "Markdown で貼った画像", JA, swap(JA, "\n\n## 作業の流れ", "\n\n![完成図](./images/fig-01-hero.webp)\n\n## 作業の流れ")],
-  ["figure/ref", "ない図への参照", JA, swap(JA, "閉じる前に図4と見比べて", "閉じる前に図19と見比べて")],
+  ["figure/ref", "ない図への参照", JA, swap(JA, "閉じる前に図11と見比べて", "閉じる前に図59と見比べて")],
 
   // ---- 部品と組版 ----
   ["component/unknown", "許可していない部品", JA, swap(JA, "\n\n## 作業の流れ", "\n\n<Callout>注意</Callout>\n\n## 作業の流れ")],
@@ -145,7 +145,7 @@ const MUTATIONS: Mutation[] = [
     const row = g.texts[EN]!.split("\n").find((line) => line.startsWith("| Upper shell |"))!;
     return edit(g, EN, row + "\n", "") - 2;
   }],
-  ["parity/components", "片方だけの <Screws>", EN, (g) => { return edit(g, EN, 'Screws: <Screws joint="main-boards" />.', "Use the screws from the bag.") - 2; }],
+  ["parity/components", "片方だけの <Screws>", EN, (g) => { return edit(g, EN, 'Screws: <Screws joint="main-boards" />.', "Use the screws from the bag.") + 2; }],
   ["parity/blocks", "片方だけの段落", EN, swap(EN, "\n\n## Phase 1", "\n\nAn extra paragraph.\n\n## Phase 1")],
   ["parity/screws", "ネジの種類の取り違え", EN, swap(EN, "Never use M2×6 here, because its tip comes close to the bottom", "Never use M2×12 here, because its tip comes close to the bottom")],
   ["parity/screw-count", "ネジの規格ごとの本数の入れ替え", EN, swap(EN, "by M2×5, 4 per hand, and the plates are fixed to the upper shells by M2×6, 2 per hand", "by M2×5, 2 per hand, and the plates are fixed to the upper shells by M2×6, 4 per hand")],

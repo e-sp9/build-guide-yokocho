@@ -23,6 +23,7 @@ async function checkVisible(page: Page, route: Route, width: number) {
   await expect(page.locator(".rail .inserts")).toBeVisible({ visible: width > 960 && route !== "kit" });
   await expect(page.locator(".fasteners b")).toHaveText(["26", "15", "41"]);
   await expect(page.locator(".manual-body table:visible")).toHaveCount({ kit: 19, case: 26, scratch: 31 }[route]);
+  await expect(page.locator(".manual-body figure:visible")).toHaveCount({ kit: 51, case: 56, scratch: 58 }[route]);
 }
 
 async function checkRoute(page: Page, route: Route, width: number) {
@@ -149,7 +150,7 @@ for (const [prefix, width] of [["", 1440], ["", 390], ["/en", 1440], ["/en", 390
     for (const route of ["kit", "case", "scratch"] as const) {
       await page.goto(prefix + base + (route === "kit" ? "" : `?route=${route}`));
       for (const [link, target] of [
-        ["#phase-4-1 + p + ol a", "#foam-plate"], ["#phase-4-12 + p a", "#foam-base"], ["#phase-4-12 + p a", "#foam-drop-check"],
+        ["#phase-4-1 + p + figure + ol a", "#foam-plate"], ["#phase-4-12 + p a", "#foam-base"], ["#phase-4-12 + p a", "#foam-drop-check"],
       ]) {
         await page.locator(`${link}[href="${target}"]`).click();
         await at(page, target);

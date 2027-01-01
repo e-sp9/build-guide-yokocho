@@ -35,6 +35,10 @@
 | 05_right_trackball.3mf | Cup and bezel | 2 |
 | 06_keycaps.3mf | Keycaps | 40 |
 
+図 fig-18-plate-map.webp 1600x1216
+  Top views of all 13 3MF plates. 01a and 01b each hold an upper shell, 02a and 02b a switch plate, and 03a and 03b a lower base. 03c holds 6 battery bay parts, 04a the left control module, 04b the octagonal frame, 04c 17 small parts, 05 the right cup and bezel, 06 the 40 keycaps, and the optional 07 the storage tray. Print time, filament weight and bed temperature appear under each plate. The 12 main plates total 26:13:36 and 452.97 g.
+  Figure 2. Each square is the A1 mini build area, with the thick line at the front.
+
 表 2
 | Plate | Print time | Filament |
 | 01a Left upper shell | 03:21:29 | 63.78 g |
@@ -76,6 +80,10 @@
 | keycap_macro.stl | 1 | Macro key on the left corner | 33.72 × 15.521 mm (height × width). The upper and lower rear corners are cut about 5.92 mm at 45° |
 | Total | 40 |  |  |
 
+図 fig-19-keycap-shapes.webp 1600x1076
+  The top rows show the 6 keycap shapes from above and in two sections, side to side and front to rear. The 1u and home-bar caps are dished, and the thumb caps slope down toward you. The voice cap is 28.25 mm wide with angled shoulders, and the macro cap is 33.72 mm long with its rear corners cut off. The bottom row removes the stand in 4 steps: let the print cool and lift off the pad, fold the pad away, check that any nub underneath is 0.25 mm or less, and try the cap straight on a switch.
+  Figure 3. The lower row shows how to remove the stand in steps 2 to 4.
+
 表 5
 | Item | Setting for 06 |
 | Build plate | ANTINSKY Cold PEI (black) or BIQU CryoGrip Pro Glacier. For either one, select Smooth PEI Plate / High Temp Plate in Bambu Studio |
@@ -96,6 +104,10 @@
 
 ### keycap-tray | - | Keycap storage plate (optional)
 
+図 fig-20-keycap-tray.webp 1600x1150
+  Where each cap goes on the storage tray. The 3 columns left of the red dashed line are for the left hand and the 3 right of it are for the right hand, with F and J in row 3 from the top. In the bottom 2 rows, thumb caps sit at both ends, the voice key at the rear center, the macro key turned 180° at the front center, and the left and right click keys beside it. On the right, the low side of a thumb cap meets the engraved triangle, and a test piece has posts of 1.24, 1.26 and 1.28 mm.
+  Figure 4. Try the test piece at lower right from its thinnest post, 1.24 mm.
+
 1. Open $OMNIS_SCRATCH/out/keycap_tray_fit_test.3mf as a project and print it. The estimate is 13 min 32 s and 1.47 g.
 2. The markings give the width of the vertical arm of the cross in 3 steps: 1.24, 1.26 and 1.28 mm. Each horizontal arm is 0.02 mm wider. The underlined 1.26 mm (1.28 mm horizontal) is the size used on the published 07. Starting from the thinnest, press a cap on lightly from straight above. If it is tight, stop instead of forcing it.
 3. Turn the piece upside down just above a soft cloth. Choose the width that holds the cap against its own weight and still lets it pull straight off easily when you pinch both sides.
@@ -109,10 +121,18 @@
 
 ## inserts | - | Heat-set inserts
 
+図 fig-21-insert-press.webp 1600x1176
+  Sections showing how to heat-set the inserts. 1: the hole has a 3.74 mm mouth, a 0.70 mm deep taper and a 3.22 mm main bore. 2: hold the iron square to the seat and sink the insert. 3: when the top is level at 0.0 mm, lift the iron off and let it cool. 4: run an M2 screw through by hand. Below, only the flush insert passes. Inserts that stand proud, lean or are blocked by plastic fail. On the right, the backing plate and the right lower base on its side are supported for pressing.
+  Figure 5. The upper row shows the steps, the lower row what to accept once cool.
+
 1. Check for a Ø3.22 mm bore with a Ø3.74 mm tapered entrance, 0.70 mm deep. The shoulder provides room for displaced plastic.
 2. Support the part and heat-set the insert square to the hole. Remove heat when flush and let it cool undisturbed. The backing plate left_corner_bridge takes 1 insert in its center hole, pressed in from the flat back. Turn the right base on its side for the optical board inserts.
 3. Before fitting boards, run an M2 screw through each of the 33 inserts once. Turn by hand to check that melted plastic has not blocked the far end. Do not tighten against the bottom of the hole.
 4. If the screw binds or the insert lifts or turns, stop here and check the bore and seat.
+
+図 fig-22-insert-order.webp 1600x1444
+  Position and order of all 33 inserts. The left hand has 20: 5 in upper shell 01a, 6 in the back of plate 02a, 2 in lower base 03a, 4 in the back of control module 04a, 2 in the encoder retainer and 1 in the flat back of the backing plate. The right hand has 13: 3 in upper shell 01b, 6 in the back of plate 02b and 4 in lower base 03b.
+  Figure 6. Navy positions take M2×5 and yellow ones M2×6.
 
 表 7
 | Part with inserts | Left | Right | Used for, and screw |
@@ -126,6 +146,10 @@
 
 ## chapter-1 | - | Build overview
 
+図 fig-23-route-map.webp 1600x1010
+  Chart of the stages for each route. Across the top are 9 stages: sourcing, 3D printing, inserts, kit check, soldering, first SWD, wiring, case assembly, and finishing and setup. The official kit starts at the kit check, the print-the-case route at 3D printing, and the scratch build at sourcing. A barebone unit needs only 5 stages: switches, keycaps, ball and bezel, batteries and a final test.
+  Figure 7. A black dot marks a stage that belongs to that build route.
+
 ### barebone | - | Starting from a finished barebone unit
 
 1. Insert the 40 switches from the front. The 4 on the left corner also fit through the key windows with the octagonal frame in place.
@@ -136,7 +160,11 @@
 
 ### front-switches | - | Inserting switches from the front
 
-1. Match the orientation. The sockets are rotated 180° at 13 positions: 5 on the left main board (Q, R, T, G and B), 7 on the right main board (/, P, O, K, I, M and Option, the thumb key on the little finger side) and 1 on the left corner (the lower key, right click, SK2). Shine a light into the hole from the front to find the terminal holes in the socket, or check Figure 7 for the rotated positions and Figure 10 for the key layout. Figure 7 shows the boards from behind, so left and right are swapped when you look from the front.
+図 fig-24-front-switches.webp 1600x1240
+  The 4 rules for fitting switches from the front. The top row shows the left main board, left corner and right main board from the front, with 13 positions in red: Q, R, T, G and B on the left, the right click in the left corner, and P, /, O, I, K, M and Option on the right. Below, a switch with 2 straight pins is pressed squarely, another has a pin bent outside its hole, and a list covers testing every key after all 40 are in.
+  Figure 8. The upper row is seen from the front. The 13 sockets in red are turned 180°.
+
+1. Match the orientation. The sockets are rotated 180° at 13 positions: 5 on the left main board (Q, R, T, G and B), 7 on the right main board (/, P, O, K, I, M and Option, the thumb key on the little finger side) and 1 on the left corner (the lower key, right click, SK2). Shine a light into the hole from the front to find the terminal holes in the socket, or check Figure 20 for the rotated positions and Figure 38 for the key layout. Figure 20 shows the boards from behind, so left and right are swapped when you look from the front.
 2. Check the terminals, then press slowly. Every time, check that the 2 metal terminals on the back of the switch are straight. Set the switch level in the hole in the plate and press it square to the plate from directly above.
 3. Never apply force if you feel a hard catch or resistance. It means that a terminal has missed its hole in the socket. Pull the switch straight out at once and check again for bent terminals and the 180° orientation. Forcing it can tear the socket on the back off together with its pads.
 4. Test every key once all 40 switches are in. Do this after you have fitted the ball and bezel and inserted the cells. If a key does not respond, set SW1 to OFF, disconnect USB-C and the cells, then pull the switch out and look for a folded terminal. The macro key types nothing by default, so check that pressing it stops scrolling that is still running on.
@@ -155,7 +183,7 @@
 
 図 fig-02-case-exploded.webp 1600x1000
   Exploded view of both halves. Plates 02a and 02b are outside upper shells 01a and 01b. Control module 04a and octagonal frame 04b, and the cup and bezel from plate 05, are on the inner sides. Lower bases 03a and 03b and battery parts 03c sit below. A tongue for the sliding latch extends from the upper edge on the back of 04b. The small parts from 04c are at the top center. From left to right, they are the drum, encoder retainer, bearing in red, backing plate, sliding latch in yellow, window clamps, sliders and stepped keys. The inset below shows a brass insert in section.
-  Figure 2. Seat all 33 inserts flush. Do not use a part with an insert standing above its seat. Figure 9 shows how the left controls go together.
+  Figure 9. Seat all 33 inserts flush. Do not use a part with an insert standing above its seat. Figure 35 shows how the left controls go together.
 
 ### chapter-3-2 | - | Boards
 
@@ -181,7 +209,7 @@
 
 図 fig-05-pcb-overview-7boards.webp 1600x1000
   The seven board types. Only 03L·R USB is green and the others are black. The top row shows the backs of 01L MAIN and 02R MAIN with the rear edge up, the positions of J1, J3, J4 and J5, and the pin 1 side of J1 and J4. Below are 03L·R USB, 04L CORNER, 05L ENC, 06R OPT and 07L·R LUG. Each has its quantity beside the name, with its color, surface finish and assembly state underneath.
-  Figure 3. Use this view to check the names and colors of the 7 types and count the 9 boards. The connector positions are schematic. Before plugging in, check the J1 (1, +, −) and J4 (1) markings on the back of the actual board.
+  Figure 10. Use this view to check the names and colors of the 7 types and count the 9 boards. The connector positions are schematic. Before plugging in, check the J1 (1, +, −) and J4 (1) markings on the back of the actual board.
 
 ### chapter-3-3 | - | Parts to solder by hand
 
@@ -203,7 +231,7 @@
 
 図 fig-03a-screw-map.webp 1600x1452
   Screw locations by length. Dark blue marks the 26 M2×5 screws and yellow marks the 15 M2×6 screws. The 11 panels below show one location each, with the screws circled. The 4 in the middle row are the left corner: backing plate, encoder board ears, upper sliding latch and encoder retainer. The panel at bottom right breaks down the 33 inserts, 20 left and 13 right.
-  Figure 4. Drive 33 of the 41 screws into inserts. Only the 8 battery cradle screws go directly into plastic. The colors of the labels and circles tell M2×5 (dark blue) from M2×6 (yellow).
+  Figure 11. Drive 33 of the 41 screws into inserts. Only the 8 battery cradle screws go directly into plastic. The colors of the labels and circles tell M2×5 (dark blue) from M2×6 (yellow).
 
 表 12
 | Joint | Screw | Left | Right | Threads into | Phase and section |
@@ -243,9 +271,17 @@
 
 ## chapter-4 | - | Tools
 
+図 fig-25-tools.webp 1600x1120
+  Tools and supplies. For assembly: a 1.5 mm hex driver, calipers, tweezers, flush cutters, a rimmed tray and eye protection. For soldering and wiring: a temperature-controlled iron, solder, no-clean flux, a magnifier, a multimeter, polyimide tape, heat-shrink tubing, 0.20 mm insulating double-sided tape and non-corrosive adhesive. For a scratch build only: a Debug Probe, a 5 V USB supply and 2 new AA alkaline cells.
+  Figure 12. Every route uses the upper 2 rows. The bottom row is for building from scratch.
+
 ## phase-1 | - | Phase 1: Check the kit
 
 ### phase-1-1 | 1.01 | Check boards and parts
+
+図 fig-26-parts-check.webp 1600x1276
+  Parts checklist. There are 9 boards of 7 types: main boards 01L and 02R, 2 of 03L·R USB, 04L CORNER, 05L ENC, 06R OPT and 2 of 07L·R LUG. Next come 2 lengths of screw, 41 in total. They are followed by 33 inserts, 40 each of switches, sockets and keycaps, 1 encoder and 12 rubber feet. Then the ball, 3 support balls, lens, optical sensor, battery contacts, fuses and 2 AA cells. Last are the battery wires, FFCs, 8-wire and 6-wire harnesses, jumper wires, and the optional weights and LEDs.
+  Figure 13. Each row has its own scale. Check sizes by part number and dimension.
 
 1. Sort the boards by their markings. You should have 1 each of 01L MAIN, 02R MAIN, 04L CORNER, 05L ENC and 06R OPT, and 2 each of 03L·R USB and 07L·R LUG, which fit either hand. That makes 9 boards of 7 types.
 2. Check that you can read the name and REV.0 on the back of every board, and that no white print covers a pad.
@@ -253,6 +289,10 @@
 4. Check the 12 continuous faces from upper shell to lower base for chips or warping.
 
 ### phase-1-2 | 1.02 | Checking the installed inserts
+
+図 fig-27-insert-check.webp 1600x1060
+  How to check the fitted inserts. The holes are 5.85 mm deep at the 2 encoder retainer positions, 3.90 mm at the center of the backing plate and 4.85 mm at the other 30. The right lower base has 2 holes that face sideways. Below, only an insert level with the seat passes. Fix any that are missing, tilted, standing proud or turning with the screw. At the far right, an M2×5 screw goes in by hand for only a few turns.
+  Figure 14. Only the hole at the center of the corner bridge is shallow.
 
 1. Check that the end of each nut is level with the seat and that the nut is straight. On the backing plate, check that the nut is level with the flat back. A nut that stands above the seat lifts the board or retainer that sits on it.
 2. Turn an M2×5 screw in by hand, only a few turns, and check that it does not catch and that the nut does not turn with it. The pilot holes are 4.85 mm or 5.85 mm deep, except the center hole in the backing plate, which is 3.90 mm deep. With no part under the screw head, an M2×5 screw driven all the way in hits the bottom of some holes.
@@ -276,9 +316,13 @@
 
 図 fig-03b-ceramic-bearings.webp 1600x1200
   At left, the right cup seen from above with its octagonal opening down. There is 1 support ball in the lower center and 2 at the rear, and red arrows show each one pushed in from the center side. The 2 sections at upper right show pressing in: horizontally outward along the floor at the lower center, and outward about 41° upward at the rear left and right. The 2 sections at lower right show replacement: a 0.60 mm pin stands behind the ball and moves about 1.2 mm, horizontally toward the center at the lower center and about 41° downward toward the center at the rear left and right.
-  Figure 5. In the figure, 1 is the lower center and 2 is the rear left and right. The upper right shows pressing in, and the lower right shows the direction for replacing a support ball.
+  Figure 15. In the figure, 1 is the lower center and 2 is the rear left and right. The upper right shows pressing in, and the lower right shows the direction for replacing a support ball.
 
 ### phase-1-4 | 1.04 | Right octagonal bezel and ball
+
+図 fig-28-bezel-lock.webp 1600x1050
+  Fitting the right bezel. 1: with the short edge up, tilt it 18° clockwise and insert it. 2: turn it 18° counterclockwise until its edges match the cup. 3: add the ball, lock the bezel and roll the ball in 24 directions. Below are the 3 unevenly spaced claws on the back of the bezel and the 3 slot openings on the front of the cup.
+  Figure 16. Every view faces the ball. Turn the bezel 18°: counterclockwise to lock it, clockwise to remove it.
 
 1. Fit only the bezel, without the ball. With the short side of the bezel up, turn it 18° clockwise from the position parallel to the window and insert its 3 rear clips into the slot openings. The openings are unevenly spaced, so if the bezel does not go in, check its orientation.
 2. Turn it 18° counterclockwise. It is locked if it stops where the octagon's sides line up with the cup and does not rattle when pushed or pulled.
@@ -288,6 +332,10 @@
 6. Remove the bezel and ball. Check that no support ball has lifted or moved and that the edge of the bezel has no rub marks from the ball.
 
 ### phase-1-5 | 1.05 | Test-fitting the upper shells and lower bases
+
+図 fig-29-trial-fit.webp 1600x1240
+  Trial fit sequence. On the left hand, the perimeter rib enters the opening, 3 M2×6 screws go in lightly from below, and the edges close without a gap, 0.15 mm inside. On the right hand, the cup goes in through the bottom at an angle and covers the last 8 mm square to the window. A section shows 4 posts meeting the back of the cup, and the bezel edges line up with the window.
+  Figure 17. Upper row: left hand. Lower row: right hand.
 
 1. Align the outer rib of the left lower base with the bottom opening of the left upper shell. Check that the seam has no gap and that the edge of the lower base sits about 0.15 mm inside the upper shell.
 2. Lightly tighten 3 M2×6 screws from the bottom. Check that the seams at the bottom and rear line up.
@@ -300,17 +348,21 @@
 
 図 fig-04-battery-door-assembly.webp 1600x1000
   Cutaway of the left lower base. From the top: four M2×5 screws, cradle, both contacts, base and lid. At upper right, the contacts, leaf spring and 07L·R LUG from above, with the red wire going to pin 1 of the main board J1 and the black wire to pin 2. At lower right, the left half from below. The outer face of the lid is engraved with OMNIS, and a red circle marks the dimple to press.
-  Figure 6. Check contact and leaf spring orientation. Leave the 4 screws per hand out of the plastic holes until the wiring is in place.
+  Figure 18. Check contact and leaf spring orientation. Leave the 4 screws per hand out of the plastic holes until the wiring is in place.
 
 ## phase-2 | - | Phase 2: Soldering
 
 ### phase-2-1 | 2.01 | Inspection
 
+図 fig-30-board-faces.webp 1600x1196
+  Front and back of the 7 board types. On the black 01L and 02R main boards, the front faces the switches and the back holds the sockets and parts. The green 03L·R USB board has the USB-C port and power switch on its front. The black 04L, 05L, 06R and 07L·R boards follow, with the hand-soldered points listed for each face. The bottom row shows how the boards sit inside the left and right cases.
+  Figure 19. The side where you can read the name and REV.0 is the back (B).
+
 ### phase-2-2 | 2.02 | Where to solder
 
 図 fig-06-pcb-handsolder-map.webp 1600x1000
   The top row shows the main boards from behind. There are 5 red sockets on the left and 7 on the right, including Option on the pinky side. Below is the back of the left corner board, where only the lower right click socket SK2 is red out of 4 sockets, with 8 leads at J1 and 3 at J2. The upper and lower encoder tabs, the 4 shell tabs of the rear USB board with a section view, a side view of the optical board, fuse with red wires and front D23 LEDs follow. In the USB section, solder fills the slot from the back and stands no more than 0.60 mm high. On the optical board, the U1 body sits on side F at the top and the J1 wires enter from side B at the bottom. On side F, only the 6 joints at J1 are kept to 0.30 mm. The 16 pins of U1 are not trimmed.
-  Figure 7. Rotate the red sockets 180°. On the left corner, only the lower one, SK2, is rotated. In this rear view, the 2 click keys at the front of the keyboard appear on the right and the macro key at the rear appears on the left. The optional D23 goes on the front.
+  Figure 20. Rotate the red sockets 180°. On the left corner, only the lower one, SK2, is rotated. In this rear view, the 2 click keys at the front of the keyboard appear on the right and the macro key at the rear appears on the left. The optional D23 goes on the front.
 
 ### phase-2-3 | 2.03 | Reversed main board sockets
 
@@ -318,6 +370,10 @@
 | Board | Rotated 180° | Positions |
 | 01L MAIN | 5 | Q (SK11), R (SK14), T (SK15), G (SK10), B (SK5) |
 | 02R MAIN | 7 | P (SK11), / (SK1), O (SK12), I (SK13), K (SK8), M (SK4), Option on the pinky side (SK18, thumb3) |
+
+図 fig-31-socket-solder.webp 1600x1120
+  Soldering the switch sockets. 1: fit the 2 posts into the holes. 2: tack one side and look from the edge. If the socket has lifted, remelt the joint and press it down. 3: solder the other side, then add solder to the first. 4: both main boards from behind, with the sockets at Q, R, T, G and B on the left and P, /, O, I, K, M and Option on the right in red. The lower right compares the standard direction with one rotated 180°.
+  Figure 21. Seen from the back. Turn the red sockets 180°.
 
 1. Lay the board with its back facing up and align the 2 barrels of the socket with the holes. The hole positions set the orientation.
 2. Tack one terminal and check from the side that the socket sits flat on the board. If it has lifted, melt the solder and press it down again.
@@ -331,15 +387,27 @@
 3. If your meter shows no change either way, check the mark under magnification. If you still cannot tell, lift one end of the LED and measure again. Do not apply power until you are sure of the polarity.
 4. Check that the switch does not touch the LED.
 
+図 fig-32-status-light.webp 1600x1130
+  Location and patterns of the status light. The left Space and right Enter keycaps are yellow. The green cathode mark on the LED faces the printed line. It glows with the red probe on A and the black on K, and stays dark when they are swapped. At power-on, both hands light once after about 2 seconds. While waiting for Bluetooth, the left gives 3 weak flashes, and after a host change it flashes the host number. A low battery gives 2 dim flashes, and a low right battery gives 3 dim flashes on the left.
+  Figure 22. The bar lengths and gaps in the lower row are schematic.
+
 ### phase-2-5 | 2.05 | Left 35° corner sockets
 
 ### phase-2-6 | 2.06 | Left encoder board
+
+図 fig-33-enc-solder.webp 1600x1010
+  Soldering the encoder board. 1: check with calipers that the board is 1.54 to 1.62 mm thick. 2: insert the encoder from face F. 3: solder the 2 mounting tabs and 3 signal pins on face B. In the sections below, tabs up to 1.6 mm and pins up to 2.2 mm pass. Solder tall enough to hit 04a, or a body that is lifted and tilted, fails.
+  Figure 23. The lower row shows heights from the back face.
 
 1. Measure the thickness of 05L ENC before soldering. Use the board only if it is 1.54–1.62 mm thick.
 2. Seat the Alps Alpine EC12E2420301 hollow-shaft encoder at ENC1 on the front of 05L ENC. On the back, solder the 2 snap-in tabs and 3 signal pins.
 3. Measure the solder height and check that the encoder body does not tilt or rattle. You will fix the board to its retainer in Phase 4.
 
 ### phase-2-7 | 2.07 | Rear USB boards
+
+図 fig-34-usb-solder.webp 1600x1060
+  Shell tabs on the rear USB board. 1: the 4 slots on the back. 2: a section with the tab ending inside the board, then the slot filled with solder that stands 0.60 mm or less. 3: at 0.60 mm or less the board sits on its seat, and taller solder lifts it. 4: a meter shows that GND conducts to all 4 tabs and the shell. 5: it shows that GND is not connected to VBUS_P.
+  Figure 24. The shell legs end inside the board.
 
 1. Look at the 4 slots on the back. The tabs are shorter than the board is thick and do not come through to the back. If the slots already have solder in them, start from step 3.
 2. From the back, flow solder into all 4 slots until they are filled.
@@ -348,6 +416,10 @@
 5. Check that the VBUS_P pad and the GND pad on the back are not shorted. Do not power a board that fails any check in step 4 or 5.
 
 ### phase-2-8 | 2.08 | Right optical board
+
+図 fig-35-opt-solder.webp 1600x1090
+  Soldering the right optical board. 1: cover the opening and body of U1 with polyimide tape. 2: insert it from face F with pin 1 in the square pad. 3: solder the 16 pins on face B. 4: a section of J1, with the wires entering from face B and soldered on face F. 5: trim only the 6 joints at J1 to 0.30 mm or less above face F. 6: remove the tape and seat the lens in its window from face B without a gap.
+  Figure 25. Trim only the 6 joints at J1.
 
 1. Cover the opening and body of the U1 (PMW3610DM-SUDU) with polyimide tape.
 2. The sensor body sits on side F. Insert the terminals from side F and align pin 1 with the square pad. Both sides have the square pad and the 1 marking. Seen from the front of side F, they are at the right end of the upper row, and seen from the front of side B, at the left end of the upper row.
@@ -358,15 +430,23 @@
 
 ### phase-2-9 | 2.09 | Battery lug boards and contacts
 
+図 fig-36-battery-polarity.webp 1600x1100
+  Battery wire polarity. 1: red on pin 1 (+) and black on pin 2 (−) passes, and the reverse fails. 2: if they are swapped, move the terminals in the plug and check again. 3: a red wire runs from positive contact IT-3SP through J1, fuse F1 and J2 on the lug board to pin 1, and a black wire runs from negative contact IT-3SM to pin 2. Lengths differ between left and right. 4: in the continuity check, pins 1 and 2 must not conduct.
+  Figure 26. Before soldering, check that red is at pin 1 (+).
+
 1. Solder 1 protection fuse (1206, 0.75 A) to F1 on the front of each 07L·R LUG.
 2. With no cell or USB connected, plug the red and black leads on the JST PH 2-pin plug into J1 on the back of each main board as a trial. Compare them with the 1, + and − markings on the board. Red must be at pin 1 (+) and black at pin 2 (−).
 3. If they are reversed, swap the terminals in the plug and repeat the trial fit. If they are correct, unplug the leads from J1 and go on.
-4. Solder the ends of the red heat-resistant wire (AWG24, 1.20 mm OD, 7.99 mm left, 8.99 mm right) to the positive Takachi IT-3SP and front pad J1 on the lug board. With the board turned as in Figure 7, J1 is the large pad on the left and J2 is the small pad at the upper right.
+4. Solder the ends of the red heat-resistant wire (AWG24, 1.20 mm OD, 7.99 mm left, 8.99 mm right) to the positive Takachi IT-3SP and front pad J1 on the lug board. With the board turned as in Figure 20, J1 is the large pad on the left and J2 is the small pad at the upper right.
 5. Solder the red lead of the plug (79 mm left, 65 mm right) to front pad J2 on the lug board and the black lead (117 mm left, 116 mm right) to the negative IT-3SM. Use stranded AWG24 wire with an insulated OD of 0.90–1.20 mm. The lengths run from the solder joint to the exit of the plug.
 6. Insulate the joints with heat-shrink tubing. Cover the entire wire between the positive contact and fuse as well.
 7. Check continuity from the positive contact through the fuse to pin 1 of the plug, and from the negative contact to pin 2. Pins 1 and 2 must be isolated from each other.
 
 ### phase-2-11 | 2.10 | Resistance checks before power-up
+
+図 fig-37-pre-power-check.webp 1600x1100
+  The 5 checks before applying power. 1: on 07L·R LUG, J1 and J2 conduct through fuse F1. 2: pins 1 and 2 of J1 on each main board are not connected. 3: reference pad TP3 is not connected to TP1, TP4 or TP7. 4: pins 1 and 2 of J1 on 06R OPT are not connected. 5: on 03L·R USB, the shell conducts to GND and VBUS_P is isolated from it.
+  Figure 27. A beep means continuity, and O.L means no connection. Make all 5 checks with no battery or USB cable attached.
 
 1. On each 07L·R LUG, check continuity between J1 and J2 through fuse F1. Verify that pin 1 of the battery plug goes to the positive contact and pin 2 to the negative contact.
 2. Check for a short between pins 1 (+) and 2 (−) of J1 on each main board.
@@ -385,12 +465,20 @@
 | Digital multimeter | DC voltage accuracy within ±(1% of reading + 3 digits). It must show 1.9 V in 1 mV steps and 3.3 V and 5 V in steps of 10 mV or finer, and test continuity and diodes |
 | 2 new AA alkaline cells | Only for the final check, after the SWD wires are off |
 
+図 fig-38-swd-setup.webp 1600x1150
+  Connections for the first SWD session. Black GND goes to TP11, orange SC to TP9 and yellow SD to TP8 on the main board, all from port D of the Debug Probe. The rear USB board is connected by FFC with SW1 OFF. With no battery fitted, 5 V goes into the USB-C port, TP7 is measured against TP3 to confirm 3.15 to 3.39 V, and the probe is plugged into the PC last. Never connect it to an unpowered board or one running on battery.
+  Figure 28. The numbers give the order of connection. Test point positions are schematic.
+
 1. Check that SW1 is OFF and that no AA cell is fitted.
 2. Supply 5 V to the rear USB-C.
 3. With a multimeter, check that TP7 reads 3.15–3.39 V relative to TP3 (G).
 4. Plug the USB cable of the Debug Probe into your computer.
 
 ### to-battery | - | Moving on to battery power
+
+図 fig-39-battery-handover.webp 1600x830
+  The 4 stages from SWD to battery power. 1: unplug the Debug Probe from the PC first. 2: unplug the rear USB-C cable. 3: remove the 3 SWD wires. No battery is fitted up to this point. 4: after assembling the case, fit the AA cell and turn SW1 ON. Once a battery is in, never connect the Debug Probe again.
+  Figure 29. Work from left to right without changing the order.
 
 1. Unplug the Debug Probe from the computer first.
 2. Unplug the rear USB-C.
@@ -423,7 +511,7 @@
 2. Look for solder bridges under magnification. Then measure between TP3 and each of TP1, TP2, TP4, TP5, TP6 and TP7. On the right, measure TP12 as well. A short beep at first is normal. If the beep continues, there is a short.
 3. Check the shell and GND of the rear USB board, the fuse and battery plug polarity and, if fitted, the polarity of D23. Leave the battery plug out of J1.
 4. Connect J3 on the main board to J2 on the rear board with the 8-pin same-side FFC. Check that main pin 1 has continuity to rear pin 8 and main pin 8 to rear pin 1, and that no neighboring pins are shorted.
-5. Insert the switches for the side under test temporarily, supporting each socket with a finger from behind the board. There are 22 on the left and 18 on the right. Check Figure 7 for the positions rotated 180°. On the left, also plug the 8 leads into 01L MAIN J4 temporarily, with pin 1 at the 1 marking.
+5. Insert the switches for the side under test temporarily, supporting each socket with a finger from behind the board. There are 22 on the left and 18 on the right. Check Figure 20 for the positions rotated 180°. On the left, also plug the 8 leads into 01L MAIN J4 temporarily, with pin 1 at the 1 marking.
 6. Repeat the measurements in step 2 relative to TP3.
 7. Tack these 3 wires to the back of the main board. Leave TP7 and TP10 without wires. The Debug Probe does not power the board.
 
@@ -472,11 +560,19 @@
 
 ### corner-wires | 3.01 | The 8 left corner wires
 
+図 fig-40-corner-wires.webp 1600x1080
+  Left corner wiring. The 8-wire lead measures 53 mm between its ends: 1 macro, 2 common for the 4 keys, 3 left click, 4 right click, 5 voice, 6 and 7 encoder A and B, and 8 GND. Joints may stand up to 0.60 mm on the switch side. The 3 wires between 05L ENC and 04L CORNER are 6.75 mm for A, 10.83 mm for B and 15.04 mm for GND.
+  Figure 30. The wire spacing is exaggerated.
+
 1. Trim the 8 wires, with an insulated OD of up to 0.65 mm, to 53 mm each from the solder joint to the exit of the plug. Add the length you need for soldering when you cut them.
 2. Solder the wires to J1 (1.27 mm pitch) on the back (B.Cu), matching pins 1–8 by number. In order from pin 1, they are macro (SK4), the line shared by the 4 keys, left click (SK1), right click (SK2), voice (SK3), encoder A, encoder B and GND. Keep any wire and solder on the switch side at or below 0.60 mm.
 3. Keep 3.01 mm at both ends of the wires straight. Check the continuity of the 8 wires and the insulation between neighbors.
 
 ### phase-4-10 | 3.02 | Rear USB FFCs on both halves
+
+図 fig-41-ffc-handling.webp 1600x1120
+  Handling the rear USB FFC. 1: pin 1 of MAIN J3 goes to pin 8 of 03L·R J2. 2: the cable goes 3.00 mm in with its contacts down and the lock closed level, next to a skewed cable that touches the neighboring pin. 3: an S-curve with an inside radius of 2 mm or more, next to a creased and taped cable. 4: the lock moves 1.65 mm evenly at both ends. 5: tilt for each pulled-out length, 0° up to 1 mm, 7° at 2 mm and 24° at 3 mm.
+  Figure 31. The sections are schematic. The angles in the lower row are calculated.
 
 1. Check the orientation and the fit now, and connect when you close the case. Main pin k connects to rear pin 9−k.
 2. Open the locks and face the contacts down at both ends. Insert 3.00 mm and close the lock. Keep each stiffener straight for at least 6.08 mm from the tip, or 3.08 mm beyond the connector exit.
@@ -494,11 +590,15 @@
 
 図 fig-09-internal-wiring-harness.webp 1600x1000
   Wiring of both halves. On each half an FFC runs from J3 to rear USB J2. Left J4 connects to corner J1 with 8 leads and right J5 to optical J1 with 6. The red wire from J1 pin 1 passes through the battery lug board to the positive contact, and the black wire from pin 2 goes to the negative contact. Each wire has its length, and a red note at lower right calls for a polarity check before soldering.
-  Figure 8. Plug in at white squares and solder at black dots at the bench. Wires join like numbers. Only the rear FFC crosses over, with main pin 1 going to rear pin 8. The positions are schematic. Before plugging in, check the J1 (1, +, −) and J4 (1) markings on the back of the actual board.
+  Figure 32. Plug in at white squares and solder at black dots at the bench. Wires join like numbers. Only the rear FFC crosses over, with main pin 1 going to rear pin 8. The positions are schematic. Before plugging in, check the J1 (1, +, −) and J4 (1) markings on the back of the actual board.
 
 ## phase-4 | - | Phase 4: Case assembly
 
 ### phase-4-1 | 4.01 | Main boards and plates
+
+図 fig-42-plate-board.webp 1600x1190
+  Joining the main board and plate. 1: drop 2 stepped keys into their holes, thick head first, until the step sits 0.20 mm below the back of the plate. 2: lay the board on top and tighten 4 M2×5 screws in a cross pattern. 3: raise the low side about 6° and slide the 2 tongues on the high side into the upper shell. 4: lower the low side and push the plate toward the high side. 5: fit one M2×6 screw at each end of the low side through the bottom opening.
+  Figure 33. Steps 3 to 5 show how the plate goes into the upper shell later.
 
 1. Turn the plate upside down and insert 2 stepped keys, plate_key, per hand into the recesses on the back, thick head first. The head is 2.47 mm in diameter, the flat face that meets the bottom of the recess is 2.22 mm and the shaft is 1.59 mm, with its tip tapered over 0.48 mm. They are seated when the step sits 0.20 mm below the back of the plate. If they do not go in by hand, do not push them in with the screws. Remove the burrs on the edge of the head and inside the hole. If you are using acoustic foam (optional), do Step A now. Otherwise, leave the 4 rectangular recesses empty.
 2. 01L MAIN goes on the left plate and 02R MAIN on the right plate. Pass the thin ends of the keys through the locating holes in the board and lay the board on the back of the plate. If it does not sit flat, do not pull it down with the screws. Remove the burrs at the edges of the recesses.
@@ -515,6 +615,10 @@
 | Window-frame clamps | M2×6 (UC-0206) | 2 | Step 3 of the next section |
 | Upper sliding latch | M2×6 (UC-0206) | 1 | Loosely at step 12, tight at step 6 of the next section |
 
+図 fig-43-drum-bearing.webp 1600x1140
+  The drum and its front bearing. 1: slide the drum onto the encoder shaft. 2: fit the bearing into the drum bore. 3: fit the tab of 04L into the bearing notch. In the section, the pin is Ø4.04 mm and the drum bore Ø4.30 mm, with 0.46 mm of play in total. 4: push the bearing toward the tab and rock it gently. 5: only if the play is large, add polyimide tape to the end of the tab, one layer at a time and no more than 3.
+  Figure 34. The numbers in the upper right section are design values.
+
 1. Check that the 2 inserts in the encoder retainer and the 1 in the center of the backing plate sit no higher than their seats. Lower 05L ENC straight down 25 mm from the tip end of the shaft, with the EC12E facing up and the back (B side) of the board kept parallel to the seats on the retainer. From the front (F side), tighten 2 M2×5 screws alternately. You can retighten these screws even after fitting the drum.
 2. Support the retainer from below, line up the flat on the shaft and slide the drum on. Insert the 4.04 mm diameter pin of the bearing into the 4.30 mm diameter hole on the opposite side. The pin goes 0.44 mm into the hole, and the 6.50 mm diameter shoulder faces the side of the drum. Use no shims or locating pins.
 3. Solder 3 thin wires (6.75 / 10.83 / 15.04 mm from pin 1, insulated OD up to 0.56 mm) to the 2.54 mm pitch rear pads of 05L ENC J1 and 04L CORNER J2, matching the numbers. Pin 1 is A, pin 2 is B and pin 3 is GND. Check continuity, then secure the insulation.
@@ -530,9 +634,13 @@
 
 図 fig-07-left-encoder-mount.webp 1600x1904
   Upper left, the left corner seen from inside, with the screws of the backing plate, the yellow sliding latch and the encoder retainer, the bearing in red, SK2 rotated 180° and arrows for pulling the window clamps down. Upper right, a section through the drum axle: the bearing pin enters the hole in the drum and the board tab enters the notch in the bearing. A note limits the forward movement to 0.09 mm. In the middle row, 2 sections at the top compare the sliding latch all the way down with the latch raised into the window in the tongue of the seated 04b and held by its M2×6 screw. Below, 8 stages from joining the parts on the bench to checking that the 4 keys return. At stage 7, press both ends of the large voice and macro keys, then fix the 04b frame and the latch. At stage 8, fit the 2 click keys and check all 4 keys.
-  Figure 9. Use 2 M2×5 screws each for the encoder board ears and backing plate, 2 M2×6 each for the encoder retainer and window clamps, and 1 M2×6 for the sliding latch. Raise the latch after 04b is seated and tighten it before you fit the switch plate. The section at upper right shows how the front bearing meets the drum. The dimensions are design values. The 0.09 mm in red is also a design limit, so you do not measure it. Check by eye and fingertip as in steps 6 and 11. Stages 6 to 8 in the bottom rows belong to the next section, “Left window-frame clamps and octagonal frame”.
+  Figure 35. Use 2 M2×5 screws each for the encoder board ears and backing plate, 2 M2×6 each for the encoder retainer and window clamps, and 1 M2×6 for the sliding latch. Raise the latch after 04b is seated and tighten it before you fit the switch plate. The section at upper right shows how the front bearing meets the drum. The dimensions are design values. The 0.09 mm in red is also a design limit, so you do not measure it. Check by eye and fingertip as in steps 6 and 11. Stages 6 to 8 in the bottom rows belong to the next section, “Left window-frame clamps and octagonal frame”.
 
 ### phase-4-3 | 4.03 | Left window-frame clamps and octagonal frame
+
+図 fig-44-corner-keys-check.webp 1600x980
+  Pressing both ends of the 2 large keys. Press 1 and 2 on the voice key, then 3 and 4 on the tall macro key, alternately and all the way down. In the sections, the cap skirt clears 04a even with one end fully pressed, and the macro skirt drops into its channel. The design clearance to the octagonal frame with one end pressed is 0.400 mm for the voice key and 0.446 mm for the macro key.
+  Figure 36. Press both ends in the order of the red numbers.
 
 1. With the octagonal frame off, check that the tab of the sliding latch is all the way down and fit the module into the window from inside the left upper shell.
 2. The 2 window-frame clamps are identical. Turn the beveled face toward the module and hook the wide tip over the flange.
@@ -569,6 +677,10 @@
 
 ### phase-4-6 | 4.06 | Switches and the left corner plug
 
+図 fig-45-switch-insert.webp 1600x1120
+  How to insert a switch. 1: check that both pins are straight. 2: support the socket from behind with a finger and press squarely. 3: the flange rests on the plate. Below are mistakes: entering at an angle, a pin folded outside its hole, and a socket torn off because it was not supported. The 13 positions rotated 180° are listed on the right.
+  Figure 37. The upper row shows the correct way. Stop at once if you see anything in the lower row.
+
 1. Check that the 2 terminals of each switch are straight.
 2. Put a finger behind the board to support the socket and push the switches straight in, 1 at a time. Match the orientation in the Phase 2 table.
 3. After inserting 18 on each side, check from the back that no terminal has folded and missed its hole.
@@ -576,9 +688,13 @@
 
 図 fig-11-switches-and-thumb.webp 1600x1000
   The top row shows four M2×5 screws for the main board, two M2×6 screws for the plate, and a switch with its cap. The cap is shown in section, with a 1.18 mm deep dish on the 1u cap. Below are 18 keys per side and 4 in the left corner. Left click sits above right click, each 16.34 × 16.27 mm, to the left of the drum. The 33.72 mm tall macro key is to the right and the 28.25 mm wide voice key is above. The octagonal frame is 60.82 mm wide.
-  Figure 10. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 7 and the outlines on the actual board. The left corner is seen from outside, with the front of the keyboard on the left. Point the low side of the voice key toward the drum and the cut corners of the macro key toward the rear.
+  Figure 38. On each hand, 4 M2×5 screws hold the main board to the plate and 2 M2×6 screws hold the plate to the upper shell. Check socket orientation against Figure 20 and the outlines on the actual board. The left corner is seen from outside, with the front of the keyboard on the left. Point the low side of the voice key toward the drum and the cut corners of the macro key toward the rear.
 
 ### phase-4-7 | 4.07 | Rear USB boards and right optical board
+
+図 fig-46-optical-steps.webp 1600x1010
+  Fitting the right optical board. 1: rest the lens edges on the left and right ledges of the lower base. 2: turn face B of 06R OPT toward the seat, line up its holes with the locating pins and bring the sensor against the lens. 3: tighten 2 M2×5 screws from face F. In the section below, the seat, lens, sensor and board stack up under the ball. Stop if the lens moves, or if it seats only when forced by the screws.
+  Figure 39. Before the board goes in, check that the protective tape is off U1.
 
 1. Take 1 power slider with a stepped knob (rear_switch_slider.stl) for each hand. The tip of the knob has a tall shoulder and a shoulder that is 0.42 mm lower. Turn the tall shoulder toward I (ON) and the low shoulder toward O (OFF), the side where USB-C is. You can feel the direction with a fingertip.
 2. With the fork up, pass the knob through the narrow rear slot from inside the lower base. The fork holds the switch lever when you fit the board in the next step.
@@ -589,7 +705,7 @@
 
 図 fig-08-right-sensor-and-cup.webp 1600x1000
   At left, the lens and right optical board line up with the optical mount, with the lens on side B of the board and the sensor body and screw heads on side F. The upper right shows the rear USB screw locations, J2 and the switch lever that the slider fork holds. The lower right shows the back of the cup from plate 05, with red circles at the 4 places where the 4 posts of the lower base touch it.
-  Figure 11. Use 2 M2×5 screws per rear USB or optical board. The rear board has 1 connector for the wiring inside the case, J2, which takes an 8-pin FFC. The cup from plate 05 stays on the upper shell, and the 4 posts of the lower base touch its back when the case is closed.
+  Figure 40. Use 2 M2×5 screws per rear USB or optical board. The rear board has 1 connector for the wiring inside the case, J2, which takes an 8-pin FFC. The cup from plate 05 stays on the upper shell, and the 4 posts of the lower base touch its back when the case is closed.
 
 ### power-switch | 4.08 | Switching the power ON and OFF
 
@@ -601,9 +717,13 @@
 
 図 fig-17-rear-power.webp 1600x1160
   The top row shows 4 steps for fitting the power slider and rear USB board: turn the tall shoulder of the knob toward I (ON), insert the slider from inside with its fork up, slide the board in level and lower it onto 2 locating pins, then fasten it with two M2×5 screws and slide the knob to both ends. The shoulder that is 0.42 mm lower is toward O (OFF). The bottom row shows where ON is: on the right when you reach behind from your seat, on the left when you face the rear, and where the arrow after the word ON points when the case is turned over with its rear edge toward you.
-  Figure 12. Steps 1 to 4 in the top row match steps 1 to 4 in the previous section, “Rear USB boards and right optical board”. The drawings show the left hand. Fit the parts the same way round on the right.
+  Figure 41. Steps 1 to 4 in the top row match steps 1 to 4 in the previous section, “Rear USB boards and right optical board”. The drawings show the left hand. Fit the parts the same way round on the right.
 
 ### phase-4-8 | 4.09 | Battery bay and battery wires
+
+図 fig-47-battery-bay-steps.webp 1600x1190
+  Building the battery bay. 1: drop the contacts straight into their slots, positive at the rear and negative at the front. 2: fix the lug board in its pocket with 0.20 mm insulating double-sided tape, fuse side up. 3: set the leaf spring on its seat with the crown toward the battery. 4: move the wires aside and lower the roof straight down. 5: tighten 4 M2×5 screws in a cross pattern. 6: let the wires leave the plug straight for 2 mm, then bend them at a radius of 2.50 mm or more.
+  Figure 42. The left hand is shown. The right hand is its mirror image.
 
 1. Turn the two contacts to face each other. Lower the positive IT-3SP into the rear slot and the negative IT-3SM into the front slot from directly above. Point the solder tongues to the left on the left hand and to the right on the right hand.
 2. Turn 07L·R LUG with the fuse up and its back, the side with the name, facing down. On the left hand, J1 (LUG+) is at the front left and J2 at the rear right. On the right hand, J1 is at the rear right and J2 at the front left.
@@ -628,7 +748,7 @@
 
 図 fig-15-weight-map.webp 1600x1420
   At the top, both lower bases seen from straight above with the rear at the top. On the left, L1 is next to the battery cradle, L2 lies sideways on its inner side, L4 is in front of L2 and L3 is next to the rear board. On the right, R1 is next to the battery cradle, R2 is next to the rear board and R3 is in front of the optical board. Each pocket is marked with its number of weights. Below, the 7 stacks are compared by height. The pocket walls reach 64% of the stack height and metal stands above them. A line above each stack marks where it touches a part. The lines for L3 at 36.8 mm, R1 at 33.1 mm and R3 at 17.9 mm are red because less than 3 mm is left.
-  Figure 13. Check the position and orientation of each pocket at the top and the height limit below. Take extra care to stack straight at the 3 red lines.
+  Figure 43. Check the position and orientation of each pocket at the top and the height limit below. Take extra care to stack straight at the 3 red lines.
 
 1. First fix the rear USB board and right optical board, then the battery cradle, to the lower base. Fit the battery contacts and leaf spring before you tighten the 4 M2×5 cradle screws per hand. Do not insert the cells.
 2. Stick 1 weight in each of the 7 pockets for the first layer. Follow the figure and table below and build up all the stacks 1 layer at a time. Line each weight up directly over the one below without tilting it. At L3, the gap between the rear corner and the upper shell is only 0.72 mm at its smallest, so do not let the stack shift to the rear.
@@ -640,7 +760,7 @@
 
 図 fig-16-weight-steps.webp 1600x1120
   The 4 stages of stacking the weights, with both lower bases seen from above the rear inner corner. The weights added at each stage are red. Layer 1 puts 1 weight in each of the 7 pockets, 4 on the left and 3 on the right. Layers 2–4 add 12 on the left and 9 on the right, and R3 is complete at 4. Layers 5–8 add 16 on the left and 8 on the right. L4, R1 and R2 are complete at 8, which brings the right to 20. Layer 9 adds 1 each to L1, L2 and L3, which brings the left to 35.
-  Figure 14. Red marks the weights added at each stage. The pocket walls are drawn lower than they are so that you can count the layers.
+  Figure 44. Red marks the weights added at each stage. The pocket walls are drawn lower than they are so that you can count the layers.
 
 表 25
 | Layer | Added on the left | Left total | Added on the right | Right total | Pockets completed |
@@ -649,9 +769,17 @@
 | Layers 5–8 | 16 | 32 | 8 | 20 | L4, R1, R2 |
 | Layer 9 | 3 | 35 | 0 | 20 | L1, L2, L3 |
 
+図 fig-48-weight-safety.webp 1600x1190
+  Checking the stacked weights. L3 is 34.2 mm tall, with a 36.8 mm limit at the rear corner of the upper shell. R1 is 30.4 mm, with a 33.1 mm limit at the lower edge of the optical board. R3 is 15.2 mm, with a 17.9 mm limit under the ball. Below, a red wire touching the metal above the walls causes a short, the weights stay 30 mm or more from the antenna of the wireless module, and nothing falls when the base is turned over.
+  Figure 45. The upper row shows sections of the 3 stacks closest to their limits.
+
 ### phase-4-12 | 4.11 | Before closing
 
 ### phase-4-11 | 4.12 | Connect the plugs while closing the case
+
+図 fig-49-closing-steps.webp 1600x1180
+  Closing the case. At 48 mm, plug in J5 on the right hand only. At 16 mm, plug in battery connector J1. At 8 mm, insert the FFC into J2 and lock it. At 0 mm, fit 3 M2×6 screws from below. Keep the last 1 mm level. Below, one section closes with no gap, one has a wire pinched at the rim and one has wires across a screw boss. Do not connect USB or a battery to the right hand until the ball and bezel are fitted.
+  Figure 46. The upper row is a section of the right hand seen from the front.
 
 1. On the right, support the cup without the ball. With a gap of 48 mm, plug the 6-pin plug from 06R OPT into 02R MAIN J5, square to the board.
 2. On both halves, insert one end of the rear USB FFC into MAIN J3 and lock it.
@@ -662,7 +790,7 @@
 
 図 fig-14-case-opening.webp 1600x1446
   Cutaways showing the three stages of opening the case, from left to right. At 8 mm, the FFC comes out of J2 on the rear board. At 16 mm, the battery plug comes out of J1. At 48 mm, on the right half only, J5 is unplugged. Below are the J2 lock and FFC angle, how to grip the J1 plug, and J5 and J4 pulled square to the board. At the bottom, 4 stages for removing the left controls: the switch plate with the main board, the sliding latch, the octagonal frame 04b, then the module.
-  Figure 15. Work from left to right to open the case and from right to left to close it. Connector positions are schematic. Plug and unplug J4 on the left with the lower base removed. Follow the 4 stages at the bottom only when you remove the left controls as well.
+  Figure 47. Work from left to right to open the case and from right to left to close it. Connector positions are schematic. Plug and unplug J4 on the left with the lower base removed. Follow the 4 stages at the bottom only when you remove the left controls as well.
 
 ### phase-4-13 | 4.13 | Base screws
 
@@ -672,7 +800,7 @@
 
 図 fig-10-base-closure-screws.webp 1600x1000
   Both cases seen from below. On the left, the base is separated to show three M2×6 screws and six recesses for the feet. On the right, the closed case has its three screws and six rubber feet in place. The left battery lid is engraved with OMNIS and the right one is plain. Both bases have the word ON and an arrow engraved near the rear edge.
-  Figure 16. Use 3 counterbores per base. Fit the feet in the 6 recesses per side. The OMNIS engraving marks the left battery lid. The ON ▶ near the rear edge shows which way to switch the power on.
+  Figure 48. Use 3 counterbores per base. Fit the feet in the 6 recesses per side. The OMNIS engraving marks the left battery lid. The ON ▶ near the rear edge shows which way to switch the power on.
 
 ### phase-4-14 | 4.14 | Screw length summary
 
@@ -684,6 +812,10 @@
 ## phase-5 | - | Phase 5: Finish and configure
 
 ### phase-5-1 | 5.01 | Keycaps and rubber feet
+
+図 fig-50-keycap-map.webp 1600x1100
+  Positions of all 40 keycaps: 18 on the left hand, 4 in the left corner and 18 on the right, with the rear at the top. F and J have red bars. The thumb keys are Cmd, Shift and Space on the left and Enter, Nav and Option on the right. Below, line up a 1u cap with the cross and press straight down, keep the bars on F and J at the front, turn the low side of the thumb caps toward you, and stick 6 rubber feet per hand into the recesses.
+  Figure 49. Only Space and Enter, in dark gray, are 1.25u.
 
 1. Fit the caps for all 40 keys (22 left, 18 right). The 4 caps on the left corner are already in place from fitting the octagonal frame. Use raised bars on F and J and 1.25u caps on left Space and right Enter. Check that each returns freely.
 2. Clean the 0.60 mm recesses and stick on the Ø7.90 × 2.20 mm feet, 6 per side for 12 total. Check that the keyboard sits level.
@@ -697,7 +829,7 @@
 
 図 fig-12-ball-bezel-and-aa-install.webp 1600x1000
   At left, the octagonal bezel, 55 mm ball and right cup in a column, with a red arrow for the 18° counterclockwise turn. The 2 views on the right show the left hand. At upper right, the battery lid engraved with OMNIS has its dimple pressed and the opposite edge raised. A red circle marks the dimple. At lower right, the negative end of an AA cell rests against the spring with the positive end still raised.
-  Figure 17. Insert the ball from outside. Turn the bezel 18° counterclockwise to lock it. The 2 views on the right show the left hand. The red circle marks the dimple you press to open the lid. The cell goes in negative end first.
+  Figure 50. Insert the ball from outside. Turn the bezel 18° counterclockwise to lock it. The 2 views on the right show the left hand. The red circle marks the dimple you press to open the lid. The cell goes in negative end first.
 
 ### phase-5-3 | 5.03 | Conditions for inserting AA cells
 
@@ -708,6 +840,10 @@
 
 ### phase-5-4 | 5.04 | Inserting the AA cells
 
+図 fig-51-battery-steps.webp 1600x1130
+  Replacing the AA cell. 1: hold Y, P and Enter for 5 seconds to stop the right hand, slide the power switch to O and unplug USB-C. 2: turn the keyboard over, supporting the ball on the right hand. 3: press the round dimple on the lid and lift the far edge. 4: press near the negative end and take the cell out at an angle. 5: insert the new cell negative end first until the positive tip sits in its hole. 6: hook the 2 claws on the dimple side and close the lid. 7: wait at least 1 second, then slide the switch to I.
+  Figure 51. The numbers match the steps below. Pictures 3 to 6 show the bottom of the left hand.
+
 1. If the right half is running, hold Y, P and Enter for 5 seconds to stop it. Switch off and unplug USB-C.
 2. Turn the bottom up. On the right half, hold the ball in place as you turn it over. Leave the 3 base screws and the rubber feet in place.
 3. Press the round dimple in the lid. The opposite edge rises, so lift it and take the lid off.
@@ -717,6 +853,10 @@
 7. Wait at least 1 second, then slide the knob away from USB-C to the I side to switch on (direction from each viewpoint). On the right, wait at least 2 seconds and press a key. Roll the trackball along both axes to check tracking.
 
 ### phase-5-5 | 5.05 | Testing the keyboard and exploring the Omnis Studio demo
+
+図 fig-52-connections.webp 1600x1120
+  Connections and first checks. 1: both hands run on batteries. The left connects to the PC over Bluetooth as Omnis 40, and the right connects to the left. 2: the USB-C port on the back of the left hand goes to the PC. 3: USB-C on the right hand supplies 5 V only, and the trackball stops while it is plugged in. Below are the steps for switching from battery to USB, a note that the macro key normally sends nothing, and the demo-only web version of Omnis Studio.
+  Figure 52. Use either the battery or USB, never both.
 
 1. Switch on with the cells in place. Pair with Omnis 40 on the left over Bluetooth and test the keys on both sides. If a key does not respond, switch off, disconnect USB-C and the cells, and refit the switch from the front. It is normal that the macro key on the left corner types nothing.
 2. Turn the drum and roll the ball, and check that they behave as listed in Scrolling.
@@ -745,7 +885,15 @@
 | Turn the drum with Nav held | Changes the volume 1 notch at a time. Pull to lower, push to raise. It never keeps going on its own |
 | Roll the right ball with Nav held | Scrolls vertically and horizontally. The pointer stays still |
 
+図 fig-53-controls.webp 1600x1120
+  What the drum and ball do. In the overview, the drum on the left hand and the Nav key under the right thumb are red. One notch moves one step: pull toward you for down, push away for up. A quick flick of 4 or more notches glides and stops within 1.4 seconds. Turning back one notch or pressing a key stops it at once. Shift and the drum scroll sideways, Nav and the drum change the volume, and Nav and the ball scroll both ways.
+  Figure 53. The upper row covers the drum, the lower row modifier combinations and the direction on a Mac.
+
 ### phase-5-6 | 5.08 | Cleaning
+
+図 fig-54-cleaning.webp 1600x930
+  Cleaning in 4 steps. 1: without pushing the bezel in, turn it 18° clockwise and pull it off. 2: wipe the ball and the optical window at the back of the cup with a soft, dry cloth, leaving the 3 support balls in place. 3: refit the ball and bezel and turn 18° counterclockwise. 4: check that the ball rolls freely and stays in when tilted. Before you start, hold Y, P and Enter for 5 seconds to stop the right hand, slide the switch to O and remove USB-C and the cell.
+  Figure 54. Turning directions are as seen facing the ball.
 
 1. Turn the bezel 18° clockwise without pushing it in, then pull it toward you to remove it. Keep a hand ready to catch the ball.
 2. Lightly wipe the ball and the optical window at the back of the cup with a soft, dry cloth. Leave the 3 support balls in place. Wipe only their surface, without catching the cloth on the clips.
@@ -778,6 +926,10 @@
 
 ### phase-5-9 | 5.10 | Replacing a support ball
 
+図 fig-56-ball-replace.webp 1600x1120
+  Replacing a support ball. 1: take the cup out of the case and place it on a rimmed tray, opening down. 2: grip the pin within 5 mm of its tip with tweezers, lower it straight into the slot and rest it about 1 mm above the ball center. 3: move it about 1.2 mm toward the cup center, level for the lower center ball or about 41° downward for the rear pair. 4: press a new ball only into a cup whose clips show no cracks or white marks.
+  Figure 55. Dashed lines show the pin and ball before the push.
+
 1. Open the case and take out the right cup. Do not push a ball out while the cup is in the case.
 2. Wear eye protection. Place the cup on the tray with the octagonal opening down.
 3. Grip the pin with tweezers within 5 mm of its tip. Insert it straight down into the groove between the left and right stop faces.
@@ -788,6 +940,10 @@
 8. Check the rotation and the lock, put the cup back and close the case.
 
 ### phase-5-7 | 5.11 | Troubleshooting
+
+図 fig-55-trouble-map.webp 1600x1150
+  Map for finding the spot from the symptom. Numbers 1 to 14 mark the front, rear and bottom: 1 a dead key, 2 the whole right hand, 3 and 4 the ball, 5 the bezel, 6 the rear USB-C port, 7 the bottom seam, 8 the battery lid, 9 the status light, 10 the left corner, 11 the octagonal frame, 12 the voice key, 13 the drum and 14 the macro key. Each symptom and what to check is listed below.
+  Figure 56. Find the symptom and the place to check by number. The fixes are in the table below.
 
 表 30
 | Symptom | What to check |
@@ -814,6 +970,10 @@
 
 ## acoustic-foam | - | Acoustic foam (optional)
 
+図 fig-57-foam-steps.webp 1600x1200
+  Acoustic foam steps. 1: print the template at 100% and check that the reference line measures 100.0 mm. 2: cut along the center of the red lines and count 4 pieces per side for the plates, plus 2 for the left floor and 1 for the right. 3: place the pieces without tape in the 4 recesses, 0.80 mm deep, on the back of the plate. 4: fix the floor pieces with thin tape, 3.10 mm or less in total. Finally, turn the base over and remove any sheet that moves.
+  Figure 57. Sheets A go behind the plate and B on the floor of the base.
+
 ### foam-templates | - | Materials and full-size templates
 
 表 31
@@ -835,7 +995,7 @@
 
 図 fig-13-acoustic-foam.webp 1600x1000
   At the top, both plates are turned over. Red hatching marks foam in 4 recesses, and the section between them shows a depth of 0.80 mm. Below are the insides of the lower bases, with 2 foam pieces toward the right of the left base and 1 toward the left of the right base. The section between them shows tape up to 0.10 mm thick.
-  Figure 18. Red hatching marks the foam. Step A at the top appears mirrored compared with the templates, and Step B below matches them. Dark gray marks the weight pockets and open circles mark the screw holes.
+  Figure 58. Red hatching marks the foam. Step A at the top appears mirrored compared with the templates, and Step B below matches them. Dark gray marks the weight pockets and open circles mark the screw holes.
 
 ### foam-base | - | Step B: Floor of the lower base
 

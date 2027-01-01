@@ -38,10 +38,10 @@ describe("Omnis の移行", () => {
    * 見本は REV.0 の原稿から書き出した。
    * 表の全セル・図・手順・見出しの ID のどれかが変わると、ここで差分が出る。意図した変更なら pnpm test -u で更新する。
    */
-  it.each(["ja", "en"] as const)("%s の31表・18図・44の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
+  it.each(["ja", "en"] as const)("%s の31表・58図・44の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
     const { guide, tree, outline } = expand(OMNIS, lang);
     expect(find(tree, "table")).toHaveLength(31);
-    expect(outline.figures).toHaveLength(18);
+    expect(outline.figures).toHaveLength(58);
     expect(outline.sections.filter((s) => s.step)).toHaveLength(44);
 
     const out: string[] = [];
@@ -198,7 +198,7 @@ describe("ネジと図の位置", () => {
     const { tree } = expand(OMNIS, "ja");
     const found = spots(tree);
     expect(found.length).toBeGreaterThanOrEqual(20);
-    expect(found).toContainEqual({ text: "電池受け", spot: "4 0.619 0.234", label: "電池受け（図4で位置を見る）" });
+    expect(found).toContainEqual({ text: "電池受け", spot: "11 0.619 0.234", label: "電池受け（図11で位置を見る）" });
     expect(find(tree, "figure").map((f) => f.data!.hProperties!.id)).toContain("figure-screw-map");
   });
 

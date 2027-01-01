@@ -199,10 +199,10 @@ describe("workerd での配信", () => {
     }
   });
 
-  it("Omnis の全18図を原稿と同じ WebP で配信する", async () => {
+  it("Omnis の全58図を原稿と同じ WebP で配信する", async () => {
     const html = (await request("/guides/omnis/")).body.toString();
     const images = [...html.matchAll(/<img [^>]*src="(\/_astro\/(fig-[^.]+)\.[^"]+\.webp)"/g)];
-    expect(images).toHaveLength(18);
+    expect(images).toHaveLength(58);
     for (const [, path, name] of images) {
       const res = await request(path);
       expect(res.status, path).toBe(200);
