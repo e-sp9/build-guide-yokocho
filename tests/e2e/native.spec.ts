@@ -123,11 +123,11 @@ for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
   });
 }
 
-test("Omnis: 31表・18図・44の工程と、左24・右17・計41本のネジを保つ", async ({ page }) => {
+test("Omnis: 31表・58図・44の工程と、左24・右17・計41本のネジを保つ", async ({ page }) => {
   for (const path of ["/guides/omnis/", "/en/guides/omnis/"]) {
     await page.goto(path);
     await expect(page.locator("#guide table")).toHaveCount(31);
-    await expect(page.locator("#guide figure")).toHaveCount(18);
+    await expect(page.locator("#guide figure")).toHaveCount(58);
     await expect(page.locator("#guide h3[data-step]")).toHaveCount(44);
     await expect(page.locator(".fasteners b")).toHaveText(["26", "15", "41"]);
     await expect(page.locator(".fasteners a").first()).toHaveAttribute("href", "#chapter-3-4");
@@ -329,17 +329,17 @@ test("図を先頭から末尾まで送り、表示番号と画像・代替文�
   const next = viewer.getByRole("button", { name: "次の図" });
   const prev = viewer.getByRole("button", { name: "前の図" });
   await expect(prev).toBeDisabled();
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < 58; i++) {
     if (i) await next.click();
     const source = figures.nth(i).locator("img");
-    await expect(viewer.locator(".counter span")).toHaveText(`${String(i + 1).padStart(2, "0")} / ${18}`);
+    await expect(viewer.locator(".counter span")).toHaveText(`${String(i + 1).padStart(2, "0")} / ${58}`);
     await expect(viewer.locator("img")).toHaveAttribute("src", await source.evaluate((img: HTMLImageElement) => img.src));
     await expect(viewer.locator("img")).toHaveAttribute("alt", (await source.getAttribute("alt"))!);
     await expect(viewer.locator("#view-caption")).toHaveText((await figures.nth(i).locator("figcaption").textContent())!);
   }
   await expect(next).toBeDisabled();
   await prev.click();
-  await expect(viewer.locator(".counter span")).toHaveText("17 / 18");
+  await expect(viewer.locator(".counter span")).toHaveText("57 / 58");
 });
 
 /** 拡大表示の中央が、画像のどこに当たるか（幅と高さに対する比率）。 */
@@ -400,7 +400,7 @@ test.describe("組み立て中の操作", () => {
       const link = page.locator(`.manual-body tr[data-joint="${joint}"] .spot`);
       await link.click();
       await expect(viewer.locator('[data-zoom="2"]')).toHaveAttribute("aria-pressed", "true");
-      await expect(viewer.locator(".counter span")).toHaveText("04 / 18");
+      await expect(viewer.locator(".counter span")).toHaveText("11 / 58");
       const [x, y] = map.spots![joint];
       await expect.poll(async () => (await centre(page)).zoom).toBe(map.width * 2);
       // 図の端に近い場所は、端まで送ったところで止まる
@@ -414,7 +414,7 @@ test.describe("組み立て中の操作", () => {
       await expect(link).toBeFocused();
     }
     await expect(page.locator('.manual-body tr[data-joint="cradles"] td').first()).toHaveText("電池受け");
-    await expect(page.getByRole("link", { name: "電池受け（図4で位置を見る）" }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "電池受け（図11で位置を見る）" }).first()).toBeVisible();
   });
 
   test("拡大中に画面を回転しても、指定した場所と、動かして見ていた場所を保つ", async ({ page }) => {
@@ -547,7 +547,7 @@ test("ダークモードと手はんだ図の操作、背景・ボタンで閉�
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/guides/omnis/#phase-2-2");
   await checkAxe(page);
-  const trigger = page.getByRole("button", { name: "図7を拡大" });
+  const trigger = page.getByRole("button", { name: "図20を拡大" });
   const viewer = page.locator("#viewer");
   await trigger.click();
   await expect(viewer.locator("img")).toHaveAttribute("src", /handsolder-map/);
@@ -565,7 +565,7 @@ test.describe("片手での操作", () => {
 
   test("タップで図を開いて実寸を確認し、元の手順に戻る", async ({ page }) => {
     await page.goto("/guides/omnis/#phase-2-2");
-    const trigger = page.getByRole("button", { name: "図7を拡大" });
+    const trigger = page.getByRole("button", { name: "図20を拡大" });
     const viewer = page.locator("#viewer");
     await trigger.tap();
     await checkTargets(page);

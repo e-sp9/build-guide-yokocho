@@ -471,7 +471,7 @@ figures:
     file: fig-14-case-opening.webp
     width: 1600
     height: 1446
-    sha256: 911bfc6cd02dbb7b7cb1ff6ac5081816bad07e4e993f97baa9e791eb044da439
+    sha256: 28f61fe033a8276e886463d9c171d5c0a95ba576b0c271c84ec82f844f5c7509
     focus: [ 960, 1250 ]
   base-screws:
     file: fig-10-base-closure-screws.webp
@@ -493,3 +493,244 @@ figures:
     height: 1000
     sha256: b43f845f84db3ee5562d952e6ce661a5e44bcf68c029244c4e9b2d3231f9af22
     focus: [ 403, 406 ]
+  # ここから下は、工程ごとの手順図。形は omnis-keyboard@75d37c6e の公開STL、3MF、型紙と生成コードから起こした。基板上の測定点、コネクタ、工具は模式図。
+  plate-map:
+    file: fig-18-plate-map.webp
+    width: 1600
+    height: 1216
+    sha256: 2d7c753c2f7f1c618531617a21f022e96838f21faca99621a6b883bcd64d8def
+    focus: [ 860, 300 ]
+  keycap-shapes:
+    file: fig-19-keycap-shapes.webp
+    width: 1600
+    height: 1076
+    sha256: efad5100ce30555e5b74047630600e26eaa140c46e4398c8fb63166e502800e2
+    focus: [ 420, 250 ]
+  keycap-tray:
+    file: fig-20-keycap-tray.webp
+    width: 1600
+    height: 1150
+    sha256: c8a8470cb0b882113d4e37d78d76a4232686ff89a0c018787d3e38a758bd1dc0
+    focus: [ 520, 560 ]
+  insert-press:
+    file: fig-21-insert-press.webp
+    width: 1600
+    height: 1176
+    sha256: 563cf9dabe9371cbf70a4eb2c6610898674a69a7017ad54b4656548ba4b89e22
+    focus: [ 460, 420 ]
+  insert-order:
+    file: fig-22-insert-order.webp
+    width: 1600
+    height: 1444
+    sha256: 4cd9e463b58151d8a8720b3eac09138a74fe5c4e1b39f2a9bfdca8dbafb39cf2
+    focus: [ 420, 440 ]
+  route-map:
+    file: fig-23-route-map.webp
+    width: 1600
+    height: 1010
+    sha256: 14f414b2c35e565728f97e97796ce71de64b821644e3833edd295273b3888c42
+    focus: [ 700, 480 ]
+  front-switches:
+    file: fig-24-front-switches.webp
+    width: 1600
+    height: 1240
+    sha256: 37e1474f292f7783700b0bf1f24e727226d01b64e218621ff01c1251bf4da918
+    focus: [ 330, 400 ]
+  tools:
+    file: fig-25-tools.webp
+    width: 1600
+    height: 1120
+    sha256: e03e49018cf886668974c096c972afc57443107e9c74f864c4e5cef93f85836c
+    focus: [ 420, 620 ]
+  parts-check:
+    file: fig-26-parts-check.webp
+    width: 1600
+    height: 1276
+    sha256: e6fe4bf6db8befec0d81c71ab297b26803e45e2b9ab6ce32a819bd922c8c90fd
+    focus: [ 300, 560 ]
+  insert-check:
+    file: fig-27-insert-check.webp
+    width: 1600
+    height: 1060
+    sha256: d23830083be204805ce73460e1d9d7a9e3d300bf61e640bea85fef2029aa500b
+    focus: [ 400, 320 ]
+  bezel-lock:
+    file: fig-28-bezel-lock.webp
+    width: 1600
+    height: 1050
+    sha256: 732486bb19088026b47d1578067ddc255f34eda28a7cc52191b59df8ca856297
+    focus: [ 420, 620 ]
+  trial-fit:
+    file: fig-29-trial-fit.webp
+    width: 1600
+    height: 1240
+    sha256: d130449bf1ec337bb4db80256709e39c898825f9e9e2bbccfb5ddc7e5c0a0e60
+    focus: [ 330, 330 ]
+  board-faces:
+    file: fig-30-board-faces.webp
+    width: 1600
+    height: 1196
+    sha256: a551eb4bb079800ed851475d50f8d6924848087e248d03a1747bf9fd2ae71815
+    focus: [ 480, 330 ]
+  socket-solder:
+    file: fig-31-socket-solder.webp
+    width: 1600
+    height: 1120
+    sha256: 74b991b72ae2b161ab52e53ca46f94b8601707695b9ad507780c03fd995ae6f9
+    focus: [ 330, 850 ]
+  status-light:
+    file: fig-32-status-light.webp
+    width: 1600
+    height: 1130
+    sha256: f45e2cf08e4f2c3ea41c3859c657fb372f613f93a3e61341046228671ea70915
+    focus: [ 890, 260 ]
+  enc-solder:
+    file: fig-33-enc-solder.webp
+    width: 1600
+    height: 1010
+    sha256: 3400ac3ac39283039a566352bc464dcb758acbd27a8e8b0c858821b1152cfb8d
+    focus: [ 420, 640 ]
+  usb-solder:
+    file: fig-34-usb-solder.webp
+    width: 1600
+    height: 1060
+    sha256: 21fb24a46a8ce353e032187d3e684baca6f20387253537b082ae60dd4eded57f
+    focus: [ 760, 330 ]
+  opt-solder:
+    file: fig-35-opt-solder.webp
+    width: 1600
+    height: 1090
+    sha256: a73427936514e468a140871ab30c1e5f1d25b0010b121192c2b9fd1fc4fccbc4
+    focus: [ 420, 400 ]
+  battery-polarity:
+    file: fig-36-battery-polarity.webp
+    width: 1600
+    height: 1100
+    sha256: c33901874a6ef8fdf659eca6a8a2e9e70201dbdbcc4d6221c38a77c840f62fa4
+    focus: [ 420, 300 ]
+  pre-power-check:
+    file: fig-37-pre-power-check.webp
+    width: 1600
+    height: 1100
+    sha256: a3f928f77308d084c2e44a20199e0370815187d3aba991599ee05292fce0ec36
+    focus: [ 420, 380 ]
+  swd-setup:
+    file: fig-38-swd-setup.webp
+    width: 1600
+    height: 1150
+    sha256: dd0a2c206f092ef7e64eb77d1a88c23476dfd1ac3d1f0ea0e796e9f19a90c1d0
+    focus: [ 800, 420 ]
+  battery-handover:
+    file: fig-39-battery-handover.webp
+    width: 1600
+    height: 830
+    sha256: e1249245004d6bc1d142dec9bf370b4707317f715c3e6e29e3de484ce6f5c65a
+    focus: [ 420, 300 ]
+  corner-wires:
+    file: fig-40-corner-wires.webp
+    width: 1600
+    height: 1080
+    sha256: 32cb9bbc17c81acced06e7d92fd5e975cd0a8a9324ad89ffbdbeafc8cf202381
+    focus: [ 800, 300 ]
+  ffc-handling:
+    file: fig-41-ffc-handling.webp
+    width: 1600
+    height: 1120
+    sha256: 9223df2ae3ce0be8b7b68ab9a19dd928140373d52f93fcd6cbb94811599b6a62
+    focus: [ 1200, 320 ]
+  plate-board:
+    file: fig-42-plate-board.webp
+    width: 1600
+    height: 1190
+    sha256: e98e8d66ebf9549eb12b39318aaec3acbcb0fe7383357bdc623ce5ac9b0d2a67
+    focus: [ 300, 400 ]
+  drum-bearing:
+    file: fig-43-drum-bearing.webp
+    width: 1600
+    height: 1140
+    sha256: 0d583178ca566ec4174cfa114ab261062a0eb77c548b601c98ccd6bf7b922fdc
+    focus: [ 420, 400 ]
+  corner-keys-check:
+    file: fig-44-corner-keys-check.webp
+    width: 1600
+    height: 980
+    sha256: a53186ab90c26ab8eeaced4b59206bb7059c98524c45b2e249c976c38784f0bd
+    focus: [ 400, 400 ]
+  switch-insert:
+    file: fig-45-switch-insert.webp
+    width: 1600
+    height: 1120
+    sha256: cf1b4e663f71f1827e64b2a3283b64daf147c1987e6de822671187b5c1e58e82
+    focus: [ 420, 420 ]
+  optical-steps:
+    file: fig-46-optical-steps.webp
+    width: 1600
+    height: 1010
+    sha256: c4e0d2f9179db2fd6bdba80a89c622488e21e65670a550fac0ae77eebc42779e
+    focus: [ 420, 780 ]
+  battery-bay-steps:
+    file: fig-47-battery-bay-steps.webp
+    width: 1600
+    height: 1190
+    sha256: ad13b1b591b97c4eb171e4fc25e24eb5444c7acb825e6b8b475a40a7fa9856f8
+    focus: [ 330, 330 ]
+  weight-safety:
+    file: fig-48-weight-safety.webp
+    width: 1600
+    height: 1190
+    sha256: 53acbd9b50c6aab07038c19e3a4e5b5ac34ca0128a2e03954287686e78d55618
+    focus: [ 330, 330 ]
+  closing-steps:
+    file: fig-49-closing-steps.webp
+    width: 1600
+    height: 1180
+    sha256: 6a0c1d5f3cf3c311804debea652bd36e135399bfbe2592d96d57aabbe10e8047
+    focus: [ 420, 380 ]
+  keycap-map:
+    file: fig-50-keycap-map.webp
+    width: 1600
+    height: 1100
+    sha256: 4b5a567d98669307d60081039825b853d5b5e86ddff9ea52552e99dd730bbbf9
+    focus: [ 480, 380 ]
+  battery-steps:
+    file: fig-51-battery-steps.webp
+    width: 1600
+    height: 1130
+    sha256: 67c30fe9fb1ce6dcd1f153a1015bad2ae0d47da6e615436540e4b8d58d997957
+    focus: [ 1010, 300 ]
+  connections:
+    file: fig-52-connections.webp
+    width: 1600
+    height: 1120
+    sha256: 9f7d8cb8bcc4157f9599c90c5faa32c55653832b671b917b525adb6c50ff037e
+    focus: [ 1240, 320 ]
+  controls:
+    file: fig-53-controls.webp
+    width: 1600
+    height: 1120
+    sha256: 0ff1020c45f570c4c2d583125d20087dd840a44c91d7360026f950f63843838c
+    focus: [ 700, 380 ]
+  cleaning:
+    file: fig-54-cleaning.webp
+    width: 1600
+    height: 930
+    sha256: 5d1c81c24639ce54157daf4cec966a9f564434cabb04a2224355156479e221b0
+    focus: [ 1010, 340 ]
+  ball-replace:
+    file: fig-56-ball-replace.webp
+    width: 1600
+    height: 1120
+    sha256: 4b199bbf6a23e7cb20885f018503b14139fa7d68cabbb08bda933f3beb0e40a4
+    focus: [ 1100, 340 ]
+  trouble-map:
+    file: fig-55-trouble-map.webp
+    width: 1600
+    height: 1150
+    sha256: 6c5772715723c74cdc7ac4a7b4ec2e18e4ed340a0545e602b7a5df0f3d0f4ef2
+    focus: [ 420, 330 ]
+  foam-steps:
+    file: fig-57-foam-steps.webp
+    width: 1600
+    height: 1200
+    sha256: 2952436358c0af877fa6209a95e5d298e3399b78ff3f44c773033c5b9653e1ae
+    focus: [ 1110, 330 ]
