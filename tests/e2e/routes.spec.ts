@@ -22,7 +22,7 @@ async function checkVisible(page: Page, route: Route, width: number) {
   await expect(page.locator(".rail .inserts b")).toHaveText("33");
   await expect(page.locator(".rail .inserts")).toBeVisible({ visible: width > 960 && route !== "kit" });
   await expect(page.locator(".fasteners b")).toHaveText(["26", "15", "41"]);
-  await expect(page.locator(".manual-body table:visible")).toHaveCount({ kit: 18, case: 25, scratch: 30 }[route]);
+  await expect(page.locator(".manual-body table:visible")).toHaveCount({ kit: 19, case: 26, scratch: 31 }[route]);
 }
 
 async function checkRoute(page: Page, route: Route, width: number) {
@@ -127,7 +127,7 @@ test("印刷ではキットの選択を変えずに前工程も読める", async
   await page.goto(base);
   await expect(page.locator("#print")).toBeHidden();
   await page.emulateMedia({ media: "print" });
-  await expect(page.locator(".manual-body table:visible")).toHaveCount(30);
+  await expect(page.locator(".manual-body table:visible")).toHaveCount(31);
   await expect(page.locator(".manual-body h2[data-prep]:visible")).toHaveCount(4);
   await page.emulateMedia({ media: "screen" });
   await expect(page.locator("#print")).toBeHidden();
@@ -138,7 +138,7 @@ test("JavaScript がなくても各手順へのリンクと前工程の表が使
   await page.goto(base);
   await page.locator('[data-route="case"]').click();
   await expect(page.locator("#print")).toBeInViewport();
-  await expect(page.locator(".manual-body table:visible")).toHaveCount(30);
+  await expect(page.locator(".manual-body table:visible")).toHaveCount(31);
   await expect(page.locator("#swd")).toBeVisible();
   await page.close();
 });
@@ -165,7 +165,7 @@ for (const [prefix, width] of [["", 1440], ["", 390], ["/en", 1440], ["/en", 390
     }
     const templates = await page.locator('.manual-body a[href$=".svg"]').evaluateAll((els) => (els as HTMLAnchorElement[]).map((a) => a.href));
     expect(templates).toEqual(["left_plate", "right_plate", "left_floor", "right_floor"].map((name) =>
-      `https://github.com/e-sp9/omnis-keyboard/blob/0c1fb73b25fc3082d6ca336c737d2646f32796ab/case/foam/${name}.svg`));
+      `https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/foam/${name}.svg`));
     await page.locator("#figure-acoustic-foam button").click();
     await page.locator('#viewer [data-zoom="2"]').click();
     await expect(page.locator('#viewer [data-zoom="2"]')).toHaveAttribute("aria-pressed", "true");

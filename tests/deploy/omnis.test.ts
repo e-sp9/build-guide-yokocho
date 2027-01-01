@@ -36,6 +36,8 @@ const stale = [
   "4f52d5ee", "d460e90dc738", "25:12:37", "447.15", "01:00:44", "18.92 g", "00:57:23", "16.42 g", "07:47:56", "67.38", "00:46:52", "2.46 g",
   "424.40", "430.42", "29.25", "34.66", "6.20 mm",
   "bcc8c6a2", "a88fc29c2d70", "25:33:02", "449.58", "01:07:07", "21.59 g",
+  "0c1fb73b", "131cbdcfbe4c", "25:41:44", "453.14", "423.89", "433.32", "02:02:21", "02:16:47", "69.18 g", "01:00:42", "18.83 g",
+  "01:02:01", "17.13 g", "07:51:02", "66.87 g", "00:44:21", "2.21 g", "15.50 mm", "15.56", "--voice-journal",
 ];
 it.each(pages)("前の版の値と部品名を残さない %s", (file) => {
   const text = readFileSync(file, "utf8");
@@ -52,11 +54,13 @@ const history = [
   /\b(?:old|older|earlier|previous|prior|former|legacy|new)\s+(?:[\w-]+\s+)?(?:versions?|revisions?|designs?|circuits?|boards?|cases?|plates?|cups?|0\d[a-z]?)\b/iu,
   /\b(?:3|three)-key\b|\b(?:39|40)-key version\b|\b(?:3|three) keys on the left corner\b|\bcup version\b/iu,
   /\bincompatible with\b|\b(?:upgrad|migrat)(?:e|ing) from\b/iu,
-  /--(?:left-(?:upper-latch|corner(?:-keys)?)|right-ball-cup)-45c/u,
+  /--(?:left-(?:upper-latch|corner-keys)|right-ball-cup)-45c/u,
   /(?:位置|形|寸法)(?:へ|に)(?:移りました|変わりました|変えました)|斜面を設け|隙間を確保しました|交換はこの\s*\d+\s*点|実際の経路とは違/u,
   /無印の(?:電池)?蓋も|刻印(?:が入りました|(?:を|が)(?:加え|追加|欲し|ほし))/u,
   /\b(?:has|have|was|were) (?:moved|relocated|redesigned) (?:to|from)\b|\bonly these \d+ parts need replac|\bplain (?:battery )?lids? (?:still|can|also)\b|\b(?:add|added|adding) the (?:OMNIS )?engraving\b/iu,
   /0\.36\s*mm\s*(?:短|shorter\b)/iu,
+  /肩の穴をふさ|裾を延ば|0\.51\s*mm\s*(?:低|深|lower\b|deeper\b)|平らなつまみ[もで]|(?:表示|刻印)を付ける場合|交換用|干渉するため交換|から変更し/u,
+  /\bflat (?:knob|slider)s? (?:still|can|also)\b|\breplacement (?:bases?|plates?|sliders?|04a|03[ab])\b|\bto add the (?:ON|power) marks?\b|\bskirts? (?:was|were|has been|have been) extended\b|\bholes? in (?:the|both) shoulders (?:was|were|has been|have been)\b/iu,
 ];
 const historyIn = (text: string) => history.flatMap((pattern) => text.match(pattern)?.[0] ?? []);
 /** alt などの属性も読むために元の文字列を残し、太字やタグで区切られた語句は続けて読む。隣のセルや段落の語とつながると語末を見落とすので、その終わりでは改行する。検索索引は全機種ぶんなので、Omnis の行だけを取り出す。 */
@@ -75,11 +79,13 @@ it.each([
   "旧版", "旧 3 キー", "旧3キー", "前の版", "旧回路の基板には書き込まないでください", "左コーナーが3キーだった", "丸い基板押さえを使う以前の版",
   "新しい04b、背当て板、かんぬきがそろっているとき", "40キー版のケース", "カップのバージョン",
   "older version", "previous version", "legacy version", "old 3-key", "three-key corner", "the earlier version, which had 3 keys on the left corner",
-  "Do not flash earlier circuits", "on the earlier 04a", "the new 04b", "the 40-key version", "the cup version", "--left-corner-45c",
+  "Do not flash earlier circuits", "on the earlier 04a", "the new 04b", "the 40-key version", "the cup version",
   "--left-corner-keys-45c", "--right-ball-cup-45c", "下寄りの3点から次の位置へ移りました", "肩に斜面を設けた", "隙間を確保しました", "交換はこの3点です", "実際の経路とは違う",
   "左電池蓋に刻印が入りました", "無印の蓋も引き続き使えます", "刻印が欲しい場合だけ蓋を交換する", "刻印を加える場合", "The plain lid still fits", "to add the engraving",
   "The 3 support points have moved to these positions", "Only these 3 parts need replacing",
   "裾が0.36 mm短く", "The skirt is 0.36 mm shorter",
+  "両肩の穴をふさぎ、裾を延ばした", "皿の中央が約0.51 mm低く", "平らなつまみも使えます", "表示を付ける場合は 03a と 03b を交換", "交換用の04a",
+  "A flat knob also works", "a replacement 04a", "to add the ON mark", "the holes in both shoulders were closed",
 ])("過去の版の言い回しとして見つける: %s", (text) => {
   expect(historyIn(text)).not.toEqual([]);
 });
@@ -90,6 +96,7 @@ it.each([
   "奥の0.10 mmと手前の0.36 mmを合わせて0.46 mm", "0.10 mm at the rear and 0.36 mm at the front",
   "支持球がすり減ったときや傷付いたときに交換します", "Replace a support ball when it is worn or damaged", "move the cup the last 8 mm square to the window",
   "右の電池蓋 right_battery_cap は無印なので", "OMNIS の文字の初層が乱れたとき、印刷に失敗したとき、爪を壊したとき", "the right lid (right_battery_cap.stl) is plain",
+  "--left-corner-45c", "--left-corner-keycaps-45c", "片方の肩が0.42 mm低くなっています", "a shoulder that is 0.42 mm lower", "電池の交換は蓋の開け閉めから",
 ])("組立や保守のふつうの言葉は見逃す: %s", (text) => {
   expect(historyIn(text)).toEqual([]);
 });
@@ -97,13 +104,17 @@ it.each([
 const JA = "dist/guides/omnis/index.html";
 const EN = "dist/en/guides/omnis/index.html";
 const plain = (html: string) => html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
-const rowsOf = (file: string) => [...readFileSync(file, "utf8").matchAll(/<tr[ >][\s\S]*?<\/tr>/g)]
+const tableRows = (html: string) => [...html.matchAll(/<tr[ >][\s\S]*?<\/tr>/g)]
   .map(([row]) => [...row.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(([, cell]) => plain(cell)));
+const rowsOf = (file: string) => tableRows(readFileSync(file, "utf8"));
 /** 見出しの次から、次の見出しまでの本文。 */
-function sectionOf(file: string, id: string) {
+function htmlOf(file: string, id: string) {
   const [, body] = readFileSync(file, "utf8").split(new RegExp(`<h[23][^>]* id="${id}"[\\s\\S]*?</h[23]>`));
-  return plain(body.split(/<h[23][ >]/)[0]);
+  return body.split(/<h[23][ >]/)[0];
 }
+const sectionOf = (file: string, id: string) => plain(htmlOf(file, id));
+/** 節の最初の番号付きの手順。 */
+const stepsOf = (file: string, id: string) => [...htmlOf(file, id).split("</ol>")[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(([, step]) => plain(step));
 
 it.each([[JA, "合計", "1台で33個"], [EN, "Total", "33 per keyboard"]])("公開 HTML に、ネジ左24・右17・計41本とインサート左20・右13・計33個がそろう %s", (file, total, inserts) => {
   const rows = rowsOf(file).filter(([first]) => first === total).map((row) => row.filter(Boolean).slice(1));
@@ -113,24 +124,31 @@ it.each([[JA, "合計", "1台で33個"], [EN, "Total", "33 per keyboard"]])("公
 
 it.each([JA, EN])("公開資料へのリンクは、出典と同じコミットだけを指す %s", (file) => {
   const commits = (path: string, pattern: RegExp) => [...new Set([...readFileSync(path, "utf8").matchAll(pattern)].map(([, commit]) => commit))];
-  expect(commits(file, /e-sp9\/omnis-keyboard\/(?:blob|tree|raw|commit)\/([^/"#?]+)/g)).toEqual(["0c1fb73b25fc3082d6ca336c737d2646f32796ab"]);
-  expect(commits(`${source}/guide.yaml`, /omnis-keyboard@(\w+)/g)).toEqual(["0c1fb73b"]);
-  expect(readFileSync(`${source}/guide.yaml`, "utf8")).toContain("一式の指紋 131cbdcfbe4c");
+  expect(commits(file, /e-sp9\/omnis-keyboard\/(?:blob|tree|raw|commit)\/([^/"#?]+)/g)).toEqual(["75d37c6ebaef37c5f28dcf9c63c18c4624a507ef"]);
+  expect(commits(`${source}/guide.yaml`, /omnis-keyboard@(\w+)/g)).toEqual(["75d37c6e"]);
+  expect(readFileSync(`${source}/guide.yaml`, "utf8")).toContain("一式の指紋 2a516f177bb4");
 });
 
 it.each([
-  [JA, "合計", ["ブラック", "コットンホワイト"], ["左423.89 g", "右433.32 g"]],
-  [EN, "Total", ["black", "cotton white"], ["423.89 g", "433.32 g"]],
+  [JA, "合計", ["ブラック", "コットンホワイト"], ["左423.71 g", "右433.31 g"]],
+  [EN, "Total", ["black", "cotton white"], ["423.71 g", "433.31 g"]],
 ])("本体の2色、印刷の見積もり、左コーナーのキーの寸法がそろう %s", (file, total, colors, masses) => {
   const text = plain(readFileSync(file, "utf8"));
   for (const word of [...colors, ...masses]) expect(text).toContain(word);
   const rows = rowsOf(file);
-  expect(rows).toContainEqual([total, "25:41:44", "453.14 g"]);
-  const estimate = (plate: string) => rows.find(([name, time]) => name.startsWith(plate) && /^\d\d:\d\d:\d\d$/.test(time))?.slice(1);
-  expect(["03c", "04a", "05", "06"].map(estimate)).toEqual([["01:15:49", "25.15 g"], ["01:00:42", "18.83 g"], ["01:14:44", "19.45 g"], ["07:51:02", "66.87 g"]]);
+  expect(rows).toContainEqual([total, "26:13:36", "452.97 g"]);
+  const plates = rows.filter(([name, time]) => /^0\d[a-c]? /.test(name) && /^\d\d:\d\d:\d\d$/.test(time)).map(([name, ...rest]) => [name.split(" ")[0], ...rest]);
+  expect(plates).toEqual([
+    ["01a", "03:21:29", "63.78 g"], ["01b", "03:03:47", "60.69 g"], ["02a", "01:03:26", "22.36 g"], ["02b", "01:03:32", "22.36 g"],
+    ["03a", "02:02:49", "63.76 g"], ["03b", "02:17:00", "69.17 g"], ["03c", "01:15:49", "25.15 g"],
+    ["04a", "01:01:04", "18.60 g"], ["04b", "00:26:04", "3.58 g"], ["04c", "01:02:03", "17.12 g"],
+    ["05", "01:14:44", "19.45 g"], ["06", "08:21:49", "66.95 g"],
+  ]);
+  const tray = sectionOf(file, "keycap-tray");
+  for (const word of ["02:18:02", "51.59 g"]) expect(tray).toContain(word);
   const size = (stl: string) => rows.find(([name]) => name === stl)?.at(-1);
-  expect(size("keycap_voice.stl")).toContain("28.25 × 15.50 mm");
-  expect(size("keycap_macro.stl")).toMatch(/33\.72 × 15\.56 mm.*5\.92 mm/);
+  expect(size("keycap_voice.stl")).toContain("28.25 × 15.627 mm");
+  expect(size("keycap_macro.stl")).toMatch(/33\.72 × (?:横)?15\.521 mm.*5\.92 mm/);
 });
 
 it.each([
@@ -149,7 +167,51 @@ it.each([
   for (const word of print) expect(sectionOf(file, "print")).toContain(word);
   for (const word of change) expect(sectionOf(file, "phase-5-4")).toContain(word);
   expect(rowsOf(file).find(([name]) => name.startsWith(lid))?.slice(2)).toEqual(["00:14:01", "3.38 g"]);
-  expect(sectionOf(file, "reprints")).toMatch(/--plate-keys .*--left-battery-cap-45c .*--voice-journal /);
+});
+
+it.each([JA, EN])("単体で印刷する3MFは、見積もりの表とコマンドが同じ順に並び、全層45 °Cの設定がそろう %s", (file) => {
+  const reprints = sectionOf(file, "reprints");
+  const estimates = rowsOf(file).filter((row) => row.length === 4 && /^\d\d:\d\d:\d\d$/.test(row[2])).map((row) => row.slice(2));
+  expect(estimates).toEqual([
+    ["00:08:38", "0.20 g"], ["00:14:01", "3.38 g"], ["01:11:22", "4.52 g"], ["01:09:20", "20.41 g"],
+    ["02:15:55", "69.20 g"], ["02:33:48", "74.83 g"], ["00:09:15", "0.36 g"], ["00:21:02", "3.43 g"],
+  ]);
+  expect(reprints.match(/--[a-z0-9-]+/g)).toEqual([
+    "--plate-keys", "--left-battery-cap-45c", "--left-corner-keycaps-45c", "--left-corner-45c", "--rear-power-45c", "--rear-power-test-45c",
+  ]);
+  for (const word of ["Smooth PEI Plate / High Temp Plate", "PolyTerra PLA", "45 °C", "220 °C", "0.08 mm", "0.12 mm", "30 mm/s", "03L·R USB"]) expect(reprints).toContain(word);
+});
+
+it.each([
+  [JA, "初層だけを同心パターン", ["電源スライダーを4個", "2個は予備"],
+    [["0.42 mm低く", "高い肩を I（ON）側", "低い肩を O（OFF）側"], ["二股の腕を上にして", "内側から"], ["裏面を下に", "水平に", "位置決めピン2本"], ["M2×5 を2本ずつ", "USB-Cと電池を外したまま", "O（OFF）側に戻します"]],
+    ["USB-Cから離して I 側へ動かすとON", "USB-Cに寄せて O 側へ動かすとOFF"],
+    [["右", "左"], ["左。窓の下に I の刻印", "右。窓の下に O の刻印"], ["正しく読める ON ▶ の矢印の先", "矢印と反対の側"]]],
+  [EN, "concentric pattern on the first layer only", ["4 power sliders", "2 of each are spares"],
+    [["0.42 mm lower", "tall shoulder toward I (ON)", "low shoulder toward O (OFF)"], ["fork up", "from inside"], ["facing down", "horizontally", "2 locating pins"], ["2 M2×5 screws per board", "USB-C and cells disconnected", "return it to O (OFF)"]],
+    ["away from USB-C to the I side for ON", "next to USB-C on the O side for OFF"],
+    [["Right", "Left"], ["Left, with I engraved below the slot", "Right, with O engraved below the slot"], ["Where the arrow points, with ON ▶ reading upright", "The opposite side from the arrow"]]],
+])("背面の電源は I 側がON、O 側がOFFで、段付きつまみの付け方と見る位置ごとの向きがそろう %s", (file, print, count, fit, use, views) => {
+  for (const word of ["ON ▶", print]) expect(sectionOf(file, "print")).toContain(word);
+  for (const word of count) expect(sectionOf(file, "chapter-3-1")).toContain(word);
+  const steps = stepsOf(file, "phase-4-7");
+  expect(steps[0]).toContain("rear_switch_slider.stl");
+  fit.forEach((words, i) => words.forEach((word) => expect(steps[i]).toContain(word)));
+  for (const word of use) expect(sectionOf(file, "power-switch")).toContain(word);
+  const html = htmlOf(file, "power-switch");
+  expect(tableRows(html).map((row) => row.slice(1))).toEqual([["ON", "OFF"], ...views]);
+  expect(html).toContain('id="figure-rear-power"');
+  for (const id of ["chapter-2", "phase-5-4", "phase-5-7"]) expect(htmlOf(file, id), id).toContain('href="#power-switch"');
+});
+
+it.each([
+  [JA, ["斜めの両肩を上、低い側をドラムに向けて", "斜めに落とした上下の角が八角枠の奥側", "幅2.96 mm", "最大3.00 mm", "最大3.80 mm", "両端を交互に押し切り"], ["裏の爪4本", "かんぬきのつまみを指で上げ", "keycap_1u.stl", "ドラムが一周回る"]],
+  [EN, ["low side toward the drum", "toward the rear side of the octagonal frame", "2.96 mm wide", "3.00 mm deep", "3.80 mm deep", "fully at one end and then the other"], ["all 4 rear clips", "raise the tab of the sliding latch", "keycap_1u.stl", "the drum turns a full revolution"]],
+])("左コーナーは、大きいキー2個の両端を確かめ、八角枠とかんぬきを固定してから、クリックキーを付ける %s", (file, large, rest) => {
+  const steps = stepsOf(file, "phase-4-3");
+  for (const word of ["SK3", "keycap_voice.stl", "SK4", "keycap_macro.stl", ...large]) expect(steps[3]).toContain(word);
+  rest.forEach((word, i) => expect(steps[4 + i]).toContain(word));
+  expect(steps[5]).toContain("M2×6");
 });
 
 it.each([JA, EN])("ウエイトは7区画の個数・高さ・上限と、4段階の累計がそろう %s", (file) => {
