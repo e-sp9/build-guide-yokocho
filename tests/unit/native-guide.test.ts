@@ -38,11 +38,11 @@ describe("Omnis の移行", () => {
    * 見本は REV.0 の原稿から書き出した。
    * 表の全セル・図・手順・見出しの ID のどれかが変わると、ここで差分が出る。意図した変更なら pnpm test -u で更新する。
    */
-  it.each(["ja", "en"] as const)("%s の30表・17図・43の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
+  it.each(["ja", "en"] as const)("%s の31表・18図・44の工程・全手順が、REV.0 の見本と一致する", async (lang) => {
     const { guide, tree, outline } = expand(OMNIS, lang);
-    expect(find(tree, "table")).toHaveLength(30);
-    expect(outline.figures).toHaveLength(17);
-    expect(outline.sections.filter((s) => s.step)).toHaveLength(43);
+    expect(find(tree, "table")).toHaveLength(31);
+    expect(outline.figures).toHaveLength(18);
+    expect(outline.sections.filter((s) => s.step)).toHaveLength(44);
 
     const out: string[] = [];
     let table = 0;
@@ -217,7 +217,7 @@ describe("ネジと図の位置", () => {
     expect(spots(tree)).toEqual([]);
     const map = find(tree, "figure").find((f) => f.data!.hProperties!.id === "figure-screw-map")!;
     expect(find(map, "button")[0].data!.hProperties).not.toHaveProperty("data-focus");
-    expect(find(tree, "table")).toHaveLength(30);
+    expect(find(tree, "table")).toHaveLength(31);
   });
 });
 
