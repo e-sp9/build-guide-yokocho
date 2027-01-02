@@ -22,9 +22,9 @@ routes:
 
 versions:
   - value: REV.0
-    source: &readme doc:omnis-keyboard@75d37c6e case/README.md と設計者提供の確定仕様（2026-12-29）
+    source: &readme doc:omnis-keyboard@ff8668be case/README.md と設計者提供の確定仕様（2026-12-29）
   - value: 0.9.0
-    source: doc:omnis-keyboard@75d37c6e firmware/README.md（冒頭、使う機材と電源の順序、初回通電検査、ステータスライト）
+    source: doc:omnis-keyboard@ff8668be firmware/README.md（冒頭、使う機材と電源の順序、初回通電検査、ステータスライト）
 
 keys:
   left: 22
@@ -44,7 +44,7 @@ screws:
   M2x5:
     part: UC-0205
     recount: [ main-boards, usb-boards, cradles, corner-retainers, enc-ears, optical-board ]
-    source: &parts doc:omnis-keyboard@75d37c6e case/README.md「ネジと熱圧入インサート」
+    source: &parts doc:omnis-keyboard@ff8668be case/README.md「ネジと熱圧入インサート」
   M2x6:
     part: UC-0206
     recount: [ base, plates, window-clamps, enc-retainer, corner-latch ]
@@ -60,7 +60,7 @@ joints:
     insert: true
     into: { ja: プレートの圧入済みインサート, en: Installed inserts in the plate }
     recount: { ja: "`01L MAIN` と `02R MAIN`", en: on `01L MAIN` and `02R MAIN` }
-    source: &joints doc:omnis-keyboard@75d37c6e case/README.md「ネジと熱圧入インサート」
+    source: &joints doc:omnis-keyboard@ff8668be case/README.md「ネジと熱圧入インサート」
   - id: enc-ears
     screw: M2x5
     left: 2
@@ -188,7 +188,7 @@ boards:
     keys: 4
     fit: { ja: SK1〜SK4、配線J1・J2, en: "SK1–SK4, leads J1 and J2" }
     role: { ja: 角の4キーとエンコーダーの中継, en: 4 corner keys and the encoder connection }
-    source: doc:設計者提供の確定仕様（2026-12-29）と omnis-keyboard@75d37c6e case/README.md「組み立てる」
+    source: doc:設計者提供の確定仕様（2026-12-29）と omnis-keyboard@ff8668be case/README.md「組み立てる」
   - silk: 05L ENC
     name: { ja: 左エンコーダー小基板, en: Left encoder board }
     faces: back
@@ -287,7 +287,7 @@ parts:
   - name: { ja: 同面FFC, en: Same-side FFC }
     qty: 2
     spec: { ja: 8極・1.0 mmピッチ・全長120 mm、各MAIN J3とUSB J2, en: "8 pins, 1.0 mm pitch, 120 mm overall, each MAIN J3 to USB J2" }
-    source: &wiring doc:omnis-keyboard@75d37c6e case/README.md「用意する部品」と「配線の長さと曲げ方」
+    source: &wiring doc:omnis-keyboard@ff8668be case/README.md「用意する部品」と「配線の長さと曲げ方」
   - name: { ja: 左コーナー配線, en: Left corner wires }
     qty: 8
     spec: { ja: JST SH 8極プラグ付き（プラグ1個、1.0 mmピッチ）。CORNER J1（1.27 mmピッチ）とMAIN J4、外径0.65 mm以下・各53 mm, en: "On 1 JST SH 8-pin plug (1.0 mm pitch). CORNER J1 (1.27 mm pitch) to MAIN J4, up to 0.65 mm OD, 53 mm each" }
@@ -319,7 +319,7 @@ prints:
   - file: 01a_left_case.3mf
     name: { ja: 左アッパーケース, en: "Left upper shell" }
     qty: 1
-    source: &prints cad:omnis-keyboard@75d37c6e case/3mf/ と case/README.md「STLの一覧」（本体30種類、一式の指紋 2a516f177bb4）
+    source: &prints cad:omnis-keyboard@ff8668be case/3mf/ と case/README.md「STLの一覧」（本体31種類、一式の指紋 4c046b25a50c）
   - file: 01b_right_case.3mf
     name: { ja: 右アッパーケース, en: "Right upper shell" }
     qty: 1
@@ -357,8 +357,8 @@ prints:
     qty: 13
     source: *prints
   - file: 05_right_trackball.3mf
-    name: { ja: カップとベゼル, en: "Cup and bezel" }
-    qty: 2
+    name: { ja: 右のカップ・ベゼル・支持球カバー3個, en: "Right cup, bezel and 3 support ball keepers" }
+    qty: 5
     source: *prints
   - file: 06_keycaps.3mf
     name: { ja: キーキャップ, en: "Keycaps" }
@@ -368,7 +368,7 @@ prints:
 # spots は、図の中で締結箇所を拡大するときの中心（元画像のピクセル）。
 # 画像を差し替えたら width・height・sha256 を直す前に、座標も図で確かめ直す。
 figures:
-  # 線画と hero の形は、omnis-keyboard@75d37c6e の公開STLとケースの生成コードに合わせてある。メイン基板のコネクタの位置は模式図。
+  # 線画と hero の形は、omnis-keyboard@ff8668be の公開STLとケースの生成コードに合わせてある。メイン基板のコネクタの位置は模式図。
   hero:
     file: fig-01-hero.webp
     width: 1920
@@ -379,7 +379,7 @@ figures:
     file: fig-02-case-exploded.webp
     width: 1600
     height: 1000
-    sha256: 31abbea31ec8a5859eacc7b698681c5ad5642202e95f68b66ee4e0019b83ce2d
+    sha256: f3a4af9ff257a5cfdadfea0cf4a54e64f93bca6752df331dbf9d53aa2371aea4
     focus: [ 820, 180 ]
   boards:
     file: fig-05-pcb-overview-7boards.webp
@@ -408,9 +408,9 @@ figures:
   support-balls:
     file: fig-03b-ceramic-bearings.webp
     width: 1600
-    height: 1200
-    sha256: bca4456616bb42851406c3555f14325ecdabf685c29ddd529c066d4350550ba8
-    focus: [ 1300, 250 ]
+    height: 1500
+    sha256: 51952de71b6270c15b971c2195c60339d88ffe6f8c156f7efaf2be7b85fac3c8
+    focus: [ 1110, 700 ]
   battery-bay:
     file: fig-04-battery-door-assembly.webp
     width: 1600
@@ -439,16 +439,16 @@ figures:
     file: fig-08-right-sensor-and-cup.webp
     width: 1600
     height: 1000
-    sha256: 0beb514d405441dac9cc4d5fd928e295c1794f3856a814b2e60bccc8053cd3da
+    sha256: 021737d5b4ce38e639afcd0ebff3f067c5f83785fe810929044f7a1b30d24d05
     focus: [ 400, 480 ]
-  # つまみ、下ベースの刻印、背面基板の位置は、omnis-keyboard@75d37c6e の公開STLと case/omnis_case/rear.py の形をそのまま描いた。
+  # つまみ、下ベースの刻印、背面基板の位置は、omnis-keyboard@ff8668be の公開STLと case/omnis_case/rear.py の形をそのまま描いた。
   rear-power:
     file: fig-17-rear-power.webp
     width: 1600
     height: 1160
     sha256: e85cd1f1e6839701fe1f7398412687172773b0d1fe44c92fccf29559a1a80f81
     focus: [ 800, 900 ]
-  # 区画の位置と個数は omnis-keyboard@75d37c6e の case/omnis_case/params.py、上限の高さは同じコミットの公開STLと基板のモデルから測った。
+  # 区画の位置と個数は omnis-keyboard@ff8668be の case/omnis_case/params.py、上限の高さは同じコミットの公開STLと基板のモデルから測った。
   weight-map:
     file: fig-15-weight-map.webp
     width: 1600
@@ -483,9 +483,9 @@ figures:
     file: fig-12-ball-bezel-and-aa-install.webp
     width: 1600
     height: 1000
-    sha256: 2d9d973bccb27ed3ec1e6378143873d7e38657c6bd6e18718b4e8ca0e464bec3
+    sha256: 182aa7732517044741cde122807053136d61f8f9a47006792d071ff1137e204d
     focus: [ 1206, 320 ]
-  # フォーム、キー穴、ウエイトの区画、ネジ穴は omnis-keyboard@75d37c6e case/foam/ の型紙4枚、
+  # フォーム、キー穴、ウエイトの区画、ネジ穴は omnis-keyboard@ff8668be case/foam/ の型紙4枚、
   # プレートと下ベースの外形とリブは同じコミットの公開STLから描いた。
   acoustic-foam:
     file: fig-13-acoustic-foam.webp
@@ -493,12 +493,12 @@ figures:
     height: 1000
     sha256: b43f845f84db3ee5562d952e6ce661a5e44bcf68c029244c4e9b2d3231f9af22
     focus: [ 403, 406 ]
-  # ここから下は、工程ごとの手順図。形は omnis-keyboard@75d37c6e の公開STL、3MF、型紙と生成コードから起こした。基板上の測定点、コネクタ、工具は模式図。
+  # ここから下は、工程ごとの手順図。形は omnis-keyboard@ff8668be の公開STL、3MF、型紙と生成コードから起こした。基板上の測定点、コネクタ、工具は模式図。
   plate-map:
     file: fig-18-plate-map.webp
     width: 1600
     height: 1216
-    sha256: 2d7c753c2f7f1c618531617a21f022e96838f21faca99621a6b883bcd64d8def
+    sha256: 372166f2706d9041a612a41e7c346bf8e4d6974d6044312ca3ef7e1a4b82ffe4
     focus: [ 860, 300 ]
   keycap-shapes:
     file: fig-19-keycap-shapes.webp
@@ -528,7 +528,7 @@ figures:
     file: fig-23-route-map.webp
     width: 1600
     height: 1010
-    sha256: 14f414b2c35e565728f97e97796ce71de64b821644e3833edd295273b3888c42
+    sha256: 750e2ddaf4af4fdce8ecd90ff804b35ac269a4de2294c49dd847d815ec6bd627
     focus: [ 700, 480 ]
   front-switches:
     file: fig-24-front-switches.webp
@@ -540,13 +540,13 @@ figures:
     file: fig-25-tools.webp
     width: 1600
     height: 1120
-    sha256: e03e49018cf886668974c096c972afc57443107e9c74f864c4e5cef93f85836c
+    sha256: ba4ed7d2af4b1ce337327e06124c880b8d2fdb29a9d9fbae0e82398ab5a2c2d2
     focus: [ 420, 620 ]
   parts-check:
     file: fig-26-parts-check.webp
     width: 1600
     height: 1276
-    sha256: e6fe4bf6db8befec0d81c71ab297b26803e45e2b9ab6ce32a819bd922c8c90fd
+    sha256: af53c640a6aff1181e84e90512040e412d3a0c7398e69852682ed6b2505eaad7
     focus: [ 300, 560 ]
   insert-check:
     file: fig-27-insert-check.webp
@@ -558,13 +558,13 @@ figures:
     file: fig-28-bezel-lock.webp
     width: 1600
     height: 1050
-    sha256: 732486bb19088026b47d1578067ddc255f34eda28a7cc52191b59df8ca856297
+    sha256: ba9910acbc35234191d9435cf061d6c67d58e8fe66bc2fe6ec42b0a45d2ba9ec
     focus: [ 420, 620 ]
   trial-fit:
     file: fig-29-trial-fit.webp
     width: 1600
     height: 1240
-    sha256: d130449bf1ec337bb4db80256709e39c898825f9e9e2bbccfb5ddc7e5c0a0e60
+    sha256: 8250e4172a3c0e2791a9e882eb0ca3101551a7c8873b61b98da32fc2c827cb17
     focus: [ 330, 330 ]
   board-faces:
     file: fig-30-board-faces.webp
@@ -678,7 +678,7 @@ figures:
     file: fig-48-weight-safety.webp
     width: 1600
     height: 1190
-    sha256: 53acbd9b50c6aab07038c19e3a4e5b5ac34ca0128a2e03954287686e78d55618
+    sha256: 873a3533d6e9114dc22df57e3a92e9b0665d9e04b7c4bd7a231dce9725a51b61
     focus: [ 330, 330 ]
   closing-steps:
     file: fig-49-closing-steps.webp
@@ -714,19 +714,19 @@ figures:
     file: fig-54-cleaning.webp
     width: 1600
     height: 930
-    sha256: 5d1c81c24639ce54157daf4cec966a9f564434cabb04a2224355156479e221b0
-    focus: [ 1010, 340 ]
+    sha256: 2e6213faff80b57aee51d144f16c08bbef8211545c8b2e452d1c439f08f409f7
+    focus: [ 610, 340 ]
   ball-replace:
     file: fig-56-ball-replace.webp
     width: 1600
     height: 1120
-    sha256: 4b199bbf6a23e7cb20885f018503b14139fa7d68cabbb08bda933f3beb0e40a4
-    focus: [ 1100, 340 ]
+    sha256: ff3a69f65ef1c1ad18408e0eec8dd02d260f886c9391b99f18d354e927dc70c4
+    focus: [ 790, 330 ]
   trouble-map:
     file: fig-55-trouble-map.webp
     width: 1600
     height: 1150
-    sha256: 6c5772715723c74cdc7ac4a7b4ec2e18e4ed340a0545e602b7a5df0f3d0f4ef2
+    sha256: 5a5db7970e8d85b1717285bb37a4c415808dc5b61e53c32d742881d713f3430c
     focus: [ 420, 330 ]
   foam-steps:
     file: fig-57-foam-steps.webp
