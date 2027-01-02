@@ -18,15 +18,16 @@ PCB files are scheduled for release in the [public repository](https://github.co
 
 ## 3D printing {/* #print */}
 
-If you print the case for an official kit yourself, select the parts you need from the [3MF set](https://github.com/e-sp9/omnis-keyboard/tree/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/3mf). The keyboard itself uses 69 parts, 40 for the left hand and 29 for the right, from 30 STL files across 12 plates. With the optional [keycap storage plate](#keycap-tray), the published set has 13 3MF files and 31 STL files.
+If you print the case for an official kit yourself, select the parts you need from the [3MF set](https://github.com/e-sp9/omnis-keyboard/tree/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/3mf). The keyboard itself uses 72 parts, 40 for the left hand and 32 for the right, from 31 STL files across 12 plates. With the optional [keycap storage plate](#keycap-tray), the published set has 13 3MF files and 32 STL files.
 
 1. Open each file as a project in Bambu Studio to retain part orientation and support settings.
-2. For the 11 plates 01a–05, select Textured PEI Plate and set the bed to 65 °C. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic. **The keycaps on 06 and the optional plate 07 use a different build plate, filament and bed temperature from 01a–05.** Switch to the [settings for 06](#keycaps) or the [settings for 07](#keycap-tray) before you print them.
+2. For the 10 plates 01a–04c, select Textured PEI Plate and set the bed to 65 °C. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic. **Plates 05 and 06 and the optional 07 use a different build plate, filament and bed temperature.** Switch to the [settings for 05 and 06](#keycaps) or the [settings for 07](#keycap-tray) before you print them.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
 4. Print 03a and 03b as laid out, with the bottom face down. The bottom is engraved with `ON ▶` to show which way the power slider goes. The 3MF fills the area around the mark with a concentric pattern on the first layer only. Keep this setting. An STL loaded on its own does not include it.
 5. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. In the preview, check that the first layer has no isolated lines outside the slot for the switch clip at G on 02a and at H on 02b, and that layer 5 closes over the foam recesses. Leave the bridge angle on 02a at 90°. It supports both ends of the bridges near the locating hole on the little finger side.
 6. Print the left battery lid on 03c, `left_battery_cap`, as laid out, with its outer face down. That face is engraved with `OMNIS`. The `I` is 3.70 mm tall and the engraving is 0.20 mm deep. The right battery lid, `right_battery_cap`, is plain, so you can tell the two lids apart. The prime tower printed at the back is not used in the assembly.
 7. Print the `left_wheel_journal` bearing on 04c with its pin facing up, as laid out. Do not turn it over, because this layout keeps the bevel on the first-layer edges. Keep the backing plate `left_corner_bridge` with its flat back down, and the sliding latch `left_corner_latch` standing on its tab. Remove the 3 mm brim on the latch before assembly.
+8. Print 05 as laid out, with the opening of the cup, the front of the bezel and the flat faces of the support ball keepers down. Remove the 5 mm brim on the cup [before you fit the support balls](#phase-1-3).
 
 ### All 12 plates {/* #chapter-3-1 */}
 
@@ -34,11 +35,11 @@ The table lists parts used. Plate 04c prints 6 stepped keys and 4 power sliders,
 
 <FactsTable of="prints" />
 
-<Figure id="plate-map" alt="Top views of all 13 3MF plates. 01a and 01b each hold an upper shell, 02a and 02b a switch plate, and 03a and 03b a lower base. 03c holds 6 battery bay parts, 04a the left control module, 04b the octagonal frame, 04c 17 small parts, 05 the right cup and bezel, 06 the 40 keycaps, and the optional 07 the storage tray. Print time, filament weight and bed temperature appear under each plate. The 12 main plates total 26:13:36 and 452.97 g.">
+<Figure id="plate-map" alt="Top views of all 13 3MF plates. 01a and 01b each hold an upper shell, 02a and 02b a switch plate, and 03a and 03b a lower base. 03c holds 6 battery bay parts, 04a the left control module, 04b the octagonal frame, 04c 17 small parts, 05 the right cup, bezel and 3 support ball keepers, 06 the 40 keycaps, and the optional 07 the storage tray. Print time, filament weight and bed temperature appear under each plate. The 12 main plates total 26:35:49 and 455.26 g.">
 Each square is the A1 mini build area, with the thick line at the front.
 </Figure>
 
-Bambu Studio 02.09.02.65 estimates 26:13:36 (h:min:s) and 452.97 g for all 12 plates, with the bed at 65 °C for 01a–05 and 45 °C for 06. Slicing the same 3MF again changes the time, depending on the path the nozzle takes. The breakdown matches the [public table](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/README.md#bambustudioで印刷する).
+Bambu Studio 02.09.02.65 estimates 26:35:49 (h:min:s) and 455.26 g for all 12 plates, with the bed at 65 °C for 01a–04c and 45 °C for 05 and 06. Slicing the same 3MF again changes the time, depending on the path the nozzle takes. The breakdown matches the [public table](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/README.md#bambustudioで印刷する).
 
 | Plate | Print time | Filament |
 | --- | ---: | ---: |
@@ -52,11 +53,11 @@ Bambu Studio 02.09.02.65 estimates 26:13:36 (h:min:s) and 452.97 g for all 12 pl
 | 04a Left control module | 01:01:04 | 18.60 g |
 | 04b Left octagonal frame | 00:26:04 | 3.58 g |
 | 04c Small parts | 01:02:03 | 17.12 g |
-| 05 Right cup and bezel | 01:14:44 | 19.45 g |
+| 05 Right cup, bezel and support ball keepers | 01:36:57 | 21.74 g |
 | 06 Keycaps | 08:21:49 | 66.95 g |
-| Total | 26:13:36 | 452.97 g |
+| Total | 26:35:49 | 455.26 g |
 
-The assembled halves weigh an estimated 423.71 g (left) and 433.31 g (right). This includes the boards, keycaps, switches, weights and right ball. It excludes the cells and battery hardware, fasteners, rubber feet and foam.
+The assembled halves weigh an estimated 423.71 g (left) and 432.97 g (right). This includes the boards, keycaps, switches, weights and right ball. It excludes the cells and battery hardware, fasteners, rubber feet and foam.
 
 ### Reprinting only some of the parts {/* #reprints */}
 
@@ -68,18 +69,20 @@ If a part fails to print or breaks, reprint only the 3MF for the plate it is on.
 | 1 left battery lid | The first layer of the `OMNIS` letters comes out rough, the print fails or a clip breaks | 00:14:01 | 3.38 g |
 | 1 voice key (`SK3`) and 1 macro key (`SK4`) | Either one fails to print or gets damaged | 01:11:22 | 4.52 g |
 | 1 left control module (04a) | The print fails or a locating pin breaks | 01:09:20 | 20.41 g |
+| 1 right ball cup and 3 support ball keepers | The print fails or a part breaks | 01:29:56 | 18.22 g |
 | 1 left lower base (03a) | The print fails or the part breaks | 02:15:55 | 69.20 g |
 | 1 right lower base (03b) | The print fails or the part breaks | 02:33:48 | 74.83 g |
 | 2 power sliders | The knob or an arm of the fork chips | 00:09:15 | 0.36 g |
 | 1 rear power test piece and 2 power sliders | You want to try the engraving and the slider movement before printing a lower base | 00:21:02 | 3.43 g |
 
-Prepare the Python environment as described in the [build and check steps](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/README.md#生成と検査の手順) (in Japanese), then run only the line you need in the `case` folder. The lines are in the same order as the table. Line 5 writes 4 separate 3MF files to the folder you give it, for 03a, 03b, the power sliders and the test piece. Use line 6 to make only the test piece.
+Prepare the Python environment as described in the [build and check steps](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/README.md#生成と検査の手順) (in Japanese), then run only the line you need in the `case` folder. The lines are in the same order as the table. Line 6 writes 4 separate 3MF files to the folder you give it, for 03a, 03b, the power sliders and the test piece. Use line 7 to make only the test piece.
 
 ```sh
 python build_3mf.py --plate-keys "$OMNIS_SCRATCH/plate_keys.3mf"
 python build_3mf.py --left-battery-cap-45c "$OMNIS_SCRATCH/left_battery_cap_45C.3mf"
 python build_3mf.py --left-corner-keycaps-45c "$OMNIS_SCRATCH/left_corner_keycaps_45C.3mf"
 python build_3mf.py --left-corner-45c "$OMNIS_SCRATCH/04a_left_corner_module_45C.3mf"
+python build_3mf.py --right-ball-cup-45c "$OMNIS_SCRATCH/right_ball_cup_45C.3mf"
 python build_3mf.py --rear-power-45c "$OMNIS_SCRATCH/power"
 python build_3mf.py --rear-power-test-45c "$OMNIS_SCRATCH/rear_power_test_45C.3mf"
 ```
@@ -108,7 +111,7 @@ Open the 3MF as a project in Bambu Studio and print it without changing the layo
 The lower row shows how to remove the stand in steps 2 to 4.
 </Figure>
 
-Check these settings before you print 06. Both the build plate and the filament differ from the other 11 plates.
+Check these settings before you print 06. Plate 05 uses the same settings from the build plate down to the nozzle in the table. Leave the layer heights and brim in the 05 3MF as they are.
 
 | Item | Setting for 06 |
 | --- | --- |
@@ -119,7 +122,7 @@ Check these settings before you print 06. Both the build plate and the filament 
 | Layer height | 0.12 mm for the first layer and the flat parts. 0.08 mm for the curve of the dish, the cross-shaped hole and the links to the supports |
 | Automatic supports, brim | Both off |
 
-The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/README.md#キーキャップの印刷と支えの外し方) (in Japanese) lists the full settings, including walls and speeds. The outer and inner walls of the voice key and macro key print at up to 30 mm/s.
+The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/README.md#キーキャップの印刷と支えの外し方) (in Japanese) lists the full settings, including walls and speeds. The outer and inner walls of the voice key and macro key print at up to 30 mm/s.
 
 1. Keep all 40 caps standing on their rear side faces, and retain the painted seams on the underside and the layer heights set for each range.
 2. Let the build plate cool before you take off the keycaps. Flex it slightly and lift them off together with their base plates.
@@ -136,7 +139,7 @@ The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6e
 
 For 07 and the test piece below, select `Smooth PEI Plate / High Temp Plate` and the `PolyTerra PLA @BBL A1M` filament preset. Keep the bed at 45 °C from the first layer to the last, the nozzle at 220 °C and the layer height at 0.16 mm. Use no supports and no brim.
 
-Print the test piece first to choose the thickness of the cross-shaped posts. Prepare the Python environment as described in the [build and check steps](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/README.md#生成と検査の手順) (in Japanese), then run this command in the `case` folder.
+Print the test piece first to choose the thickness of the cross-shaped posts. Prepare the Python environment as described in the [build and check steps](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/README.md#生成と検査の手順) (in Japanese), then run this command in the `case` folder.
 
 ```sh
 python build_3mf.py --keycap-tray-fit
@@ -149,7 +152,7 @@ Try the test piece at lower right from its thinnest post, 1.24 mm.
 1. Open `$OMNIS_SCRATCH/out/keycap_tray_fit_test.3mf` as a project and print it. The estimate is 13 min 32 s and 1.47 g.
 2. The markings give the width of the vertical arm of the cross in 3 steps: 1.24, 1.26 and 1.28 mm. Each horizontal arm is 0.02 mm wider. The underlined 1.26 mm (1.28 mm horizontal) is the size used on the published 07. Starting from the thinnest, press a cap on lightly from straight above. If it is tight, stop instead of forcing it.
 3. Turn the piece upside down just above a soft cloth. Choose the width that holds the cap against its own weight and still lets it pull straight off easily when you pinch both sides.
-4. If 1.26 mm fits, print 07. For another width, change the post width and rebuild the plate as described in the [public instructions](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/README.md#キーキャップの保管プレート任意) (in Japanese).
+4. If 1.26 mm fits, print 07. For another width, change the post width and rebuild the plate as described in the [public instructions](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/README.md#キーキャップの保管プレート任意) (in Japanese).
 
 | Position | Keycaps |
 | --- | --- |
@@ -198,7 +201,7 @@ A black dot marks a stage that belongs to that build route.
 
 ### Starting from a finished barebone unit {/* #barebone */}
 
-A finished barebone unit arrives soldered, assembled, flashed and tested, with its support balls pressed in. The lower bases are closed with their M2×6 screws, 3 per hand. The battery lids, the left octagonal frame (04b), the right trackball bezel and all 12 rubber feet are also in place.
+A finished barebone unit arrives soldered, assembled, flashed and tested, with its support balls and keepers fitted. The lower bases are closed with their M2×6 screws, 3 per hand. The battery lids, the left octagonal frame (04b), the right trackball bezel and all 12 rubber feet are also in place.
 
 You supply 40 each of switches and keycaps, 1 ball 55 mm in diameter and 2 AA cells. All of them go in from outside, so you do not need to open the case or touch the rear FFCs or the wiring inside. Keep USB-C and the cells disconnected and work in this order.
 
@@ -237,7 +240,7 @@ Stop here if a board marking or orientation differs, if there is a short or if a
 
 ## Parts list {/* #chapter-3 */}
 
-<Figure id="case-exploded" alt="Exploded view of both halves. Plates 02a and 02b are outside upper shells 01a and 01b. Control module 04a and octagonal frame 04b, and the cup and bezel from plate 05, are on the inner sides. Lower bases 03a and 03b and battery parts 03c sit below. A tongue for the sliding latch extends from the upper edge on the back of 04b. The small parts from 04c are at the top center. From left to right, they are the drum, encoder retainer, bearing in red, backing plate, sliding latch in yellow, window clamps, sliders and stepped keys. The inset below shows a brass insert in section.">
+<Figure id="case-exploded" alt="Exploded view of both halves. Plates 02a and 02b are outside upper shells 01a and 01b. Control module 04a and octagonal frame 04b, and the cup, bezel and 3 support ball keepers from plate 05, are on the inner sides. Lower bases 03a and 03b and battery parts 03c sit below. A tongue for the sliding latch extends from the upper edge on the back of 04b. The small parts from 04c are at the top center. From left to right, they are the drum, encoder retainer, bearing in red, backing plate, sliding latch in yellow, window clamps, sliders and stepped keys. The inset below shows a brass insert in section.">
 Seat all 33 inserts flush. Do not use a part with an insert standing above its seat. Figure 35 shows how the left controls go together.
 </Figure>
 
@@ -297,11 +300,11 @@ Acoustic foam is optional. To use it, prepare the [materials and full-size templ
 
 ## Tools {/* #chapter-4 */}
 
-Gather a 1.5 mm hex driver, calipers, tweezers, flush cutters, a rimmed tray and safety glasses. For soldering, prepare a temperature-controlled iron, solder, no-clean flux, a magnifier, a multimeter, polyimide tape, heat-shrink tubing and 0.20 mm thick insulating double-sided tape to fix the battery lug boards. Secure the wire insulation with a non-corrosive adhesive for electronics. Do not use instant glue near the LM18-LSI lens.
+Gather a 1.5 mm hex driver, calipers, fine-tip tweezers, flush cutters, a rimmed tray and safety glasses. For soldering, prepare a temperature-controlled iron, solder, no-clean flux, a magnifier, a multimeter, polyimide tape, heat-shrink tubing and 0.20 mm thick insulating double-sided tape to fix the battery lug boards. Secure the wire insulation with a non-corrosive adhesive for electronics. Do not use instant glue near the LM18-LSI lens.
 
 If you are building from scratch, the initial SWD flash and tests take only 4 things: [a debug probe, a 5 V USB supply, a multimeter and new AA alkaline cells](#swd-tools). You do not need a probe for the official kit or a finished barebone unit.
 
-<Figure id="tools" alt="Tools and supplies. For assembly: a 1.5 mm hex driver, calipers, tweezers, flush cutters, a rimmed tray and eye protection. For soldering and wiring: a temperature-controlled iron, solder, no-clean flux, a magnifier, a multimeter, polyimide tape, heat-shrink tubing, 0.20 mm insulating double-sided tape and non-corrosive adhesive. For a scratch build only: a Debug Probe, a 5 V USB supply and 2 new AA alkaline cells.">
+<Figure id="tools" alt="Tools and supplies. For assembly: a 1.5 mm hex driver, calipers, fine-tip tweezers, flush cutters, a rimmed tray and eye protection. For soldering and wiring: a temperature-controlled iron, solder, no-clean flux, a magnifier, a multimeter, polyimide tape, heat-shrink tubing, 0.20 mm insulating double-sided tape and non-corrosive adhesive. For a scratch build only: a Debug Probe, a 5 V USB supply and 2 new AA alkaline cells.">
 Every route uses the upper 2 rows. The bottom row is for building from scratch.
 </Figure>
 
@@ -321,13 +324,13 @@ If you print only the case and use the kit boards, the checks before power-up ar
 
 ### Check boards and parts {/* #phase-1-1 */}
 
-<Figure id="parts-check" alt="Parts checklist. There are 9 boards of 7 types: main boards 01L and 02R, 2 of 03L·R USB, 04L CORNER, 05L ENC, 06R OPT and 2 of 07L·R LUG. Next come 2 lengths of screw, 41 in total. They are followed by 33 inserts, 40 each of switches, sockets and keycaps, 1 encoder and 12 rubber feet. Then the ball, 3 support balls, lens, optical sensor, battery contacts, fuses and 2 AA cells. Last are the battery wires, FFCs, 8-wire and 6-wire harnesses, jumper wires, and the optional weights and LEDs.">
+<Figure id="parts-check" alt="Parts checklist. There are 9 boards of 7 types: main boards 01L and 02R, 2 of 03L·R USB, 04L CORNER, 05L ENC, 06R OPT and 2 of 07L·R LUG. Next come 2 lengths of screw, 41 in total. They are followed by 33 inserts, 40 each of switches, sockets and keycaps, 1 encoder and 12 rubber feet. Then the ball, 3 support balls and their 3 keepers, lens, optical sensor, battery contacts, fuses and 2 AA cells. Last are the battery wires, FFCs, 8-wire and 6-wire harnesses, jumper wires, and the optional weights and LEDs.">
 Each row has its own scale. Check sizes by part number and dimension.
 </Figure>
 
 1. Sort the boards by their markings. You should have 1 each of `01L MAIN`, `02R MAIN`, `04L CORNER`, `05L ENC` and `06R OPT`, and 2 each of `03L·R USB` and `07L·R LUG`, which fit either hand. That makes 9 boards of 7 types.
 2. Check that you can read the name and `REV.0` on the back of every board, and that no white print covers a pad.
-3. Check the [parts list](#chapter-3) and sort by side. Separate the 26 M2×5 and 15 M2×6 screws. If the keycaps arrive on a storage plate, pull them straight off, starting from the outer ones, as described in the [storage plate section](#keycap-tray).
+3. Check the [parts list](#chapter-3) and sort by side. Separate the 26 M2×5 and 15 M2×6 screws. There are 3 each of the support balls and support ball keepers. If the keycaps arrive on a storage plate, pull them straight off, starting from the outer ones, as described in the [storage plate section](#keycap-tray).
 4. Check the 12 continuous faces from upper shell to lower base for chips or warping.
 
 ### Checking the installed inserts {/* #phase-1-2 */}
@@ -343,45 +346,46 @@ Only the hole at the center of the corner bridge is shallow.
 3. The 2 nuts for the optical board in the right lower base are in horizontal holes. Turn the lower base on its side so that you do not miss them.
 4. If a nut is missing, tilted, loose or standing above the seat, fix it before you go on.
 
-### Support balls {/* #phase-1-3 */}
+### Support balls and keepers {/* #phase-1-3 */}
 
-Use the spring clips built into `right_ball_cup` and 3 ceramic support balls, 3.000 mm in diameter (Si₃N₄ or ZrO₂). Use no glue. Work over a rimmed tray before you fit the cup in the case.
+Place a ceramic support ball, 3.00 mm in diameter (Si₃N₄ or ZrO₂), in each of the 3 seats in the right cup, `right_ball_cup`, and hold it with a support ball keeper, `right_ball_keeper`. All 3 keepers are the same part, and no glue is used. Before you fit the cup in the case, have fine-tip tweezers ready and work over a rimmed tray.
 
-One support ball goes in the lower center and 2 at the rear, on the left and right. The direction you push depends on the position.
-
-| Support ball position | Ball center (x, y, z) | Direction to push |
-| --- | --- | --- |
-| Lower center | (0, −28.88, 15.10) mm | Horizontally along the floor, from the center outward |
-| Rear left and right | (±18.87, −1.01, 34.50) mm | From the center side outward, about 41° upward from horizontal |
-
-The positions are STL coordinates. The center of the round opening for the 55 mm ball is x = 0, y = 0, and the face of the octagonal opening is z = 0.
-
-1. Remove the cup's brim and take off the bezel. Set the cup with the octagonal opening down and the face that goes inside the upper shell up.
-2. Check the clips at the lower center and at the rear left and right for stringing and cracks.
-3. At the lower center, hold a support ball between the left and right clips from inside the cup and push it horizontally outward along the floor.
-4. At the rear left and right, hold a support ball between the clips from the center side of the cup and push it outward, about 41° upward from horizontal.
-5. If a ball stops partway, or a clip turns white or cracks, stop there.
-6. Check that all 3 balls sit on the floor and are held by the clips on both sides. Touch each one lightly to check that it has no play.
-7. Turn the cup over gently above the tray. If any ball falls out or rattles, do not use that cup.
-
-<Figure id="support-balls" alt="At left, the right cup seen from above with its octagonal opening down. There is 1 support ball in the lower center and 2 at the rear, and red arrows show each one pushed in from the center side. The 2 sections at upper right show pressing in: horizontally outward along the floor at the lower center, and outward about 41° upward at the rear left and right. The 2 sections at lower right show replacement: a 0.60 mm pin stands behind the ball and moves about 1.2 mm, horizontally toward the center at the lower center and about 41° downward toward the center at the rear left and right.">
-In the figure, 1 is the lower center and 2 is the rear left and right. The upper right shows pressing in, and the lower right shows the direction for replacing a support ball.
+<Figure id="support-balls" alt="Upper left: the right cup seen from its opening, with a ball and keeper in 3 places: lower center, rear right and rear left. Lower left: both faces of a keeper, flat on the big-ball side, with a ridge across the tail on the seat side. Right, the steps. 1: set the ball in its seat. 2: put the keeper window over the ball and its tabs between the hooks of the cup. 3: hook tweezers in the U-shaped notch and lift only the tongue. 4: the 53° turn seen from the big-ball side, counterclockwise at the lower center and rear right, clockwise at the rear left. 5: a section with the tongue down, the ridge in its slot and both rails under the ledges. 6: turn the cup over and check that no ball falls out.">
+The left side shows the positions and both faces of a keeper. Numbers 1 to 6 on the right show the steps below.
 </Figure>
 
-If a support ball is worn or damaged, follow [Replacing a support ball](#phase-5-9).
+Turn the flat face toward the 55 mm ball (the big ball). The face with the ridge goes toward the seat. If the keeper is upside down or turned around, it hits the hooks of the cup and does not close.
+
+| Support ball position | To fit | To remove |
+| --- | --- | --- |
+| Lower center | 53° counterclockwise | 53° clockwise |
+| Rear right | 53° counterclockwise | 53° clockwise |
+| Rear left | 53° clockwise | 53° counterclockwise |
+
+Positions and turning directions are both as seen from the big-ball side.
+
+1. When the cup has cooled, remove its brim and any strings. Do not file the 3 faces of each seat that hold the ball.
+2. Turn the seat you are working on to face up, and set 1 support ball in it. No pushing is needed.
+3. Place the keeper with the center of its window over the ball, and pass its 4 tabs between the hooks of the cup.
+4. Hook the tweezers in the U-shaped notch at the tail, which is 1.04 mm wide, and lift only the center tongue slightly toward the big-ball side. Do not pry the outer frame.
+5. Keep the tongue up and turn the keeper 53° around the ball. The rails on both sides go under the ledges of the crossbar on the cup, and the keeper stops there. **Stop if you feel strong resistance or the plastic turns white.**
+6. Let the tongue down. The ridge under it drops into the slot and locks the keeper. Fit the other 2 in the same way.
+7. At all 3 positions, check that both rails are under the ledges and the tongue is back at its normal height. The work is done when the keepers stay locked under a light reverse turn and no ball falls out when you gently turn the cup over.
+
+To take them out, see [Removing and replacing a support ball](#phase-5-9).
 
 ### Right octagonal bezel and ball {/* #phase-1-4 */}
 
-Face the ball and test the lock and rotation before fitting the cup.
+Test the lock and rotation before fitting the cup in the case.
 
 <Figure id="bezel-lock" alt="Fitting the right bezel. 1: with the short edge up, tilt it 18° clockwise and insert it. 2: turn it 18° counterclockwise until its edges match the cup. 3: add the ball, lock the bezel and roll the ball in 24 directions. Below are the 3 unevenly spaced claws on the back of the bezel and the 3 slot openings on the front of the cup.">
-Every view faces the ball. Turn the bezel 18°: counterclockwise to lock it, clockwise to remove it.
+As seen facing the ball, turn the bezel 18° counterclockwise to lock it and clockwise to remove it.
 </Figure>
 
 1. Fit only the bezel, without the ball. With the short side of the bezel up, turn it 18° clockwise from the position parallel to the window and insert its 3 rear clips into the slot openings. The openings are unevenly spaced, so if the bezel does not go in, check its orientation.
 2. Turn it 18° counterclockwise. It is locked if it stops where the octagon's sides line up with the cup and does not rattle when pushed or pulled.
 3. To remove it, turn it 18° clockwise without pushing, then pull it toward you.
-4. Place the 55 mm ball in the cup with its 3 support balls, and lock the bezel.
+4. Place the 55 mm ball in the cup with its support balls and keepers fitted, and lock the bezel.
 5. Press down lightly with a finger and roll the ball in 24 directions, 15° apart. Check that the rolling force is the same before and after locking, and that nothing catches.
 6. Remove the bezel and ball. Check that no support ball has lifted or moved and that the edge of the bezel has no rub marks from the ball.
 
@@ -546,7 +550,7 @@ If you are building from scratch, you check the other test points next, in [Chec
 
 The public REV.0 firmware uses no bootloader. Flash the test image and then the normal image directly over SWD.
 
-This chapter gives the order of work and the conditions for moving on. For the commands and result tables, keep the [first power-up section](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#初回通電検査) of the public documentation (in Japanese) open. Stop on any error or out-of-range measurement.
+This chapter gives the order of work and the conditions for moving on. For the commands and result tables, keep the [first power-up section](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#初回通電検査) of the public documentation (in Japanese) open. Stop on any error or out-of-range measurement.
 
 ### Equipment and power order {/* #swd-tools */}
 
@@ -606,7 +610,7 @@ Work on one hand at a time. Finish the left hand completely, then start the righ
 
 ### Build test and normal images {/* #phase-3-1 */}
 
-On macOS, set up Rust, Arm GNU Toolchain, probe-rs and pyOCD. In the same terminal, enter this directory and follow the [build and test commands](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#ビルドとテスト) in the documentation.
+On macOS, set up Rust, Arm GNU Toolchain, probe-rs and pyOCD. In the same terminal, enter this directory and follow the [build and test commands](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#ビルドとテスト) in the documentation.
 
 ```sh
 cd omnis-keyboard/firmware
@@ -655,19 +659,19 @@ With `SW1` OFF and the cells and `06R OPT` disconnected, supply 5 V to the rear 
 **If a reading is out of range or you notice heat or a smell, unplug USB-C and stop.**
 
 1. When every reading passes, keep the power on and plug the Debug Probe into the computer.
-2. Follow the [backup steps](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#flash-と-uicr-を保管する) to save UICR (4,096 bytes) and Flash (1,048,576 bytes). The files hold data unique to your board, so do not publish them.
+2. Follow the [backup steps](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#flash-と-uicr-を保管する) to save UICR (4,096 bytes) and Flash (1,048,576 bytes). The files hold data unique to your board, so do not publish them.
 3. Flash and verify the test image for that side. For normal flashing, do not use `--allow-erase-all` or `--chip-erase`, which lead to a mass erase.
 
 ### Check the keys, light and voltages {/* #phase-3-7 */}
 
 Leave the power and SWD wires as they are. Keep the cells and `06R OPT` disconnected.
 
-1. **Keys:** Check the [continuity of every key](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#全キーの導通を調べる), 1 at a time, and make sure that only the key you press responds. On the left, also check `SK18` (Cmd) and `SK4` (macro) pressed together. The combined result after pressing every key can hide a short between neighbors, so do not rely on it alone. The macro key sends nothing with the normal image, so check its continuity here.
-2. **Status light:** On a board with `D23`, run the [light test](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#ステータスライトを確かめる) and raise the brightness through 1%, 10%, 50% and 100%. Check that the light goes off by itself after 4.6 seconds and that it goes off at once when told to. If it does not light, stop the test, remove power and check the polarity and solder joints. Skip this step on a board without `D23`.
-3. **Voltage calibration:** Following the [calibration steps](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#電圧の校正を始める), measure TP6 relative to TP3 with the multimeter and write the reading. Do this while the chip is at 18–28 °C. No cell is used.
-4. **Protection on the right hand:** Send the [test command](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#右手で保護動作を試す). Check that power to the optics shuts off by itself, that TP12 falls back below 100 mV and that the optics stay off after a reset. If you cannot confirm this, do not go on.
-5. **TP12 on the right hand:** Lock the meter to a range that shows 1.9 V in 1 mV steps and read TP12 while it is [powered for about 3 seconds](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#右手の-tp12-を校正用に測る). A reading of 1.818–1.981 V passes.
-6. [Save the calibration](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#校正値を保存する) and check that it is still valid after a reset. On the right, run the protection test once more after saving, then release the lockout to return to standby.
+1. **Keys:** Check the [continuity of every key](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#全キーの導通を調べる), 1 at a time, and make sure that only the key you press responds. On the left, also check `SK18` (Cmd) and `SK4` (macro) pressed together. The combined result after pressing every key can hide a short between neighbors, so do not rely on it alone. The macro key sends nothing with the normal image, so check its continuity here.
+2. **Status light:** On a board with `D23`, run the [light test](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#ステータスライトを確かめる) and raise the brightness through 1%, 10%, 50% and 100%. Check that the light goes off by itself after 4.6 seconds and that it goes off at once when told to. If it does not light, stop the test, remove power and check the polarity and solder joints. Skip this step on a board without `D23`.
+3. **Voltage calibration:** Following the [calibration steps](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#電圧の校正を始める), measure TP6 relative to TP3 with the multimeter and write the reading. Do this while the chip is at 18–28 °C. No cell is used.
+4. **Protection on the right hand:** Send the [test command](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#右手で保護動作を試す). Check that power to the optics shuts off by itself, that TP12 falls back below 100 mV and that the optics stay off after a reset. If you cannot confirm this, do not go on.
+5. **TP12 on the right hand:** Lock the meter to a range that shows 1.9 V in 1 mV steps and read TP12 while it is [powered for about 3 seconds](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#右手の-tp12-を校正用に測る). A reading of 1.818–1.981 V passes.
+6. [Save the calibration](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#校正値を保存する) and check that it is still valid after a reset. On the right, run the protection test once more after saving, then release the lockout to return to standby.
 
 The trackball starts only while the chip is within ±8 °C of the temperature at calibration. Calibrate when the room is close to the temperature you normally work in.
 
@@ -680,7 +684,7 @@ When a side meets all these conditions, flash it with the SWD wires and USB-C po
 - On a board with `D23`, the light turned on and off as told. For a board whose light does not work, use the [normal image with the light off](#phase-3-1) until you fix it.
 - On the right, the protection test after calibration has passed, the lockout is released and `06R OPT` is still disconnected.
 
-[Flashing the normal image](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#通常用を書き込む) replaces and verifies only the application area. On the right, before you remove the SWD wires, follow the documentation to check that the normal image accepts the calibration and shutdown record.
+[Flashing the normal image](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#通常用を書き込む) replaces and verifies only the application area. On the right, before you remove the SWD wires, follow the documentation to check that the normal image accepts the calibration and shutdown record.
 
 ### Remove the SWD wires {/* #swd-remove */}
 
@@ -970,7 +974,7 @@ If you are fitting acoustic foam (optional) to the floor, complete [Step B](#foa
 
 Keep wires away from the screw bosses and rim. Check battery wire insulation and isolation between the poles. Push and pull the left octagonal frame lightly from outside to check that it does not rattle. If it does, [insert the sliding latch again](#phase-4-3) before you close the case. Do not apply power yet.
 
-**For builds from scratch only**, also check that no SWD wires remain at TP8, TP9 and TP11 and that there are no bridges around them. The public documentation has the same check under [assembly without power](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#無通電で組み込む) (in Japanese).
+**For builds from scratch only**, also check that no SWD wires remain at TP8, TP9 and TP11 and that there are no bridges around them. The public documentation has the same check under [assembly without power](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#無通電で組み込む) (in Japanese).
 
 ### Connect the plugs while closing the case {/* #phase-4-11 */}
 
@@ -1030,7 +1034,7 @@ Only Space and Enter, in dark gray, are 1.25u.
 
 Keep power disconnected while fitting the one-piece octagonal `right_ball_bezel`. Directions are as viewed facing the ball.
 
-1. Lightly wipe the support balls and the optical window in the cup with a soft, dry cloth.
+1. Lightly wipe the support balls and the optical window in the cup with a soft, dry cloth. Do not catch the cloth on the center tongues of the keepers.
 2. Turn the window up and place the 55 mm ball in it.
 3. Turn the bezel 18° clockwise and insert its 3 clips into the slots. Turn it 18° counterclockwise until its sides line up with the window.
 4. With a hand ready to catch the ball, check that it turns easily and does not fall out when tilted.
@@ -1052,7 +1056,7 @@ With the official kit boards, go to [inserting the cells](#phase-5-4) once these
 3. The 3 SWD wires at TP8, TP9 and TP11 were desoldered and checked for bridges.
 4. Now [insert an AA cell](#phase-5-4) for the first time and set `SW1` to ON.
 
-Use new AA alkaline cells the first time. Before you insert them, check with a multimeter that each reads at least 1.5 V. The public documentation lists the checks in detail under [first use on battery power](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#電池を入れて動作を確かめる) (in Japanese).
+Use new AA alkaline cells the first time. Before you insert them, check with a multimeter that each reads at least 1.5 V. The public documentation lists the checks in detail under [first use on battery power](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#電池を入れて動作を確かめる) (in Japanese).
 
 ### Inserting the AA cells {/* #phase-5-4 */}
 
@@ -1099,7 +1103,7 @@ On a board with [`D23` fitted](#phase-2-4) and the default build, the lights wor
 | A cell is running low | Both | 2 dim flashes on the side with the low cell |
 | The right-hand cell is running low | Left | 3 dim flashes |
 
-The lights may be skipped when the cell voltage is low. The right half does not show the startup light when a key press wakes it from sleep. The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md#ステータスライト) (in Japanese) has the detailed conditions.
+The lights may be skipped when the cell voltage is low. The right half does not show the startup light when a key press wakes it from sleep. The [public documentation](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md#ステータスライト) (in Japanese) has the detailed conditions.
 
 ### Scrolling {/* #scrolling */}
 
@@ -1121,18 +1125,18 @@ The upper row covers the drum, the lower row modifier combinations and the direc
 
 If natural scrolling is on in macOS, the screen moves the opposite way.
 
-The macro key has no assignment on any layer by default. Omnis Studio cannot assign it on a real keyboard yet, so to use it you change the [firmware settings](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md) and rebuild.
+The macro key has no assignment on any layer by default. Omnis Studio cannot assign it on a real keyboard yet, so to use it you change the [firmware settings](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md) and rebuild.
 
 ### Cleaning {/* #phase-5-6 */}
 
-Leave the case closed. First stop the right half, switch off, unplug USB-C and remove the cell. Directions are as viewed facing the ball.
+Leave the case closed. First stop the right half, switch off, unplug USB-C and remove the cell.
 
-<Figure id="cleaning" alt="Cleaning in 4 steps. 1: without pushing the bezel in, turn it 18° clockwise and pull it off. 2: wipe the ball and the optical window at the back of the cup with a soft, dry cloth, leaving the 3 support balls in place. 3: refit the ball and bezel and turn 18° counterclockwise. 4: check that the ball rolls freely and stays in when tilted. Before you start, hold Y, P and Enter for 5 seconds to stop the right hand, slide the switch to O and remove USB-C and the cell.">
+<Figure id="cleaning" alt="Cleaning in 4 steps. 1: without pushing the bezel in, turn it 18° clockwise and pull it off. 2: wipe the ball and the optical window at the back of the cup with a soft, dry cloth, leaving the 3 support balls in place and keeping the cloth off the keeper tongues. 3: refit the ball and bezel and turn 18° counterclockwise. 4: check that the ball rolls freely and stays in when tilted. Before you start, hold Y, P and Enter for 5 seconds to stop the right hand, slide the switch to O and remove USB-C and the cell.">
 Turning directions are as seen facing the ball.
 </Figure>
 
 1. Turn the bezel 18° clockwise without pushing it in, then pull it toward you to remove it. Keep a hand ready to catch the ball.
-2. Lightly wipe the ball and the optical window at the back of the cup with a soft, dry cloth. Leave the 3 support balls in place. Wipe only their surface, without catching the cloth on the clips.
+2. Lightly wipe the ball, the optical window at the back of the cup and the surfaces of the 3 support balls with a soft, dry cloth. Leave the support balls and keepers in place. Do not catch the cloth on the center tongues of the keepers.
 3. Put the ball back, insert the 3 clips of the bezel into the slots and turn it 18° counterclockwise to lock it.
 4. Check that the ball turns easily and does not fall out when tilted, then insert the cell.
 
@@ -1166,22 +1170,21 @@ To close the case again, work in the reverse order. On the right, check these po
 3. Check that the 4 posts of the lower base are at the 4 places on the back of the cup, then tighten the [base screws](#phase-4-13).
 4. [Insert the ball and lock the bezel](#phase-5-2). Until then, keep USB and the cells disconnected.
 
-### Replacing a support ball {/* #phase-5-9 */}
+### Removing and replacing a support ball {/* #phase-5-9 */}
 
-Replace a support ball when it is worn or damaged. You need a hardened steel pin 0.60 mm in diameter, a rimmed tray and tweezers. Choose a pin with a flat tip and rounded edges. The directions are at the lower right of the figure in [Support balls](#phase-1-3).
+Follow these steps when fibers or dirt stay on a support ball after wiping, or when a ball is worn or damaged. You need fine-tip tweezers, a rimmed tray and a soft, dry cloth.
 
-<Figure id="ball-replace" alt="Replacing a support ball. 1: take the cup out of the case and place it on a rimmed tray, opening down. 2: grip the pin within 5 mm of its tip with tweezers, lower it straight into the slot and rest it about 1 mm above the ball center. 3: move it about 1.2 mm toward the cup center, level for the lower center ball or about 41° downward for the rear pair. 4: press a new ball only into a cup whose clips show no cracks or white marks.">
-Dashed lines show the pin and ball before the push.
+<Figure id="ball-replace" alt="Removing and replacing a support ball. 1: with the big ball and bezel off, take the cup out of the case and place it on a rimmed tray. 2: a section where only the center tongue is lifted by its U-shaped notch and the ridge under it clears the slot. 3: the 53° turn opposite to fitting, seen from the big-ball side, clockwise at the lower center and rear right, counterclockwise at the rear left. 4: lift the keeper straight up, take the ball out and wipe the ball and seat. 5: refit and lock the keeper, turn the cup over and check that no ball falls out.">
+In step 3, the dashed outline is the locked position and the colored keeper is the position where it lifts off.
 </Figure>
 
-1. [Open the case](#phase-5-8) and take out the right cup. Do not push a ball out while the cup is in the case.
-2. **Wear eye protection.** Place the cup on the tray with the octagonal opening down.
-3. Grip the pin with tweezers within 5 mm of its tip. Insert it straight down into the groove between the left and right stop faces.
-4. Set the tip of the pin against the back of the ball, about 1 mm above the center of the ball.
-5. Keep the pin upright and move it about 1.2 mm in the opposite direction to pressing in, until the ball comes out. Push the lower center ball horizontally toward the center, and the rear left and right balls toward the center, about 41° downward.
-6. If the pin bends or slips, stop. Do not pry the clips.
-7. Check that the clips have no cracks or white marks, then [press in](#phase-1-3) a new support ball. If a clip is damaged, do not use that cup.
-8. [Check the rotation and the lock](#phase-1-4), put the cup back and [close the case](#phase-5-8).
+1. Remove the big ball and bezel, then [open the case](#phase-5-8) and take out the right cup. Do not remove a keeper while the cup is in the case.
+2. Over the tray, turn the seat you are working on to face up. Hook the tweezers in the U-shaped notch and lift only the center tongue toward the big-ball side. Do not pry the outer frame.
+3. Keep the tongue up and turn the keeper 53° in the [direction opposite to fitting](#phase-1-3). Stop if you feel strong resistance or the plastic turns white.
+4. When the tabs are between the hooks, lift the keeper straight off the seat and take out the support ball.
+5. Wipe the ball and the seat with the cloth. If the ball is worn or damaged, use a new one. Do not file the seat.
+6. Set the ball in the seat and [refit the keeper](#phase-1-3), turning it 53° to lock it. Turn the cup over and check that no ball falls out.
+7. Check the [bezel lock and the ball rotation](#phase-1-4), then remove the big ball and bezel. Put the cup in through the bottom with the lower center support ball at the bottom, move it the last 8 mm square to the window and [close the case](#phase-5-8).
 
 ### Troubleshooting {/* #phase-5-7 */}
 
@@ -1194,8 +1197,9 @@ Find the symptom and the place to check by number. The fixes are in the table be
 | Only 1 key does not respond | Bent switch terminals, socket solder joints, a missed 180° turn |
 | No key on the right hand works | Right-hand power, distance between the hands, another Omnis nearby. Press a right-hand key 1 time and wait for the connection |
 | The trackball does not work | Did you unplug USB, switch to battery-side power, wait at least 2 seconds and press a right-hand key? Has the right hand been calibrated? It does not start if the chip is more than 8 °C away from its temperature at calibration, so press a key again when the room is closer to that temperature |
-| The ball feels heavy or catches | Whether all 3 support balls are fully seated, fibers on the clips, bezel orientation |
-| A support ball is worn or damaged | [Replace the support ball](#phase-5-9) |
+| The ball feels heavy or catches | Whether all 3 support ball keepers are locked, cloth fibers on the support balls or keepers, bezel orientation |
+| A support ball keeper does not close or turn | Whether its flat face is toward the big ball, its tabs are between the hooks and the tongue is lifted, and the [turning direction](#phase-1-3) |
+| A support ball is dirty, worn or damaged | [Take it out to wipe or replace it](#phase-5-9) |
 | The ball falls out | Whether the sides of the bezel line up with the window |
 | The bezel does not go in | Whether its short side is up and it is turned 18° clockwise |
 | The power does not come on | Whether the cell is the right way round and [whether the knob is all the way to the `I` end](#power-switch) |
@@ -1237,7 +1241,7 @@ Choose either grade for A and either grade for B. `SR-S-24P` in 0.8 mm only fill
 
 A needs no tape. **Always secure B with thin removable double-sided tape.** Choose tape no thicker than 0.10 mm and keep the actual thickness of the sheet and tape together at or below 3.10 mm.
 
-1. Save the 4 SVG templates and print them on A4 at 100% (actual size): [left plate](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/foam/left_plate.svg), [right plate](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/foam/right_plate.svg), [left floor](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/foam/left_floor.svg) and [right floor](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/foam/right_floor.svg).
+1. Save the 4 SVG templates and print them on A4 at 100% (actual size): [left plate](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/foam/left_plate.svg), [right plate](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/foam/right_plate.svg), [left floor](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/foam/left_floor.svg) and [right floor](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/foam/right_floor.svg).
 2. Measure the scale line with a ruler or calipers and check that its ends are 100.0 mm apart. If they are not, correct the scale and print again.
 3. Cut the sheets along the center of the red lines (the `cut` group in the SVG).
 4. Check the sizes and count the pieces. The plates take 4 per hand (12.8 × 8.8 mm, 27.6 × 2.4 mm, 6.8 × 6.4 mm and 2.2 × 5.6 mm, 234.72 mm² in total). The floors take 2 on the left (730.45 mm² in total) and 1 on the right (1,558.58 mm²).
@@ -1278,6 +1282,6 @@ When the check is complete, return to [Before closing](#phase-4-12).
 ## Links {/* #chapter-10 */}
 
 - [e-sp9.dev/omnis](https://e-sp9.dev/omnis)
-- [Omnis REV.0](https://github.com/e-sp9/omnis-keyboard/tree/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef)
-- [Case and printing](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/README.md)
-- [Firmware and first power-up](https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/firmware/README.md)
+- [Omnis REV.0](https://github.com/e-sp9/omnis-keyboard/tree/ff8668bec450e2fe16cc01de947d12e0d21c1fc0)
+- [Case and printing](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/README.md)
+- [Firmware and first power-up](https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/firmware/README.md)

@@ -84,7 +84,7 @@ describe("Omnis の移行", () => {
   it("REV.0 の造形・インサート・基板・手はんだ部品を内訳から照合する", () => {
     const { guide, contents } = expand(OMNIS, "ja");
     expect(guide.prints).toHaveLength(12);
-    expect(guide.prints.reduce((sum, p) => sum + p.qty, 0)).toBe(69);
+    expect(guide.prints.reduce((sum, p) => sum + p.qty, 0)).toBe(72);
     expect(contents.inserts).toEqual({ slug: "inserts", total: 33 });
     expect(guide.parts.find((p) => p.name.en === "Threaded inserts")?.qty).toBe(contents.inserts?.total);
     expect(guide.boards.map((b) => [b.silk, b.qty])).toEqual([

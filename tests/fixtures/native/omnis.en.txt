@@ -11,12 +11,13 @@
 ## print | - | 3D printing
 
 1. Open each file as a project in Bambu Studio to retain part orientation and support settings.
-2. For the 11 plates 01a–05, select Textured PEI Plate and set the bed to 65 °C. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic. The keycaps on 06 and the optional plate 07 use a different build plate, filament and bed temperature from 01a–05. Switch to the settings for 06 or the settings for 07 before you print them.
+2. For the 10 plates 01a–04c, select Textured PEI Plate and set the bed to 65 °C. The presets use an A1 mini, a 0.4 mm nozzle and PLA Basic. Plates 05 and 06 and the optional 07 use a different build plate, filament and bed temperature. Switch to the settings for 05 and 06 or the settings for 07 before you print them.
 3. Preview 01a and 01b for connected support feet below the windows on the first layer. Check the walls around the insert holes on 03a and 03b.
 4. Print 03a and 03b as laid out, with the bottom face down. The bottom is engraved with ON ▶ to show which way the power slider goes. The 3MF fills the area around the mark with a concentric pattern on the first layer only. Keep this setting. An STL loaded on its own does not include it.
 5. For 02a and 02b, keep the PCB side down, the 90% zig-zag infill and the 0.60 mm vertical nozzle lift for travel moves. In the preview, check that the first layer has no isolated lines outside the slot for the switch clip at G on 02a and at H on 02b, and that layer 5 closes over the foam recesses. Leave the bridge angle on 02a at 90°. It supports both ends of the bridges near the locating hole on the little finger side.
 6. Print the left battery lid on 03c, left_battery_cap, as laid out, with its outer face down. That face is engraved with OMNIS. The I is 3.70 mm tall and the engraving is 0.20 mm deep. The right battery lid, right_battery_cap, is plain, so you can tell the two lids apart. The prime tower printed at the back is not used in the assembly.
 7. Print the left_wheel_journal bearing on 04c with its pin facing up, as laid out. Do not turn it over, because this layout keeps the bevel on the first-layer edges. Keep the backing plate left_corner_bridge with its flat back down, and the sliding latch left_corner_latch standing on its tab. Remove the 3 mm brim on the latch before assembly.
+8. Print 05 as laid out, with the opening of the cup, the front of the bezel and the flat faces of the support ball keepers down. Remove the 5 mm brim on the cup before you fit the support balls.
 
 ### chapter-3-1 | - | All 12 plates
 
@@ -32,11 +33,11 @@
 | 04a_left_corner_module.3mf | Left control module | 1 |
 | 04b_left_corner_bezel.3mf | Left octagonal frame | 1 |
 | 04c_small_parts.3mf | Drum, bearing, retainers, backing plate, latch, stepped keys and sliders | 13 |
-| 05_right_trackball.3mf | Cup and bezel | 2 |
+| 05_right_trackball.3mf | Right cup, bezel and 3 support ball keepers | 5 |
 | 06_keycaps.3mf | Keycaps | 40 |
 
 図 fig-18-plate-map.webp 1600x1216
-  Top views of all 13 3MF plates. 01a and 01b each hold an upper shell, 02a and 02b a switch plate, and 03a and 03b a lower base. 03c holds 6 battery bay parts, 04a the left control module, 04b the octagonal frame, 04c 17 small parts, 05 the right cup and bezel, 06 the 40 keycaps, and the optional 07 the storage tray. Print time, filament weight and bed temperature appear under each plate. The 12 main plates total 26:13:36 and 452.97 g.
+  Top views of all 13 3MF plates. 01a and 01b each hold an upper shell, 02a and 02b a switch plate, and 03a and 03b a lower base. 03c holds 6 battery bay parts, 04a the left control module, 04b the octagonal frame, 04c 17 small parts, 05 the right cup, bezel and 3 support ball keepers, 06 the 40 keycaps, and the optional 07 the storage tray. Print time, filament weight and bed temperature appear under each plate. The 12 main plates total 26:35:49 and 455.26 g.
   Figure 2. Each square is the A1 mini build area, with the thick line at the front.
 
 表 2
@@ -51,9 +52,9 @@
 | 04a Left control module | 01:01:04 | 18.60 g |
 | 04b Left octagonal frame | 00:26:04 | 3.58 g |
 | 04c Small parts | 01:02:03 | 17.12 g |
-| 05 Right cup and bezel | 01:14:44 | 19.45 g |
+| 05 Right cup, bezel and support ball keepers | 01:36:57 | 21.74 g |
 | 06 Keycaps | 08:21:49 | 66.95 g |
-| Total | 26:13:36 | 452.97 g |
+| Total | 26:35:49 | 455.26 g |
 
 ### reprints | - | Reprinting only some of the parts
 
@@ -63,6 +64,7 @@
 | 1 left battery lid | The first layer of the OMNIS letters comes out rough, the print fails or a clip breaks | 00:14:01 | 3.38 g |
 | 1 voice key (SK3) and 1 macro key (SK4) | Either one fails to print or gets damaged | 01:11:22 | 4.52 g |
 | 1 left control module (04a) | The print fails or a locating pin breaks | 01:09:20 | 20.41 g |
+| 1 right ball cup and 3 support ball keepers | The print fails or a part breaks | 01:29:56 | 18.22 g |
 | 1 left lower base (03a) | The print fails or the part breaks | 02:15:55 | 69.20 g |
 | 1 right lower base (03b) | The print fails or the part breaks | 02:33:48 | 74.83 g |
 | 2 power sliders | The knob or an arm of the fork chips | 00:09:15 | 0.36 g |
@@ -182,7 +184,7 @@
 ## chapter-3 | - | Parts list
 
 図 fig-02-case-exploded.webp 1600x1000
-  Exploded view of both halves. Plates 02a and 02b are outside upper shells 01a and 01b. Control module 04a and octagonal frame 04b, and the cup and bezel from plate 05, are on the inner sides. Lower bases 03a and 03b and battery parts 03c sit below. A tongue for the sliding latch extends from the upper edge on the back of 04b. The small parts from 04c are at the top center. From left to right, they are the drum, encoder retainer, bearing in red, backing plate, sliding latch in yellow, window clamps, sliders and stepped keys. The inset below shows a brass insert in section.
+  Exploded view of both halves. Plates 02a and 02b are outside upper shells 01a and 01b. Control module 04a and octagonal frame 04b, and the cup, bezel and 3 support ball keepers from plate 05, are on the inner sides. Lower bases 03a and 03b and battery parts 03c sit below. A tongue for the sliding latch extends from the upper edge on the back of 04b. The small parts from 04c are at the top center. From left to right, they are the drum, encoder retainer, bearing in red, backing plate, sliding latch in yellow, window clamps, sliders and stepped keys. The inset below shows a brass insert in section.
   Figure 9. Seat all 33 inserts flush. Do not use a part with an insert standing above its seat. Figure 35 shows how the left controls go together.
 
 ### chapter-3-2 | - | Boards
@@ -272,7 +274,7 @@
 ## chapter-4 | - | Tools
 
 図 fig-25-tools.webp 1600x1120
-  Tools and supplies. For assembly: a 1.5 mm hex driver, calipers, tweezers, flush cutters, a rimmed tray and eye protection. For soldering and wiring: a temperature-controlled iron, solder, no-clean flux, a magnifier, a multimeter, polyimide tape, heat-shrink tubing, 0.20 mm insulating double-sided tape and non-corrosive adhesive. For a scratch build only: a Debug Probe, a 5 V USB supply and 2 new AA alkaline cells.
+  Tools and supplies. For assembly: a 1.5 mm hex driver, calipers, fine-tip tweezers, flush cutters, a rimmed tray and eye protection. For soldering and wiring: a temperature-controlled iron, solder, no-clean flux, a magnifier, a multimeter, polyimide tape, heat-shrink tubing, 0.20 mm insulating double-sided tape and non-corrosive adhesive. For a scratch build only: a Debug Probe, a 5 V USB supply and 2 new AA alkaline cells.
   Figure 12. Every route uses the upper 2 rows. The bottom row is for building from scratch.
 
 ## phase-1 | - | Phase 1: Check the kit
@@ -280,12 +282,12 @@
 ### phase-1-1 | 1.01 | Check boards and parts
 
 図 fig-26-parts-check.webp 1600x1276
-  Parts checklist. There are 9 boards of 7 types: main boards 01L and 02R, 2 of 03L·R USB, 04L CORNER, 05L ENC, 06R OPT and 2 of 07L·R LUG. Next come 2 lengths of screw, 41 in total. They are followed by 33 inserts, 40 each of switches, sockets and keycaps, 1 encoder and 12 rubber feet. Then the ball, 3 support balls, lens, optical sensor, battery contacts, fuses and 2 AA cells. Last are the battery wires, FFCs, 8-wire and 6-wire harnesses, jumper wires, and the optional weights and LEDs.
+  Parts checklist. There are 9 boards of 7 types: main boards 01L and 02R, 2 of 03L·R USB, 04L CORNER, 05L ENC, 06R OPT and 2 of 07L·R LUG. Next come 2 lengths of screw, 41 in total. They are followed by 33 inserts, 40 each of switches, sockets and keycaps, 1 encoder and 12 rubber feet. Then the ball, 3 support balls and their 3 keepers, lens, optical sensor, battery contacts, fuses and 2 AA cells. Last are the battery wires, FFCs, 8-wire and 6-wire harnesses, jumper wires, and the optional weights and LEDs.
   Figure 13. Each row has its own scale. Check sizes by part number and dimension.
 
 1. Sort the boards by their markings. You should have 1 each of 01L MAIN, 02R MAIN, 04L CORNER, 05L ENC and 06R OPT, and 2 each of 03L·R USB and 07L·R LUG, which fit either hand. That makes 9 boards of 7 types.
 2. Check that you can read the name and REV.0 on the back of every board, and that no white print covers a pad.
-3. Check the parts list and sort by side. Separate the 26 M2×5 and 15 M2×6 screws. If the keycaps arrive on a storage plate, pull them straight off, starting from the outer ones, as described in the storage plate section.
+3. Check the parts list and sort by side. Separate the 26 M2×5 and 15 M2×6 screws. There are 3 each of the support balls and support ball keepers. If the keycaps arrive on a storage plate, pull them straight off, starting from the outer ones, as described in the storage plate section.
 4. Check the 12 continuous faces from upper shell to lower base for chips or warping.
 
 ### phase-1-2 | 1.02 | Checking the installed inserts
@@ -299,35 +301,36 @@
 3. The 2 nuts for the optical board in the right lower base are in horizontal holes. Turn the lower base on its side so that you do not miss them.
 4. If a nut is missing, tilted, loose or standing above the seat, fix it before you go on.
 
-### phase-1-3 | 1.03 | Support balls
+### phase-1-3 | 1.03 | Support balls and keepers
+
+図 fig-03b-ceramic-bearings.webp 1600x1500
+  Upper left: the right cup seen from its opening, with a ball and keeper in 3 places: lower center, rear right and rear left. Lower left: both faces of a keeper, flat on the big-ball side, with a ridge across the tail on the seat side. Right, the steps. 1: set the ball in its seat. 2: put the keeper window over the ball and its tabs between the hooks of the cup. 3: hook tweezers in the U-shaped notch and lift only the tongue. 4: the 53° turn seen from the big-ball side, counterclockwise at the lower center and rear right, clockwise at the rear left. 5: a section with the tongue down, the ridge in its slot and both rails under the ledges. 6: turn the cup over and check that no ball falls out.
+  Figure 15. The left side shows the positions and both faces of a keeper. Numbers 1 to 6 on the right show the steps below.
 
 表 14
-| Support ball position | Ball center (x, y, z) | Direction to push |
-| Lower center | (0, −28.88, 15.10) mm | Horizontally along the floor, from the center outward |
-| Rear left and right | (±18.87, −1.01, 34.50) mm | From the center side outward, about 41° upward from horizontal |
+| Support ball position | To fit | To remove |
+| Lower center | 53° counterclockwise | 53° clockwise |
+| Rear right | 53° counterclockwise | 53° clockwise |
+| Rear left | 53° clockwise | 53° counterclockwise |
 
-1. Remove the cup's brim and take off the bezel. Set the cup with the octagonal opening down and the face that goes inside the upper shell up.
-2. Check the clips at the lower center and at the rear left and right for stringing and cracks.
-3. At the lower center, hold a support ball between the left and right clips from inside the cup and push it horizontally outward along the floor.
-4. At the rear left and right, hold a support ball between the clips from the center side of the cup and push it outward, about 41° upward from horizontal.
-5. If a ball stops partway, or a clip turns white or cracks, stop there.
-6. Check that all 3 balls sit on the floor and are held by the clips on both sides. Touch each one lightly to check that it has no play.
-7. Turn the cup over gently above the tray. If any ball falls out or rattles, do not use that cup.
-
-図 fig-03b-ceramic-bearings.webp 1600x1200
-  At left, the right cup seen from above with its octagonal opening down. There is 1 support ball in the lower center and 2 at the rear, and red arrows show each one pushed in from the center side. The 2 sections at upper right show pressing in: horizontally outward along the floor at the lower center, and outward about 41° upward at the rear left and right. The 2 sections at lower right show replacement: a 0.60 mm pin stands behind the ball and moves about 1.2 mm, horizontally toward the center at the lower center and about 41° downward toward the center at the rear left and right.
-  Figure 15. In the figure, 1 is the lower center and 2 is the rear left and right. The upper right shows pressing in, and the lower right shows the direction for replacing a support ball.
+1. When the cup has cooled, remove its brim and any strings. Do not file the 3 faces of each seat that hold the ball.
+2. Turn the seat you are working on to face up, and set 1 support ball in it. No pushing is needed.
+3. Place the keeper with the center of its window over the ball, and pass its 4 tabs between the hooks of the cup.
+4. Hook the tweezers in the U-shaped notch at the tail, which is 1.04 mm wide, and lift only the center tongue slightly toward the big-ball side. Do not pry the outer frame.
+5. Keep the tongue up and turn the keeper 53° around the ball. The rails on both sides go under the ledges of the crossbar on the cup, and the keeper stops there. Stop if you feel strong resistance or the plastic turns white.
+6. Let the tongue down. The ridge under it drops into the slot and locks the keeper. Fit the other 2 in the same way.
+7. At all 3 positions, check that both rails are under the ledges and the tongue is back at its normal height. The work is done when the keepers stay locked under a light reverse turn and no ball falls out when you gently turn the cup over.
 
 ### phase-1-4 | 1.04 | Right octagonal bezel and ball
 
 図 fig-28-bezel-lock.webp 1600x1050
   Fitting the right bezel. 1: with the short edge up, tilt it 18° clockwise and insert it. 2: turn it 18° counterclockwise until its edges match the cup. 3: add the ball, lock the bezel and roll the ball in 24 directions. Below are the 3 unevenly spaced claws on the back of the bezel and the 3 slot openings on the front of the cup.
-  Figure 16. Every view faces the ball. Turn the bezel 18°: counterclockwise to lock it, clockwise to remove it.
+  Figure 16. As seen facing the ball, turn the bezel 18° counterclockwise to lock it and clockwise to remove it.
 
 1. Fit only the bezel, without the ball. With the short side of the bezel up, turn it 18° clockwise from the position parallel to the window and insert its 3 rear clips into the slot openings. The openings are unevenly spaced, so if the bezel does not go in, check its orientation.
 2. Turn it 18° counterclockwise. It is locked if it stops where the octagon's sides line up with the cup and does not rattle when pushed or pulled.
 3. To remove it, turn it 18° clockwise without pushing, then pull it toward you.
-4. Place the 55 mm ball in the cup with its 3 support balls, and lock the bezel.
+4. Place the 55 mm ball in the cup with its support balls and keepers fitted, and lock the bezel.
 5. Press down lightly with a finger and roll the ball in 24 directions, 15° apart. Check that the rolling force is the same before and after locking, and that nothing catches.
 6. Remove the bezel and ball. Check that no support ball has lifted or moved and that the edge of the bezel has no rub marks from the ball.
 
@@ -822,7 +825,7 @@
 
 ### phase-5-2 | 5.02 | Ball and bezel
 
-1. Lightly wipe the support balls and the optical window in the cup with a soft, dry cloth.
+1. Lightly wipe the support balls and the optical window in the cup with a soft, dry cloth. Do not catch the cloth on the center tongues of the keepers.
 2. Turn the window up and place the 55 mm ball in it.
 3. Turn the bezel 18° clockwise and insert its 3 clips into the slots. Turn it 18° counterclockwise until its sides line up with the window.
 4. With a hand ready to catch the ball, check that it turns easily and does not fall out when tilted.
@@ -892,11 +895,11 @@
 ### phase-5-6 | 5.08 | Cleaning
 
 図 fig-54-cleaning.webp 1600x930
-  Cleaning in 4 steps. 1: without pushing the bezel in, turn it 18° clockwise and pull it off. 2: wipe the ball and the optical window at the back of the cup with a soft, dry cloth, leaving the 3 support balls in place. 3: refit the ball and bezel and turn 18° counterclockwise. 4: check that the ball rolls freely and stays in when tilted. Before you start, hold Y, P and Enter for 5 seconds to stop the right hand, slide the switch to O and remove USB-C and the cell.
+  Cleaning in 4 steps. 1: without pushing the bezel in, turn it 18° clockwise and pull it off. 2: wipe the ball and the optical window at the back of the cup with a soft, dry cloth, leaving the 3 support balls in place and keeping the cloth off the keeper tongues. 3: refit the ball and bezel and turn 18° counterclockwise. 4: check that the ball rolls freely and stays in when tilted. Before you start, hold Y, P and Enter for 5 seconds to stop the right hand, slide the switch to O and remove USB-C and the cell.
   Figure 54. Turning directions are as seen facing the ball.
 
 1. Turn the bezel 18° clockwise without pushing it in, then pull it toward you to remove it. Keep a hand ready to catch the ball.
-2. Lightly wipe the ball and the optical window at the back of the cup with a soft, dry cloth. Leave the 3 support balls in place. Wipe only their surface, without catching the cloth on the clips.
+2. Lightly wipe the ball, the optical window at the back of the cup and the surfaces of the 3 support balls with a soft, dry cloth. Leave the support balls and keepers in place. Do not catch the cloth on the center tongues of the keepers.
 3. Put the ball back, insert the 3 clips of the bezel into the slots and turn it 18° counterclockwise to lock it.
 4. Check that the ball turns easily and does not fall out when tilted, then insert the cell.
 
@@ -924,20 +927,19 @@
 3. Check that the 4 posts of the lower base are at the 4 places on the back of the cup, then tighten the base screws.
 4. Insert the ball and lock the bezel. Until then, keep USB and the cells disconnected.
 
-### phase-5-9 | 5.10 | Replacing a support ball
+### phase-5-9 | 5.10 | Removing and replacing a support ball
 
 図 fig-56-ball-replace.webp 1600x1120
-  Replacing a support ball. 1: take the cup out of the case and place it on a rimmed tray, opening down. 2: grip the pin within 5 mm of its tip with tweezers, lower it straight into the slot and rest it about 1 mm above the ball center. 3: move it about 1.2 mm toward the cup center, level for the lower center ball or about 41° downward for the rear pair. 4: press a new ball only into a cup whose clips show no cracks or white marks.
-  Figure 55. Dashed lines show the pin and ball before the push.
+  Removing and replacing a support ball. 1: with the big ball and bezel off, take the cup out of the case and place it on a rimmed tray. 2: a section where only the center tongue is lifted by its U-shaped notch and the ridge under it clears the slot. 3: the 53° turn opposite to fitting, seen from the big-ball side, clockwise at the lower center and rear right, counterclockwise at the rear left. 4: lift the keeper straight up, take the ball out and wipe the ball and seat. 5: refit and lock the keeper, turn the cup over and check that no ball falls out.
+  Figure 55. In step 3, the dashed outline is the locked position and the colored keeper is the position where it lifts off.
 
-1. Open the case and take out the right cup. Do not push a ball out while the cup is in the case.
-2. Wear eye protection. Place the cup on the tray with the octagonal opening down.
-3. Grip the pin with tweezers within 5 mm of its tip. Insert it straight down into the groove between the left and right stop faces.
-4. Set the tip of the pin against the back of the ball, about 1 mm above the center of the ball.
-5. Keep the pin upright and move it about 1.2 mm in the opposite direction to pressing in, until the ball comes out. Push the lower center ball horizontally toward the center, and the rear left and right balls toward the center, about 41° downward.
-6. If the pin bends or slips, stop. Do not pry the clips.
-7. Check that the clips have no cracks or white marks, then press in a new support ball. If a clip is damaged, do not use that cup.
-8. Check the rotation and the lock, put the cup back and close the case.
+1. Remove the big ball and bezel, then open the case and take out the right cup. Do not remove a keeper while the cup is in the case.
+2. Over the tray, turn the seat you are working on to face up. Hook the tweezers in the U-shaped notch and lift only the center tongue toward the big-ball side. Do not pry the outer frame.
+3. Keep the tongue up and turn the keeper 53° in the direction opposite to fitting. Stop if you feel strong resistance or the plastic turns white.
+4. When the tabs are between the hooks, lift the keeper straight off the seat and take out the support ball.
+5. Wipe the ball and the seat with the cloth. If the ball is worn or damaged, use a new one. Do not file the seat.
+6. Set the ball in the seat and refit the keeper, turning it 53° to lock it. Turn the cup over and check that no ball falls out.
+7. Check the bezel lock and the ball rotation, then remove the big ball and bezel. Put the cup in through the bottom with the lower center support ball at the bottom, move it the last 8 mm square to the window and close the case.
 
 ### phase-5-7 | 5.11 | Troubleshooting
 
@@ -950,8 +952,9 @@
 | Only 1 key does not respond | Bent switch terminals, socket solder joints, a missed 180° turn |
 | No key on the right hand works | Right-hand power, distance between the hands, another Omnis nearby. Press a right-hand key 1 time and wait for the connection |
 | The trackball does not work | Did you unplug USB, switch to battery-side power, wait at least 2 seconds and press a right-hand key? Has the right hand been calibrated? It does not start if the chip is more than 8 °C away from its temperature at calibration, so press a key again when the room is closer to that temperature |
-| The ball feels heavy or catches | Whether all 3 support balls are fully seated, fibers on the clips, bezel orientation |
-| A support ball is worn or damaged | Replace the support ball |
+| The ball feels heavy or catches | Whether all 3 support ball keepers are locked, cloth fibers on the support balls or keepers, bezel orientation |
+| A support ball keeper does not close or turn | Whether its flat face is toward the big ball, its tabs are between the hooks and the tongue is lifted, and the turning direction |
+| A support ball is dirty, worn or damaged | Take it out to wipe or replace it |
 | The ball falls out | Whether the sides of the bezel line up with the window |
 | The bezel does not go in | Whether its short side is up and it is turned 18° clockwise |
 | The power does not come on | Whether the cell is the right way round and whether the knob is all the way to the I end |

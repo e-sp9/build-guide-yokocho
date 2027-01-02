@@ -120,7 +120,7 @@ const MUTATIONS: Mutation[] = [
   ["fact/unsupported-number", "行を折り返した本数の誤り", EN, swap(EN, "and 41 screws per keyboard", "and 42\nscrews per keyboard")],
   ["fact/unsupported-number", "キー数の誤り", JA, swap(JA, "左右に分かれた40キーの", "左右に分かれた39キーの")],
   ["fact/unsupported-number", "左右のキー数の誤り", JA, swap(JA, "40キー（左22、右18）", "40キー（左21、右19）")],
-  ["fact/unsupported-number", "部品の個数の誤り", JA, swap(JA, "セラミックの支持球3個", "セラミックの支持球4個")],
+  ["fact/unsupported-number", "部品の個数の誤り", JA, swap(JA, "支持球3個の表面を", "支持球4個の表面を")],
   ["version/mismatch", "対象と違う版", JA, swap(JA, "RMK 0.9.0", "RMK 0.8.0")],
   ["version/mismatch", "基板の版の違い", EN, swap(EN, "REV.0", "REV.1")],
   ["screw/unknown", "使っていないネジの長さ", JA, swap(JA, "M2×6 は先端が穴の底に近づくので", "M2×8 は先端が穴の底に近づくので")],

@@ -166,7 +166,7 @@ for (const [prefix, width] of [["", 1440], ["", 390], ["/en", 1440], ["/en", 390
     }
     const templates = await page.locator('.manual-body a[href$=".svg"]').evaluateAll((els) => (els as HTMLAnchorElement[]).map((a) => a.href));
     expect(templates).toEqual(["left_plate", "right_plate", "left_floor", "right_floor"].map((name) =>
-      `https://github.com/e-sp9/omnis-keyboard/blob/75d37c6ebaef37c5f28dcf9c63c18c4624a507ef/case/foam/${name}.svg`));
+      `https://github.com/e-sp9/omnis-keyboard/blob/ff8668bec450e2fe16cc01de947d12e0d21c1fc0/case/foam/${name}.svg`));
     await page.locator("#figure-acoustic-foam button").click();
     await page.locator('#viewer [data-zoom="2"]').click();
     await expect(page.locator('#viewer [data-zoom="2"]')).toHaveAttribute("aria-pressed", "true");
